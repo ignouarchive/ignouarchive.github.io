@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGNOU Archive</title>
+<meta name="description" content="Unofficial links, course books and Regional Centre contacts for IGNOU learners.">
+<link rel="canonical" href="https://ignouarchive.in/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23153f35'/%3E%3Cpath d='M7 9h18M7 16h18M7 23h11' stroke='%23e3b657' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f5f1; --card:#ffffff; --ink:#17231f; --muted:#52625c;
+  --green:#153f35; --on-green:#f3f5f1; --brass:#b4852a; --line:#d3dcd6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac;
+    --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac;
+  --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.18;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,4rem)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.6rem}
+h3{font-size:1.25rem}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem 1rem;z-index:5}
+
+.top{background:var(--green);color:var(--on-green)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.brand{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.3rem;text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.theme{background:none;border:1px solid rgba(255,255,255,.45);color:inherit;border-radius:99px;padding:.2rem .9rem;font-size:.9rem}
+
+.hero{padding:clamp(2.5rem,7vw,5rem) 0 clamp(4rem,8vw,6rem)}
+.hero h1{max-width:17ch}
+.hero p{max-width:56ch;margin-top:1rem;opacity:.88}
+.search{margin-top:2rem;max-width:620px}
+.search label{display:block;font-weight:600;margin-bottom:.4rem}
+.search input{width:100%;padding:1rem 1.2rem;border-radius:6px;border:0;border-bottom:4px solid var(--brass);background:var(--card);color:var(--ink)}
+
+.catalogue{margin-top:-2.4rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.25rem}
+.tabs button{background:var(--line);border:0;border-radius:10px 10px 0 0;padding:.55rem 1.1rem;font-weight:500}
+.tabs button[aria-pressed="true"]{background:var(--paper);font-weight:600;box-shadow:inset 0 3px var(--brass)}
+.drawer{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.25rem;padding-top:1.75rem}
+.entry{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1.2rem 1.3rem;text-decoration:none;transition:transform .15s,border-color .15s}
+.entry:hover{transform:translateY(-4px);border-color:var(--brass)}
+.entry h3{padding-bottom:.6rem;border-bottom:2px solid var(--brass)}
+.entry p{margin:.75rem 0;color:var(--muted);flex:1}
+.entry small{font-size:.9rem;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (max-width:480px){.tabs{gap:.15rem}.tabs button{padding:.55rem .6rem;font-size:.875rem}}
+.empty{padding:1.5rem 0}
+
+section{padding:clamp(3rem,7vw,5rem) 0 0;scroll-margin-top:1rem}
+.lead{color:var(--muted);max-width:60ch}
+
+.finder{margin-top:1.5rem;max-width:620px}
+.finder label{display:block;font-weight:600;margin-bottom:.4rem}
+.finder div{display:flex;flex-wrap:wrap;gap:.6rem}
+.finder input{flex:1 1 14rem;min-width:0;padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.go{background:var(--green);color:var(--on-green);border-radius:6px;padding:.75rem 1.2rem;font-weight:600;text-decoration:none}
+.found{margin-top:.8rem;min-height:1.6em}
+.shelf{border-top:1px solid var(--line)}
+.shelf .group{margin:0;border:0;border-bottom:1px solid var(--line);padding:0}
+.group summary{padding:1rem 0;font:400 1.25rem/1.3 "Libre Caslon Text",Georgia,serif}
+.group summary small{font:400 .9rem Figtree,system-ui,sans-serif;color:var(--muted);margin-left:.5rem;white-space:nowrap}
+.group ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:.6rem;padding-bottom:1.25rem}
+.group li{display:flex}
+.group a{flex:1;display:grid;grid-template-columns:6.8rem 1fr;gap:.8rem;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.65rem .8rem;text-decoration:none;line-height:1.4}
+.group a:hover{border-color:var(--brass)}
+.shelf + .more{margin:0;padding:0 0 1rem}
+.more summary{padding:1rem 0 0;font:400 1.25rem/1.3 "Libre Caslon Text",Georgia,serif}
+.more summary small{font:400 .9rem Figtree,system-ui,sans-serif;color:var(--muted);margin-left:.5rem;white-space:nowrap}
+.group a span{min-width:0}
+.by-school{margin-top:2.5rem}
+.schools{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:2rem;margin-top:1rem}
+.schools a{display:block;padding:.9rem 0 .9rem .9rem;border-left:5px solid var(--brass);border-bottom:1px solid var(--line);font:400 1.1rem/1.4 "Libre Caslon Text",Georgia,serif;text-decoration:none}
+.schools a:hover{background:var(--card);text-decoration:underline;text-underline-offset:4px}
+
+.picker{margin:1.5rem 0 1rem;max-width:420px}
+.picker label{display:block;font-weight:600;margin-bottom:.4rem}
+.picker select{width:100%;padding:.75rem .9rem;border:1px solid var(--line);border-bottom:4px solid var(--brass);border-radius:6px;background:var(--card)}
+.state{margin-top:1.5rem;max-width:620px}
+.state h3{margin-bottom:.6rem}
+.state .rc{margin:0 0 .6rem;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.rc summary{padding:.8rem 1rem}
+.rc dl,.rc p{padding:0 1rem 1rem;margin:0}
+.rc dt{color:var(--muted);font-size:.9rem;margin-top:.5rem}
+.rc dd{overflow-wrap:anywhere}
+.channel{margin-top:.8rem}
+.desk{list-style:none;margin-top:1rem;border-top:1px solid var(--line)}
+.desk li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.25rem 1.5rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.desk span a{display:block;overflow-wrap:anywhere}
+
+.steps{list-style:none;counter-reset:s;margin-top:1.75rem;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;border-bottom:1px solid var(--line)}
+.steps label{display:grid;grid-template-columns:2rem auto 1fr;gap:1rem;align-items:center;padding:1.1rem 0;cursor:pointer}
+.steps label::before{content:counter(s);font:400 1.6rem "Libre Caslon Text",Georgia,serif;color:var(--brass)}
+.steps strong{display:block;font-weight:600}
+.steps span span{color:var(--muted)}
+.steps input{width:1.4rem;height:1.4rem;accent-color:var(--brass)}
+.steps input:checked + span strong{text-decoration:line-through}
+.progress{display:flex;gap:1rem;align-items:center;margin-top:1rem}
+.link-btn{background:none;border:0;text-decoration:underline;text-underline-offset:4px}
+
+.estimator{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2rem;margin-top:1.75rem}
+.fields{display:grid;gap:1rem}
+.fields label{display:grid;gap:.3rem;font-weight:500}
+.fields input{padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.result{background:var(--green);color:var(--on-green);border-radius:6px;padding:2rem;align-self:start}
+.result output{display:block;font:400 clamp(3rem,10vw,4.5rem)/1.1 "Libre Caslon Text",Georgia,serif;margin:.4rem 0}
+
+details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+details:first-of-type{border-top:1px solid var(--line);margin-top:1.5rem}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:.6rem;color:var(--muted);max-width:68ch}
+
+footer{background:var(--green);color:var(--on-green);margin-top:clamp(3rem,7vw,5rem);padding:2.5rem 0}
+footer p{max-width:70ch;margin-bottom:.6rem}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.entry{transition:none}}
+
+.cat h3{font-size:1.1rem;margin-bottom:.4rem;padding-bottom:.35rem;border-bottom:2px solid var(--brass)}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:1.5rem 2.25rem;margin-top:1.25rem}
+.cat ul{list-style:none}
+.cat a{display:block;padding:.55rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.cat a:hover{color:var(--brass)}
+.cat small{display:block;font-weight:400;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
+.all-india{margin-top:2rem;max-width:960px;border-top:1px solid var(--line)}
+.all-india summary{padding:1rem 0;font:400 1.25rem/1.3 "Libre Caslon Text",Georgia,serif;cursor:pointer}
+footer.fineprint{background:none;color:var(--muted);font-size:.8rem;line-height:1.5;margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--line)}
+footer.fineprint p{margin:0;max-width:none}
+.page-head{padding:clamp(2rem,5vw,3.5rem) 0 1.5rem}
+.res{list-style:none;margin-top:1rem;border-top:1px solid var(--line)}
+.res a{display:grid;grid-template-columns:6.8rem 1fr;gap:.8rem;align-items:baseline;padding:.7rem .2rem;text-decoration:none;line-height:1.4;border-bottom:1px solid var(--line)}
+.res a:hover{background:var(--card)}
+.res a span{min-width:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#links">Skip to links</a>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#">IGNOU Archive</a>
+      <nav aria-label="Main"><a href="#links">Links</a><a href="#q" id="courses-link">Course books</a><a href="#contacts">Contacts</a></nav>
+      <button class="theme" id="theme" type="button">Theme</button>
+    </div>
+    <div class="hero">
+      <div class="search">
+        <label for="q">Search links and course codes</label>
+        <input id="q" type="search" placeholder="Admission, assignment, MCS-202" autocomplete="off">
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="links">
+    <h2>Quick links</h2>
+    <div class="quick">
+      <div class="cat"><h3>Student services</h3><ul>
+        <li><a href="https://www.ignou.ac.in/pages/4" target="_blank" rel="noopener">Student services<small>ignou.ac.in</small></a></li>
+        <li><a href="https://www.ignou.ac.in/announcements/0?nav=6" target="_blank" rel="noopener">Updates and notices<small>ignou.ac.in</small></a></li>
+        <li><a href="https://www.ignou.ac.in/pages/54" target="_blank" rel="noopener">Prospectus<small>ignou.ac.in</small></a></li>
+      </ul></div>
+      <div class="cat"><h3>Admission</h3><ul>
+        <li><a href="https://ignouadmission.samarth.edu.in/" target="_blank" rel="noopener">Open and distance learning (ODL)<small>ignouadmission.samarth.edu.in</small></a></li>
+        <li><a href="https://ignouiop.samarth.edu.in/" target="_blank" rel="noopener">Online programmes (OL)<small>ignouiop.samarth.edu.in</small></a></li>
+        <li><a href="https://ignouflip.samarth.edu.in/" target="_blank" rel="noopener">Fixed intake<small>ignouflip.samarth.edu.in</small></a></li>
+        <li><a href="https://ignou.samarth.edu.in/" target="_blank" rel="noopener">Student portal after admission<small>ignou.samarth.edu.in</small></a></li>
+        <li><a href="https://onlinerr.ignou.ac.in/" target="_blank" rel="noopener">Re-registration<small>onlinerr.ignou.ac.in</small></a></li>
+      </ul></div>
+      <div class="cat"><h3>Assignments</h3><ul>
+        <li><a href="https://webservices.ignou.ac.in/assignments/" target="_blank" rel="noopener">Programme-wise assignments<small>webservices.ignou.ac.in</small></a></li>
+        <li><a href="https://www.ignou.ac.in/studentService/download/assignments" target="_blank" rel="noopener">Current assignments<small>ignou.ac.in · find your code with Ctrl+F</small></a></li>
+      </ul></div>
+      <div class="cat"><h3>Books and reading</h3><ul>
+        <li><a href="https://egyankosh.ac.in/" target="_blank" rel="noopener">eGyanKosh (official)<small>egyankosh.ac.in</small></a></li>
+        <li><a href="https://read.letsprepare.in" target="_blank" rel="noopener">Reader (third-party)<small>read.letsprepare.in</small></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=in.letsprepare.ignou" target="_blank" rel="noopener">Android app (third-party)<small>play.google.com</small></a></li>
+      </ul></div>
+      <div class="cat"><h3>Status</h3><ul>
+        <li><a href="https://www.ignou.ac.in/pages/65" target="_blank" rel="noopener">Parcel status<small>ignou.ac.in</small></a></li>
+        <li><a href="https://isms.ignou.ac.in/changeadmdata/StatusAssignment.asp" target="_blank" rel="noopener">Assignment, project and practical marks<small>isms.ignou.ac.in</small></a></li>
+      </ul></div>
+      <div class="cat"><h3>Exams and results</h3><ul>
+        <li><a href="https://www.ignou.ac.in/pages/60" target="_blank" rel="noopener">Results and grade card<small>ignou.ac.in</small></a></li>
+        <li><a href="https://webservices.ignou.ac.in/Pre-Question/" target="_blank" rel="noopener">Previous question papers<small>webservices.ignou.ac.in</small></a></li>
+        <li><a href="https://onlineservices.ignou.ac.in/idms/" target="_blank" rel="noopener">Degree services<small>onlineservices.ignou.ac.in</small></a></li>
+      </ul></div>
+      <div class="cat"><h3>FAQs</h3><ul>
+        <li><a href="https://www.researchgate.net/publication/367966562_Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU" target="_blank" rel="noopener">Learner FAQs (third-party)<small>researchgate.net</small></a></li>
+        <li><a href="https://ignou-nvs.samarth.edu.in/index.php/site/faq" target="_blank" rel="noopener">Samarth FAQ<small>ignou-nvs.samarth.edu.in</small></a></li>
+      </ul></div>
+    </div>
+    <p class="empty" id="empty" role="status" hidden></p>
+  </section>
+
+  <section id="contacts">
+    <h2>Regional Centre contacts</h2>
+    <div class="picker">
+      <label for="state">Select state</label>
+      <select id="state">
+        <option value="">Select state</option>
+        <option>Andaman and Nicobar Islands</option>
+        <option>Andhra Pradesh</option>
+        <option>Arunachal Pradesh</option>
+        <option>Assam</option>
+        <option>Bihar</option>
+        <option>Chandigarh</option>
+        <option>Chhattisgarh</option>
+        <option>Delhi</option>
+        <option>Goa</option>
+        <option>Gujarat</option>
+        <option>Haryana</option>
+        <option>Himachal Pradesh</option>
+        <option>Jammu and Kashmir</option>
+        <option>Jharkhand</option>
+        <option>Karnataka</option>
+        <option>Kerala</option>
+        <option>Madhya Pradesh</option>
+        <option>Maharashtra</option>
+        <option>Manipur</option>
+        <option>Meghalaya</option>
+        <option>Mizoram</option>
+        <option>Nagaland</option>
+        <option>Odisha</option>
+        <option>Punjab</option>
+        <option>Rajasthan</option>
+        <option>Sikkim</option>
+        <option>Tamil Nadu</option>
+        <option>Telangana</option>
+        <option>Tripura</option>
+        <option>Uttar Pradesh</option>
+        <option>Uttarakhand</option>
+        <option>West Bengal</option>
+      </select>
+    </div>
+    <div id="centres">
+      <div class="state" hidden data-state="Andaman and Nicobar Islands">
+        <h3>Andaman and Nicobar Islands</h3>
+        <details class="rc" open><summary>Regional Centre Port Blair</summary><dl><dt>Email</dt><dd><a href="mailto:rcportblair@ignou.ac.in">rcportblair@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03192242888">03192-242888</a></dd><dd><a href="tel:03192230111">03192-230111</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Andhra Pradesh">
+        <h3>Andhra Pradesh</h3>
+        <details class="rc"><summary>Regional Centre Vijayawada</summary><dl><dt>Email</dt><dd><a href="mailto:rcvijaywada@ignou.ac.in">rcvijaywada@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:08662565253">0866-2565253</a></dd><dd><a href="tel:08662565959">0866-2565959</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Visakhapatnam</summary><dl><dt>Email</dt><dd><a href="mailto:rcvisakhapatnam@ignou.ac.in">rcvisakhapatnam@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:08912511200">0891-2511200</a></dd><dd><a href="tel:08912511300">0891-2511300</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Arunachal Pradesh">
+        <h3>Arunachal Pradesh</h3>
+        <details class="rc" open><summary>Regional Centre Itanagar</summary><dl><dt>Email</dt><dd><a href="mailto:rcitanagar@ignou.ac.in">rcitanagar@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03602954805">0360-2954805</a></dd><dd><a href="tel:03602247536">0360-2247536</a></dd><dd><a href="tel:03602247538">0360-2247538</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Assam">
+        <h3>Assam</h3>
+        <details class="rc"><summary>Regional Centre Guwahati</summary><dl><dt>Email</dt><dd><a href="mailto:rcguwahati@ignou.ac.in">rcguwahati@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03612343785">0361-2343785</a></dd><dd><a href="tel:03612343771">0361-2343771</a></dd><dd><a href="tel:03612343783">0361-2343783</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Jorhat</summary><dl><dt>Email</dt><dd><a href="mailto:rcjorhat@ignou.ac.in">rcjorhat@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03762301116">0376-2301116</a></dd><dd><a href="tel:03762301114">0376-2301114</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Bihar">
+        <h3>Bihar</h3>
+        <details class="rc"><summary>Regional Centre Bhagalpur</summary><dl><dt>Email</dt><dd><a href="mailto:rcbhagalpur@ignou.ac.in">rcbhagalpur@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:06412610055">0641-2610055</a></dd><dd><a href="tel:06412610077">0641-2610077</a></dd><dd><a href="tel:06412905028">0641-2905028</a></dd><dd><a href="tel:06412905029">0641-2905029</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Darbhanga</summary><dl><dt>Email</dt><dd><a href="mailto:rcdarbhanga@ignou.ac.in">rcdarbhanga@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:06272251833">06272-251833</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Patna</summary><dl><dt>Email</dt><dd><a href="mailto:rcpatna@ignou.ac.in">rcpatna@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:06122219541">0612-2219541</a></dd><dd><a href="tel:06122219539">0612-2219539</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Saharsa</summary><dl><dt>Email</dt><dd><a href="mailto:rcsaharsa@ignou.ac.in">rcsaharsa@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:06478219015">06478-219015</a></dd><dd><a href="tel:06478219019">06478-219019</a></dd><dd><a href="tel:06478219014">06478-219014</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Chandigarh">
+        <h3>Chandigarh</h3>
+        <details class="rc" open><summary>Regional Centre Chandigarh</summary><dl><dt>Email</dt><dd><a href="mailto:rcchandigarh@ignou.ac.in">rcchandigarh@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01722591012">0172-2591012</a></dd><dd><a href="tel:01722591014">0172-2591014</a></dd><dd><a href="tel:01722590277">0172-2590277</a></dd><dd><a href="tel:01722590278">0172-2590278</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Chhattisgarh">
+        <h3>Chhattisgarh</h3>
+        <details class="rc" open><summary>Regional Centre Raipur</summary><dl><dt>Email</dt><dd><a href="mailto:rcraipur@ignou.ac.in">rcraipur@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:07712971322">0771-2971322</a></dd><dd><a href="tel:07712283285">0771-2283285</a></dd><dd><a href="tel:07712428285">0771-2428285</a></dd><dd><a href="tel:07715056508">0771-5056508</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Delhi">
+        <h3>Delhi</h3>
+        <details class="rc"><summary>Regional Centre Delhi 1</summary><dl><dt>Email</dt><dd><a href="mailto:rcdelhi1@ignou.ac.in">rcdelhi1@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01126990083">011-26990083</a></dd><dd><a href="tel:01126990082">011-26990082</a></dd><dd><a href="tel:01126990090">011-26990090</a></dd><dd><a href="tel:01126990091">011-26990091</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Delhi 2</summary><dl><dt>Email</dt><dd><a href="mailto:rcdelhi2@ignou.ac.in">rcdelhi2@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01123392374">011-23392374</a></dd><dd><a href="tel:01123392376">011-23392376</a></dd><dd><a href="tel:01123392377">011-23392377</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Delhi 3</summary><dl><dt>Email</dt><dd><a href="mailto:rcdelhi3@ignou.ac.in">rcdelhi3@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01125774257">011-25774257</a></dd><dd><a href="tel:01125774255">011-25774255</a></dd><dd><a href="tel:01125774256">011-25774256</a></dd><dd><a href="tel:01125088964">011-25088964</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Goa">
+        <h3>Goa</h3>
+        <details class="rc" open><summary>Regional Centre Panaji</summary><dl><dt>Email</dt><dd><a href="mailto:rcpanaji@ignou.ac.in">rcpanaji@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:08322414553">0832-2414553</a></dd><dd><a href="tel:08322462315">0832-2462315</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Gujarat">
+        <h3>Gujarat</h3>
+        <details class="rc"><summary>Regional Centre Ahmedabad</summary><dl><dt>Email</dt><dd><a href="mailto:rcahmedabad@ignou.ac.in">rcahmedabad@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:02717242975">02717-242975</a></dd><dd><a href="tel:02717242976">02717-242976</a></dd><dd><a href="tel:02717241580">02717-241580</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Rajkot</summary><dl><dt>Email</dt><dd><a href="mailto:rcrajkot@ignou.ac.in">rcrajkot@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:02812572988">0281-2572988</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Haryana">
+        <h3>Haryana</h3>
+        <details class="rc" open><summary>Regional Centre Karnal</summary><dl><dt>Email</dt><dd><a href="mailto:rckarnal@ignou.ac.in">rckarnal@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01842271514">0184-2271514</a></dd><dd><a href="tel:01842260075">0184-2260075</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Himachal Pradesh">
+        <h3>Himachal Pradesh</h3>
+        <details class="rc" open><summary>Regional Centre Shimla</summary><dl><dt>Email</dt><dd><a href="mailto:rcshimla@ignou.ac.in">rcshimla@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01772624612">0177-2624612</a></dd><dd><a href="tel:01772624613">0177-2624613</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Jammu and Kashmir">
+        <h3>Jammu and Kashmir</h3>
+        <details class="rc"><summary>Regional Centre Jammu</summary><dl><dt>Email</dt><dd><a href="mailto:rcjammu@ignou.ac.in">rcjammu@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01912546529">0191-2546529</a></dd><dd><a href="tel:01912585154">0191-2585154</a></dd><dd><a href="tel:01912579572">0191-2579572</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Srinagar</summary><dl><dt>Email</dt><dd><a href="mailto:rcsrinagar@ignou.ac.in">rcsrinagar@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01942953017">0194-2953017</a></dd><dd><a href="tel:01942311251">0194-2311251</a></dd><dd><a href="tel:01942311258">0194-2311258</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Jharkhand">
+        <h3>Jharkhand</h3>
+        <details class="rc"><summary>Regional Centre Deoghar</summary><dl><dt>Email</dt><dd><a href="mailto:rcdeoghar@ignou.ac.in">rcdeoghar@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:8986646561">8986646561</a></dd><dd><a href="tel:8986613424">8986613424</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Ranchi</summary><dl><dt>Email</dt><dd><a href="mailto:rcranchi@ignou.ac.in">rcranchi@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:06512244688">0651-2244688</a></dd><dd><a href="tel:06512244699">0651-2244699</a></dd><dd><a href="tel:06512244677">0651-2244677</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Karnataka">
+        <h3>Karnataka</h3>
+        <details class="rc"><summary>Regional Centre Bangalore</summary><dl><dt>Email</dt><dd><a href="mailto:rcbangalore@ignou.ac.in">rcbangalore@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:08029607272">080-29607272</a></dd><dd><a href="tel:08026654747">080-26654747</a></dd><dd><a href="tel:08026657376">080-26657376</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Bijapur</summary><dl><dt>Email</dt><dd><a href="mailto:rcbijapur@ignou.ac.in">rcbijapur@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:08352252006">08352-252006</a></dd><dd><a href="tel:08352258417">08352-258417</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Kerala">
+        <h3>Kerala</h3>
+        <details class="rc"><summary>Regional Centre Cochin</summary><dl><dt>Email</dt><dd><a href="mailto:rccochin@ignou.ac.in">rccochin@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:04842340203">0484-2340203</a></dd><dd><a href="tel:04842348189">0484-2348189</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Trivandrum</summary><dl><dt>Email</dt><dd><a href="mailto:rctrivandrum@ignou.ac.in">rctrivandrum@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:04712344113">0471-2344113</a></dd><dd><a href="tel:04712344120">0471-2344120</a></dd><dd><a href="tel:04712344132">0471-2344132</a></dd><dd><a href="tel:04712344115">0471-2344115</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Vatakara</summary><dl><dt>Email</dt><dd><a href="mailto:rcvatakara@ignou.ac.in">rcvatakara@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:04962525281">0496-2525281</a></dd><dd><a href="tel:04962516055">0496-2516055</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Madhya Pradesh">
+        <h3>Madhya Pradesh</h3>
+        <details class="rc"><summary>Regional Centre Bhopal</summary><dl><dt>Email</dt><dd><a href="mailto:rcbhopal@ignou.ac.in">rcbhopal@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:07552578455">0755-2578455</a></dd><dd><a href="tel:07552578454">0755-2578454</a></dd><dd><a href="tel:07552578452">0755-2578452</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Jabalpur</summary><dl><dt>Email</dt><dd><a href="mailto:rcjabalpur@ignou.ac.in">rcjabalpur@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:07612600411">0761-2600411</a></dd><dd><a href="tel:07612609896">0761-2609896</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Maharashtra">
+        <h3>Maharashtra</h3>
+        <details class="rc"><summary>Regional Centre Mumbai</summary><dl><dt>Email</dt><dd><a href="mailto:rcmumbai@ignou.ac.in">rcmumbai@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:02227489764">022-27489764</a></dd><dd><a href="tel:02227455094">022-27455094</a></dd><dd><a href="tel:02225633159">022-25633159</a></dd><dd><a href="tel:02225635540">022-25635540</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Nagpur</summary><dl><dt>Email</dt><dd><a href="mailto:rcnagpur@ignou.ac.in">rcnagpur@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:07122536999">0712-2536999</a></dd><dd><a href="tel:07122538999">0712-2538999</a></dd><dd><a href="tel:07122537999">0712-2537999</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Pune</summary><dl><dt>Email</dt><dd><a href="mailto:rcpune@ignou.ac.in">rcpune@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:02025671867">020-25671867</a></dd><dd><a href="tel:02025670906">020-25670906</a></dd><dd><a href="tel:02025671864">020-25671864</a></dd><dd><a href="tel:02025651321">020-25651321</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Manipur">
+        <h3>Manipur</h3>
+        <details class="rc" open><summary>Regional Centre Imphal</summary><dl><dt>Email</dt><dd><a href="mailto:rcimphal@ignou.ac.in">rcimphal@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03852421191">0385-2421191</a></dd><dd><a href="tel:03852421190">0385-2421190</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Meghalaya">
+        <h3>Meghalaya</h3>
+        <details class="rc" open><summary>Regional Centre Shillong</summary><dl><dt>Email</dt><dd><a href="mailto:rcshillong@ignou.ac.in">rcshillong@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03642551010">0364-2551010</a></dd><dd><a href="tel:03642550102">0364-2550102</a></dd><dd><a href="tel:03642550088">0364-2550088</a></dd><dd><a href="tel:03642521117">0364-2521117</a></dd><dd><a href="tel:03642521271">0364-2521271</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Mizoram">
+        <h3>Mizoram</h3>
+        <details class="rc" open><summary>Regional Centre Aizawl</summary><dl><dt>Email</dt><dd><a href="mailto:rcaizwal@ignou.ac.in">rcaizwal@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03892391692">0389-2391692</a></dd><dd><a href="tel:03892395260">0389-2395260</a></dd><dd><a href="tel:03892311693">0389-2311693</a></dd><dd><a href="tel:03892311692">0389-2311692</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Nagaland">
+        <h3>Nagaland</h3>
+        <details class="rc" open><summary>Regional Centre Kohima</summary><dl><dt>Email</dt><dd><a href="mailto:rckohima@ignou.ac.in">rckohima@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03702260167">0370-2260167</a></dd><dd><a href="tel:03702260366">0370-2260366</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Odisha">
+        <h3>Odisha</h3>
+        <details class="rc"><summary>Regional Centre Bhubaneswar</summary><dl><dt>Email</dt><dd><a href="mailto:rcbhubaneswar@ignou.ac.in">rcbhubaneswar@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:06742971071">0674-2971071</a></dd><dd><a href="tel:06742301352">0674-2301352</a></dd><dd><a href="tel:06742301348">0674-2301348</a></dd><dd><a href="tel:06742301250">0674-2301250</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Koraput</summary><dl><dt>Email</dt><dd><a href="mailto:rckoraput@ignou.ac.in">rckoraput@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:06852252982">06852-252982</a></dd><dd><a href="tel:06852251535">06852-251535</a></dd><dd><a href="tel:9439331223">9439331223</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Rairangpur</summary><p>This newer centre in Mayurbhanj district has no email or phone number listed here yet. Check <a href="https://www.ignou.ac.in/" target="_blank" rel="noopener">ignou.ac.in</a> for its contact details.</p></details>
+        <p class="channel">Student updates: <a href="https://whatsapp.com/channel/0029VbDuZXw0QeadeS4wkh3M" target="_blank" rel="noopener">IGNOU Odisha WhatsApp channel</a> (unofficial).</p>
+      </div>
+      <div class="state" hidden data-state="Punjab">
+        <h3>Punjab</h3>
+        <details class="rc" open><summary>Regional Centre Khanna</summary><dl><dt>Email</dt><dd><a href="mailto:rckhanna@ignou.ac.in">rckhanna@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01628229993">01628-229993</a></dd><dd><a href="tel:01628237361">01628-237361</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Rajasthan">
+        <h3>Rajasthan</h3>
+        <details class="rc"><summary>Regional Centre Jaipur</summary><dl><dt>Email</dt><dd><a href="mailto:rcjaipur@ignou.ac.in">rcjaipur@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01412785730">0141-2785730</a></dd><dd><a href="tel:01412396427">0141-2396427</a></dd><dd><a href="tel:01412781079">0141-2781079</a></dd><dd><a href="tel:01412396526">0141-2396526</a></dd><dd><a href="tel:01412785763">0141-2785763</a></dd><dd><a href="tel:01412785750">0141-2785750</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Jodhpur</summary><dl><dt>Phone</dt><dd><a href="tel:02912751424">0291-2751424</a></dd><dd><a href="tel:02912755424">0291-2755424</a></dd><dd><a href="tel:02912753989">0291-2753989</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Sikkim">
+        <h3>Sikkim</h3>
+        <details class="rc" open><summary>Regional Centre Gangtok</summary><dl><dt>Email</dt><dd><a href="mailto:rcgangtok@ignou.ac.in">rcgangtok@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03592231102">03592-231102</a></dd><dd><a href="tel:03592270923">03592-270923</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Tamil Nadu">
+        <h3>Tamil Nadu</h3>
+        <details class="rc"><summary>Regional Centre Chennai</summary><dl><dt>Email</dt><dd><a href="mailto:rcchennai@ignou.ac.in">rcchennai@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:04426618040">044-26618040</a></dd><dd><a href="tel:04426618489">044-26618489</a></dd><dd><a href="tel:04424312766">044-24312766</a></dd><dd><a href="tel:04424312979">044-24312979</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Madurai</summary><dl><dt>Email</dt><dd><a href="mailto:rcmadurai@ignou.ac.in">rcmadurai@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:04522380733">0452-2380733</a></dd><dd><a href="tel:04522380775">0452-2380775</a></dd><dd><a href="tel:04522380387">0452-2380387</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Telangana">
+        <h3>Telangana</h3>
+        <details class="rc" open><summary>Regional Centre Hyderabad</summary><dl><dt>Email</dt><dd><a href="mailto:rchyderabad@ignou.ac.in">rchyderabad@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:04023117550">040-23117550</a></dd><dd><a href="tel:04023117553">040-23117553</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Tripura">
+        <h3>Tripura</h3>
+        <details class="rc" open><summary>Regional Centre Agartala</summary><dl><dt>Email</dt><dd><a href="mailto:rcagartala@ignou.ac.in">rcagartala@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03812516714">0381-2516714</a></dd><dd><a href="tel:03812519391">0381-2519391</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Uttar Pradesh">
+        <h3>Uttar Pradesh</h3>
+        <details class="rc"><summary>Regional Centre Aligarh</summary><dl><dt>Email</dt><dd><a href="mailto:rcaligarah@ignou.ac.in">rcaligarah@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:05712700120">0571-2700120</a></dd><dd><a href="tel:05712701365">0571-2701365</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Lucknow</summary><dl><dt>Email</dt><dd><a href="mailto:rclucknow@ignou.ac.in">rclucknow@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:05222442832">0522-2442832</a></dd><dd><a href="tel:05222746120">0522-2746120</a></dd><dd><a href="tel:05222745114">0522-2745114</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Noida</summary><dl><dt>Email</dt><dd><a href="mailto:rcnoida@ignou.ac.in">rcnoida@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01202405012">0120-2405012</a></dd><dd><a href="tel:01202405014">0120-2405014</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Varanasi</summary><dl><dt>Email</dt><dd><a href="mailto:rcvaranasi@ignou.ac.in">rcvaranasi@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:05422368448">0542-2368448</a></dd><dd><a href="tel:05422368022">0542-2368022</a></dd><dd><a href="tel:05422368622">0542-2368622</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="Uttarakhand">
+        <h3>Uttarakhand</h3>
+        <details class="rc" open><summary>Regional Centre Dehradun</summary><dl><dt>Email</dt><dd><a href="mailto:rcdehradun@ignou.ac.in">rcdehradun@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:01352789200">0135-2789200</a></dd><dd><a href="tel:01352789205">0135-2789205</a></dd></dl></details>
+      </div>
+      <div class="state" hidden data-state="West Bengal">
+        <h3>West Bengal</h3>
+        <details class="rc"><summary>Regional Centre Kolkata</summary><dl><dt>Email</dt><dd><a href="mailto:rckolkata@ignou.ac.in">rckolkata@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03323349850">033-23349850</a></dd><dd><a href="tel:03323592719">033-23592719</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Raghunathganj</summary><dl><dt>Email</dt><dd><a href="mailto:rcraghunathganj@ignou.ac.in">rcraghunathganj@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03483271555">03483-271555</a></dd><dd><a href="tel:03483271666">03483-271666</a></dd></dl></details>
+        <details class="rc"><summary>Regional Centre Siliguri</summary><dl><dt>Email</dt><dd><a href="mailto:rcsiliguri@ignou.ac.in">rcsiliguri@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03532526818">0353-2526818</a></dd></dl></details>
+      </div>
+    </div>
+
+    <details class="all-india">
+      <summary>All India helpdesk numbers</summary>
+    <ul class="desk">
+      <li><strong>General enquiries</strong><span><a href="mailto:ssc@ignou.ac.in">ssc@ignou.ac.in</a></span><span><a href="tel:01129572513">011-29572513</a><a href="tel:01129572514">011-29572514</a></span></li>
+      <li><strong>Admission and registration</strong><span><a href="mailto:csrc@ignou.ac.in">csrc@ignou.ac.in</a></span><span><a href="tel:01129571528">011-29571528</a><a href="tel:01129571301">011-29571301</a></span></li>
+      <li><strong>Admission fee refund</strong><span><a href="mailto:feerefund_srd@ignou.ac.in">feerefund_srd@ignou.ac.in</a></span><span></span></li>
+      <li><strong>Study material</strong><span><a href="mailto:mpdd@ignou.ac.in">mpdd@ignou.ac.in</a></span><span><a href="tel:01129572008">011-29572008</a><a href="tel:01129572012">011-29572012</a></span></li>
+      <li><strong>Exam form, date sheet and hall ticket</strong><span><a href="mailto:examii@ignou.ac.in">examii@ignou.ac.in</a><a href="mailto:halltkt@ignou.ac.in">halltkt@ignou.ac.in</a></span><span><a href="tel:01129572202">011-29572202</a><a href="tel:01129572209">011-29572209</a><a href="tel:01129571520">011-29571520</a></span></li>
+      <li><strong>Exam fee refund</strong><span><a href="mailto:otcsed@ignou.ac.in">otcsed@ignou.ac.in</a></span><span><a href="tel:01129571325">011-29571325</a></span></li>
+      <li><strong>Assignments</strong><span><a href="mailto:assignment@ignou.ac.in">assignment@ignou.ac.in</a></span><span><a href="tel:01129571319">011-29571319</a></span></li>
+      <li><strong>Projects and field work</strong><span><a href="mailto:projects@ignou.ac.in">projects@ignou.ac.in</a></span><span><a href="tel:01129571307">011-29571307</a><a href="tel:01129571321">011-29571321</a><a href="tel:01129571324">011-29571324</a></span></li>
+      <li><strong>Practicals and lab courses</strong><span><a href="mailto:practicalsed@ignou.ac.in">practicalsed@ignou.ac.in</a></span><span><a href="tel:01129572212">011-29572212</a></span></li>
+      <li><strong>Results: master’s degree</strong><span><a href="mailto:mdresult@ignou.ac.in">mdresult@ignou.ac.in</a></span><span><a href="tel:01129572212">011-29572212</a></span></li>
+      <li><strong>Results: BA, BCom and BSc</strong><span><a href="mailto:bdpresult@ignou.ac.in">bdpresult@ignou.ac.in</a></span><span><a href="tel:01129572211">011-29572211</a></span></li>
+      <li><strong>Results: other bachelor’s degrees</strong><span><a href="mailto:bdresult@ignou.ac.in">bdresult@ignou.ac.in</a></span><span><a href="tel:01129572212">011-29572212</a></span></li>
+      <li><strong>Results: diploma and PG diploma</strong><span><a href="mailto:dpresult@ignou.ac.in">dpresult@ignou.ac.in</a></span><span><a href="tel:01129572208">011-29572208</a></span></li>
+      <li><strong>Results: certificate</strong><span><a href="mailto:cpresult@ignou.ac.in">cpresult@ignou.ac.in</a></span><span><a href="tel:01129572208">011-29572208</a></span></li>
+      <li><strong>Grade card verification</strong><span><a href="mailto:gcverification@ignou.ac.in">gcverification@ignou.ac.in</a></span><span><a href="tel:01129572210">011-29572210</a></span></li>
+      <li><strong>Degree and convocation</strong><span><a href="mailto:convocation@ignou.ac.in">convocation@ignou.ac.in</a></span><span><a href="tel:01129572224">011-29572224</a></span></li>
+      <li><strong>Transcript</strong><span><a href="mailto:transcript@ignou.ac.in">transcript@ignou.ac.in</a></span><span><a href="tel:01129572210">011-29572210</a></span></li>
+    </ul>
+    </details>
+  </section>
+  <section id="courses" hidden>
+    <h2>Course books</h2>
+    <p class="found" id="found" role="status"></p>
+<ul class="res" id="res">
+        <li><a href="https://egyankosh.ac.in/handle/123456789/71726" target="_blank" rel="noopener"><b>BBYCT-137</b><span>Plant Physiology and Metabolism</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/53146" target="_blank" rel="noopener"><b>BCHCT-131</b><span>Atomic Structure, Bonding, General Organic Chemistry and Aliphatic Hydrocarbons</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/53704" target="_blank" rel="noopener"><b>BCHCT-133</b><span>Chemical Energetics, Equilibria and Functional Group Organic Chemistry I</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/71750" target="_blank" rel="noopener"><b>BCHCT-137</b><span>Coordination Chemistry, States of Matter and Chemical Kinetics</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/122841" target="_blank" rel="noopener"><b>BCOC-131</b><span>Financial Accounting</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/53124" target="_blank" rel="noopener"><b>BCOC-132</b><span>Business Organisation and Management</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOC-133" target="_blank" rel="noopener"><b>BCOC-133</b><span>Business Law</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOC-134" target="_blank" rel="noopener"><b>BCOC-134</b><span>Business Mathematics and Statistics</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/67934" target="_blank" rel="noopener"><b>BCOC-135</b><span>Company Law</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/66965" target="_blank" rel="noopener"><b>BCOC-136</b><span>Income Tax Law and Practice</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/73943" target="_blank" rel="noopener"><b>BCOC-137</b><span>Corporate Accounting</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/71348" target="_blank" rel="noopener"><b>BCOC-138</b><span>Cost Accounting</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOE-141" target="_blank" rel="noopener"><b>BCOE-141</b><span>Principles of Marketing</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOE-142" target="_blank" rel="noopener"><b>BCOE-142</b><span>Management Accounting</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOE-143" target="_blank" rel="noopener"><b>BCOE-143</b><span>Fundamentals of Financial Management</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOE-144" target="_blank" rel="noopener"><b>BCOE-144</b><span>Office Management and Secretarial Practice</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOG-171" target="_blank" rel="noopener"><b>BCOG-171</b><span>Principles of Micro Economics</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOG-172" target="_blank" rel="noopener"><b>BCOG-172</b><span>Indian Economy</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOLA-138" target="_blank" rel="noopener"><b>BCOLA-138</b><span>Business Communication</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/66996" target="_blank" rel="noopener"><b>BCOS-183</b><span>Computer Application in Business</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/108268" target="_blank" rel="noopener"><b>BCOS-184</b><span>E-Commerce</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOS-185" target="_blank" rel="noopener"><b>BCOS-185</b><span>Entrepreneurship</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BCOS-186" target="_blank" rel="noopener"><b>BCOS-186</b><span>Personal Selling and Salesmanship</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/434" target="_blank" rel="noopener"><b>BCS-011</b><span>Computer Basics and PC Software</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/106424" target="_blank" rel="noopener"><b>BCS-012</b><span>Mathematics</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/460" target="_blank" rel="noopener"><b>BCS-031</b><span>Programming in C++</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/466" target="_blank" rel="noopener"><b>BCS-041</b><span>Fundamentals of Computer Networks</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/51829" target="_blank" rel="noopener"><b>BCS-062</b><span>E-Commerce</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/72600" target="_blank" rel="noopener"><b>BCS-092</b><span>Introduction to Databases</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/67469" target="_blank" rel="noopener"><b>BECC-101</b><span>Introductory Microeconomics</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/70563" target="_blank" rel="noopener"><b>BECC-105</b><span>Intermediate Microeconomics I</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/76089" target="_blank" rel="noopener"><b>BECC-108</b><span>Intermediate Microeconomics II</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/53779" target="_blank" rel="noopener"><b>BECC-131</b><span>Principles of Microeconomics I</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/57563" target="_blank" rel="noopener"><b>BECC-132</b><span>Principles of Microeconomics II</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BECC-133" target="_blank" rel="noopener"><b>BECC-133</b><span>Principles of Macroeconomics I</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BECC-134" target="_blank" rel="noopener"><b>BECC-134</b><span>Principles of Macroeconomics II</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BECE-145" target="_blank" rel="noopener"><b>BECE-145</b><span>Indian Economy I</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BECE-146" target="_blank" rel="noopener"><b>BECE-146</b><span>Indian Economy II</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGAE-182" target="_blank" rel="noopener"><b>BEGAE-182</b><span>English Communication Skills</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/64613" target="_blank" rel="noopener"><b>BEGC-103</b><span>Indian Writing in English</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/70196" target="_blank" rel="noopener"><b>BEGC-107</b><span>British Poetry and Drama: 17th and 18th Centuries</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGC-131" target="_blank" rel="noopener"><b>BEGC-131</b><span>Individual and Society</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGC-132" target="_blank" rel="noopener"><b>BEGC-132</b><span>Selections from Indian Writing: Cultural Diversity</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGC-133" target="_blank" rel="noopener"><b>BEGC-133</b><span>British Literature</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGC-134" target="_blank" rel="noopener"><b>BEGC-134</b><span>Reading the Novel</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGE-141" target="_blank" rel="noopener"><b>BEGE-141</b><span>Understanding Prose</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGE-142" target="_blank" rel="noopener"><b>BEGE-142</b><span>Understanding Drama</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGE-143" target="_blank" rel="noopener"><b>BEGE-143</b><span>Understanding Poetry</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGG-171" target="_blank" rel="noopener"><b>BEGG-171</b><span>Media and Communication Skills</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGG-172" target="_blank" rel="noopener"><b>BEGG-172</b><span>Language and Linguistics</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGG-173" target="_blank" rel="noopener"><b>BEGG-173</b><span>Academic Writing and Composition</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGG-174" target="_blank" rel="noopener"><b>BEGG-174</b><span>Creative Writing</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/56679" target="_blank" rel="noopener"><b>BEGLA-135</b><span>English in Daily Life</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/107741" target="_blank" rel="noopener"><b>BEGLA-136</b><span>English at the Workplace</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/66744" target="_blank" rel="noopener"><b>BEGLA-137</b><span>Language Through Literature</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/69568" target="_blank" rel="noopener"><b>BEGLA-138</b><span>Reading and Speaking Skills</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGS-183" target="_blank" rel="noopener"><b>BEGS-183</b><span>Writing and Study Skills</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGS-185" target="_blank" rel="noopener"><b>BEGS-185</b><span>English Language Teaching</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BEGS-186" target="_blank" rel="noopener"><b>BEGS-186</b><span>Business Communication</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/46554" target="_blank" rel="noopener"><b>BES-123</b><span>Learning and Teaching</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/92880" target="_blank" rel="noopener"><b>BESE-133</b><span>Adolescence and Family Education</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/53138" target="_blank" rel="noopener"><b>BHIC-131</b><span>History of India from the Earliest Times up to 300 C.E.</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BHIC-132" target="_blank" rel="noopener"><b>BHIC-132</b><span>History of India from c. 300 to 1206</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BHIC-133" target="_blank" rel="noopener"><b>BHIC-133</b><span>History of India from c. 1206 to 1707</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BHIC-134" target="_blank" rel="noopener"><b>BHIC-134</b><span>History of India, 1707 to 1950</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BHIE-141" target="_blank" rel="noopener"><b>BHIE-141</b><span>History of China, c. 1840 to 1978</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BHIE-142" target="_blank" rel="noopener"><b>BHIE-142</b><span>History of Modern East Asia: Japan, c. 1868 to 1945</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BHIE-143" target="_blank" rel="noopener"><b>BHIE-143</b><span>History of Environment</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BHIE-144" target="_blank" rel="noopener"><b>BHIE-144</b><span>Traditions of History Writing in India</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BHIE-145" target="_blank" rel="noopener"><b>BHIE-145</b><span>Some Aspects of European History, 1789 to 1945</span></a></li>
+        <li><a href="https://www.egyankosh.ac.in/handle/123456789/57587" target="_blank" rel="noopener"><b>BPAC-102</b><span>Administrative Thinkers</span></a></li>
+        <li><a href="https://www.egyankosh.ac.in/handle/123456789/78047" target="_blank" rel="noopener"><b>BPAC-107</b><span>Comparative Public Administration</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/53932/browse?type=title" target="_blank" rel="noopener"><b>BPSC-131</b><span>Introduction to Political Theory</span></a></li>
+        <li><a href="https://egyankosh.ac.in/simple-search?query=BSSS-183" target="_blank" rel="noopener"><b>BSSS-183</b><span>Life Skills</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/57513" target="_blank" rel="noopener"><b>BZYCT-133</b><span>Comparative Anatomy and Developmental Biology of Vertebrates</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/68240" target="_blank" rel="noopener"><b>BZYCT-135</b><span>Physiology and Biochemistry</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/71251" target="_blank" rel="noopener"><b>BZYCT-137</b><span>Genetics and Evolutionary Biology</span></a></li>
+        <li><a href="https://www.egyankosh.ac.in/handle/123456789/3161" target="_blank" rel="noopener"><b>MCO-7</b><span>Financial Management</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/106436" target="_blank" rel="noopener"><b>MCS-201</b><span>Programming in C and Python</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/73833" target="_blank" rel="noopener"><b>MCS-202</b><span>Computer Organisation</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/83084" target="_blank" rel="noopener"><b>MCS-208</b><span>Data Structures and Algorithms</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/73000" target="_blank" rel="noopener"><b>MCS-212</b><span>Discrete Mathematics</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/79725" target="_blank" rel="noopener"><b>MCS-213</b><span>Software Engineering</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/91546" target="_blank" rel="noopener"><b>MCS-231</b><span>Mobile Computing</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/22562" target="_blank" rel="noopener"><b>MEC-001</b><span>Micro Economic Analysis</span></a></li>
+        <li><a href="https://www.egyankosh.ac.in/handle/123456789/22582" target="_blank" rel="noopener"><b>MEC-109</b><span>Research Methods in Economics</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/21563" target="_blank" rel="noopener"><b>MEG-04</b><span>Aspects of Language</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/21658" target="_blank" rel="noopener"><b>MEG-07</b><span>Indian English Literature</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/21661" target="_blank" rel="noopener"><b>MEG-08</b><span>New Literatures in English</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/21665" target="_blank" rel="noopener"><b>MEG-10</b><span>English Studies in India</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/2859" target="_blank" rel="noopener"><b>MES-012</b><span>Education: Nature and Purposes</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/2861" target="_blank" rel="noopener"><b>MES-014</b><span>Societal Context of Education</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/117773" target="_blank" rel="noopener"><b>MMPC-001</b><span>Management Functions and Organisational Processes</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/78785" target="_blank" rel="noopener"><b>MMPC-002</b><span>Human Resource Management</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/79874" target="_blank" rel="noopener"><b>MMPC-004</b><span>Accounting for Managers</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/79309" target="_blank" rel="noopener"><b>MMPC-005</b><span>Quantitative Analysis for Managerial Applications</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/83567" target="_blank" rel="noopener"><b>MMPC-008</b><span>Information Systems for Managers</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/84934" target="_blank" rel="noopener"><b>MMPC-009</b><span>Management of Machines and Materials</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/83303" target="_blank" rel="noopener"><b>MMPC-010</b><span>Managerial Economics</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/83354" target="_blank" rel="noopener"><b>MMPC-012</b><span>Strategic Management</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/90719" target="_blank" rel="noopener"><b>MMPC-015</b><span>Research Methodology for Management Decisions</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/93436" target="_blank" rel="noopener"><b>MMPC-017</b><span>Advanced Strategic Management</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/95756" target="_blank" rel="noopener"><b>MMPC-019</b><span>Total Quality Management</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/25201" target="_blank" rel="noopener"><b>MPA-011</b><span>State, Society and Public Administration</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/51993" target="_blank" rel="noopener"><b>MSW-006</b><span>Social Work Research</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/50443" target="_blank" rel="noopener"><b>MSW-010</b><span>Introduction to Philanthropic Social Work</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/49447" target="_blank" rel="noopener"><b>MSW-013</b><span>Introduction to Psychological Basis of Counselling</span></a></li>
+        <li><a href="https://www.egyankosh.ac.in/handle/123456789/49458" target="_blank" rel="noopener"><b>MSW-015</b><span>Basics of Counselling</span></a></li>
+        <li><a href="https://egyankosh.ac.in/handle/123456789/58786" target="_blank" rel="noopener"><b>MSW-017</b><span>Contemporary Methods and Values of Social Work</span></a></li>
+    </ul>
+    <p class="more-link"><a id="find" class="go" href="https://egyankosh.ac.in/community-list" target="_blank" rel="noopener">Search eGyanKosh</a></p>
+  </section>
+</main>
+</main>
+<footer class="fineprint"><div class="wrap"><p>ignouarchive.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in.</p></div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const root=document.documentElement;
+if(store.get('theme')) root.dataset.theme=store.get('theme');
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme)};
+
+const q=$('#q'), cats=[...document.querySelectorAll('.cat')], empty=$('#empty');
+const courses=$('#courses'), res=$('#res'), rows=[...res.querySelectorAll('li')], found=$('#found'), go=$('#find');
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
+q.addEventListener('input',()=>{
+  const raw=q.value.trim(), w=raw.toLowerCase().split(/\s+/).filter(Boolean);
+  let linkHits=0, courseHits=0;
+  document.querySelectorAll('.cat li').forEach(li=>{
+    const ok=!w.length||w.every(x=>li.textContent.toLowerCase().includes(x));
+    li.hidden=!ok; if(ok) linkHits++;
+  });
+  cats.forEach(c=>c.hidden=!c.querySelector('li:not([hidden])'));
+  rows.forEach(li=>{
+    const code=li.querySelector('b').textContent, text=li.textContent.toLowerCase();
+    const ok=w.length>0&&(w.every(x=>text.includes(x))||(norm(raw)!==''&&norm(code).includes(norm(raw))));
+    li.hidden=!ok; if(ok) courseHits++;
+  });
+  courses.hidden=!raw;
+  res.hidden=!courseHits;
+  found.textContent=!raw?'':courseHits?`${courseHits} ${courseHits===1?'course':'courses'} found`:'No course matches. Use Search eGyanKosh to look it up there.';
+  const m=raw.match(/^([a-z]+)[\s-]*(\d+)$/i);
+  const query=m?m[1].toUpperCase()+'-'+m[2]:raw;
+  go.href=raw?'https://egyankosh.ac.in/simple-search?query='+encodeURIComponent(query):'https://egyankosh.ac.in/community-list';
+  empty.hidden=!raw||linkHits+courseHits>0;
+  empty.textContent='Nothing matches. Try a shorter word or a course code.';
+});
+q.addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  const hits=rows.filter(li=>!li.hidden).map(li=>li.querySelector('a'));
+  if(hits.length===1&&!document.querySelector('.cat li:not([hidden])')) hits[0].click();
+  else go.click();
+});
+
+$('#courses-link').addEventListener('click',e=>{
+  e.preventDefault(); q.scrollIntoView({behavior:'smooth',block:'center'}); q.focus();
+});
+const sel=$('#state');
+function showState(){
+  document.querySelectorAll('.state').forEach(d=>d.hidden=d.dataset.state!==sel.value);
+  store.set('state',sel.value);
+}
+sel.value=store.get('state')||'';
+if(sel.selectedIndex<0) sel.value='';
+sel.addEventListener('change',showState);
+showState();
+</script>
+</body>
+</html>
