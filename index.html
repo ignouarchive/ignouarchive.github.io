@@ -148,7 +148,11 @@ footer p{max-width:70ch;margin-bottom:.6rem}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.entry{transition:none}}
 
-.cat h3{font-size:1.1rem;margin-bottom:.4rem;padding-bottom:.35rem;border-bottom:2px solid var(--brass)}
+.cat summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary::after{content:'+';font-size:1.3rem;line-height:1;color:var(--muted)}
+.cat[open] summary::after{content:'\2212'}
+.cat h3{font-size:1.1rem;margin-bottom:.4rem;padding-bottom:.35rem;border-bottom:2px solid var(--brass);flex:1}
 .quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:1.5rem 2.25rem;margin-top:1.25rem}
 .cat ul{list-style:none}
 .cat a{display:block;padding:.55rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
@@ -186,40 +190,40 @@ footer.fineprint p{margin:0;max-width:none}
   <section id="links">
     <h2>Quick links</h2>
     <div class="quick">
-      <div class="cat"><h3>Student services</h3><ul>
+      <details class="cat"><summary><h3>Student services</h3></summary><ul>
         <li><a href="https://www.ignou.ac.in/pages/4" target="_blank" rel="noopener">Student services<small>ignou.ac.in</small></a></li>
         <li><a href="https://www.ignou.ac.in/announcements/0?nav=6" target="_blank" rel="noopener">Updates and notices<small>ignou.ac.in</small></a></li>
         <li><a href="https://www.ignou.ac.in/pages/54" target="_blank" rel="noopener">Prospectus<small>ignou.ac.in</small></a></li>
-      </ul></div>
-      <div class="cat"><h3>Admission</h3><ul>
+      </ul></details>
+      <details class="cat"><summary><h3>Admission</h3></summary><ul>
         <li><a href="https://ignouadmission.samarth.edu.in/" target="_blank" rel="noopener">Open and distance learning (ODL)<small>ignouadmission.samarth.edu.in</small></a></li>
         <li><a href="https://ignouiop.samarth.edu.in/" target="_blank" rel="noopener">Online programmes (OL)<small>ignouiop.samarth.edu.in</small></a></li>
         <li><a href="https://ignouflip.samarth.edu.in/" target="_blank" rel="noopener">Fixed intake<small>ignouflip.samarth.edu.in</small></a></li>
         <li><a href="https://ignou.samarth.edu.in/" target="_blank" rel="noopener">Student portal after admission<small>ignou.samarth.edu.in</small></a></li>
         <li><a href="https://onlinerr.ignou.ac.in/" target="_blank" rel="noopener">Re-registration<small>onlinerr.ignou.ac.in</small></a></li>
-      </ul></div>
-      <div class="cat"><h3>Assignments</h3><ul>
+      </ul></details>
+      <details class="cat"><summary><h3>Assignments</h3></summary><ul>
         <li><a href="https://webservices.ignou.ac.in/assignments/" target="_blank" rel="noopener">Programme-wise assignments<small>webservices.ignou.ac.in</small></a></li>
         <li><a href="https://www.ignou.ac.in/studentService/download/assignments" target="_blank" rel="noopener">Current assignments<small>ignou.ac.in · find your code with Ctrl+F</small></a></li>
-      </ul></div>
-      <div class="cat"><h3>Books and reading</h3><ul>
+      </ul></details>
+      <details class="cat"><summary><h3>Books and reading</h3></summary><ul>
         <li><a href="https://egyankosh.ac.in/" target="_blank" rel="noopener">eGyanKosh (official)<small>egyankosh.ac.in</small></a></li>
         <li><a href="https://read.letsprepare.in" target="_blank" rel="noopener">Reader (third-party)<small>read.letsprepare.in</small></a></li>
         <li><a href="https://play.google.com/store/apps/details?id=in.letsprepare.ignou" target="_blank" rel="noopener">Android app (third-party)<small>play.google.com</small></a></li>
-      </ul></div>
-      <div class="cat"><h3>Status</h3><ul>
+      </ul></details>
+      <details class="cat"><summary><h3>Status</h3></summary><ul>
         <li><a href="https://www.ignou.ac.in/pages/65" target="_blank" rel="noopener">Parcel status<small>ignou.ac.in</small></a></li>
         <li><a href="https://isms.ignou.ac.in/changeadmdata/StatusAssignment.asp" target="_blank" rel="noopener">Assignment, project and practical marks<small>isms.ignou.ac.in</small></a></li>
-      </ul></div>
-      <div class="cat"><h3>Exams and results</h3><ul>
+      </ul></details>
+      <details class="cat"><summary><h3>Exams and results</h3></summary><ul>
         <li><a href="https://www.ignou.ac.in/pages/60" target="_blank" rel="noopener">Results and grade card<small>ignou.ac.in</small></a></li>
         <li><a href="https://webservices.ignou.ac.in/Pre-Question/" target="_blank" rel="noopener">Previous question papers<small>webservices.ignou.ac.in</small></a></li>
         <li><a href="https://onlineservices.ignou.ac.in/idms/" target="_blank" rel="noopener">Degree services<small>onlineservices.ignou.ac.in</small></a></li>
-      </ul></div>
-      <div class="cat"><h3>FAQs</h3><ul>
+      </ul></details>
+      <details class="cat"><summary><h3>FAQs</h3></summary><ul>
         <li><a href="https://www.researchgate.net/publication/367966562_Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU" target="_blank" rel="noopener">Learner FAQs (third-party)<small>researchgate.net</small></a></li>
         <li><a href="https://ignou-nvs.samarth.edu.in/index.php/site/faq" target="_blank" rel="noopener">Samarth FAQ<small>ignou-nvs.samarth.edu.in</small></a></li>
-      </ul></div>
+      </ul></details>
     </div>
     <p class="empty" id="empty" role="status" hidden></p>
   </section>
@@ -582,7 +586,7 @@ q.addEventListener('input',()=>{
     const ok=!w.length||w.every(x=>li.textContent.toLowerCase().includes(x));
     li.hidden=!ok; if(ok) linkHits++;
   });
-  cats.forEach(c=>c.hidden=!c.querySelector('li:not([hidden])'));
+  cats.forEach(c=>{c.hidden=!c.querySelector('li:not([hidden])'); c.open=!!raw&&!c.hidden;});
   rows.forEach(li=>{
     const code=li.querySelector('b').textContent, text=li.textContent.toLowerCase();
     const ok=w.length>0&&(w.every(x=>text.includes(x))||(norm(raw)!==''&&norm(code).includes(norm(raw))));
