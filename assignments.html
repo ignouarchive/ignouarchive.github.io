@@ -154,13 +154,38 @@ summary{cursor:pointer}
 @media (max-width:560px){
   .sess li,.course li{gap:.15rem .6rem}
 }
+/* compact assignments page */
+body{padding-block:0 1rem}
+.top{padding-block:.45rem}
+h1{font-size:clamp(1.35rem,4vw,1.8rem);margin-bottom:.4rem}
+.sub{margin:0 0 .45rem;font-size:.82rem;line-height:1.35}
+.controls{gap:.4rem;margin-bottom:.4rem}
+.controls input[type=search]{padding:.5rem .7rem}
+.controls select{padding:.45rem .5rem}
+.seg button{padding:.4rem .6rem}
+.count{margin:.3rem 0 .45rem;font-size:.85rem}
+.prog,.sess,.pgrp{margin-bottom:.45rem}
+.prog > h2,.sess > h2{padding:.45rem .7rem}
+.prog > h2 small,.sess > h2 small{font-size:.75rem}
+.course{padding:.35rem .7rem .15rem}
+.course > h3{margin-bottom:.05rem}
+.course li{padding:.12rem 0;font-size:.88rem}
+.sess li{padding:.22rem .7rem;font-size:.88rem}
+.pgrp > summary{padding:.42rem .7rem;font-size:.95rem}
+.pgrp li{padding:.28rem .7rem;font-size:.88rem}
+.hint{padding:.4rem 0}
+.fine{margin-top:.8rem;padding-top:.4rem;font-size:.8rem}
+.progs{margin-top:.8rem;padding-top:.4rem}
+.progs > h2{margin-bottom:.35rem;font-size:1.1rem}
+.ttl{font-size:.82rem}
+.tag{font-size:.72rem;padding:0 .45rem}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;justify-content:space-between"><a href="index.html">IGNOU Archive</a><span class="hctl"><label for="palette" class="vh" data-i18n="theme">Theme</label><select id="palette"></select> <label for="lang" class="vh" data-i18n="language">Language</label><select id="lang"></select></span></div></header>
 <style>.hctl select{padding:.2rem .35rem;border-radius:6px;border:1px solid rgba(255,255,255,.4);background:transparent;color:inherit;max-width:9rem}.hctl select option{color:#111}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 <main class="wrap">
-  <h1 style="margin-top:1.4rem" data-i18n="navAssign">Assignments</h1>
+  <h1 style="margin-top:.5rem" data-i18n="navAssign">Assignments</h1>
 
   <div class="controls" role="search">
     <input id="q" type="search" data-i18n-ph="asPh" placeholder="Course code or title, e.g. MCS-202" aria-label="Search by course code, programme or session" autocomplete="off">
