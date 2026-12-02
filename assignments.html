@@ -475,6 +475,7 @@ a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:
 .course li:hover a,.sess li:hover a{background:var(--brass-soft)}
 .prog,.sess{background:var(--card);border-color:var(--line)}
 .prog > h2,.sess > h2,.course{border-color:var(--line)}
+mark{background:var(--brass-soft);color:inherit;border-radius:2px;padding:0 .1em}
 </style>
 </head>
 <body>
@@ -524,6 +525,16 @@ a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:
   var vCourse = document.getElementById('v-course');
   var vSession = document.getElementById('v-session');
   var CAP = 400;
+  var HL = '';
+  function hl(parent, text, raw){
+    text = String(text || '');
+    var i = raw ? text.toLowerCase().indexOf(raw.toLowerCase()) : -1;
+    if (i === -1) { parent.appendChild(document.createTextNode(text)); return parent; }
+    parent.appendChild(document.createTextNode(text.slice(0, i)));
+    parent.appendChild(el('mark', '', text.slice(i, i + raw.length)));
+    parent.appendChild(document.createTextNode(text.slice(i + raw.length)));
+    return parent;
+  }
   var MONTH = { january: 1, july: 7 };
   var view = 'course';
 
@@ -591,7 +602,9 @@ a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:
       if (!byProg[p][r.course]) byProg[p][r.course] = [];
       byProg[p][r.course].push(r);
     });
-    progOrder.sort(function(a, b){ return pname(a).localeCompare(pname(b), 'en', { numeric: true }); });
+    var pscore = {};
+    rows.forEach(function(r){ var p = r.programme || 'Other'; pscore[p] = Math.max(pscore[p] || 0, r._hit || 0); });
+    progOrder.sort(function(a, b){ return (pscore[b] - pscore[a]) || pname(a).localeCompare(pname(b), 'en', { numeric: true }); });
     var shown = 0;
     progOrder.forEach(function(p){
       if (shown >= CAP) return;
@@ -604,9 +617,9 @@ a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:
       codes.forEach(function(c){
         if (shown >= CAP) return;
         var wrap = el('div', 'course');
-        var h3 = el('h3', '', c || pname(p));
+        var h3 = hl(el('h3', ''), c || pname(p), HL);
         var tt = (byProg[p][c].filter(function(r){ return r.title; })[0] || {}).title;
-        if (tt) h3.appendChild(el('span', 'ttl', tt));
+        if (tt) hl(h3.appendChild(el('span', 'ttl')), tt, HL);
         wrap.appendChild(h3);
         var ul = el('ul', '');
         byProg[p][c].slice().sort(function(a, b){ return sessKey(b.sessions) - sessKey(a.sessions); }).forEach(function(r){
@@ -740,13 +753,18 @@ a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:
       results.appendChild(el('p', 'hint', UI.t('hintSearch')));
       return;
     }
+    HL = q.value.trim();
     var rows = data.master.filter(function(r){
       if (p && (r.programme || '').split(/,\s*/).indexOf(p) === -1) return false;
       if (s && (r.sessions || '').split(/,\s*/).indexOf(s) === -1) return false;
       if (m && (r.medium || '').split(/\s*[\/,]\s*/).indexOf(m) === -1) return false;
       if (!term) return true;
       if (!r._s) r._s = norm(r.course + ' ' + (r.title || '') + ' ' + r.programme + ' ' + pnames(r.programme) + ' ' + r.sessions);
-      return r._s.indexOf(term) !== -1;
+      if (r._s.indexOf(term) === -1) return false;
+      if (!r._ct) r._ct = norm(r.course + ' ' + (r.title || ''));
+      if (!r._pn) r._pn = norm(r.programme + ' ' + pnames(r.programme));
+      r._hit = r._pn.indexOf(term) !== -1 ? 3 : (r._ct.indexOf(term) !== -1 ? 2 : 1);
+      return true;
     });
     if (!rows.length){
       results.appendChild(el('p', 'hint', UI.t('nothing')));

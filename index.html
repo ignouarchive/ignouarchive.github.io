@@ -327,6 +327,18 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
 .res li{padding:.3rem 0}
 .res a{display:grid;grid-template-columns:7.5rem 1fr;gap:.5rem;align-items:baseline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* search preview on theme tokens */
+.search input{background:var(--well);border-color:var(--line-strong);color:var(--ink)}
+.search input:focus{outline:2px solid var(--brass-soft);outline-offset:1px}
+.found{color:var(--muted)}
+.res{border-top:1px solid var(--line)}
+.res li{border-bottom:1px solid var(--line)}
+.res a{color:var(--ink);border-radius:4px;padding-inline:.2rem}
+.res a:hover,.res a:focus-visible{background:var(--brass-soft)}
+.res b{color:var(--brass);font-weight:700;letter-spacing:.01em}
+.res span{color:var(--ink)}
+.more-link .go{background:var(--green);color:var(--on-green);border-radius:6px;padding:.4rem .75rem;display:inline-block;text-decoration:none;box-shadow:inset 0 -2px 0 var(--line-strong)}
+.more-link .go:hover{background:var(--card);color:var(--ink)}
 </style>
 <script>
 /* Shared UI controls: colour palette and interface language. Choices are stored per viewer. */
@@ -576,6 +588,21 @@ footer.fineprint{padding:.2rem 0}
 .hero{padding:0}
 @media (max-width:640px){.ctl select{max-width:8.5rem}}
 section.panel{padding:.4rem 0 .5rem;scroll-margin-top:0}
+</style>
+<style>
+/* links: always underlined (overrides earlier resets) */
+.quick .cat a,.res a,.more-link .go{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.res a:hover,.quick .cat a:hover,.more-link .go:hover{text-decoration-thickness:2px}
+</style>
+<style>
+.top a,.top nav.tabs2 a{text-decoration:none}
+</style>
+<style>
+/* touch targets: each quick link at least 40px tall, with clear gaps */
+.quick .cat a{min-height:40px;display:flex;flex-direction:column;justify-content:center;padding:.4rem 0;margin-bottom:.1rem}
+.quick .cat li{margin-bottom:.15rem}
+.quick .cat{margin-bottom:.6rem}
+.quick{column-gap:1.4rem}
 </style>
 </head>
 <body>
