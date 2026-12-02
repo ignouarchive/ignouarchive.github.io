@@ -15,8 +15,86 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="palettes.css">
-<script src="ui.js"></script>
+<style>
+/* Shared colour palettes for IGNOU Archive pages.
+   Each palette sets the same tokens. The default ("system") follows the device setting. */
+:root{
+  --paper:#f3f5f1; --card:#ffffff; --ink:#17231f; --muted:#52625c;
+  --green:#153f35; --on-green:#f3f5f1; --brass:#b4852a; --line:#d3dcd6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root[data-palette="system"]{
+    --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac;
+    --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark;
+  }
+}
+:root[data-palette="light"]{ --paper:#f3f5f1; --card:#ffffff; --ink:#17231f; --muted:#52625c; --green:#153f35; --on-green:#f3f5f1; --brass:#b4852a; --line:#d3dcd6; color-scheme:light; }
+:root[data-palette="dark"]{ --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac; --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark; }
+:root[data-palette="amoled"]{ --paper:#000000; --card:#0d0d0d; --ink:#f2f2f2; --muted:#9a9a9a; --green:#111111; --on-green:#f2f2f2; --brass:#e3b657; --line:#262626; color-scheme:dark; }
+:root[data-palette="latte"]{ --paper:#eff1f5; --card:#e6e9ef; --ink:#4c4f69; --muted:#6c6f85; --green:#1e66f5; --on-green:#eff1f5; --brass:#df8e1d; --line:#ccd0da; color-scheme:light; }
+:root[data-palette="mocha"]{ --paper:#1e1e2e; --card:#181825; --ink:#cdd6f4; --muted:#a6adc8; --green:#45475a; --on-green:#cdd6f4; --brass:#cba6f7; --line:#313244; color-scheme:dark; }
+:root[data-palette="tokyo"]{ --paper:#1a1b26; --card:#24283b; --ink:#c0caf5; --muted:#9aa5ce; --green:#16161e; --on-green:#c0caf5; --brass:#7aa2f7; --line:#414868; color-scheme:dark; }
+:root[data-palette="nord"]{ --paper:#2e3440; --card:#3b4252; --ink:#eceff4; --muted:#a9b4c6; --green:#434c5e; --on-green:#eceff4; --brass:#88c0d0; --line:#4c566a; color-scheme:dark; }
+:root[data-palette="gruvbox"]{ --paper:#282828; --card:#3c3836; --ink:#ebdbb2; --muted:#bdae93; --green:#504945; --on-green:#fbf1c7; --brass:#fabd2f; --line:#504945; color-scheme:dark; }
+:root[data-palette="rose"]{ --paper:#191724; --card:#1f1d2e; --ink:#e0def4; --muted:#908caa; --green:#26233a; --on-green:#e0def4; --brass:#f6c177; --line:#403d52; color-scheme:dark; }
+:root[data-palette="solar"]{ --paper:#fdf6e3; --card:#eee8d5; --ink:#073642; --muted:#586e75; --green:#073642; --on-green:#fdf6e3; --brass:#b58900; --line:#d6cfb8; color-scheme:light; }
+:root[data-palette="sakura"]{ --paper:#fff5f7; --card:#ffffff; --ink:#3b2030; --muted:#7a5566; --green:#b5366a; --on-green:#fff5f7; --brass:#c2578a; --line:#f1d3dc; color-scheme:light; }
+:root[data-palette="ocean"]{ --paper:#0b1f2e; --card:#112b3f; --ink:#dff3ff; --muted:#8fb9cc; --green:#0f4c5c; --on-green:#e6f7fb; --brass:#5fd3c4; --line:#1d4a5e; color-scheme:dark; }
+:root[data-palette="lavender"]{ --paper:#f4f1fb; --card:#ffffff; --ink:#2b2540; --muted:#6b6286; --green:#5b3f8c; --on-green:#f4f1fb; --brass:#8e5fd1; --line:#ddd6ef; color-scheme:light; }
+:root[data-palette="sandstone"]{ --paper:#f5efe6; --card:#fffaf2; --ink:#3a2e22; --muted:#7a6a58; --green:#6b4f2a; --on-green:#f5efe6; --brass:#c08a3e; --line:#e3d6c3; color-scheme:light; }
+:root[data-palette="forest"]{ --paper:#0f1f19; --card:#17302a; --ink:#dbeee6; --muted:#98b8aa; --green:#0a1a15; --on-green:#dbeee6; --brass:#8fd694; --line:#25463d; color-scheme:dark; }
+html:lang(hi), html:lang(hi) *{font-family:"Noto Sans Devanagari",Figtree,system-ui,sans-serif}
+html:lang(or), html:lang(or) *{font-family:"Noto Sans Oriya",Figtree,system-ui,sans-serif}
+</style>
+<script>
+/* Shared UI controls: colour palette and interface language. Choices are stored per viewer. */
+(function(){
+  var PALETTES=[['system','Follow system'],['light','Classic light'],['dark','Classic dark'],['amoled','AMOLED black'],['latte','Catppuccin Latte'],['mocha','Catppuccin Mocha'],['tokyo','Tokyo Night'],['nord','Nord'],['gruvbox','Gruvbox'],['rose','Rosé Pine'],['solar','Solarized Light'],['sakura','Sakura'],['ocean','Ocean'],['lavender','Lavender'],['sandstone','Sandstone'],['forest','Forest']];
+  var LANGS=[['en','English'],['hi','हिन्दी'],['or','ଓଡ଼ିଆ']];
+  var T={
+    en:{skip:'Skip to links',navLinks:'Links',navBooks:'Course books',navContacts:'Contacts',navAssign:'Assignments',theme:'Theme',language:'Language',
+        searchLabel:'Search links and course codes',searchPh:'Admission, assignment, MCS-202',quickLinks:'Quick links',contactsH:'Regional Centre contacts',
+        catStudent:'Student services',catAdmission:'Admission',catAssign:'Assignments',catBooks:'Books and reading',catStatus:'Status',catExams:'Exams and results',catFaq:'FAQs',
+        coursesFound:function(n){return n+(n===1?' course':' courses')+' found';},noCourse:'No course matches. Use Search eGyanKosh to look it up there.',
+        empty:'Nothing matches. Try a shorter word or a course code.',searchEg:'Search eGyanKosh',asPh:'Course code or title, e.g. MCS-202'},
+    hi:{skip:'लिंक पर जाएँ',navLinks:'लिंक',navBooks:'पाठ्यपुस्तकें',navContacts:'संपर्क',navAssign:'असाइनमेंट',theme:'थीम',language:'भाषा',
+        searchLabel:'लिंक और कोर्स कोड खोजें',searchPh:'प्रवेश, असाइनमेंट, MCS-202',quickLinks:'त्वरित लिंक',contactsH:'क्षेत्रीय केंद्र संपर्क',
+        catStudent:'छात्र सेवाएँ',catAdmission:'प्रवेश',catAssign:'असाइनमेंट',catBooks:'किताबें और पढ़ाई',catStatus:'स्थिति',catExams:'परीक्षा और परिणाम',catFaq:'अक्सर पूछे जाने वाले प्रश्न',
+        coursesFound:function(n){return n+' कोर्स मिले';},noCourse:'कोई कोर्स नहीं मिला। eGyanKosh पर खोजें।',
+        empty:'कोई मेल नहीं मिला। छोटा शब्द या कोर्स कोड आज़माएँ।',searchEg:'eGyanKosh पर खोजें',asPh:'कोर्स कोड या शीर्षक, जैसे MCS-202'},
+    or:{skip:'ଲିଙ୍କ୍‌କୁ ଯାଆନ୍ତୁ',navLinks:'ଲିଙ୍କ୍',navBooks:'କୋର୍ସ ବହି',navContacts:'ଯୋଗାଯୋଗ',navAssign:'ଆସାଇନମେଣ୍ଟ',theme:'ଥିମ୍',language:'ଭାଷା',
+        searchLabel:'ଲିଙ୍କ୍ ଓ କୋର୍ସ କୋଡ୍ ଖୋଜନ୍ତୁ',searchPh:'ନାମଲେଖା, ଆସାଇନମେଣ୍ଟ, MCS-202',quickLinks:'ଦ୍ରୁତ ଲିଙ୍କ୍',contactsH:'ଆଞ୍ଚଳିକ କେନ୍ଦ୍ର ଯୋଗାଯୋଗ',
+        catStudent:'ଛାତ୍ର ସେବା',catAdmission:'ନାମଲେଖା',catAssign:'ଆସାଇନମେଣ୍ଟ',catBooks:'ବହି ଓ ପଢ଼ା',catStatus:'ସ୍ଥିତି',catExams:'ପରୀକ୍ଷା ଓ ଫଳାଫଳ',catFaq:'ପ୍ରଶ୍ନୋତ୍ତର',
+        coursesFound:function(n){return n+' ଟି କୋର୍ସ ମିଳିଲା';},noCourse:'କୌଣସି କୋର୍ସ ମେଳ ଖାଉନାହିଁ। eGyanKosh ରେ ଖୋଜନ୍ତୁ।',
+        empty:'କିଛି ମେଳ ଖାଉନାହିଁ। ଛୋଟ ଶବ୍ଦ ବା କୋର୍ସ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ।',searchEg:'eGyanKosh ରେ ଖୋଜନ୍ତୁ',asPh:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା, ଯେପରି MCS-202'}
+  };
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  function lang(){return document.documentElement.lang||'en';}
+  function t(key){var L=T[lang()]||T.en; var v=(L[key]!==undefined?L[key]:T.en[key]); return v;}
+  function applyLang(l){
+    if(!T[l]) l='en';
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var v=t(el.dataset.i18n); if(typeof v==='string') el.textContent=v;});
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=t(el.dataset.i18nPh);});
+    var s=document.getElementById('lang'); if(s) s.value=l;
+    document.dispatchEvent(new CustomEvent('uilang',{detail:l}));
+  }
+  function applyPalette(p){ document.documentElement.setAttribute('data-palette',p); var s=document.getElementById('palette'); if(s) s.value=p; }
+  function fill(sel,list){ if(!sel) return; list.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];sel.appendChild(o);}); }
+  window.UI={t:t,lang:lang};
+  document.addEventListener('DOMContentLoaded',function(){
+    var ps=document.getElementById('palette'), ls=document.getElementById('lang');
+    fill(ps,PALETTES); fill(ls,LANGS);
+    applyPalette(store.get('palette')||'system');
+    var saved=store.get('lang');
+    var nav=(navigator.language||'en').slice(0,2);
+    applyLang(saved||(T[nav]?nav:'en'));
+    if(ps) ps.addEventListener('change',function(){applyPalette(ps.value); store.set('palette',ps.value);});
+    if(ls) ls.addEventListener('change',function(){applyLang(ls.value); store.set('lang',ls.value);});
+  });
+})();
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:400 1rem/1.55 Figtree,system-ui,sans-serif;padding-block:0 3rem;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
