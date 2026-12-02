@@ -20,36 +20,313 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Shared colour palettes for IGNOU Archive pages.
-   Each palette sets the same tokens. The default ("system") follows the device setting. */
-:root{
-  --paper:#f3f5f1; --card:#ffffff; --ink:#17231f; --muted:#52625c;
-  --green:#153f35; --on-green:#f3f5f1; --brass:#b4852a; --line:#d3dcd6;
-  color-scheme:light;
+:root {
+  --paper: #F4F5F0;
+  --card: #FFFFFF;
+  --well: #E5EAE4;
+  --ink: #17231F;
+  --muted: #465750;
+  --green: #163B32;
+  --on-green: #F4F5F0;
+  --header-muted: #C2D6CE;
+  --header-border: rgba(255, 255, 255, 0.18);
+  --brass: #8A621B;
+  --brass-soft: rgba(138, 98, 27, 0.12);
+  --line: #D2DBD5;
+  --line-strong: #8A621B;
+  color-scheme: light;
 }
-@media (prefers-color-scheme:dark){
-  :root[data-palette="system"]{
-    --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac;
-    --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark;
+
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="system"] {
+    --paper: #111916;
+    --card: #182420;
+    --well: #202F2A;
+    --ink: #E9EFEA;
+    --muted: #A3B5AD;
+    --green: #0C1512;
+    --on-green: #E9EFEA;
+    --header-muted: #A3B5AD;
+    --header-border: rgba(233, 239, 234, 0.12);
+    --brass: #DFB358;
+    --brass-soft: rgba(223, 179, 88, 0.14);
+    --line: #2B3D36;
+    --line-strong: #DFB358;
+    color-scheme: dark;
   }
 }
-:root[data-palette="light"]{ --paper:#f3f5f1; --card:#ffffff; --ink:#17231f; --muted:#52625c; --green:#153f35; --on-green:#f3f5f1; --brass:#b4852a; --line:#d3dcd6; color-scheme:light; }
-:root[data-palette="dark"]{ --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac; --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark; }
-:root[data-palette="amoled"]{ --paper:#000000; --card:#0d0d0d; --ink:#f2f2f2; --muted:#9a9a9a; --green:#111111; --on-green:#f2f2f2; --brass:#e3b657; --line:#262626; color-scheme:dark; }
-:root[data-palette="latte"]{ --paper:#eff1f5; --card:#e6e9ef; --ink:#4c4f69; --muted:#6c6f85; --green:#1e66f5; --on-green:#eff1f5; --brass:#df8e1d; --line:#ccd0da; color-scheme:light; }
-:root[data-palette="mocha"]{ --paper:#1e1e2e; --card:#181825; --ink:#cdd6f4; --muted:#a6adc8; --green:#45475a; --on-green:#cdd6f4; --brass:#cba6f7; --line:#313244; color-scheme:dark; }
-:root[data-palette="tokyo"]{ --paper:#1a1b26; --card:#24283b; --ink:#c0caf5; --muted:#9aa5ce; --green:#16161e; --on-green:#c0caf5; --brass:#7aa2f7; --line:#414868; color-scheme:dark; }
-:root[data-palette="nord"]{ --paper:#2e3440; --card:#3b4252; --ink:#eceff4; --muted:#a9b4c6; --green:#434c5e; --on-green:#eceff4; --brass:#88c0d0; --line:#4c566a; color-scheme:dark; }
-:root[data-palette="gruvbox"]{ --paper:#282828; --card:#3c3836; --ink:#ebdbb2; --muted:#bdae93; --green:#504945; --on-green:#fbf1c7; --brass:#fabd2f; --line:#504945; color-scheme:dark; }
-:root[data-palette="rose"]{ --paper:#191724; --card:#1f1d2e; --ink:#e0def4; --muted:#908caa; --green:#26233a; --on-green:#e0def4; --brass:#f6c177; --line:#403d52; color-scheme:dark; }
-:root[data-palette="solar"]{ --paper:#fdf6e3; --card:#eee8d5; --ink:#073642; --muted:#586e75; --green:#073642; --on-green:#fdf6e3; --brass:#b58900; --line:#d6cfb8; color-scheme:light; }
-:root[data-palette="sakura"]{ --paper:#fff5f7; --card:#ffffff; --ink:#3b2030; --muted:#7a5566; --green:#b5366a; --on-green:#fff5f7; --brass:#c2578a; --line:#f1d3dc; color-scheme:light; }
-:root[data-palette="ocean"]{ --paper:#0b1f2e; --card:#112b3f; --ink:#dff3ff; --muted:#8fb9cc; --green:#0f4c5c; --on-green:#e6f7fb; --brass:#5fd3c4; --line:#1d4a5e; color-scheme:dark; }
-:root[data-palette="lavender"]{ --paper:#f4f1fb; --card:#ffffff; --ink:#2b2540; --muted:#6b6286; --green:#5b3f8c; --on-green:#f4f1fb; --brass:#8e5fd1; --line:#ddd6ef; color-scheme:light; }
-:root[data-palette="sandstone"]{ --paper:#f5efe6; --card:#fffaf2; --ink:#3a2e22; --muted:#7a6a58; --green:#6b4f2a; --on-green:#f5efe6; --brass:#c08a3e; --line:#e3d6c3; color-scheme:light; }
-:root[data-palette="forest"]{ --paper:#0f1f19; --card:#17302a; --ink:#dbeee6; --muted:#98b8aa; --green:#0a1a15; --on-green:#dbeee6; --brass:#8fd694; --line:#25463d; color-scheme:dark; }
+
+:root[data-palette="light"] {
+  --paper: #F4F5F0;
+  --card: #FFFFFF;
+  --well: #E5EAE4;
+  --ink: #17231F;
+  --muted: #465750;
+  --green: #163B32;
+  --on-green: #F4F5F0;
+  --header-muted: #C2D6CE;
+  --header-border: rgba(255, 255, 255, 0.18);
+  --brass: #8A621B;
+  --brass-soft: rgba(138, 98, 27, 0.12);
+  --line: #D2DBD5;
+  --line-strong: #8A621B;
+  color-scheme: light;
+}
+
+:root[data-palette="dark"] {
+  --paper: #111916;
+  --card: #182420;
+  --well: #202F2A;
+  --ink: #E9EFEA;
+  --muted: #A3B5AD;
+  --green: #0C1512;
+  --on-green: #E9EFEA;
+  --header-muted: #A3B5AD;
+  --header-border: rgba(233, 239, 234, 0.12);
+  --brass: #DFB358;
+  --brass-soft: rgba(223, 179, 88, 0.14);
+  --line: #2B3D36;
+  --line-strong: #DFB358;
+  color-scheme: dark;
+}
+
+:root[data-palette="amoled"] {
+  --paper: #050506;
+  --card: #101114;
+  --well: #181A1F;
+  --ink: #F2F2F4;
+  --muted: #A5A8B0;
+  --green: #0B0C0E;
+  --on-green: #F2F2F4;
+  --header-muted: #A5A8B0;
+  --header-border: rgba(255, 255, 255, 0.12);
+  --brass: #E2B75B;
+  --brass-soft: rgba(226, 183, 91, 0.14);
+  --line: #23252B;
+  --line-strong: #E2B75B;
+  color-scheme: dark;
+}
+
+:root[data-palette="latte"] {
+  --paper: #EFF1F5;
+  --card: #FFFFFF;
+  --well: #E2E6EE;
+  --ink: #4C4F69;
+  --muted: #5C5F77;
+  --green: #2E344D;
+  --on-green: #EFF1F5;
+  --header-muted: #C6CDE3;
+  --header-border: rgba(239, 241, 245, 0.16);
+  --brass: #1E66F5;
+  --brass-soft: rgba(30, 102, 245, 0.11);
+  --line: #CCD0DA;
+  --line-strong: #1E66F5;
+  color-scheme: light;
+}
+
+:root[data-palette="mocha"] {
+  --paper: #1E1E2E;
+  --card: #252639;
+  --well: #313244;
+  --ink: #CDD6F4;
+  --muted: #A6ADC8;
+  --green: #11111B;
+  --on-green: #CDD6F4;
+  --header-muted: #A6ADC8;
+  --header-border: rgba(205, 214, 244, 0.12);
+  --brass: #CBA6F7;
+  --brass-soft: rgba(203, 166, 247, 0.14);
+  --line: #3B3D52;
+  --line-strong: #CBA6F7;
+  color-scheme: dark;
+}
+
+:root[data-palette="tokyo"] {
+  --paper: #1A1B26;
+  --card: #24283B;
+  --well: #2D324A;
+  --ink: #C0CAF5;
+  --muted: #9AA5CE;
+  --green: #13141C;
+  --on-green: #C0CAF5;
+  --header-muted: #9AA5CE;
+  --header-border: rgba(192, 202, 245, 0.12);
+  --brass: #7AA2F7;
+  --brass-soft: rgba(122, 162, 247, 0.14);
+  --line: #3B4261;
+  --line-strong: #7AA2F7;
+  color-scheme: dark;
+}
+
+:root[data-palette="nord"] {
+  --paper: #2E3440;
+  --card: #3B4252;
+  --well: #434C5E;
+  --ink: #ECEFF4;
+  --muted: #C2CCDA;
+  --green: #232831;
+  --on-green: #ECEFF4;
+  --header-muted: #C2CCDA;
+  --header-border: rgba(236, 239, 244, 0.12);
+  --brass: #88C0D0;
+  --brass-soft: rgba(136, 192, 208, 0.15);
+  --line: #4C566A;
+  --line-strong: #88C0D0;
+  color-scheme: dark;
+}
+
+:root[data-palette="gruvbox"] {
+  --paper: #282828;
+  --card: #32302F;
+  --well: #3C3836;
+  --ink: #EBDBB2;
+  --muted: #BDAE93;
+  --green: #1D2021;
+  --on-green: #EBDBB2;
+  --header-muted: #BDAE93;
+  --header-border: rgba(235, 219, 178, 0.12);
+  --brass: #FABD2F;
+  --brass-soft: rgba(250, 189, 47, 0.14);
+  --line: #504945;
+  --line-strong: #FABD2F;
+  color-scheme: dark;
+}
+
+:root[data-palette="rose"] {
+  --paper: #191724;
+  --card: #1F1D2E;
+  --well: #26233A;
+  --ink: #E0DEF4;
+  --muted: #A6A2C0;
+  --green: #12101B;
+  --on-green: #E0DEF4;
+  --header-muted: #A6A2C0;
+  --header-border: rgba(224, 222, 244, 0.12);
+  --brass: #EBBCBA;
+  --brass-soft: rgba(235, 188, 186, 0.14);
+  --line: #393552;
+  --line-strong: #EBBCBA;
+  color-scheme: dark;
+}
+
+:root[data-palette="solar"] {
+  --paper: #FDF6E3;
+  --card: #FFFDF6;
+  --well: #EEE8D5;
+  --ink: #073642;
+  --muted: #4C6269;
+  --green: #073642;
+  --on-green: #FDF6E3;
+  --header-muted: #A7B5B5;
+  --header-border: rgba(253, 246, 227, 0.16);
+  --brass: #8F6C00;
+  --brass-soft: rgba(143, 108, 0, 0.12);
+  --line: #DED6BF;
+  --line-strong: #8F6C00;
+  color-scheme: light;
+}
+
+:root[data-palette="sakura"] {
+  --paper: #FFF7F9;
+  --card: #FFFFFF;
+  --well: #F9E6EC;
+  --ink: #331B26;
+  --muted: #6C4858;
+  --green: #5C243C;
+  --on-green: #FFF7F9;
+  --header-muted: #EAC6D2;
+  --header-border: rgba(255, 247, 249, 0.18);
+  --brass: #A12D5D;
+  --brass-soft: rgba(161, 45, 93, 0.10);
+  --line: #EED4DD;
+  --line-strong: #A12D5D;
+  color-scheme: light;
+}
+
+:root[data-palette="ocean"] {
+  --paper: #0B1B29;
+  --card: #12293D;
+  --well: #18364F;
+  --ink: #E0F2FE;
+  --muted: #9BC3D8;
+  --green: #07131E;
+  --on-green: #E0F2FE;
+  --header-muted: #9BC3D8;
+  --header-border: rgba(224, 242, 254, 0.12);
+  --brass: #4FD1C5;
+  --brass-soft: rgba(79, 209, 197, 0.14);
+  --line: #204562;
+  --line-strong: #4FD1C5;
+  color-scheme: dark;
+}
+
+:root[data-palette="lavender"] {
+  --paper: #F5F3FB;
+  --card: #FFFFFF;
+  --well: #E7E1F6;
+  --ink: #27203B;
+  --muted: #5C5179;
+  --green: #3B2860;
+  --on-green: #F5F3FB;
+  --header-muted: #D2C8EC;
+  --header-border: rgba(245, 243, 251, 0.16);
+  --brass: #633DAE;
+  --brass-soft: rgba(99, 61, 174, 0.10);
+  --line: #DDD5EE;
+  --line-strong: #633DAE;
+  color-scheme: light;
+}
+
+:root[data-palette="sandstone"] {
+  --paper: #F5EFE6;
+  --card: #FCF9F2;
+  --well: #EAE0D0;
+  --ink: #362A1E;
+  --muted: #655544;
+  --green: #4F3824;
+  --on-green: #F5EFE6;
+  --header-muted: #DACAB7;
+  --header-border: rgba(245, 239, 230, 0.16);
+  --brass: #8F591E;
+  --brass-soft: rgba(143, 89, 30, 0.11);
+  --line: #DFD2BE;
+  --line-strong: #8F591E;
+  color-scheme: light;
+}
+
+:root[data-palette="forest"] {
+  --paper: #0F1E18;
+  --card: #162B23;
+  --well: #1D372D;
+  --ink: #DCEEE6;
+  --muted: #9EBFB1;
+  --green: #091410;
+  --on-green: #DCEEE6;
+  --header-muted: #9EBFB1;
+  --header-border: rgba(220, 238, 230, 0.12);
+  --brass: #74C69D;
+  --brass-soft: rgba(116, 198, 157, 0.14);
+  --line: #254438;
+  --line-strong: #74C69D;
+  color-scheme: dark;
+}
 html:lang(hi), html:lang(hi) *{font-family:"Noto Sans Devanagari",Figtree,system-ui,sans-serif}
 html:lang(or), html:lang(or) *{font-family:"Noto Sans Oriya",Figtree,system-ui,sans-serif}
+.ci{width:1.05em;height:1.05em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em;margin-right:.35rem}
+.cat h3{display:flex;align-items:center}
+main a,.panel a,.search a,.cat a,footer a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.top nav a{text-decoration:none}
+/* rework: one accent role (links, icons, focus), tighter type scale, quiet structure */
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+main a,.panel a,.search a,.cat a,footer a,.found,.res a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:1.5px;text-underline-offset:3px}
+main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:2.5px}
+.cat h3{font-size:.92rem;letter-spacing:0;font-weight:600;color:var(--ink);margin-bottom:.15rem}
+.cat h3 .ci{color:var(--brass)}
+.cat a{font-size:.9rem;line-height:1.3}
+.panel h2{font-size:1.2rem;letter-spacing:0;margin:.1rem 0 .35rem}
+.res li{padding:.3rem 0}
+.res a{display:grid;grid-template-columns:7.5rem 1fr;gap:.5rem;align-items:baseline}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>
 /* Shared UI controls: colour palette and interface language. Choices are stored per viewer. */
@@ -85,7 +362,7 @@ html:lang(or), html:lang(or) *{font-family:"Noto Sans Oriya",Figtree,system-ui,s
     var s=document.getElementById('lang'); if(s) s.value=l;
     document.dispatchEvent(new CustomEvent('uilang',{detail:l}));
   }
-var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or": "ଛାତ୍ର ସେବା"}, "Updates and notices": {"hi": "अपडेट और सूचनाएँ", "or": "ଅପଡେଟ୍ ଓ ସୂଚନା"}, "Prospectus": {"hi": "प्रॉस्पेक्टस", "or": "ପ୍ରସ୍ପେକ୍ଟସ୍"}, "Open and distance learning (ODL)": {"hi": "मुक्त एवं दूरस्थ शिक्षा (ODL)", "or": "ମୁକ୍ତ ଓ ଦୂରତ୍ୱ ଶିକ୍ଷା (ODL)"}, "Online programmes (OL)": {"hi": "ऑनलाइन कार्यक्रम (OL)", "or": "ଅନଲାଇନ୍ ପ୍ରୋଗ୍ରାମ (OL)"}, "Fixed intake": {"hi": "निश्चित प्रवेश सत्र", "or": "ନିର୍ଦ୍ଧାରିତ ନାମଲେଖା"}, "Student portal after admission": {"hi": "प्रवेश के बाद छात्र पोर्टल", "or": "ନାମଲେଖା ପରେ ଛାତ୍ର ପୋର୍ଟାଲ"}, "Re-registration": {"hi": "पुनः पंजीकरण", "or": "ପୁନର୍ପଞ୍ଜୀକରଣ"}, "Programme-wise assignments": {"hi": "कार्यक्रम-वार असाइनमेंट", "or": "ପ୍ରୋଗ୍ରାମ ଅନୁସାରେ ଆସାଇନମେଣ୍ଟ"}, "Current assignments": {"hi": "वर्तमान असाइनमेंट", "or": "ବର୍ତ୍ତମାନର ଆସାଇନମେଣ୍ଟ"}, "eGyanKosh (official)": {"hi": "ई-ज्ञानकोश (आधिकारिक)", "or": "ଇ-ଜ୍ଞାନକୋଶ (ଅଧିକୃତ)"}, "Reader (third-party)": {"hi": "रीडर (तृतीय पक्ष)", "or": "ରିଡର୍ (ତୃତୀୟ ପକ୍ଷ)"}, "Android app (third-party)": {"hi": "एंड्रॉइड ऐप (तृतीय पक्ष)", "or": "ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍ (ତୃତୀୟ ପକ୍ଷ)"}, "Parcel status": {"hi": "पार्सल स्थिति", "or": "ପାର୍ସଲ ସ୍ଥିତି"}, "Assignment, project and practical marks": {"hi": "असाइनमेंट, प्रोजेक्ट और प्रैक्टिकल अंक", "or": "ଆସାଇନମେଣ୍ଟ, ପ୍ରୋଜେକ୍ଟ ଓ ପ୍ରାକ୍ଟିକାଲ ନମ୍ବର"}, "Results and grade card": {"hi": "परिणाम और ग्रेड कार्ड", "or": "ଫଳାଫଳ ଓ ଗ୍ରେଡ୍ କାର୍ଡ"}, "Previous question papers": {"hi": "पिछले प्रश्न पत्र", "or": "ପୂର୍ବ ପ୍ରଶ୍ନପତ୍ର"}, "Degree services": {"hi": "डिग्री सेवाएँ", "or": "ଡିଗ୍ରୀ ସେବା"}, "Learner FAQs (third-party)": {"hi": "शिक्षार्थी अक्सर पूछे प्रश्न (तृतीय पक्ष)", "or": "ଶିକ୍ଷାର୍ଥୀ ପ୍ରଶ୍ନୋତ୍ତର (ତୃତୀୟ ପକ୍ଷ)"}, "Samarth FAQ": {"hi": "समर्थ FAQ", "or": "ସମର୍ଥ FAQ"}};
+var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or": "ଛାତ୍ର ସେବା"}, "Updates and notices": {"hi": "अपडेट और सूचनाएँ", "or": "ଅପଡେଟ୍ ଓ ସୂଚନା"}, "Prospectus": {"hi": "प्रॉस्पेक्टस", "or": "ପ୍ରସ୍ପେକ୍ଟସ୍"}, "Open and distance learning (ODL)": {"hi": "मुक्त एवं दूरस्थ शिक्षा (ODL)", "or": "ମୁକ୍ତ ଓ ଦୂରତ୍ୱ ଶିକ୍ଷା (ODL)"}, "Online programmes (OL)": {"hi": "ऑनलाइन कार्यक्रम (OL)", "or": "ଅନଲାଇନ୍ ପ୍ରୋଗ୍ରାମ (OL)"}, "Fixed intake": {"hi": "निश्चित प्रवेश सत्र", "or": "ନିର୍ଦ୍ଧାରିତ ନାମଲେଖା"}, "Student portal after admission": {"hi": "प्रवेश के बाद छात्र पोर्टल", "or": "ନାମଲେଖା ପରେ ଛାତ୍ର ପୋର୍ଟାଲ"}, "Re-registration": {"hi": "पुनः पंजीकरण", "or": "ପୁନର୍ପଞ୍ଜୀକରଣ"}, "Programme-wise assignments": {"hi": "कार्यक्रम-वार असाइनमेंट", "or": "ପ୍ରୋଗ୍ରାମ ଅନୁସାରେ ଆସାଇନମେଣ୍ଟ"}, "Current assignments": {"hi": "वर्तमान असाइनमेंट", "or": "ବର୍ତ୍ତମାନର ଆସାଇନମେଣ୍ଟ"}, "eGyanKosh (official)": {"hi": "ई-ज्ञानकोश (आधिकारिक)", "or": "ଇ-ଜ୍ଞାନକୋଶ (ଅଧିକୃତ)"}, "Reader": {"hi": "रीडर", "or": "ରିଡର୍"}, "Android app": {"hi": "एंड्रॉइड ऐप", "or": "ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍"}, "Parcel status": {"hi": "पार्सल स्थिति", "or": "ପାର୍ସଲ ସ୍ଥିତି"}, "Assignment, project and practical marks": {"hi": "असाइनमेंट, प्रोजेक्ट और प्रैक्टिकल अंक", "or": "ଆସାଇନମେଣ୍ଟ, ପ୍ରୋଜେକ୍ଟ ଓ ପ୍ରାକ୍ଟିକାଲ ନମ୍ବର"}, "Results and grade card": {"hi": "परिणाम और ग्रेड कार्ड", "or": "ଫଳାଫଳ ଓ ଗ୍ରେଡ୍ କାର୍ଡ"}, "Previous question papers": {"hi": "पिछले प्रश्न पत्र", "or": "ପୂର୍ବ ପ୍ରଶ୍ନପତ୍ର"}, "Degree services": {"hi": "डिग्री सेवाएँ", "or": "ଡିଗ୍ରୀ ସେବା"}, "Learner FAQs": {"hi": "शिक्षार्थी अक्सर पूछे प्रश्न", "or": "ଶିକ୍ଷାର୍ଥୀ ପ୍ରଶ୍ନୋତ୍ତର"}, "Samarth FAQ": {"hi": "समर्थ FAQ", "or": "ସମର୍ଥ FAQ"}};
   var QNOTE={"ignou.ac.in · find your code with Ctrl+F": {"hi": "ignou.ac.in · अपना कोड खोजने के लिए Ctrl+F दबाएँ", "or": "ignou.ac.in · Ctrl+F ଦବାଇ ନିଜ କୋଡ୍ ଖୋଜନ୍ତୁ"}};
   function applyQuick(l){
     document.querySelectorAll('.cat a').forEach(function(a){
@@ -328,40 +605,40 @@ section.panel{padding:.4rem 0 .5rem;scroll-margin-top:0}
   <section id="links" class="panel" data-panel="links">
     <h2 data-i18n="quickLinks">Quick links</h2>
     <div class="quick">
-      <details class="cat" open><summary><h3 data-i18n="catStudent">Student services</h3></summary><ul>
+      <div class="cat"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg><span data-i18n="catStudent">Student services</span></h3><ul>
         <li><a href="https://www.ignou.ac.in/pages/4" target="_blank" rel="noopener">Student services<small>ignou.ac.in</small></a></li>
         <li><a href="https://www.ignou.ac.in/announcements/0?nav=6" target="_blank" rel="noopener">Updates and notices<small>ignou.ac.in</small></a></li>
         <li><a href="https://www.ignou.ac.in/pages/54" target="_blank" rel="noopener">Prospectus<small>ignou.ac.in</small></a></li>
-      </ul></details>
-      <details class="cat" open><summary><h3 data-i18n="catAdmission">Admission</h3></summary><ul>
+      </ul></div>
+      <div class="cat"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg><span data-i18n="catAdmission">Admission</span></h3><ul>
         <li><a href="https://ignouadmission.samarth.edu.in/" target="_blank" rel="noopener">Open and distance learning (ODL)<small>ignouadmission.samarth.edu.in</small></a></li>
         <li><a href="https://ignouiop.samarth.edu.in/" target="_blank" rel="noopener">Online programmes (OL)<small>ignouiop.samarth.edu.in</small></a></li>
         <li><a href="https://ignouflip.samarth.edu.in/" target="_blank" rel="noopener">Fixed intake<small>ignouflip.samarth.edu.in</small></a></li>
         <li><a href="https://ignou.samarth.edu.in/" target="_blank" rel="noopener">Student portal after admission<small>ignou.samarth.edu.in</small></a></li>
         <li><a href="https://onlinerr.ignou.ac.in/" target="_blank" rel="noopener">Re-registration<small>onlinerr.ignou.ac.in</small></a></li>
-      </ul></details>
-      <details class="cat" open><summary><h3 data-i18n="catAssign">Assignments</h3></summary><ul>
+      </ul></div>
+      <div class="cat"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg><span data-i18n="catAssign">Assignments</span></h3><ul>
         <li><a href="https://webservices.ignou.ac.in/assignments/" target="_blank" rel="noopener">Programme-wise assignments<small>webservices.ignou.ac.in</small></a></li>
         <li><a href="https://www.ignou.ac.in/studentService/download/assignments" target="_blank" rel="noopener">Current assignments<small>ignou.ac.in · find your code with Ctrl+F</small></a></li>
-      </ul></details>
-      <details class="cat" open><summary><h3 data-i18n="catBooks">Books and reading</h3></summary><ul>
+      </ul></div>
+      <div class="cat"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span data-i18n="catBooks">Books and reading</span></h3><ul>
         <li><a href="https://egyankosh.ac.in/" target="_blank" rel="noopener">eGyanKosh (official)<small>egyankosh.ac.in</small></a></li>
-        <li><a href="https://read.letsprepare.in" target="_blank" rel="noopener">Reader (third-party)<small>read.letsprepare.in</small></a></li>
-        <li><a href="https://play.google.com/store/apps/details?id=in.letsprepare.ignou" target="_blank" rel="noopener">Android app (third-party)<small>play.google.com</small></a></li>
-      </ul></details>
-      <details class="cat" open><summary><h3 data-i18n="catStatus">Status</h3></summary><ul>
+        <li><a href="https://read.letsprepare.in" target="_blank" rel="noopener">Reader<small>read.letsprepare.in</small></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=in.letsprepare.ignou" target="_blank" rel="noopener">Android app<small>play.google.com</small></a></li>
+      </ul></div>
+      <div class="cat"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-3 9 2 2 4-4"/></svg><span data-i18n="catStatus">Status</span></h3><ul>
         <li><a href="https://www.ignou.ac.in/pages/65" target="_blank" rel="noopener">Parcel status<small>ignou.ac.in</small></a></li>
         <li><a href="https://isms.ignou.ac.in/changeadmdata/StatusAssignment.asp" target="_blank" rel="noopener">Assignment, project and practical marks<small>isms.ignou.ac.in</small></a></li>
-      </ul></details>
-      <details class="cat" open><summary><h3 data-i18n="catExams">Exams and results</h3></summary><ul>
+      </ul></div>
+      <div class="cat"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-8"/></svg><span data-i18n="catExams">Exams and results</span></h3><ul>
         <li><a href="https://www.ignou.ac.in/pages/60" target="_blank" rel="noopener">Results and grade card<small>ignou.ac.in</small></a></li>
         <li><a href="https://webservices.ignou.ac.in/Pre-Question/" target="_blank" rel="noopener">Previous question papers<small>webservices.ignou.ac.in</small></a></li>
         <li><a href="https://onlineservices.ignou.ac.in/idms/" target="_blank" rel="noopener">Degree services<small>onlineservices.ignou.ac.in</small></a></li>
-      </ul></details>
-      <details class="cat" open><summary><h3 data-i18n="catFaq">FAQs</h3></summary><ul>
-        <li><a href="https://www.researchgate.net/publication/367966562_Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU" target="_blank" rel="noopener">Learner FAQs (third-party)<small>researchgate.net</small></a></li>
+      </ul></div>
+      <div class="cat"><h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 13v.5M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5"/></svg><span data-i18n="catFaq">FAQs</span></h3><ul>
+        <li><a href="https://www.researchgate.net/publication/367966562_Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU" target="_blank" rel="noopener">Learner FAQs<small>researchgate.net</small></a></li>
         <li><a href="https://ignou-nvs.samarth.edu.in/index.php/site/faq" target="_blank" rel="noopener">Samarth FAQ<small>ignou-nvs.samarth.edu.in</small></a></li>
-      </ul></details>
+      </ul></div>
     </div>
     <p class="empty" id="empty" role="status" hidden></p>
   </section>
@@ -589,6 +866,7 @@ section.panel{padding:.4rem 0 .5rem;scroll-margin-top:0}
   <section id="courses" class="panel" data-panel="courses" hidden>
     <h2 data-i18n="navBooks">Course books</h2>
     <p class="found" id="found" role="status"></p>
+    <p class="more-link"><a id="find" class="go" href="https://egyankosh.ac.in/community-list" target="_blank" rel="noopener" data-i18n="searchEg">Search eGyanKosh</a></p>
 <ul class="res" id="res">
         <li><a href="https://egyankosh.ac.in/handle/123456789/71726" target="_blank" rel="noopener"><b>BBYCT-137</b><span>Plant Physiology and Metabolism</span></a></li>
         <li><a href="https://egyankosh.ac.in/handle/123456789/53146" target="_blank" rel="noopener"><b>BCHCT-131</b><span>Atomic Structure, Bonding, General Organic Chemistry and Aliphatic Hydrocarbons</span></a></li>
@@ -700,7 +978,6 @@ section.panel{padding:.4rem 0 .5rem;scroll-margin-top:0}
         <li><a href="https://www.egyankosh.ac.in/handle/123456789/49458" target="_blank" rel="noopener"><b>MSW-015</b><span>Basics of Counselling</span></a></li>
         <li><a href="https://egyankosh.ac.in/handle/123456789/58786" target="_blank" rel="noopener"><b>MSW-017</b><span>Contemporary Methods and Values of Social Work</span></a></li>
     </ul>
-    <p class="more-link"><a id="find" class="go" href="https://egyankosh.ac.in/community-list" target="_blank" rel="noopener" data-i18n="searchEg">Search eGyanKosh</a></p>
   </section>
 </main>
 </main>
