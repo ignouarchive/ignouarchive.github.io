@@ -18,23 +18,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23153f35'/%3E%3Cpath d='M7 9h18M7 16h18M7 23h11' stroke='%23e3b657' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="palettes.css">
+<script src="ui.js"></script>
 <style>
-:root{
-  --paper:#f3f5f1; --card:#ffffff; --ink:#17231f; --muted:#52625c;
-  --green:#153f35; --on-green:#f3f5f1; --brass:#b4852a; --line:#d3dcd6;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac;
-    --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac;
-  --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark;
-}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif}
@@ -167,60 +154,85 @@ footer.fineprint p{margin:0;max-width:none}
 .res a{display:grid;grid-template-columns:6.8rem 1fr;gap:.8rem;align-items:baseline;padding:.7rem .2rem;text-decoration:none;line-height:1.4;border-bottom:1px solid var(--line)}
 .res a:hover{background:var(--card)}
 .res a span{min-width:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+.top{padding:.55rem 0 .6rem;flex:none}
+.top .bar{padding:0 0 .45rem;gap:.6rem;flex-wrap:wrap}
+.top .hero{padding:0}
+.tabs2{display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
+.tab{background:none;border:0;color:inherit;padding:.2rem .5rem;border-bottom:2px solid transparent;font-weight:500}
+.tab[aria-pressed="true"]{border-bottom-color:var(--brass)}
+.ctl{display:inline-flex;gap:.3rem;align-items:center;font-size:.85rem}
+.ctl select{padding:.2rem .35rem;border-radius:6px;border:1px solid rgba(255,255,255,.4);background:transparent;color:inherit;max-width:9rem}
+.ctl select option{color:#111}
+.ctl label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main.wrap{flex:1 1 auto;min-height:0;width:min(1080px,100%);display:flex;flex-direction:column;padding-top:.5rem}
+.panel{flex:1 1 auto;min-height:0;overflow:auto;padding-bottom:.5rem}
+.panel[hidden]{display:none}
+.quick{margin-top:.5rem;gap:.6rem 1.25rem}
+.cat a{padding:.3rem 0}
+footer.fineprint{margin-top:0;padding:.35rem 0;font-size:.72rem;flex:none}
+footer.fineprint p{font-size:.72rem}
 </style>
 </head>
 <body>
-<a class="skip" href="#links">Skip to links</a>
+<a class="skip" href="#links" data-i18n="skip">Skip to links</a>
 <header class="top">
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="#">IGNOU Archive</a>
-      <nav aria-label="Main"><a href="#links">Links</a><a href="#q" id="courses-link">Course books</a><a href="#contacts">Contacts</a><a href="assignments.html">Assignments</a></nav>
-      <button class="theme" id="theme" type="button">Theme</button>
+      <nav aria-label="Main" class="tabs2">
+        <button type="button" class="tab" data-tab="links" aria-pressed="true" data-i18n="navLinks">Links</button>
+        <button type="button" class="tab" data-tab="courses" aria-pressed="false" data-i18n="navBooks">Course books</button>
+        <button type="button" class="tab" data-tab="contacts" aria-pressed="false" data-i18n="navContacts">Contacts</button>
+        <a href="assignments.html" data-i18n="navAssign">Assignments</a>
+      </nav>
+      <span class="ctl"><label for="palette" data-i18n="theme">Theme</label><select id="palette"></select></span>
+      <span class="ctl"><label for="lang" data-i18n="language">Language</label><select id="lang"></select></span>
     </div>
     <div class="hero">
       <div class="search">
-        <label for="q">Search links and course codes</label>
-        <input id="q" type="search" placeholder="Admission, assignment, MCS-202" autocomplete="off">
+        <label for="q" data-i18n="searchLabel">Search links and course codes</label>
+        <input id="q" type="search" data-i18n-ph="searchPh" placeholder="Admission, assignment, MCS-202" autocomplete="off">
       </div>
     </div>
   </div>
 </header>
 <main class="wrap">
-  <section id="links">
-    <h2>Quick links</h2>
+  <section id="links" class="panel" data-panel="links">
+    <h2 data-i18n="quickLinks">Quick links</h2>
     <div class="quick">
-      <details class="cat"><summary><h3>Student services</h3></summary><ul>
+      <details class="cat"><summary><h3 data-i18n="catStudent">Student services</h3></summary><ul>
         <li><a href="https://www.ignou.ac.in/pages/4" target="_blank" rel="noopener">Student services<small>ignou.ac.in</small></a></li>
         <li><a href="https://www.ignou.ac.in/announcements/0?nav=6" target="_blank" rel="noopener">Updates and notices<small>ignou.ac.in</small></a></li>
         <li><a href="https://www.ignou.ac.in/pages/54" target="_blank" rel="noopener">Prospectus<small>ignou.ac.in</small></a></li>
       </ul></details>
-      <details class="cat"><summary><h3>Admission</h3></summary><ul>
+      <details class="cat"><summary><h3 data-i18n="catAdmission">Admission</h3></summary><ul>
         <li><a href="https://ignouadmission.samarth.edu.in/" target="_blank" rel="noopener">Open and distance learning (ODL)<small>ignouadmission.samarth.edu.in</small></a></li>
         <li><a href="https://ignouiop.samarth.edu.in/" target="_blank" rel="noopener">Online programmes (OL)<small>ignouiop.samarth.edu.in</small></a></li>
         <li><a href="https://ignouflip.samarth.edu.in/" target="_blank" rel="noopener">Fixed intake<small>ignouflip.samarth.edu.in</small></a></li>
         <li><a href="https://ignou.samarth.edu.in/" target="_blank" rel="noopener">Student portal after admission<small>ignou.samarth.edu.in</small></a></li>
         <li><a href="https://onlinerr.ignou.ac.in/" target="_blank" rel="noopener">Re-registration<small>onlinerr.ignou.ac.in</small></a></li>
       </ul></details>
-      <details class="cat"><summary><h3>Assignments</h3></summary><ul>
+      <details class="cat"><summary><h3 data-i18n="catAssign">Assignments</h3></summary><ul>
         <li><a href="https://webservices.ignou.ac.in/assignments/" target="_blank" rel="noopener">Programme-wise assignments<small>webservices.ignou.ac.in</small></a></li>
         <li><a href="https://www.ignou.ac.in/studentService/download/assignments" target="_blank" rel="noopener">Current assignments<small>ignou.ac.in · find your code with Ctrl+F</small></a></li>
       </ul></details>
-      <details class="cat"><summary><h3>Books and reading</h3></summary><ul>
+      <details class="cat"><summary><h3 data-i18n="catBooks">Books and reading</h3></summary><ul>
         <li><a href="https://egyankosh.ac.in/" target="_blank" rel="noopener">eGyanKosh (official)<small>egyankosh.ac.in</small></a></li>
         <li><a href="https://read.letsprepare.in" target="_blank" rel="noopener">Reader (third-party)<small>read.letsprepare.in</small></a></li>
         <li><a href="https://play.google.com/store/apps/details?id=in.letsprepare.ignou" target="_blank" rel="noopener">Android app (third-party)<small>play.google.com</small></a></li>
       </ul></details>
-      <details class="cat"><summary><h3>Status</h3></summary><ul>
+      <details class="cat"><summary><h3 data-i18n="catStatus">Status</h3></summary><ul>
         <li><a href="https://www.ignou.ac.in/pages/65" target="_blank" rel="noopener">Parcel status<small>ignou.ac.in</small></a></li>
         <li><a href="https://isms.ignou.ac.in/changeadmdata/StatusAssignment.asp" target="_blank" rel="noopener">Assignment, project and practical marks<small>isms.ignou.ac.in</small></a></li>
       </ul></details>
-      <details class="cat"><summary><h3>Exams and results</h3></summary><ul>
+      <details class="cat"><summary><h3 data-i18n="catExams">Exams and results</h3></summary><ul>
         <li><a href="https://www.ignou.ac.in/pages/60" target="_blank" rel="noopener">Results and grade card<small>ignou.ac.in</small></a></li>
         <li><a href="https://webservices.ignou.ac.in/Pre-Question/" target="_blank" rel="noopener">Previous question papers<small>webservices.ignou.ac.in</small></a></li>
         <li><a href="https://onlineservices.ignou.ac.in/idms/" target="_blank" rel="noopener">Degree services<small>onlineservices.ignou.ac.in</small></a></li>
       </ul></details>
-      <details class="cat"><summary><h3>FAQs</h3></summary><ul>
+      <details class="cat"><summary><h3 data-i18n="catFaq">FAQs</h3></summary><ul>
         <li><a href="https://www.researchgate.net/publication/367966562_Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU" target="_blank" rel="noopener">Learner FAQs (third-party)<small>researchgate.net</small></a></li>
         <li><a href="https://ignou-nvs.samarth.edu.in/index.php/site/faq" target="_blank" rel="noopener">Samarth FAQ<small>ignou-nvs.samarth.edu.in</small></a></li>
       </ul></details>
@@ -228,8 +240,8 @@ footer.fineprint p{margin:0;max-width:none}
     <p class="empty" id="empty" role="status" hidden></p>
   </section>
 
-  <section id="contacts">
-    <h2>Regional Centre contacts</h2>
+  <section id="contacts" class="panel" data-panel="contacts" hidden>
+    <h2 data-i18n="contactsH">Regional Centre contacts</h2>
     <div class="picker">
       <label for="state">Select state</label>
       <select id="state">
@@ -448,8 +460,8 @@ footer.fineprint p{margin:0;max-width:none}
     </ul>
     </details>
   </section>
-  <section id="courses" hidden>
-    <h2>Course books</h2>
+  <section id="courses" class="panel" data-panel="courses" hidden>
+    <h2 data-i18n="navBooks">Course books</h2>
     <p class="found" id="found" role="status"></p>
 <ul class="res" id="res">
         <li><a href="https://egyankosh.ac.in/handle/123456789/71726" target="_blank" rel="noopener"><b>BBYCT-137</b><span>Plant Physiology and Metabolism</span></a></li>
@@ -562,7 +574,7 @@ footer.fineprint p{margin:0;max-width:none}
         <li><a href="https://www.egyankosh.ac.in/handle/123456789/49458" target="_blank" rel="noopener"><b>MSW-015</b><span>Basics of Counselling</span></a></li>
         <li><a href="https://egyankosh.ac.in/handle/123456789/58786" target="_blank" rel="noopener"><b>MSW-017</b><span>Contemporary Methods and Values of Social Work</span></a></li>
     </ul>
-    <p class="more-link"><a id="find" class="go" href="https://egyankosh.ac.in/community-list" target="_blank" rel="noopener">Search eGyanKosh</a></p>
+    <p class="more-link"><a id="find" class="go" href="https://egyankosh.ac.in/community-list" target="_blank" rel="noopener" data-i18n="searchEg">Search eGyanKosh</a></p>
   </section>
 </main>
 </main>
@@ -572,43 +584,46 @@ footer.fineprint p{margin:0;max-width:none}
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const root=document.documentElement;
-if(store.get('theme')) root.dataset.theme=store.get('theme');
-$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme)};
 
 const q=$('#q'), cats=[...document.querySelectorAll('.cat')], empty=$('#empty');
 const courses=$('#courses'), res=$('#res'), rows=[...res.querySelectorAll('li')], found=$('#found'), go=$('#find');
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
-q.addEventListener('input',()=>{
+// Index once: lower-cased text and normalised codes are computed up front, not on every keystroke.
+const linkItems=[...document.querySelectorAll('.cat li')].map(li=>({li, s:li.textContent.toLowerCase()}));
+const courseItems=rows.map(li=>({li, code:norm(li.querySelector('b').textContent), s:li.textContent.toLowerCase()}));
+function showTab(name){
+  document.querySelectorAll('[data-panel]').forEach(p=>{p.hidden = p.dataset.panel!==name;});
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.tab===name)));
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function runSearch(){
   const raw=q.value.trim(), w=raw.toLowerCase().split(/\s+/).filter(Boolean);
   let linkHits=0, courseHits=0;
-  document.querySelectorAll('.cat li').forEach(li=>{
-    const ok=!w.length||w.every(x=>li.textContent.toLowerCase().includes(x));
-    li.hidden=!ok; if(ok) linkHits++;
-  });
+  for(const it of linkItems){ const ok=!w.length||w.every(x=>it.s.includes(x)); if(it.li.hidden!==!ok) it.li.hidden=!ok; if(ok) linkHits++; }
   cats.forEach(c=>{c.hidden=!c.querySelector('li:not([hidden])'); c.open=!!raw&&!c.hidden;});
-  rows.forEach(li=>{
-    const code=li.querySelector('b').textContent, text=li.textContent.toLowerCase();
-    const ok=w.length>0&&(w.every(x=>text.includes(x))||(norm(raw)!==''&&norm(code).includes(norm(raw))));
-    li.hidden=!ok; if(ok) courseHits++;
-  });
-  courses.hidden=!raw;
+  const nraw=norm(raw);
+  for(const it of courseItems){
+    const ok=w.length>0&&(w.every(x=>it.s.includes(x))||(nraw!==''&&it.code.includes(nraw)));
+    if(it.li.hidden!==!ok) it.li.hidden=!ok; if(ok) courseHits++;
+  }
   res.hidden=!courseHits;
-  found.textContent=!raw?'':courseHits?`${courseHits} ${courseHits===1?'course':'courses'} found`:'No course matches. Use Search eGyanKosh to look it up there.';
+  found.textContent=!raw?'':courseHits?UI.t('coursesFound')(courseHits):UI.t('noCourse');
   const m=raw.match(/^([a-z]+)[\s-]*(\d+)$/i);
   const query=m?m[1].toUpperCase()+'-'+m[2]:raw;
   go.href=raw?'https://egyankosh.ac.in/simple-search?query='+encodeURIComponent(query):'https://egyankosh.ac.in/community-list';
   empty.hidden=!raw||linkHits+courseHits>0;
-  empty.textContent='Nothing matches. Try a shorter word or a course code.';
-});
+  empty.textContent=UI.t('empty');
+  if(raw&&courseHits&&courses.hidden){ showTab('courses'); autoTab=true; }
+  if(!raw&&autoTab){ showTab('links'); autoTab=false; }
+}
+let pending=0, autoTab=false;
+q.addEventListener('input',()=>{ clearTimeout(pending); pending=setTimeout(runSearch,90); });
+document.addEventListener('uilang',runSearch);
 q.addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
-  const hits=rows.filter(li=>!li.hidden).map(li=>li.querySelector('a'));
+  const hits=courseItems.filter(it=>!it.li.hidden).map(it=>it.li.querySelector('a'));
   if(hits.length===1&&!document.querySelector('.cat li:not([hidden])')) hits[0].click();
   else go.click();
-});
-
-$('#courses-link').addEventListener('click',e=>{
-  e.preventDefault(); q.scrollIntoView({behavior:'smooth',block:'center'}); q.focus();
 });
 const sel=$('#state');
 function showState(){

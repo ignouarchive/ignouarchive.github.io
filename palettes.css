@@ -1,0 +1,30 @@
+/* Shared colour palettes for IGNOU Archive pages.
+   Each palette sets the same tokens. The default ("system") follows the device setting. */
+:root{
+  --paper:#f3f5f1; --card:#ffffff; --ink:#17231f; --muted:#52625c;
+  --green:#153f35; --on-green:#f3f5f1; --brass:#b4852a; --line:#d3dcd6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root[data-palette="system"]{
+    --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac;
+    --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark;
+  }
+}
+:root[data-palette="light"]{ --paper:#f3f5f1; --card:#ffffff; --ink:#17231f; --muted:#52625c; --green:#153f35; --on-green:#f3f5f1; --brass:#b4852a; --line:#d3dcd6; color-scheme:light; }
+:root[data-palette="dark"]{ --paper:#101a17; --card:#182521; --ink:#e8ede9; --muted:#a3b3ac; --green:#0b2a23; --on-green:#eef2ee; --brass:#e3b657; --line:#2d3e38; color-scheme:dark; }
+:root[data-palette="amoled"]{ --paper:#000000; --card:#0d0d0d; --ink:#f2f2f2; --muted:#9a9a9a; --green:#111111; --on-green:#f2f2f2; --brass:#e3b657; --line:#262626; color-scheme:dark; }
+:root[data-palette="latte"]{ --paper:#eff1f5; --card:#e6e9ef; --ink:#4c4f69; --muted:#6c6f85; --green:#1e66f5; --on-green:#eff1f5; --brass:#df8e1d; --line:#ccd0da; color-scheme:light; }
+:root[data-palette="mocha"]{ --paper:#1e1e2e; --card:#181825; --ink:#cdd6f4; --muted:#a6adc8; --green:#45475a; --on-green:#cdd6f4; --brass:#cba6f7; --line:#313244; color-scheme:dark; }
+:root[data-palette="tokyo"]{ --paper:#1a1b26; --card:#24283b; --ink:#c0caf5; --muted:#9aa5ce; --green:#16161e; --on-green:#c0caf5; --brass:#7aa2f7; --line:#414868; color-scheme:dark; }
+:root[data-palette="nord"]{ --paper:#2e3440; --card:#3b4252; --ink:#eceff4; --muted:#a9b4c6; --green:#434c5e; --on-green:#eceff4; --brass:#88c0d0; --line:#4c566a; color-scheme:dark; }
+:root[data-palette="gruvbox"]{ --paper:#282828; --card:#3c3836; --ink:#ebdbb2; --muted:#bdae93; --green:#504945; --on-green:#fbf1c7; --brass:#fabd2f; --line:#504945; color-scheme:dark; }
+:root[data-palette="rose"]{ --paper:#191724; --card:#1f1d2e; --ink:#e0def4; --muted:#908caa; --green:#26233a; --on-green:#e0def4; --brass:#f6c177; --line:#403d52; color-scheme:dark; }
+:root[data-palette="solar"]{ --paper:#fdf6e3; --card:#eee8d5; --ink:#073642; --muted:#586e75; --green:#073642; --on-green:#fdf6e3; --brass:#b58900; --line:#d6cfb8; color-scheme:light; }
+:root[data-palette="sakura"]{ --paper:#fff5f7; --card:#ffffff; --ink:#3b2030; --muted:#7a5566; --green:#b5366a; --on-green:#fff5f7; --brass:#c2578a; --line:#f1d3dc; color-scheme:light; }
+:root[data-palette="ocean"]{ --paper:#0b1f2e; --card:#112b3f; --ink:#dff3ff; --muted:#8fb9cc; --green:#0f4c5c; --on-green:#e6f7fb; --brass:#5fd3c4; --line:#1d4a5e; color-scheme:dark; }
+:root[data-palette="lavender"]{ --paper:#f4f1fb; --card:#ffffff; --ink:#2b2540; --muted:#6b6286; --green:#5b3f8c; --on-green:#f4f1fb; --brass:#8e5fd1; --line:#ddd6ef; color-scheme:light; }
+:root[data-palette="sandstone"]{ --paper:#f5efe6; --card:#fffaf2; --ink:#3a2e22; --muted:#7a6a58; --green:#6b4f2a; --on-green:#f5efe6; --brass:#c08a3e; --line:#e3d6c3; color-scheme:light; }
+:root[data-palette="forest"]{ --paper:#0f1f19; --card:#17302a; --ink:#dbeee6; --muted:#98b8aa; --green:#0a1a15; --on-green:#dbeee6; --brass:#8fd694; --line:#25463d; color-scheme:dark; }
+html:lang(hi), html:lang(hi) *{font-family:"Noto Sans Devanagari",Figtree,system-ui,sans-serif}
+html:lang(or), html:lang(or) *{font-family:"Noto Sans Oriya",Figtree,system-ui,sans-serif}
