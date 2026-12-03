@@ -5,7 +5,7 @@
     var sp=localStorage.getItem('palette'), sl=localStorage.getItem('lang');
     document.documentElement.setAttribute('data-palette', sp||'system');
     if(sl) document.documentElement.lang=sl;
-  }catch(e){ document.documentElement.setAttribute('data-palette','system'); }
+  }catch{ document.documentElement.setAttribute('data-palette','system'); }
   var PALETTES=[['system','Follow system'],['light','Classic light'],['dark','Classic dark'],['amoled','AMOLED black'],['latte','Catppuccin Latte'],['mocha','Catppuccin Mocha'],['tokyo','Tokyo Night'],['nord','Nord'],['gruvbox','Gruvbox'],['rose','Rosé Pine'],['solar','Solarized Light'],['sakura','Sakura'],['ocean','Ocean'],['lavender','Lavender'],['sandstone','Sandstone'],['forest','Forest']];
   var LANGS=[['en','English'],['hi','हिन्दी'],['or','ଓଡ଼ିଆ']];
   var T={
@@ -25,7 +25,7 @@
         coursesFound:function(n){return n+' ଟି କୋର୍ସ ମିଳିଲା';},noCourse:'କୌଣସି କୋର୍ସ ମେଳ ଖାଉନାହିଁ। eGyanKosh ରେ ଖୋଜନ୍ତୁ।',
         empty:'କିଛି ମେଳ ଖାଉନାହିଁ। ଛୋଟ ଶବ୍ଦ ବା କୋର୍ସ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ।',searchEg:'eGyanKosh ରେ ଖୋଜନ୍ତୁ',asPh:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା, ଯେପରି MCS-202',allProgs:'ସମସ୍ତ ପ୍ରୋଗ୍ରାମ',allSess:'ସମସ୍ତ ସେସନ୍',allMeds:'ସମସ୍ତ ମାଧ୍ୟମ',byProg:'ପ୍ରୋଗ୍ରାମ ଅନୁସାରେ',bySess:'ସେସନ୍ ଅନୁସାରେ',progsH:'ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା',fine:'ଅନଧିକୃତ। IGNOU ଦ୍ୱାରା ପରିଚାଳିତ ବା ସଂଯୁକ୍ତ ନୁହେଁ।',hintSearch:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା ଖୋଜନ୍ତୁ, କିମ୍ବା ପ୍ରୋଗ୍ରାମ ବା ସେସନ୍ ବାଛନ୍ତୁ।',nothing:'କିଛି ମେଳ ଖାଉନାହିଁ। MCS-202 ପରି ଛୋଟ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ଫିଲ୍ଟର୍ ସଫା କରନ୍ତୁ।',notStated:'ସେସନ୍ ଉଲ୍ଲେଖ ନାହିଁ',showing:function(n){return ' · ପ୍ରଥମ '+n+' ଦେଖାଯାଉଛି। ବାକିଗୁଡ଼ିକ ଦେଖିବାକୁ ଖୋଜ ସୀମିତ କରନ୍ତୁ।';},assignmentsN:function(n){return n+' ଟି ଆସାଇନମେଣ୍ଟ';},coursesN:function(n){return n+' ଟି କୋର୍ସ';},sessionsN:function(n){return n+' ଟି ସେସନ୍';},pagesN:function(n){return n+' ଟି ପୃଷ୍ଠା';},noPages:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ନାହିଁ।',noPagesMatch:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ମେଳ ଖାଉନାହିଁ।',levels:['ସ୍ନାତକ ପ୍ରୋଗ୍ରାମ','ସ୍ନାତକୋତ୍ତର ପ୍ରୋଗ୍ରାମ','ପିଜି ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ପିଜି ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ','ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ']}
   };
-  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var store={get:function(k){try{return localStorage.getItem(k)}catch{return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch{}}};
   function lang(){return document.documentElement.lang||'en';}
   function t(key){var L=T[lang()]||T.en; var v=(L[key]!==undefined?L[key]:T.en[key]); return v;}
   function applyLang(l){
@@ -46,7 +46,7 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
         a.dataset.en=(tn&&tn.nodeType===3?tn.textContent:'').trim();
         a.dataset.enNote=sm?sm.textContent:'';
       }
-      var idx=l==='hi'?0:1, en=a.dataset.en;
+      var en=a.dataset.en;
       var tr=(QUICK[en]&&l!=='en')?QUICK[en][l==="hi"?"hi":"or"]:en;
       if(tn&&tn.nodeType===3) tn.textContent=tr+' ';
       if(sm){ var nt=a.dataset.enNote; sm.textContent=(QNOTE[nt]&&l!=='en')?QNOTE[nt][l==="hi"?"hi":"or"]:nt; }
