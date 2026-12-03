@@ -1,5 +1,11 @@
 /* Shared UI controls: colour palette and interface language. Choices are stored per viewer. */
 (function(){
+  // Apply the saved theme and language now, while the head is parsed, so the page never paints in the default light theme first.
+  try{
+    var sp=localStorage.getItem('palette'), sl=localStorage.getItem('lang');
+    document.documentElement.setAttribute('data-palette', sp||'system');
+    if(sl) document.documentElement.lang=sl;
+  }catch(e){ document.documentElement.setAttribute('data-palette','system'); }
   var PALETTES=[['system','Follow system'],['light','Classic light'],['dark','Classic dark'],['amoled','AMOLED black'],['latte','Catppuccin Latte'],['mocha','Catppuccin Mocha'],['tokyo','Tokyo Night'],['nord','Nord'],['gruvbox','Gruvbox'],['rose','Rosé Pine'],['solar','Solarized Light'],['sakura','Sakura'],['ocean','Ocean'],['lavender','Lavender'],['sandstone','Sandstone'],['forest','Forest']];
   var LANGS=[['en','English'],['hi','हिन्दी'],['or','ଓଡ଼ିଆ']];
   var T={
@@ -58,5 +64,10 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
     applyLang(saved||(T[nav]?nav:'en'));
     if(ps) ps.addEventListener('change',function(){applyPalette(ps.value); store.set('palette',ps.value);});
     if(ls) ls.addEventListener('change',function(){applyLang(ls.value); store.set('lang',ls.value);});
+    // Keep every open page of this site on the same theme and language.
+    window.addEventListener('storage',function(e){
+      if(e.key==='palette' && e.newValue) applyPalette(e.newValue);
+      if(e.key==='lang' && e.newValue) applyLang(e.newValue);
+    });
   });
 })();

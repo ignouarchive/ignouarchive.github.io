@@ -312,6 +312,12 @@ html:lang(or), html:lang(or) *{font-family:"Noto Sans Oriya",Figtree,system-ui,s
 <script>
 /* Shared UI controls: colour palette and interface language. Choices are stored per viewer. */
 (function(){
+  // Apply the saved theme and language now, while the head is parsed, so the page never paints in the default light theme first.
+  try{
+    var sp=localStorage.getItem('palette'), sl=localStorage.getItem('lang');
+    document.documentElement.setAttribute('data-palette', sp||'system');
+    if(sl) document.documentElement.lang=sl;
+  }catch(e){ document.documentElement.setAttribute('data-palette','system'); }
   var PALETTES=[['system','Follow system'],['light','Classic light'],['dark','Classic dark'],['amoled','AMOLED black'],['latte','Catppuccin Latte'],['mocha','Catppuccin Mocha'],['tokyo','Tokyo Night'],['nord','Nord'],['gruvbox','Gruvbox'],['rose','Rosé Pine'],['solar','Solarized Light'],['sakura','Sakura'],['ocean','Ocean'],['lavender','Lavender'],['sandstone','Sandstone'],['forest','Forest']];
   var LANGS=[['en','English'],['hi','हिन्दी'],['or','ଓଡ଼ିଆ']];
   var T={
@@ -370,6 +376,11 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
     applyLang(saved||(T[nav]?nav:'en'));
     if(ps) ps.addEventListener('change',function(){applyPalette(ps.value); store.set('palette',ps.value);});
     if(ls) ls.addEventListener('change',function(){applyLang(ls.value); store.set('lang',ls.value);});
+    // Keep every open page of this site on the same theme and language.
+    window.addEventListener('storage',function(e){
+      if(e.key==='palette' && e.newValue) applyPalette(e.newValue);
+      if(e.key==='lang' && e.newValue) applyLang(e.newValue);
+    });
   });
 })();
 </script>
@@ -476,6 +487,29 @@ a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:
 .prog,.sess{background:var(--card);border-color:var(--line)}
 .prog > h2,.sess > h2,.course{border-color:var(--line)}
 mark{background:var(--brass-soft);color:inherit;border-radius:2px;padding:0 .1em}
+.course,.sess li{color:var(--ink)}
+.pgrp{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.course li .muted,.count,.hint{color:var(--muted)}
+.top{border-bottom:1px solid var(--header-border)}
+.top .hctl label{color:var(--header-muted)}
+/* Material Design 3 roles mapped onto the theme tokens */
+:root{--m3-shape-s:8px;--m3-shape-m:12px;--m3-shape-l:16px;--m3-shape-xl:28px;--m3-state-hover:color-mix(in srgb, var(--ink) 8%, transparent)}
+body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
+.controls input[type=search]{height:3.5rem;border-radius:var(--m3-shape-xl);padding:0 1.1rem;border:0;background:var(--well);box-shadow:none}
+.controls select{border-radius:var(--m3-shape-s);border:1px solid var(--line);background:var(--well)}
+.seg{border-radius:999px;border:1px solid var(--line);background:transparent;padding:.2rem}
+.seg button{border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.5rem 1rem;background:transparent;color:var(--ink)}
+.seg button:hover{background:var(--m3-state-hover)}
+.seg button[aria-pressed="true"]{background:var(--brass-soft);color:var(--ink);box-shadow:none}
+.count{font:500 .875rem/1.25 Figtree,system-ui,sans-serif;color:var(--muted)}
+.prog,.sess,.pgrp{border-radius:var(--m3-shape-l);border:0;background:var(--card);box-shadow:0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent)}
+.pgrp > summary{font:600 1rem/1.4 Figtree,system-ui,sans-serif;border-radius:var(--m3-shape-l)}
+.pgrp > summary:hover{background:var(--m3-state-hover)}
+.course li:hover a,.sess li:hover a{background:var(--m3-state-hover);border-radius:var(--m3-shape-s)}
+.tag{border-radius:999px;font:500 .75rem/1.4 Figtree,system-ui,sans-serif}
+.dl{font:500 .95rem/1.4 Figtree,system-ui,sans-serif}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif}
+:focus-visible{outline:3px solid var(--brass-soft);outline-offset:0;box-shadow:0 0 0 2px var(--brass)}
 </style>
 </head>
 <body>
@@ -743,6 +777,20 @@ mark{background:var(--brass-soft);color:inherit;border-radius:2px;padding:0 .1em
     count.textContent = UI.t('sessionsN')(order.length) + ' · ' + UI.t('assignmentsN')(data.master.length);
   }
 
+  // Course-code index: rows sorted by normalised course code, so code queries jump straight to matches.
+  var CODE_IDX = null;
+  function buildCodeIdx(){
+    CODE_IDX = data.master.map(function(r, i){ return { cn: norm(r.course), i: i }; });
+    CODE_IDX.sort(function(a, b){ return a.cn < b.cn ? -1 : (a.cn > b.cn ? 1 : 0); });
+  }
+  function codeCandidates(prefix){
+    if (!CODE_IDX) buildCodeIdx();
+    var lo = 0, hi = CODE_IDX.length;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (CODE_IDX[mid].cn < prefix) lo = mid + 1; else hi = mid; }
+    var out = [];
+    for (var k = lo; k < CODE_IDX.length && CODE_IDX[k].cn.indexOf(prefix) === 0; k++) out.push(CODE_IDX[k].i);
+    return out;
+  }
   function render(){
     results.textContent = '';
     var term = norm(q.value);
@@ -754,7 +802,10 @@ mark{background:var(--brass-soft);color:inherit;border-radius:2px;padding:0 .1em
       return;
     }
     HL = q.value.trim();
-    var rows = data.master.filter(function(r){
+    var codeQuery = term && /\d/.test(term) && /^[a-z]+\d/.test(term);
+    var pool = codeQuery ? codeCandidates(term).map(function(i){ return data.master[i]; }) : data.master;
+    var rows = pool.filter(function(r){
+      if (codeQuery) r._hit = 2;
       if (p && (r.programme || '').split(/,\s*/).indexOf(p) === -1) return false;
       if (s && (r.sessions || '').split(/,\s*/).indexOf(s) === -1) return false;
       if (m && (r.medium || '').split(/\s*[\/,]\s*/).indexOf(m) === -1) return false;
@@ -835,7 +886,7 @@ mark{background:var(--brass-soft);color:inherit;border-radius:2px;padding:0 .1em
   fillSelect(med, Object.keys(mediums).sort());
 
   var qTimer = 0;
-  q.addEventListener('input', function(){ clearTimeout(qTimer); qTimer = setTimeout(function(){ render(); renderProgPages(); }, 110); });
+  q.addEventListener('input', function(){ clearTimeout(qTimer); qTimer = setTimeout(function(){ render(); renderProgPages(); }, 80); });
   document.addEventListener('uilang', function(){ render(); renderProgPages(); });
   prog.addEventListener('change', render);
   sel.addEventListener('change', render);
