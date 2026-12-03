@@ -355,18 +355,18 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
     en:{skip:'Skip to links',navLinks:'Links',navBooks:'Course books',navContacts:'Contacts',navAssign:'Assignments',theme:'Theme',language:'Language',
         searchLabel:'Search links and course codes',searchPh:'Admission, assignment, MCS-202',quickLinks:'Quick links',contactsH:'Regional Centre contacts',
         catStudent:'Student services',catAdmission:'Admission',catAssign:'Assignments',catBooks:'Books and reading',catStatus:'Status',catExams:'Exams and results',catFaq:'FAQs',
-        coursesFound:function(n){return n+(n===1?' course':' courses')+' found';},noCourse:'No course matches. Use Search eGyanKosh to look it up there.',
-        empty:'Nothing matches. Try a shorter word or a course code.',searchEg:'Search eGyanKosh',asPh:'Course code or title, e.g. MCS-202',allProgs:'All programmes',allSess:'All sessions',allMeds:'All mediums',byProg:'By programme',bySess:'By session',progsH:'Programme pages',fine:'Unofficial. Not run by or affiliated with IGNOU.',hintSearch:'Search a course code or title, or choose a programme or session.',nothing:'Nothing matches. Try a shorter code, such as MCS-202, or clear the filters.',notStated:'Session not stated',showing:function(n){return ' · showing the first '+n+'. Narrow the search to see the rest.';},assignmentsN:function(n){return n+(n===1?' assignment':' assignments');},coursesN:function(n){return n+(n===1?' course':' courses');},sessionsN:function(n){return n+' sessions';},pagesN:function(n){return n+(n===1?' page':' pages');},noPages:'No programme pages.',noPagesMatch:'No programme pages match.',levels:["Bachelor's Programmes","Master's Programmes",'PG Diploma Programmes','PG Certificate Programmes','Diploma Programmes','Certificate Programmes']},
+        coursesFound:function(n){return n+(n===1?' item':' items')+' found';},noCourse:'No course matches. Use Search eGyanKosh to look it up there.',
+        empty:'Nothing matches. Try a shorter word or a course code.',searchEg:'Search eGyanKosh',asPh:'Course code or title, e.g. MCS-202',moreEgk:function(n,shown){return n+' more on eGyanKosh'+(n>shown?' (first '+shown+' shown)':'');},allProgs:'All programmes',allSess:'All sessions',allMeds:'All mediums',byProg:'By programme',bySess:'By session',progsH:'Programme pages',fine:'Unofficial. Not run by or affiliated with IGNOU.',hintSearch:'Search a course code or title, or choose a programme or session.',nothing:'Nothing matches. Try a shorter code, such as MCS-202, or clear the filters.',notStated:'Session not stated',showing:function(n){return ' · showing the first '+n+'. Narrow the search to see the rest.';},assignmentsN:function(n){return n+(n===1?' assignment':' assignments');},coursesN:function(n){return n+(n===1?' course':' courses');},sessionsN:function(n){return n+' sessions';},pagesN:function(n){return n+(n===1?' page':' pages');},noPages:'No programme pages.',noPagesMatch:'No programme pages match.',levels:["Bachelor's Programmes","Master's Programmes",'PG Diploma Programmes','PG Certificate Programmes','Diploma Programmes','Certificate Programmes']},
     hi:{skip:'लिंक पर जाएँ',navLinks:'लिंक',navBooks:'पाठ्यपुस्तकें',navContacts:'संपर्क',navAssign:'असाइनमेंट',theme:'थीम',language:'भाषा',
         searchLabel:'लिंक और कोर्स कोड खोजें',searchPh:'प्रवेश, असाइनमेंट, MCS-202',quickLinks:'त्वरित लिंक',contactsH:'क्षेत्रीय केंद्र संपर्क',
         catStudent:'छात्र सेवाएँ',catAdmission:'प्रवेश',catAssign:'असाइनमेंट',catBooks:'किताबें और पढ़ाई',catStatus:'स्थिति',catExams:'परीक्षा और परिणाम',catFaq:'अक्सर पूछे जाने वाले प्रश्न',
-        coursesFound:function(n){return n+' कोर्स मिले';},noCourse:'कोई कोर्स नहीं मिला। eGyanKosh पर खोजें।',
-        empty:'कोई मेल नहीं मिला। छोटा शब्द या कोर्स कोड आज़माएँ।',searchEg:'eGyanKosh पर खोजें',asPh:'कोर्स कोड या शीर्षक, जैसे MCS-202',allProgs:'सभी कार्यक्रम',allSess:'सभी सत्र',allMeds:'सभी माध्यम',byProg:'कार्यक्रम के अनुसार',bySess:'सत्र के अनुसार',progsH:'कार्यक्रम पृष्ठ',fine:'अनौपचारिक। IGNOU द्वारा संचालित या संबद्ध नहीं।',hintSearch:'कोर्स कोड या शीर्षक खोजें, या कार्यक्रम या सत्र चुनें।',nothing:'कोई मेल नहीं मिला। MCS-202 जैसा छोटा कोड आज़माएँ, या फ़िल्टर हटाएँ।',notStated:'सत्र उल्लेखित नहीं',showing:function(n){return ' · पहले '+n+' दिखाए गए। बाकी देखने के लिए खोज सीमित करें।';},assignmentsN:function(n){return n+' असाइनमेंट';},coursesN:function(n){return n+' कोर्स';},sessionsN:function(n){return n+' सत्र';},pagesN:function(n){return n+' पृष्ठ';},noPages:'कोई कार्यक्रम पृष्ठ नहीं।',noPagesMatch:'कोई कार्यक्रम पृष्ठ नहीं मिला।',levels:['स्नातक कार्यक्रम','स्नातकोत्तर कार्यक्रम','पीजी डिप्लोमा कार्यक्रम','पीजी सर्टिफिकेट कार्यक्रम','डिप्लोमा कार्यक्रम','सर्टिफिकेट कार्यक्रम']},
+        coursesFound:function(n){return n+' आइटम मिले';},noCourse:'कोई कोर्स नहीं मिला। eGyanKosh पर खोजें।',
+        empty:'कोई मेल नहीं मिला। छोटा शब्द या कोर्स कोड आज़माएँ।',searchEg:'eGyanKosh पर खोजें',asPh:'कोर्स कोड या शीर्षक, जैसे MCS-202',moreEgk:function(n,shown){return 'eGyanKosh पर '+n+' और'+(n>shown?' (पहले '+shown+' दिखाए गए)':'');},allProgs:'सभी कार्यक्रम',allSess:'सभी सत्र',allMeds:'सभी माध्यम',byProg:'कार्यक्रम के अनुसार',bySess:'सत्र के अनुसार',progsH:'कार्यक्रम पृष्ठ',fine:'अनौपचारिक। IGNOU द्वारा संचालित या संबद्ध नहीं।',hintSearch:'कोर्स कोड या शीर्षक खोजें, या कार्यक्रम या सत्र चुनें।',nothing:'कोई मेल नहीं मिला। MCS-202 जैसा छोटा कोड आज़माएँ, या फ़िल्टर हटाएँ।',notStated:'सत्र उल्लेखित नहीं',showing:function(n){return ' · पहले '+n+' दिखाए गए। बाकी देखने के लिए खोज सीमित करें।';},assignmentsN:function(n){return n+' असाइनमेंट';},coursesN:function(n){return n+' कोर्स';},sessionsN:function(n){return n+' सत्र';},pagesN:function(n){return n+' पृष्ठ';},noPages:'कोई कार्यक्रम पृष्ठ नहीं।',noPagesMatch:'कोई कार्यक्रम पृष्ठ नहीं मिला।',levels:['स्नातक कार्यक्रम','स्नातकोत्तर कार्यक्रम','पीजी डिप्लोमा कार्यक्रम','पीजी सर्टिफिकेट कार्यक्रम','डिप्लोमा कार्यक्रम','सर्टिफिकेट कार्यक्रम']},
     or:{skip:'ଲିଙ୍କ୍‌କୁ ଯାଆନ୍ତୁ',navLinks:'ଲିଙ୍କ୍',navBooks:'କୋର୍ସ ବହି',navContacts:'ଯୋଗାଯୋଗ',navAssign:'ଆସାଇନମେଣ୍ଟ',theme:'ଥିମ୍',language:'ଭାଷା',
         searchLabel:'ଲିଙ୍କ୍ ଓ କୋର୍ସ କୋଡ୍ ଖୋଜନ୍ତୁ',searchPh:'ନାମଲେଖା, ଆସାଇନମେଣ୍ଟ, MCS-202',quickLinks:'ଦ୍ରୁତ ଲିଙ୍କ୍',contactsH:'ଆଞ୍ଚଳିକ କେନ୍ଦ୍ର ଯୋଗାଯୋଗ',
         catStudent:'ଛାତ୍ର ସେବା',catAdmission:'ନାମଲେଖା',catAssign:'ଆସାଇନମେଣ୍ଟ',catBooks:'ବହି ଓ ପଢ଼ା',catStatus:'ସ୍ଥିତି',catExams:'ପରୀକ୍ଷା ଓ ଫଳାଫଳ',catFaq:'ପ୍ରଶ୍ନୋତ୍ତର',
-        coursesFound:function(n){return n+' ଟି କୋର୍ସ ମିଳିଲା';},noCourse:'କୌଣସି କୋର୍ସ ମେଳ ଖାଉନାହିଁ। eGyanKosh ରେ ଖୋଜନ୍ତୁ।',
-        empty:'କିଛି ମେଳ ଖାଉନାହିଁ। ଛୋଟ ଶବ୍ଦ ବା କୋର୍ସ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ।',searchEg:'eGyanKosh ରେ ଖୋଜନ୍ତୁ',asPh:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା, ଯେପରି MCS-202',allProgs:'ସମସ୍ତ ପ୍ରୋଗ୍ରାମ',allSess:'ସମସ୍ତ ସେସନ୍',allMeds:'ସମସ୍ତ ମାଧ୍ୟମ',byProg:'ପ୍ରୋଗ୍ରାମ ଅନୁସାରେ',bySess:'ସେସନ୍ ଅନୁସାରେ',progsH:'ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା',fine:'ଅନଧିକୃତ। IGNOU ଦ୍ୱାରା ପରିଚାଳିତ ବା ସଂଯୁକ୍ତ ନୁହେଁ।',hintSearch:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା ଖୋଜନ୍ତୁ, କିମ୍ବା ପ୍ରୋଗ୍ରାମ ବା ସେସନ୍ ବାଛନ୍ତୁ।',nothing:'କିଛି ମେଳ ଖାଉନାହିଁ। MCS-202 ପରି ଛୋଟ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ଫିଲ୍ଟର୍ ସଫା କରନ୍ତୁ।',notStated:'ସେସନ୍ ଉଲ୍ଲେଖ ନାହିଁ',showing:function(n){return ' · ପ୍ରଥମ '+n+' ଦେଖାଯାଉଛି। ବାକିଗୁଡ଼ିକ ଦେଖିବାକୁ ଖୋଜ ସୀମିତ କରନ୍ତୁ।';},assignmentsN:function(n){return n+' ଟି ଆସାଇନମେଣ୍ଟ';},coursesN:function(n){return n+' ଟି କୋର୍ସ';},sessionsN:function(n){return n+' ଟି ସେସନ୍';},pagesN:function(n){return n+' ଟି ପୃଷ୍ଠା';},noPages:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ନାହିଁ।',noPagesMatch:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ମେଳ ଖାଉନାହିଁ।',levels:['ସ୍ନାତକ ପ୍ରୋଗ୍ରାମ','ସ୍ନାତକୋତ୍ତର ପ୍ରୋଗ୍ରାମ','ପିଜି ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ପିଜି ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ','ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ']}
+        coursesFound:function(n){return n+' ଟି ଆଇଟମ୍ ମିଳିଲା';},noCourse:'କୌଣସି କୋର୍ସ ମେଳ ଖାଉନାହିଁ। eGyanKosh ରେ ଖୋଜନ୍ତୁ।',
+        empty:'କିଛି ମେଳ ଖାଉନାହିଁ। ଛୋଟ ଶବ୍ଦ ବା କୋର୍ସ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ।',searchEg:'eGyanKosh ରେ ଖୋଜନ୍ତୁ',asPh:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା, ଯେପରି MCS-202',moreEgk:function(n,shown){return 'eGyanKosh ରେ ଆହୁରି '+n+' ଟି'+(n>shown?' (ପ୍ରଥମ '+shown+' ଦେଖାଯାଉଛି)':'');},allProgs:'ସମସ୍ତ ପ୍ରୋଗ୍ରାମ',allSess:'ସମସ୍ତ ସେସନ୍',allMeds:'ସମସ୍ତ ମାଧ୍ୟମ',byProg:'ପ୍ରୋଗ୍ରାମ ଅନୁସାରେ',bySess:'ସେସନ୍ ଅନୁସାରେ',progsH:'ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା',fine:'ଅନଧିକୃତ। IGNOU ଦ୍ୱାରା ପରିଚାଳିତ ବା ସଂଯୁକ୍ତ ନୁହେଁ।',hintSearch:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା ଖୋଜନ୍ତୁ, କିମ୍ବା ପ୍ରୋଗ୍ରାମ ବା ସେସନ୍ ବାଛନ୍ତୁ।',nothing:'କିଛି ମେଳ ଖାଉନାହିଁ। MCS-202 ପରି ଛୋଟ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ଫିଲ୍ଟର୍ ସଫା କରନ୍ତୁ।',notStated:'ସେସନ୍ ଉଲ୍ଲେଖ ନାହିଁ',showing:function(n){return ' · ପ୍ରଥମ '+n+' ଦେଖାଯାଉଛି। ବାକିଗୁଡ଼ିକ ଦେଖିବାକୁ ଖୋଜ ସୀମିତ କରନ୍ତୁ।';},assignmentsN:function(n){return n+' ଟି ଆସାଇନମେଣ୍ଟ';},coursesN:function(n){return n+' ଟି କୋର୍ସ';},sessionsN:function(n){return n+' ଟି ସେସନ୍';},pagesN:function(n){return n+' ଟି ପୃଷ୍ଠା';},noPages:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ନାହିଁ।',noPagesMatch:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ମେଳ ଖାଉନାହିଁ।',levels:['ସ୍ନାତକ ପ୍ରୋଗ୍ରାମ','ସ୍ନାତକୋତ୍ତର ପ୍ରୋଗ୍ରାମ','ପିଜି ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ପିଜି ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ','ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ']}
   };
   var store={get:function(k){try{return localStorage.getItem(k)}catch{return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch{}}};
   function lang(){return document.documentElement.lang||'en';}
@@ -958,6 +958,8 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
     <h2 data-i18n="navBooks">Course books</h2>
     <p class="found" id="found" role="status"></p>
     <p class="more-link"><a id="find" class="go" href="https://egyankosh.ac.in/community-list" target="_blank" rel="noopener" data-i18n="searchEg">Search eGyanKosh</a></p>
+    <p class="found" id="extFound" hidden></p>
+    <ul class="res" id="ext" hidden></ul>
 <ul class="res" id="res">
         <li><a href="https://egyankosh.ac.in/handle/123456789/71726" target="_blank" rel="noopener"><b>BBYCT-137</b><span>Plant Physiology and Metabolism</span></a></li>
         <li><a href="https://egyankosh.ac.in/handle/123456789/53146" target="_blank" rel="noopener"><b>BCHCT-131</b><span>Atomic Structure, Bonding, General Organic Chemistry and Aliphatic Hydrocarbons</span></a></li>
@@ -1068,7 +1070,204 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
         <li><a href="https://egyankosh.ac.in/handle/123456789/49447" target="_blank" rel="noopener"><b>MSW-013</b><span>Introduction to Psychological Basis of Counselling</span></a></li>
         <li><a href="https://www.egyankosh.ac.in/handle/123456789/49458" target="_blank" rel="noopener"><b>MSW-015</b><span>Basics of Counselling</span></a></li>
         <li><a href="https://egyankosh.ac.in/handle/123456789/58786" target="_blank" rel="noopener"><b>MSW-017</b><span>Contemporary Methods and Values of Social Work</span></a></li>
-    </ul>
+    
+         <li><a href="https://egyankosh.ac.in/handle/123456789/1" target="_blank" rel="noopener"><b>IGNOU SLM</b><span>Self Learning Material, all programmes</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40807" target="_blank" rel="noopener"><b>BA-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40806" target="_blank" rel="noopener"><b>BA-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40808" target="_blank" rel="noopener"><b>BDP</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40814" target="_blank" rel="noopener"><b>CFE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40812" target="_blank" rel="noopener"><b>CTE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40813" target="_blank" rel="noopener"><b>CUL</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40809" target="_blank" rel="noopener"><b>DCE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40810" target="_blank" rel="noopener"><b>DUL</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40811" target="_blank" rel="noopener"><b>PGDBP</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40503" target="_blank" rel="noopener"><b>MEG</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40502" target="_blank" rel="noopener"><b>MHD</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40605" target="_blank" rel="noopener"><b>BA-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40604" target="_blank" rel="noopener"><b>BA-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40602" target="_blank" rel="noopener"><b>BAPC</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40603" target="_blank" rel="noopener"><b>BLIS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40606" target="_blank" rel="noopener"><b>BPP</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40821" target="_blank" rel="noopener"><b>CDM-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40822" target="_blank" rel="noopener"><b>CDM-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40820" target="_blank" rel="noopener"><b>CES</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40823" target="_blank" rel="noopener"><b>CLIS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/48754" target="_blank" rel="noopener"><b>CLTA</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/48936" target="_blank" rel="noopener"><b>CLTA-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40824" target="_blank" rel="noopener"><b>PGCGPS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40816" target="_blank" rel="noopener"><b>PGDDM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40817" target="_blank" rel="noopener"><b>PGDGPS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40818" target="_blank" rel="noopener"><b>PGDLAN</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40819" target="_blank" rel="noopener"><b>PGDMH</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40585" target="_blank" rel="noopener"><b>MAAN</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40504" target="_blank" rel="noopener"><b>MAGPS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40507" target="_blank" rel="noopener"><b>MAH-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40517" target="_blank" rel="noopener"><b>MAH-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40505" target="_blank" rel="noopener"><b>MAPC</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40506" target="_blank" rel="noopener"><b>MEC-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40513" target="_blank" rel="noopener"><b>MEC-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40515" target="_blank" rel="noopener"><b>MLIS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40510" target="_blank" rel="noopener"><b>MPA-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40512" target="_blank" rel="noopener"><b>MPA-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40508" target="_blank" rel="noopener"><b>MPS-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40514" target="_blank" rel="noopener"><b>MPS-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40511" target="_blank" rel="noopener"><b>MSO-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40516" target="_blank" rel="noopener"><b>MSO-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40815" target="_blank" rel="noopener"><b>M.Phil</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40593" target="_blank" rel="noopener"><b>B.Sc.(General)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/50038" target="_blank" rel="noopener"><b>CPLT-English(Revised)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40598" target="_blank" rel="noopener"><b>CPLT-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/50042" target="_blank" rel="noopener"><b>CPLT-Hindi(Revised)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40599" target="_blank" rel="noopener"><b>CPLT-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40600" target="_blank" rel="noopener"><b>CTPM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40601" target="_blank" rel="noopener"><b>PGCGI-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/43263" target="_blank" rel="noopener"><b>PGDAC</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40596" target="_blank" rel="noopener"><b>PGDAST</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40597" target="_blank" rel="noopener"><b>PGDESD</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40594" target="_blank" rel="noopener"><b>Master Degree</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40595" target="_blank" rel="noopener"><b>ACE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47188" target="_blank" rel="noopener"><b>B.Ed-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40825" target="_blank" rel="noopener"><b>B.Ed-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40826" target="_blank" rel="noopener"><b>B.Ed-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40827" target="_blank" rel="noopener"><b>CETE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40828" target="_blank" rel="noopener"><b>CIG-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40829" target="_blank" rel="noopener"><b>CIG-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/43470" target="_blank" rel="noopener"><b>PGCAE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40830" target="_blank" rel="noopener"><b>DELED-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40831" target="_blank" rel="noopener"><b>DELED-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/43660" target="_blank" rel="noopener"><b>PGDAE English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/49853" target="_blank" rel="noopener"><b>PGDPPED-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40833" target="_blank" rel="noopener"><b>PGDSLM-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40832" target="_blank" rel="noopener"><b>PGDSLM-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40521" target="_blank" rel="noopener"><b>MA (Edu)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/43816" target="_blank" rel="noopener"><b>MAAE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40519" target="_blank" rel="noopener"><b>MADE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/3001" target="_blank" rel="noopener"><b>MES-112 Design and Development of Self Learning Print Materials</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40834" target="_blank" rel="noopener"><b>CFN</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/42664" target="_blank" rel="noopener"><b>CNCC-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40835" target="_blank" rel="noopener"><b>CNCC-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40836" target="_blank" rel="noopener"><b>CRD-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/42657" target="_blank" rel="noopener"><b>CRD-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40838" target="_blank" rel="noopener"><b>DECE-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/43977" target="_blank" rel="noopener"><b>DECE-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40839" target="_blank" rel="noopener"><b>DNHE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/50836" target="_blank" rel="noopener"><b>DPLAD</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/48748" target="_blank" rel="noopener"><b>PGDCFT-</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40840" target="_blank" rel="noopener"><b>PGDRD</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40525" target="_blank" rel="noopener"><b>M. A. in Rural Development</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40526" target="_blank" rel="noopener"><b>M. Sc. (DFSM)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/48752" target="_blank" rel="noopener"><b>MSCCFT</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40837" target="_blank" rel="noopener"><b>Awareness-cum-Training Packages in the Area of Disability</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40841" target="_blank" rel="noopener"><b>ACPDM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47591" target="_blank" rel="noopener"><b>CETM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40842" target="_blank" rel="noopener"><b>CMSR</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40588" target="_blank" rel="noopener"><b>B.Com (CA&amp;A)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40590" target="_blank" rel="noopener"><b>B.Com (F&amp;CA)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40591" target="_blank" rel="noopener"><b>B.Com</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40592" target="_blank" rel="noopener"><b>BBA</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40589" target="_blank" rel="noopener"><b>BCOMAF</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40804" target="_blank" rel="noopener"><b>CBS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40805" target="_blank" rel="noopener"><b>CNM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40802" target="_blank" rel="noopener"><b>DIM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40803" target="_blank" rel="noopener"><b>PGDIBO</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40529" target="_blank" rel="noopener"><b>M.Com (F&amp;T)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40528" target="_blank" rel="noopener"><b>M.Com</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40527" target="_blank" rel="noopener"><b>MBA</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40530" target="_blank" rel="noopener"><b>MBF</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40843" target="_blank" rel="noopener"><b>B.Sc.N. (PB)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/48086" target="_blank" rel="noopener"><b>BPCCHN</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/43346" target="_blank" rel="noopener"><b>CAHC</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47519" target="_blank" rel="noopener"><b>CFAID</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41087" target="_blank" rel="noopener"><b>CHBHC</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40844" target="_blank" rel="noopener"><b>CHCWM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/49685" target="_blank" rel="noopener"><b>CMCHN</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47516" target="_blank" rel="noopener"><b>CNIN</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40848" target="_blank" rel="noopener"><b>DNA</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40847" target="_blank" rel="noopener"><b>PGDGM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40846" target="_blank" rel="noopener"><b>PGDHHM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40845" target="_blank" rel="noopener"><b>PGDMCH</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40849" target="_blank" rel="noopener"><b>BCA</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40850" target="_blank" rel="noopener"><b>CIT</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40533" target="_blank" rel="noopener"><b>MCA</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41086" target="_blank" rel="noopener"><b>CIB</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40856" target="_blank" rel="noopener"><b>CIS-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47622" target="_blank" rel="noopener"><b>CIS-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40855" target="_blank" rel="noopener"><b>COF-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/42888" target="_blank" rel="noopener"><b>COF-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40853" target="_blank" rel="noopener"><b>CPF-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40854" target="_blank" rel="noopener"><b>CPF-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40857" target="_blank" rel="noopener"><b>PGCAP</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40858" target="_blank" rel="noopener"><b>DDT</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40859" target="_blank" rel="noopener"><b>DFPT</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40860" target="_blank" rel="noopener"><b>DMT-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40862" target="_blank" rel="noopener"><b>DMT-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40863" target="_blank" rel="noopener"><b>DPVCPO (English)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/45894" target="_blank" rel="noopener"><b>DPVCPO (Hindi)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40864" target="_blank" rel="noopener"><b>DVAPFV-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40865" target="_blank" rel="noopener"><b>DVAPFV-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/44684" target="_blank" rel="noopener"><b>DWM-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/44685" target="_blank" rel="noopener"><b>DWM-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40866" target="_blank" rel="noopener"><b>PGDFSQM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40867" target="_blank" rel="noopener"><b>PGDPM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/50632" target="_blank" rel="noopener"><b>APDF-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40851" target="_blank" rel="noopener"><b>APVPFV-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40852" target="_blank" rel="noopener"><b>APVPFV-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40999" target="_blank" rel="noopener"><b>CAHT-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41000" target="_blank" rel="noopener"><b>CAHT-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41001" target="_blank" rel="noopener"><b>CCP</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41003" target="_blank" rel="noopener"><b>CHR-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41033" target="_blank" rel="noopener"><b>CHR-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41002" target="_blank" rel="noopener"><b>CIHL</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41004" target="_blank" rel="noopener"><b>PGCCL</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/50148" target="_blank" rel="noopener"><b>PGCPP</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40998" target="_blank" rel="noopener"><b>PGDCJ</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/50545" target="_blank" rel="noopener"><b>ACISE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41005" target="_blank" rel="noopener"><b>CCITSK</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/50547" target="_blank" rel="noopener"><b>PGCIATIVI</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41006" target="_blank" rel="noopener"><b>DBPOFA</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41007" target="_blank" rel="noopener"><b>PGDPSM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41008" target="_blank" rel="noopener"><b>B.A. (Philosophy)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41009" target="_blank" rel="noopener"><b>PGDFCS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40534" target="_blank" rel="noopener"><b>MAPY</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41010" target="_blank" rel="noopener"><b>ACPSD</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40944" target="_blank" rel="noopener"><b>PGDWGS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40536" target="_blank" rel="noopener"><b>MAGD</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40537" target="_blank" rel="noopener"><b>MAWGS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/49786" target="_blank" rel="noopener"><b>PGCBHT(Hindi)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41094" target="_blank" rel="noopener"><b>PGCMHT</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/49743" target="_blank" rel="noopener"><b>PGDT(Hindi)</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40893" target="_blank" rel="noopener"><b>MATS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47463" target="_blank" rel="noopener"><b>CPABN</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47464" target="_blank" rel="noopener"><b>CPAHM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47465" target="_blank" rel="noopener"><b>CPAKM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47466" target="_blank" rel="noopener"><b>CPATHA</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47467" target="_blank" rel="noopener"><b>CVAA</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/47468" target="_blank" rel="noopener"><b>CVAP</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41197" target="_blank" rel="noopener"><b>BTS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41091" target="_blank" rel="noopener"><b>CTS-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41090" target="_blank" rel="noopener"><b>CTS-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40548" target="_blank" rel="noopener"><b>MTTM</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41011" target="_blank" rel="noopener"><b>PGJMC</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41162" target="_blank" rel="noopener"><b>CRUL</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41017" target="_blank" rel="noopener"><b>CPVE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41018" target="_blank" rel="noopener"><b>PGCEDS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41019" target="_blank" rel="noopener"><b>PGDEDS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41020" target="_blank" rel="noopener"><b>PGDUPDL-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/48943" target="_blank" rel="noopener"><b>PGDUPDL-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40564" target="_blank" rel="noopener"><b>MAAE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40538" target="_blank" rel="noopener"><b>MAEDS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41013" target="_blank" rel="noopener"><b>BSW - Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41012" target="_blank" rel="noopener"><b>BSW</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41015" target="_blank" rel="noopener"><b>CAFE-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/43090" target="_blank" rel="noopener"><b>CAFE-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/50354" target="_blank" rel="noopener"><b>CTRBS</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/41016" target="_blank" rel="noopener"><b>DAFE</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/50824" target="_blank" rel="noopener"><b>PGDCOUN</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40550" target="_blank" rel="noopener"><b>MSW-English</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40552" target="_blank" rel="noopener"><b>MSW-Hindi</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40985" target="_blank" rel="noopener"><b>MSWC</b><span>SLM · full content download</span></a></li>
+         <li><a href="https://egyankosh.ac.in/handle/123456789/40872" target="_blank" rel="noopener"><b>MADE</b><span>SLM · full content download</span></a></li>
+      </ul>
   </section>
 </main>
 <footer class="fineprint"><div class="wrap"><p>archive.letsprepare.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in.</p>
@@ -1097,6 +1296,31 @@ function showTab(name){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.tab===name)));
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+// eGyanKosh index: loaded once, on the first search of three or more characters.
+let EXT=null, extLoading=null, extToken=0;
+function loadExt(){
+  if(EXT) return Promise.resolve(EXT);
+  if(!extLoading) extLoading=fetch('egk-index.json').then(r=>r.json()).then(j=>{EXT=j.map(([t,p])=>({t,p,s:t.toLowerCase()})); return EXT;}).catch(()=>{EXT=[]; return EXT;});
+  return extLoading;
+}
+function renderExt(w, raw){
+  const token=++extToken, ext=document.getElementById('ext'), extFound=document.getElementById('extFound');
+  if(!raw || raw.length<3 || !w.length){ ext.hidden=true; extFound.hidden=true; ext.textContent=''; return; }
+  loadExt().then(list=>{
+    if(token!==extToken) return;
+    const hits=[]; let total=0;
+    for(const it of list){ if(w.every(x=>it.s.includes(x))){ total++; if(hits.length<100) hits.push(it); } }
+    ext.textContent='';
+    for(const it of hits){
+      const li=document.createElement('li'), a=document.createElement('a');
+      a.href='https://egyankosh.ac.in'+it.p; a.target='_blank'; a.rel='noopener';
+      const span=document.createElement('span'); span.textContent=it.t; a.appendChild(span); li.appendChild(a); ext.appendChild(li);
+    }
+    ext.hidden=!hits.length; extFound.hidden=!total;
+    extFound.textContent=total? UI.t('moreEgk')(total, hits.length) : '';
+    if(total && courses.hidden) { showTab('courses'); autoTab=true; }
+  });
+}
 function runSearch(){
   const raw=q.value.trim(), w=raw.toLowerCase().split(/\s+/).filter(Boolean);
   let linkHits=0, courseHits=0;
@@ -1116,6 +1340,7 @@ function runSearch(){
   go.href=raw?'https://egyankosh.ac.in/simple-search?query='+encodeURIComponent(query):'https://egyankosh.ac.in/community-list';
   empty.hidden=!raw||linkHits+courseHits>0;
   empty.textContent=UI.t('empty');
+  renderExt(w, raw);
   if(raw&&courseHits&&courses.hidden){ showTab('courses'); autoTab=true; }
   if(!raw&&autoTab){ showTab('links'); autoTab=false; }
 }
