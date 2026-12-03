@@ -856,9 +856,11 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 h1,h2{font-family:"Libre Caslon Text",Georgia,serif}
 :focus-visible{outline:3px solid var(--brass-soft);outline-offset:0;box-shadow:0 0 0 2px var(--brass)}
 </style>
+<style>.fb{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;color:inherit;text-decoration:none}.fb:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
+<style>.hdr-tools{display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem;flex:1 1 auto;justify-content:flex-end;min-width:0}.hdr-tools .hctl{display:flex;gap:.4rem;flex:1 1 auto;min-width:0}.hdr-tools .hctl select{flex:1 1 0;min-width:0;max-width:none;width:auto}.hdr-tools .hctl label{flex:none}@media (max-width:520px){#authSlot #authBtn{width:44px;height:44px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}#authSlot #authBtn svg{margin:0}#authSlot #authBtn .auth-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}</style>
 </head>
 <body>
-<header class="top"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;justify-content:space-between"><a href="index.html">IGNOU Archive</a><span class="hctl"><label for="palette" class="vh" data-i18n="theme">Theme</label><select id="palette"></select> <label for="lang" class="vh" data-i18n="language">Language</label><select id="lang"></select></span><span id="authSlot"></span></div></header>
+<header class="top"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;justify-content:space-between"><a href="index.html">IGNOU Archive</a><span class="hdr-tools"><span id="authSlot"></span><a id="feedbackLink" class="fb" href="mailto:ignouarchive@gmail.com?subject=IGNOU%20Archive%20feedback" aria-label="Send feedback by email" title="Send feedback"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2Zm0 14H5.17L4 17.17V4h16v12Zm-9-2h2v2h-2Zm0-8h2v6h-2Z"/></svg></a><span class="hctl"><label for="palette" class="vh" data-i18n="theme">Theme</label><select id="palette"></select> <label for="lang" class="vh" data-i18n="language">Language</label><select id="lang"></select></span></span></div></header>
 <style>.hctl select{padding:.2rem .35rem;border-radius:6px;border:1px solid rgba(255,255,255,.4);background:transparent;color:inherit;max-width:9rem}.hctl select option{color:#111}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 <main class="wrap">
   <h1 style="margin-top:.5rem" data-i18n="navAssign">Assignments</h1>
@@ -1276,7 +1278,10 @@ h1,h2{font-family:"Libre Caslon Text",Georgia,serif}
     return n;
   }
 
+  var PERSON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
   var css = '#authBtn{min-height:44px;padding:.4rem .95rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;max-width:12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#authBtn svg{width:22px;height:22px;flex:none;vertical-align:-.3em;margin-right:.35rem}' +
+    '@media (max-width:520px){#authSlot #authBtn{width:44px;height:44px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}#authSlot #authBtn svg{margin:0}#authSlot #authBtn .auth-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}' +
     '.auth-dlg{border:1px solid var(--line,#c9c4b8);border-radius:14px;width:min(92vw,380px);padding:1.25rem;background:var(--card,#fff);color:var(--ink,#111)}' +
     '.auth-dlg::backdrop{background:rgba(0,0,0,.4)}' +
     '.auth-dlg h2{margin:0 0 .4rem;font-size:1.2rem}' +
@@ -1299,9 +1304,14 @@ h1,h2{font-family:"Libre Caslon Text",Georgia,serif}
 
   var btn, dlg, view, user = null, waChallenge = null, lastFocus = null;
 
+  function setBtnLabel(text){
+    btn.innerHTML = PERSON;
+    btn.appendChild(el('span', {class:'auth-lbl'}, text));
+  }
+
   function setUser(u){
     user = u;
-    btn.textContent = u ? (u.name || u.email || (u.phone_tail ? 'WhatsApp ...' + u.phone_tail : 'Account')) : 'Sign in';
+    setBtnLabel(u ? (u.name || u.email || (u.phone_tail ? 'WhatsApp ...' + u.phone_tail : 'Account')) : 'Sign in');
     if(u) btn.setAttribute('aria-label', 'Signed in as ' + (u.name || u.email || 'your account') + '. Open account');
   }
 
@@ -1446,7 +1456,8 @@ h1,h2{font-family:"Libre Caslon Text",Georgia,serif}
     st.textContent = css;
     document.head.appendChild(st);
 
-    btn = el('button', {type:'button', id:'authBtn', 'aria-haspopup':'dialog'}, 'Sign in');
+    btn = el('button', {type:'button', id:'authBtn', 'aria-haspopup':'dialog'});
+    setBtnLabel('Sign in');
     btn.addEventListener('click', openDlg);
     var slot = document.getElementById('authSlot') || document.querySelector('header') || document.body;
     slot.appendChild(btn);

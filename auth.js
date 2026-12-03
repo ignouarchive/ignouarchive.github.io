@@ -30,7 +30,10 @@
     return n;
   }
 
+  var PERSON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
   var css = '#authBtn{min-height:44px;padding:.4rem .95rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;max-width:12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#authBtn svg{width:22px;height:22px;flex:none;vertical-align:-.3em;margin-right:.35rem}' +
+    '@media (max-width:520px){#authSlot #authBtn{width:44px;height:44px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}#authSlot #authBtn svg{margin:0}#authSlot #authBtn .auth-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}' +
     '.auth-dlg{border:1px solid var(--line,#c9c4b8);border-radius:14px;width:min(92vw,380px);padding:1.25rem;background:var(--card,#fff);color:var(--ink,#111)}' +
     '.auth-dlg::backdrop{background:rgba(0,0,0,.4)}' +
     '.auth-dlg h2{margin:0 0 .4rem;font-size:1.2rem}' +
@@ -53,9 +56,14 @@
 
   var btn, dlg, view, user = null, waChallenge = null, lastFocus = null;
 
+  function setBtnLabel(text){
+    btn.innerHTML = PERSON;
+    btn.appendChild(el('span', {class:'auth-lbl'}, text));
+  }
+
   function setUser(u){
     user = u;
-    btn.textContent = u ? (u.name || u.email || (u.phone_tail ? 'WhatsApp ...' + u.phone_tail : 'Account')) : 'Sign in';
+    setBtnLabel(u ? (u.name || u.email || (u.phone_tail ? 'WhatsApp ...' + u.phone_tail : 'Account')) : 'Sign in');
     if(u) btn.setAttribute('aria-label', 'Signed in as ' + (u.name || u.email || 'your account') + '. Open account');
   }
 
@@ -200,7 +208,8 @@
     st.textContent = css;
     document.head.appendChild(st);
 
-    btn = el('button', {type:'button', id:'authBtn', 'aria-haspopup':'dialog'}, 'Sign in');
+    btn = el('button', {type:'button', id:'authBtn', 'aria-haspopup':'dialog'});
+    setBtnLabel('Sign in');
     btn.addEventListener('click', openDlg);
     var slot = document.getElementById('authSlot') || document.querySelector('header') || document.body;
     slot.appendChild(btn);
