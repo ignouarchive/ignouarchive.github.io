@@ -87,7 +87,8 @@
   }
 
   function startProvider(id){
-    var ret = location.origin + location.pathname;
+    var ret = location.origin + '/signin/';
+    try{ sessionStorage.setItem('ign_return', location.pathname + location.search); }catch(e){}
     location.href = AUTH_BASE + '/auth/start?p=' + encodeURIComponent(id) + '&ret=' + encodeURIComponent(ret);
   }
 
@@ -240,6 +241,11 @@
     var h = consumeHash();
     setUser(null);
     if(h && h.token){ store(KEY, h.token); }
+    if(h && h.token && location.pathname.indexOf('/signin/') === 0){
+      var back = null;
+      try{ back = sessionStorage.getItem('ign_return'); sessionStorage.removeItem('ign_return'); }catch(e){}
+      if(back && back.charAt(0) === '/' && back.charAt(1) !== '/'){ location.replace(back); return; }
+    }
     if(h && h.error){
       openDlg();
       setMsg(h.error === 'state' ? errText('State') : errText('Token'));
