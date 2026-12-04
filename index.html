@@ -1967,11 +1967,18 @@ function codePrefix(prefix){
   for(let k=lo;k<codeSorted.length&&codeSorted[k].code.startsWith(prefix);k++) out.add(codeSorted[k]);
   return out;
 }
-function showTab(name){
+// Each tab has its own path (#links, #courses, #contacts), so it can be linked and the back button works.
+const TABS=['links','courses','contacts'];
+function tabFromHash(){ const h=location.hash.slice(1); return TABS.includes(h)?h:'links'; }
+function showTab(name, mode){
   document.querySelectorAll('[data-panel]').forEach(p=>{p.hidden = p.dataset.panel!==name;});
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.tab===name)));
+  // mode: true = already reflects the URL, 'replace' = search switching tabs (no new history entry), default = a user click.
+  if(mode!==true && location.hash!=='#'+name) history[mode==='replace'?'replaceState':'pushState'](null,'','#'+name);
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+window.addEventListener('popstate',()=>showTab(tabFromHash(), true));
+showTab(tabFromHash(), true);
 // eGyanKosh index: loaded once, on the first search of three or more characters.
 let EXT=null, extLoading=null, extToken=0;
 function loadExt(){
@@ -1994,7 +2001,7 @@ function renderExt(w, raw){
     }
     ext.hidden=!hits.length; extFound.hidden=!total;
     extFound.textContent=total? UI.t('moreEgk')(total, hits.length) : '';
-    if(total && courses.hidden) { showTab('courses'); autoTab=true; }
+    if(total && courses.hidden) { showTab('courses','replace'); autoTab=true; }
   });
 }
 function runSearch(){
@@ -2017,8 +2024,8 @@ function runSearch(){
   empty.hidden=!raw||linkHits+courseHits>0;
   empty.textContent=UI.t('empty');
   renderExt(w, raw);
-  if(raw&&courseHits&&courses.hidden){ showTab('courses'); autoTab=true; }
-  if(!raw&&autoTab){ showTab('links'); autoTab=false; }
+  if(raw&&courseHits&&courses.hidden){ showTab('courses','replace'); autoTab=true; }
+  if(!raw&&autoTab){ showTab('links','replace'); autoTab=false; }
 }
 let pending=0, autoTab=false;
 q.addEventListener('input',()=>{ clearTimeout(pending); pending=setTimeout(runSearch,90); });
