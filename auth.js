@@ -13,7 +13,7 @@
 
   var EN = {
     signIn: 'Sign in', signOut: 'Sign out', account: 'Account',
-    signInFailed: 'Sign-in did not finish. Please try again.'
+    errState: 'The sign-in link expired. Please try again.'
   };
   function tr(k){
     var v = (window.UI && UI.t) ? UI.t(k) : undefined;
@@ -50,7 +50,7 @@
     note.className = 'auth-note';
     note.setAttribute('role', 'status');
     note.style.cssText = 'font-size:.85rem;margin-right:.4rem';
-    note.textContent = tr('signInFailed');
+    note.textContent = tr('errState');
     hdr.insertBefore(note, btn);
   }
 
