@@ -57,7 +57,7 @@
   // Anchor that holds the feedback icon, so the profile badge can sit on its top edge.
   var anchor = document.createElement('span');
   anchor.className = 'auth-anchor';
-  anchor.style.cssText = 'position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:6px;flex:none';
+  anchor.style.cssText = 'position:relative;display:inline-flex;align-items:center;flex:none';
   if (feedback) {
     hdr.insertBefore(anchor, feedback);
     anchor.appendChild(feedback);
@@ -71,7 +71,7 @@
   profile.setAttribute('aria-expanded', 'false');
   profile.setAttribute('aria-label', tr('account'));
   profile.title = tr('account');
-  profile.style.cssText = 'display:none;width:30px;height:30px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;align-items:center;justify-content:center';
+  profile.style.cssText = 'display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:30px;height:30px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;align-items:center;justify-content:center';
   profile.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
   if (feedback) anchor.insertBefore(profile, feedback); else anchor.appendChild(profile);
 
