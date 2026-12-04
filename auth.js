@@ -114,13 +114,13 @@
 
   // Student details, saved on the Worker per account. Nothing is fetched from IGNOU.
   var PROFILE_FIELDS = [
-    ['enrollment', 'Enrollment no.'],
-    ['name', 'Name'],
-    ['programme', 'Programme'],
-    ['courses', 'Course codes'],
-    ['session', 'Session'],
-    ['rc', 'Regional Centre'],
-    ['study', 'Study Centre']
+    ['enrollment', 'fEnroll'],
+    ['name', 'fName'],
+    ['programme', 'fProg'],
+    ['courses', 'fCourses'],
+    ['session', 'fSession'],
+    ['rc', 'fRc'],
+    ['study', 'fStudy']
   ];
   var PORTAL_URL = 'https://onlinerr.ignou.ac.in/';
 
@@ -172,7 +172,7 @@
     if (!data) {
       var loading = document.createElement('div');
       loading.style.cssText = 'color:var(--muted,#555)';
-      loading.textContent = 'Loading details…';
+      loading.textContent = tr('loadingDetails');
       box.appendChild(loading);
       return box;
     }
@@ -181,18 +181,18 @@
     if (filled.length) {
       filled.forEach(function(f){
         var value = f[0] === 'programme' ? programmeName(data.programme) : data[f[0]];
-        box.appendChild(fieldRow(f[1], value));
+        box.appendChild(fieldRow(tr(f[1]), value));
       });
     } else {
       var none = document.createElement('div');
       none.style.cssText = 'color:var(--muted,#555)';
-      none.textContent = 'No student details saved yet.';
+      none.textContent = tr('noDetails');
       box.appendChild(none);
     }
 
     var actions = document.createElement('div');
     actions.style.cssText = 'margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.5rem';
-    var edit = button(filled.length ? 'Edit details' : 'Add enrollment no.', false);
+    var edit = button(filled.length ? tr('editDetails') : tr('addEnroll'), false);
     edit.addEventListener('click', function(){ renderForm(user, box, data); });
     actions.appendChild(edit);
     box.appendChild(actions);
@@ -203,12 +203,11 @@
     link.href = PORTAL_URL;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.textContent = 'Official IGNOU student portal';
+    link.textContent = tr('portalLink');
     link.style.cssText = 'color:inherit';
-    portal.appendChild(document.createTextNode('Copy your details from the '));
+    portal.appendChild(document.createTextNode(tr('portalHint') + ' '));
     portal.appendChild(link);
-    portal.appendChild(document.createTextNode('.'));
-    box.appendChild(portal);
+        box.appendChild(portal);
     return box;
   }
 
@@ -232,7 +231,7 @@
       inp.type = 'text';
       inp.value = data[f[0]] || '';
       inp.maxLength = 120;
-      form.appendChild(labelled(f[1], inp));
+      form.appendChild(labelled(tr(f[1]), inp));
       inputs[f[0]] = inp;
     });
 
@@ -240,16 +239,16 @@
     var sel = document.createElement('select');
     var placeholder = document.createElement('option');
     placeholder.value = '';
-    placeholder.textContent = 'Loading programmes…';
+    placeholder.textContent = tr('progLoading');
     sel.appendChild(placeholder);
-    form.appendChild(labelled('Programme', sel));
+    form.appendChild(labelled(tr('fProg'), sel));
 
     // Course checklist for the chosen programme.
     var courseBox = document.createElement('div');
     courseBox.style.cssText = 'margin-top:.4rem;max-height:14rem;overflow:auto;border:1px solid var(--line,#c9c4b8);border-radius:8px;padding:.3rem .5rem';
     var courseLab = document.createElement('div');
     courseLab.style.cssText = 'margin-top:.5rem';
-    courseLab.textContent = 'Course codes';
+    courseLab.textContent = tr('fCourses');
     form.appendChild(courseLab);
     form.appendChild(courseBox);
 
@@ -264,7 +263,7 @@
       if (!code) {
         var hint = document.createElement('div');
         hint.style.cssText = 'color:var(--muted,#555);padding:.3rem 0';
-        hint.textContent = 'Choose a programme to see its courses.';
+        hint.textContent = tr('chooseFirst');
         courseBox.appendChild(hint);
         return;
       }
@@ -293,8 +292,8 @@
 
     var row = document.createElement('div');
     row.style.cssText = 'margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap';
-    var save = button('Save', true);
-    var cancel = button('Cancel', false);
+    var save = button(tr('save'), true);
+    var cancel = button(tr('cancel'), false);
     cancel.addEventListener('click', function(){ panel.replaceChild(renderDetails(user, data), form); });
     row.appendChild(save);
     row.appendChild(cancel);
@@ -305,7 +304,7 @@
       sel.innerHTML = '';
       var first = document.createElement('option');
       first.value = '';
-      first.textContent = 'Choose a programme';
+      first.textContent = tr('chooseProg');
       sel.appendChild(first);
       Object.keys(c.programmes).sort(function(a, b){
         return c.programmes[a].localeCompare(c.programmes[b]);
@@ -321,7 +320,7 @@
       sel.innerHTML = '';
       var o = document.createElement('option');
       o.value = '';
-      o.textContent = 'Programme list could not be loaded';
+      o.textContent = tr('progErr');
       sel.appendChild(o);
       sel.disabled = true;
     });
@@ -340,7 +339,7 @@
         else next[f[0]] = inputs[f[0]].value;
       });
       save.disabled = true;
-      msg.textContent = 'Saving…';
+      msg.textContent = tr('saving');
       fetch(AUTH_BASE + '/auth/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + store.get(TOKEN_KEY) },
@@ -352,7 +351,7 @@
         })
         .catch(function(){
           save.disabled = false;
-          msg.textContent = 'Could not save. Check your connection and try again.';
+          msg.textContent = tr('saveErr');
         });
     });
 
@@ -372,7 +371,7 @@
         if (box.parentNode) {
           var err = document.createElement('div');
           err.style.cssText = 'margin-top:.8rem;font-size:.85rem;color:var(--muted,#555)';
-          err.textContent = 'Details could not be loaded. Try again later.';
+          err.textContent = tr('loadErr');
           panel.replaceChild(err, box);
         }
       });
@@ -419,7 +418,7 @@
       store.del(USER_KEY);
       showSignedOut();
     });
-    var fb = button('Send feedback', false);
+    var fb = button(tr('feedbackTitle'), false);
     fb.style.marginTop = '.9rem';
     fb.addEventListener('click', function(){
       togglePanel(false);
