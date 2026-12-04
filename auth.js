@@ -7,9 +7,9 @@
   var TOKEN_KEY = 'archive_auth_token';
   var USER_KEY = 'archive_auth_user';
   var store = {
-    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-    set: function(k, v){ try { localStorage.setItem(k, v); } catch(e){} },
-    del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
+    get: function(k){ try { return localStorage.getItem(k); } catch { return null; } },
+    set: function(k, v){ try { localStorage.setItem(k, v); } catch { /* storage unavailable: keep going */ } },
+    del: function(k){ try { localStorage.removeItem(k); } catch { /* storage unavailable: keep going */ } }
   };
 
   var EN = {
@@ -442,7 +442,7 @@
   // Returning visitor: show the cached account straight away, then confirm it with the Worker.
   var token = store.get(TOKEN_KEY);
   var cached = null;
-  try { cached = JSON.parse(store.get(USER_KEY) || 'null'); } catch(e){ cached = null; }
+  try { cached = JSON.parse(store.get(USER_KEY) || 'null'); } catch { cached = null; }
 
   if (!token) {
     showSignedOut();

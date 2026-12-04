@@ -1034,7 +1034,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
       feedbackAria:"فیڈبیک بھیجیں",fbHead:"فیڈبیک بھیجیں",fbMsg:"آپ کا فیڈبیک",fbMail:"آپ کی ای میل (اختیاری، جواب کے لیے)",fbSend:"بھیجیں",fbCancel:"منسوخ کریں",fbSending:"بھیجا جا رہا ہے…",fbDone:"شکریہ۔ آپ کا فیڈبیک بھیج دیا گیا ہے۔",fbFail:"فیڈبیک نہیں بھیجا جا سکا۔ براہ کرم دوبارہ کوشش کریں۔",fbOff:"اس سائٹ پر فیڈبیک ابھی ترتیب نہیں دیا گیا۔",fbNeedMsg:"پہلے اپنا فیڈبیک لکھیں۔",fbName:"آپ کا نام (اختیاری)"}
   };
   for(var lk in TA){ if(T[lk]) Object.assign(T[lk],TA[lk]); }
-  var store={get:function(k){try{return localStorage.getItem(k)}catch{return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch{}}};
+  var store={get:function(k){try{return localStorage.getItem(k)}catch{return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch{/* storage unavailable */}}};
   function lang(){return document.documentElement.lang||'en';}
   function t(key){var L=T[lang()]||T.en; var v=(L[key]!==undefined?L[key]:T.en[key]); return v;}
   function applyLang(l){
@@ -2084,7 +2084,7 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 </div></footer>
 <script>
 const $=s=>document.querySelector(s);
-const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{/* storage unavailable */}}};
 
 const q=$('#q'), cats=[...document.querySelectorAll('.cat')], empty=$('#empty');
 const courses=$('#courses'), res=$('#res'), rows=[...res.querySelectorAll('li')], found=$('#found'), go=$('#find');
@@ -2497,7 +2497,7 @@ showState();
     var bySess = {}, order = [];
     // One group per individual session; an assignment appears under each session it is offered in
     data.master.forEach(function(r){
-      if (med.value && (r.medium || '').split(/\s*[\/,]\s*/).indexOf(med.value) === -1) return;
+      if (med.value && (r.medium || '').split(/\s*[/,]\s*/).indexOf(med.value) === -1) return;
       var ks = (r.sessions || UI.t('notStated')).split(/,\s*/);
       ks.forEach(function(k, i){
         k = k.trim();
@@ -2552,7 +2552,7 @@ showState();
       if (codeQuery) r._hit = 2;
       if (p && (r.programme || '').split(/,\s*/).indexOf(p) === -1) return false;
       if (s && (r.sessions || '').split(/,\s*/).indexOf(s) === -1) return false;
-      if (m && (r.medium || '').split(/\s*[\/,]\s*/).indexOf(m) === -1) return false;
+      if (m && (r.medium || '').split(/\s*[/,]\s*/).indexOf(m) === -1) return false;
       if (!term) return true;
       if (!r._s) r._s = norm(r.course + ' ' + (r.title || '') + ' ' + r.programme + ' ' + pnames(r.programme) + ' ' + r.sessions);
       if (r._s.indexOf(term) === -1) return false;
@@ -2626,7 +2626,7 @@ showState();
   });
   fillSelect(sel, sessionsDesc(Object.keys(sessions)));
   var mediums = {};
-  data.master.forEach(function(r){ (r.medium || '').split(/\s*[\/,]\s*/).forEach(function(v){ if (v) mediums[v] = true; }); });
+  data.master.forEach(function(r){ (r.medium || '').split(/\s*[/,]\s*/).forEach(function(v){ if (v) mediums[v] = true; }); });
   fillSelect(med, Object.keys(mediums).sort());
 
   var qTimer = 0;
