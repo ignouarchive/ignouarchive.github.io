@@ -25,6 +25,15 @@
   var hdr = document.querySelector('.hdr-tools');
   if (!hdr) return;
   var feedback = document.getElementById('feedbackLink');
+  var header = document.querySelector('header.top');
+  var basePadTop = header ? parseFloat(getComputedStyle(header).paddingTop) || 0 : 0;
+
+  // The profile icon sits above the feedback icon. Make room for it inside the header
+  // so it never overflows the top edge.
+  function setHeaderRoom(on){
+    if (!header) return;
+    header.style.paddingTop = (on ? basePadTop + 52 : basePadTop) + 'px';
+  }
 
   // 1. Pick up a token or an error that the Worker put in the URL fragment after Google sign-in.
   var hash = window.location.hash || '';
@@ -99,6 +108,7 @@
   });
 
   function showSignedOut(){
+    setHeaderRoom(false);
     profile.style.display = 'none';
     togglePanel(false);
     btn.style.display = '';
@@ -379,6 +389,7 @@
   function showSignedIn(user){
     btn.style.display = 'none';
     profile.style.display = 'inline-flex';
+    setHeaderRoom(true);
 
     profile.innerHTML = '';
     if (user.picture) {
