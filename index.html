@@ -4270,6 +4270,11 @@ showState();
 </script>
 <script src="auth.js?v=fixlang1" defer></script>
 <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(function(){ /* offline support is optional */ });
+}
+</script>
+<script>
 (function(){
   function initAssignments(data){
   if (!data.master || !data.master.length) {
