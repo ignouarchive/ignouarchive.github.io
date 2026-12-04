@@ -1,0 +1,17 @@
+name = "ignou-archive-auth"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Public configuration. Secrets are NOT stored here; see README.md.
+[vars]
+# OAuth client ID from Google Cloud Console (not secret).
+GOOGLE_CLIENT_ID = "REPLACE_WITH_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+# Must exactly match an "Authorized redirect URI" in the Google OAuth client.
+REDIRECT_URI = "https://auth.letsprepare.in/auth/google/callback"
+# Pages allowed to receive a session. Comma-separated, no trailing slash.
+ALLOWED_ORIGINS = "https://ignouarchive.github.io,https://archive.letsprepare.in"
+
+# Route the Worker to the auth subdomain (edit to match your zone).
+# [[routes]]
+# pattern = "auth.letsprepare.in/*"
+# zone_name = "letsprepare.in"
