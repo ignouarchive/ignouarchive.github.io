@@ -122,6 +122,24 @@
   ];
   var PORTAL_URL = 'https://onlinerr.ignou.ac.in/';
 
+  // Programme and course list, shipped as a static file on the site (no lookup by enrollment number).
+  var catalogue = null;
+  var catalogueP = null;
+  function getCatalogue(){
+    if (catalogue) return Promise.resolve(catalogue);
+    if (!catalogueP) {
+      catalogueP = fetch('program-courses.json')
+        .then(function(r){ if (!r.ok) throw new Error('catalogue'); return r.json(); })
+        .then(function(c){ catalogue = c; return c; });
+    }
+    return catalogueP;
+  }
+  function programmeName(code){
+    if (!code) return '';
+    var name = catalogue && catalogue.programmes ? catalogue.programmes[code] : null;
+    return name ? name + ' (' + code + ')' : code;
+  }
+
   function fieldRow(label, value){
     var row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:.5rem;margin-top:.25rem;overflow-wrap:anywhere';
@@ -159,7 +177,10 @@
 
     var filled = PROFILE_FIELDS.filter(function(f){ return data[f[0]]; });
     if (filled.length) {
-      filled.forEach(function(f){ box.appendChild(fieldRow(f[1], data[f[0]])); });
+      filled.forEach(function(f){
+        var value = f[0] === 'programme' ? programmeName(data.programme) : data[f[0]];
+        box.appendChild(fieldRow(f[1], value));
+      });
     } else {
       var none = document.createElement('div');
       none.style.cssText = 'color:var(--muted,#555)';
@@ -189,23 +210,80 @@
     return box;
   }
 
+  function labelled(text, control){
+    var lab = document.createElement('label');
+    lab.style.cssText = 'display:block;margin-top:.5rem';
+    lab.textContent = text;
+    control.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin-top:.2rem;padding:.4rem .5rem;font:inherit;border-radius:8px;border:1px solid var(--line,#c9c4b8);background:transparent;color:inherit';
+    lab.appendChild(control);
+    return lab;
+  }
+
   function renderForm(user, box, data){
     var form = document.createElement('form');
     form.style.cssText = 'margin-top:.8rem;font-size:.92rem';
     var inputs = {};
+
     PROFILE_FIELDS.forEach(function(f){
-      var lab = document.createElement('label');
-      lab.style.cssText = 'display:block;margin-top:.5rem';
-      lab.textContent = f[1];
+      if (f[0] === 'programme' || f[0] === 'courses') return;
       var inp = document.createElement('input');
       inp.type = 'text';
       inp.value = data[f[0]] || '';
       inp.maxLength = 120;
-      inp.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin-top:.2rem;padding:.4rem .5rem;font:inherit;border-radius:8px;border:1px solid var(--line,#c9c4b8);background:transparent;color:inherit';
-      lab.appendChild(inp);
-      form.appendChild(lab);
+      form.appendChild(labelled(f[1], inp));
       inputs[f[0]] = inp;
     });
+
+    // Programme picker, from the site's own list.
+    var sel = document.createElement('select');
+    var placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Loading programmes…';
+    sel.appendChild(placeholder);
+    form.appendChild(labelled('Programme', sel));
+
+    // Course checklist for the chosen programme.
+    var courseBox = document.createElement('div');
+    courseBox.style.cssText = 'margin-top:.4rem;max-height:14rem;overflow:auto;border:1px solid var(--line,#c9c4b8);border-radius:8px;padding:.3rem .5rem';
+    var courseLab = document.createElement('div');
+    courseLab.style.cssText = 'margin-top:.5rem';
+    courseLab.textContent = 'Course codes';
+    form.appendChild(courseLab);
+    form.appendChild(courseBox);
+
+    var chosen = {};
+    (data.courses || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean)
+      .forEach(function(c){ chosen[c] = true; });
+
+    function drawCourses(){
+      courseBox.innerHTML = '';
+      var code = sel.value;
+      var list = (catalogue && catalogue.courses && catalogue.courses[code]) || [];
+      if (!code) {
+        var hint = document.createElement('div');
+        hint.style.cssText = 'color:var(--muted,#555);padding:.3rem 0';
+        hint.textContent = 'Choose a programme to see its courses.';
+        courseBox.appendChild(hint);
+        return;
+      }
+      list.forEach(function(pair){
+        var c = pair[0], t = pair[1];
+        var row = document.createElement('label');
+        row.style.cssText = 'display:flex;gap:.5rem;align-items:flex-start;padding:.25rem 0';
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!chosen[c];
+        cb.style.cssText = 'margin-top:.2rem';
+        cb.addEventListener('change', function(){
+          if (cb.checked) chosen[c] = true; else delete chosen[c];
+        });
+        var txt = document.createElement('span');
+        txt.textContent = c + (t ? ' — ' + t : '');
+        row.appendChild(cb);
+        row.appendChild(txt);
+        courseBox.appendChild(row);
+      });
+    }
 
     var msg = document.createElement('div');
     msg.setAttribute('role', 'status');
@@ -221,10 +299,44 @@
     form.appendChild(row);
     form.appendChild(msg);
 
+    getCatalogue().then(function(c){
+      sel.innerHTML = '';
+      var first = document.createElement('option');
+      first.value = '';
+      first.textContent = 'Choose a programme';
+      sel.appendChild(first);
+      Object.keys(c.programmes).sort(function(a, b){
+        return c.programmes[a].localeCompare(c.programmes[b]);
+      }).forEach(function(code){
+        var o = document.createElement('option');
+        o.value = code;
+        o.textContent = c.programmes[code] + ' (' + code + ')';
+        if (code === data.programme) o.selected = true;
+        sel.appendChild(o);
+      });
+      drawCourses();
+    }).catch(function(){
+      sel.innerHTML = '';
+      var o = document.createElement('option');
+      o.value = '';
+      o.textContent = 'Programme list could not be loaded';
+      sel.appendChild(o);
+      sel.disabled = true;
+    });
+
+    sel.addEventListener('change', function(){
+      chosen = {};
+      drawCourses();
+    });
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var next = {};
-      PROFILE_FIELDS.forEach(function(f){ next[f[0]] = inputs[f[0]].value; });
+      PROFILE_FIELDS.forEach(function(f){
+        if (f[0] === 'programme') next.programme = sel.value;
+        else if (f[0] === 'courses') next.courses = Object.keys(chosen).join(', ');
+        else next[f[0]] = inputs[f[0]].value;
+      });
       save.disabled = true;
       msg.textContent = 'Saving…';
       fetch(AUTH_BASE + '/auth/profile', {
@@ -246,10 +358,13 @@
   }
 
   function loadDetails(user, box){
-    fetch(AUTH_BASE + '/auth/profile', { headers: { Authorization: 'Bearer ' + store.get(TOKEN_KEY) } })
-      .then(function(r){ return r.ok ? r.json() : { profile: {} }; })
+    Promise.all([
+      fetch(AUTH_BASE + '/auth/profile', { headers: { Authorization: 'Bearer ' + store.get(TOKEN_KEY) } })
+        .then(function(r){ return r.ok ? r.json() : { profile: {} }; }),
+      getCatalogue().catch(function(){ return null; })
+    ])
       .then(function(res){
-        if (box.parentNode) panel.replaceChild(renderDetails(user, res.profile || {}), box);
+        if (box.parentNode) panel.replaceChild(renderDetails(user, res[0].profile || {}), box);
       })
       .catch(function(){
         if (box.parentNode) {

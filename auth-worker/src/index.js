@@ -237,7 +237,8 @@ async function handlePutProfile(request, env) {
   const clean = {};
   for (const f of PROFILE_FIELDS) {
     const v = typeof body[f] === 'string' ? body[f].trim() : '';
-    if (v.length > PROFILE_MAX_LEN) return json({ error: 'too_long', field: f }, 400, cors);
+    const max = f === 'courses' ? 400 : PROFILE_MAX_LEN;
+    if (v.length > max) return json({ error: 'too_long', field: f }, 400, cors);
     if (v) clean[f] = v;
   }
   await env.PROFILES.put('profile:' + p.sub, JSON.stringify(clean));
