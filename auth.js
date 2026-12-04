@@ -99,7 +99,17 @@
     if (e.key === 'Escape' && !panel.hidden) { togglePanel(false); profile.focus(); }
   });
 
+  // Which view is showing, so it can be rebuilt when the language changes.
+  var view = null;
+  function rerender(){
+    if (view === 'out') showSignedOut();
+    else if (view) showSignedIn(view.user);
+  }
+  // The page applies the saved language after this script runs, so rebuild on every change.
+  document.addEventListener('uilang', rerender);
+
   function showSignedOut(){
+    view = 'out';
     if (feedback) feedback.style.display = '';
     profile.style.display = 'none';
     togglePanel(false);
@@ -378,6 +388,7 @@
   }
 
   function showSignedIn(user){
+    view = { user: user };
     btn.style.display = 'none';
     if (feedback) feedback.style.display = 'none';
     profile.style.display = 'inline-flex';
