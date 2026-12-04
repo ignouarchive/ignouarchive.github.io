@@ -1340,6 +1340,118 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 </style>
 <style>.fb svg{width:24px;height:24px}.fb{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;color:inherit;text-decoration:none;background:none;padding:0;font:inherit;cursor:pointer}.fb:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
 <style>.hdr-tools{display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem;min-width:0;margin-left:auto;flex:1 1 auto;justify-content:flex-start}.hdr-tools #feedbackLink,.hdr-tools .auth-anchor{margin-left:auto}.hdr-tools .ctl{min-width:0;flex:1 1 0;max-width:9.5rem}.hdr-tools .ctl select{max-width:none;min-width:0;width:100%}.tabs2 a.tab{display:inline-block;text-decoration:none}@media (max-width:480px){.top .tabs2{gap:0}.top .tabs2 .tab,.top .tabs2 a.tab{font-size:.9rem;padding:.5rem .45rem}}@media (max-width:400px){.top .tabs2 .tab,.top .tabs2 a.tab{font-size:.85rem;padding:.45rem .3rem}}@media (max-width:340px){.top .tabs2{display:grid;grid-template-columns:1fr 1fr;justify-items:start;row-gap:.1rem}}@media (max-width:520px){.hdr-tools{width:100%;margin-left:0}}</style>
+<style id="assignments-css">
+#assignments *{box-sizing:border-box;margin:0;padding:0}
+#assignments h1,#assignments h2,#assignments h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.2;text-wrap:balance}
+#assignments h1{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:1rem}
+#assignments h2{font-size:1.4rem}
+#assignments h3{font-family:Figtree,system-ui,sans-serif;font-size:1rem;font-weight:600}
+#assignments a{color:inherit}
+#assignments input,#assignments select,#assignments button,#assignments summary{font:inherit;color:inherit}
+#assignments button{cursor:pointer}
+#assignments summary{cursor:pointer}
+#assignments :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+#assignments .controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 .6rem}
+#assignments .controls input[type=search]{flex:1 1 260px;min-width:0;padding:.7rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#assignments .controls select{padding:.65rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--card);max-width:100%}
+#assignments .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#assignments .seg button{padding:.6rem .9rem;background:var(--card);border:0;font-weight:500}
+#assignments .seg button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+#assignments .count{color:var(--muted);font-size:.92rem;margin:.6rem 0 1rem}
+#assignments .prog{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:1rem;overflow:hidden}
+#assignments .prog > h2{padding:.8rem 1rem;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline}
+#assignments .prog > h2 small{font:500 .85rem Figtree,system-ui,sans-serif;color:var(--muted)}
+#assignments .course{padding:.7rem 1rem .4rem;border-bottom:1px solid var(--line)}
+#assignments .course:last-child{border-bottom:0}
+#assignments .course > h3{display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:baseline;margin-bottom:.35rem}
+#assignments .course ul{list-style:none}
+#assignments .course li{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline;padding:.3rem 0;font-size:.95rem}
+#assignments .course li .muted{flex:1 1 auto}
+#assignments .tag{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:.05rem .55rem;color:var(--muted);white-space:nowrap}
+#assignments .muted{color:var(--muted)}
+#assignments .dl{font-weight:500;text-underline-offset:3px;white-space:nowrap}
+#assignments .sess{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:1rem;overflow:hidden}
+#assignments .sess > h2{padding:.8rem 1rem;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline}
+#assignments .sess > h2 small{font:500 .85rem Figtree,system-ui,sans-serif;color:var(--muted)}
+#assignments .sess ul{list-style:none}
+#assignments .sess li{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline;padding:.45rem 1rem;border-bottom:1px solid var(--line);font-size:.95rem}
+#assignments .sess li:last-child{border-bottom:0}
+#assignments .sess li .muted{flex:1 1 auto}
+#assignments .code{font-weight:600}
+#assignments .ttl{font-weight:400;color:var(--muted);font-size:.93rem}
+#assignments .hint{color:var(--muted);padding:1.2rem 0}
+#assignments .fine{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+#assignments .progs{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem}
+#assignments .progs > h2{margin-bottom:.8rem}
+#assignments .pgrp{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:.7rem;overflow:hidden}
+#assignments .pgrp > summary{padding:.8rem 1rem;font-weight:600;display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline;list-style-position:inside}
+#assignments .pgrp > summary small{font:500 .85rem Figtree,system-ui,sans-serif;color:var(--muted)}
+#assignments .pgrp[open] > summary{border-bottom:1px solid var(--line)}
+#assignments .pgrp ul{list-style:none}
+#assignments .pgrp li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 1rem;border-bottom:1px solid var(--line);font-size:.93rem}
+#assignments .pgrp li:last-child{border-bottom:0}
+#assignments .pgrp li span:first-child{min-width:0}
+@media (max-width:560px){
+#assignments .sess li,#assignments .course li{gap:.15rem .6rem}
+}
+/* compact assignments page */
+#assignments h1{font-size:clamp(1.35rem,4vw,1.8rem);margin-bottom:.4rem}
+#assignments .controls{gap:.4rem;margin-bottom:.4rem}
+#assignments .controls input[type=search]{padding:.5rem .7rem}
+#assignments .controls select{padding:.45rem .5rem}
+#assignments .seg button{padding:.4rem .6rem}
+#assignments .count{margin:.3rem 0 .45rem;font-size:.85rem}
+#assignments .prog,#assignments .sess,#assignments .pgrp{margin-bottom:.45rem}
+#assignments .prog > h2,#assignments .sess > h2{padding:.45rem .7rem}
+#assignments .prog > h2 small,#assignments .sess > h2 small{font-size:.75rem}
+#assignments .course{padding:.35rem .7rem .15rem}
+#assignments .course > h3{margin-bottom:.05rem}
+#assignments .course li{padding:.12rem 0;font-size:.88rem}
+#assignments .sess li{padding:.22rem .7rem;font-size:.88rem}
+#assignments .pgrp > summary{padding:.42rem .7rem;font-size:.95rem}
+#assignments .pgrp li{padding:.28rem .7rem;font-size:.88rem}
+#assignments .hint{padding:.4rem 0}
+#assignments .fine{margin-top:.8rem;padding-top:.4rem;font-size:.8rem}
+#assignments .progs{margin-top:.8rem;padding-top:.4rem}
+#assignments .progs > h2{margin-bottom:.35rem;font-size:1.1rem}
+#assignments .ttl{font-size:.82rem}
+#assignments .tag{font-size:.72rem;padding:0 .45rem}
+#assignments a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#assignments :focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+#assignments a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:1.5px;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){#assignments *{animation:none!important;transition:none!important}}
+/* theme tokens: header tone, wells, accent tints (refined palettes) */
+#assignments .controls input[type=search],#assignments .controls select{background:var(--well)}
+#assignments .seg{background:var(--well)}
+#assignments .seg button{background:transparent;color:var(--ink)}
+#assignments .seg button[aria-pressed="true"]{background:var(--green);color:var(--on-green);box-shadow:inset 0 -2px 0 var(--line-strong)}
+#assignments .controls input[type=search]:focus,#assignments .controls select:focus{border-color:var(--line-strong);outline:2px solid var(--brass-soft);outline-offset:1px}
+#assignments .count,#assignments .hint{color:var(--muted)}
+#assignments .course li:hover a,#assignments .sess li:hover a{background:var(--brass-soft)}
+#assignments .prog,#assignments .sess{background:var(--card);border-color:var(--line)}
+#assignments .prog > h2,#assignments .sess > h2,#assignments .course{border-color:var(--line)}
+#assignments mark{background:var(--brass-soft);color:inherit;border-radius:2px;padding:0 .1em}
+#assignments .course,#assignments .sess li{color:var(--ink)}
+#assignments .pgrp{background:var(--card);border:1px solid var(--line);border-radius:10px}
+#assignments .course li .muted,#assignments .count,#assignments .hint{color:var(--muted)}
+/* Material Design 3 roles mapped onto the theme tokens */
+#assignments{--m3-shape-s:8px;--m3-shape-m:12px;--m3-shape-l:16px;--m3-shape-xl:28px;--m3-state-hover:color-mix(in srgb, var(--ink) 8%, transparent)}
+#assignments .controls input[type=search]{height:3.5rem;border-radius:var(--m3-shape-xl);padding:0 1.1rem;border:0;background:var(--well);box-shadow:none}
+#assignments .controls select{border-radius:var(--m3-shape-s);border:1px solid var(--line);background:var(--well)}
+#assignments .seg{border-radius:999px;border:1px solid var(--line);background:transparent;padding:.2rem}
+#assignments .seg button{border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.5rem 1rem;background:transparent;color:var(--ink)}
+#assignments .seg button:hover{background:var(--m3-state-hover)}
+#assignments .seg button[aria-pressed="true"]{background:var(--brass-soft);color:var(--ink);box-shadow:none}
+#assignments .count{font:500 .875rem/1.25 Figtree,system-ui,sans-serif;color:var(--muted)}
+#assignments .prog,#assignments .sess,#assignments .pgrp{border-radius:var(--m3-shape-l);border:0;background:var(--card);box-shadow:0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent)}
+#assignments .pgrp > summary{font:600 1rem/1.4 Figtree,system-ui,sans-serif;border-radius:var(--m3-shape-l)}
+#assignments .pgrp > summary:hover{background:var(--m3-state-hover)}
+#assignments .course li:hover a,#assignments .sess li:hover a{background:var(--m3-state-hover);border-radius:var(--m3-shape-s)}
+#assignments .tag{border-radius:999px;font:500 .75rem/1.4 Figtree,system-ui,sans-serif}
+#assignments .dl{font:500 .95rem/1.4 Figtree,system-ui,sans-serif}
+#assignments h1,#assignments h2{font-family:"Libre Caslon Text",Georgia,serif}
+#assignments :focus-visible{outline:3px solid var(--brass-soft);outline-offset:0;box-shadow:0 0 0 2px var(--brass)}
+</style>
 </head>
 <body>
 <a class="skip" href="#links" data-i18n="skip">Skip to links</a>
@@ -1358,7 +1470,7 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
         <button type="button" class="tab" data-tab="links" aria-pressed="true" data-i18n="navLinks">Links</button>
         <button type="button" class="tab" data-tab="courses" aria-pressed="false" data-i18n="navBooks">Course books</button>
         <button type="button" class="tab" data-tab="contacts" aria-pressed="false" data-i18n="navContacts">Contacts</button>
-        <a href="assignments.html" class="tab" data-i18n="navAssign">Assignments</a>
+        <button type="button" class="tab" data-tab="assignments" aria-pressed="false" data-i18n="navAssign">Assignments</button>
       </nav>
     <div class="hero">
       <div class="search">
@@ -1629,6 +1741,28 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
       <li><strong>Transcript</strong><span><a href="mailto:transcript@ignou.ac.in">transcript@ignou.ac.in</a></span><span><a href="tel:01129572210">011-29572210</a></span></li>
     </ul>
     </details>
+  </section>
+  <section id="assignments" class="panel" data-panel="assignments" hidden>
+    <h2 data-i18n="navAssign">Assignments</h2>
+    <div class="controls" role="search">
+      <input id="aq" type="search" data-i18n-ph="asPh" placeholder="Course code or title, e.g. MCS-202" aria-label="Search by course code, programme or session" autocomplete="off">
+      <select id="aprog" aria-label="Filter by programme"><option value="" data-i18n="allProgs">All programmes</option></select>
+      <select id="asess" aria-label="Filter by session"><option value="" data-i18n="allSess">All sessions</option></select>
+      <select id="amed" aria-label="Filter by medium"><option value="" data-i18n="allMeds">All mediums</option></select>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Group results">
+        <button type="button" id="av-course" aria-pressed="true" data-i18n="byProg">By programme</button>
+        <button type="button" id="av-session" aria-pressed="false" data-i18n="bySess">By session</button>
+      </div>
+    </div>
+    <p class="count" id="acount" aria-live="polite"></p>
+    <div id="ares"></div>
+    <section class="progs" aria-labelledby="aprogs-h">
+      <h2 id="aprogs-h" data-i18n="progsH">Programme pages</h2>
+      <div id="aprogbox"></div>
+    </section>
+    <footer class="fine" data-i18n="fine">Unofficial. Not run by or affiliated with IGNOU.</footer>
   </section>
   <section id="courses" class="panel" data-panel="courses" hidden>
     <h2 data-i18n="navBooks">Course books</h2>
@@ -1968,12 +2102,13 @@ function codePrefix(prefix){
   return out;
 }
 // Each tab has its own path (#links, #courses, #contacts), so it can be linked and the back button works.
-const TABS=['links','courses','contacts'];
+const TABS=['links','courses','contacts','assignments'];
 function tabFromHash(){ const h=location.hash.slice(1); return TABS.includes(h)?h:'links'; }
 function showTab(name, mode){
   document.querySelectorAll('[data-panel]').forEach(p=>{p.hidden = p.dataset.panel!==name;});
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.tab===name)));
   // mode: true = already reflects the URL, 'replace' = search switching tabs (no new history entry), default = a user click.
+  if(name==='assignments' && window.ensureAssignments) window.ensureAssignments();
   if(mode!==true && location.hash!=='#'+name) history[mode==='replace'?'replaceState':'pushState'](null,'','#'+name);
 }
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
@@ -2151,5 +2286,373 @@ showState();
 })();
 </script>
 <script src="auth.js?v=fixlang1" defer></script>
+<script>
+(function(){
+  function initAssignments(data){
+  if (!data.master || !data.master.length) {
+    var none = document.getElementById('ares');
+    if (none) none.textContent = UI.t('nothing');
+  }
+  var q = document.getElementById('aq');
+  var prog = document.getElementById('aprog');
+  var sel = document.getElementById('asess');
+  var med = document.getElementById('amed');
+  var results = document.getElementById('ares');
+  var count = document.getElementById('acount');
+  var progBox = document.getElementById('aprogbox');
+  var vCourse = document.getElementById('av-course');
+  var vSession = document.getElementById('av-session');
+  var CAP = 400;
+  var HL = '';
+  function hl(parent, text, raw){
+    text = String(text || '');
+    var i = raw ? text.toLowerCase().indexOf(raw.toLowerCase()) : -1;
+    if (i === -1) { parent.appendChild(document.createTextNode(text)); return parent; }
+    parent.appendChild(document.createTextNode(text.slice(0, i)));
+    parent.appendChild(el('mark', '', text.slice(i, i + raw.length)));
+    parent.appendChild(document.createTextNode(text.slice(i + raw.length)));
+    return parent;
+  }
+  var MONTH = { january: 1, july: 7 };
+  var view = 'course';
+
+  function norm(s){ return String(s || '').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ''); }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== null && text !== undefined) n.textContent = text;
+    return n;
+  }
+  function link(url){
+    if (!/^https:\/\//i.test(url || '')) return el('span', 'muted', '');
+    var a = el('a', 'dl', 'Open');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+  // Latest session in a label such as "July 2026,January 2027" => 2027*10+1
+  function sessKey(s){
+    var best = 0, re = /(january|july)\s*(\d{4})/gi, m;
+    while ((m = re.exec(s || ''))) {
+      var k = parseInt(m[2], 10) * 10 + MONTH[m[1].toLowerCase()];
+      if (k > best) best = k;
+    }
+    if (!best) { var y = /(\d{4})/.exec(s || ''); if (y) best = parseInt(y[1], 10) * 10; }
+    return best;
+  }
+  function sessionsDesc(list){
+    return list.slice().sort(function(a, b){
+      var d = sessKey(b) - sessKey(a);
+      return d !== 0 ? d : a.localeCompare(b, 'en');
+    });
+  }
+  function fillSelect(node, values){
+    values.forEach(function(v){ var o = el('option', '', v); o.value = v; node.appendChild(o); });
+  }
+
+  var PROG = data.programmes || {};
+  function pname(code){
+    var parts = String(code || '').split(/,\s*/).map(function(c){
+      return PROG[c] ? PROG[c].alias : c;
+    });
+    return parts.join(' / ');
+  }
+  function pnames(code){
+    return String(code || '').split(/,\s*/).map(function(c){
+      return PROG[c] ? PROG[c].alias + ' ' + PROG[c].name : c;
+    }).join(' ');
+  }
+  // Short header for a group: first three names, then a count of the rest
+  function pshort(code){
+    var parts = String(code || '').split(/,\s*/).map(function(c){ return PROG[c] ? PROG[c].alias : c; });
+    var more = parts.length - 3;
+    var head = parts.slice(0, 3).join(' / ');
+    return more > 0 ? head + ' + ' + more + ' more' : head;
+  }
+  function ccodes(code){
+    var c = String(code || '').split(/,\s*/);
+    return c.length > 6 ? c.slice(0, 6).join(', ') + ' + ' + (c.length - 6) + ' more' : c.join(', ');
+  }
+  function renderProgramme(rows){
+    var byProg = {}, progOrder = [];
+    rows.forEach(function(r){
+      var p = r.programme || 'Other';
+      if (!byProg[p]) { byProg[p] = {}; progOrder.push(p); }
+      if (!byProg[p][r.course]) byProg[p][r.course] = [];
+      byProg[p][r.course].push(r);
+    });
+    var pscore = {};
+    rows.forEach(function(r){ var p = r.programme || 'Other'; pscore[p] = Math.max(pscore[p] || 0, r._hit || 0); });
+    progOrder.sort(function(a, b){ return (pscore[b] - pscore[a]) || pname(a).localeCompare(pname(b), 'en', { numeric: true }); });
+    var shown = 0;
+    progOrder.forEach(function(p){
+      if (shown >= CAP) return;
+      var codes = Object.keys(byProg[p]).sort(function(a, b){ return a.localeCompare(b, 'en', { numeric: true }); });
+      var box = el('details', 'pgrp');
+      if (progOrder.length === 1) box.open = true;
+      var h = el('summary', '', pshort(p));
+      h.appendChild(el('small', '', ccodes(p) + ' · ' + UI.t('coursesN')(codes.length)));
+      box.appendChild(h);
+      codes.forEach(function(c){
+        if (shown >= CAP) return;
+        var wrap = el('div', 'course');
+        var h3 = hl(el('h3', ''), c || pname(p), HL);
+        var tt = (byProg[p][c].filter(function(r){ return r.title; })[0] || {}).title;
+        if (tt) hl(h3.appendChild(el('span', 'ttl')), tt, HL);
+        wrap.appendChild(h3);
+        var ul = el('ul', '');
+        byProg[p][c].slice().sort(function(a, b){ return sessKey(b.sessions) - sessKey(a.sessions); }).forEach(function(r){
+          if (shown >= CAP) return;
+          shown++;
+          var li = el('li', '');
+          li.appendChild(el('span', 'tag', r.sessions || UI.t('notStated')));
+          if (r.medium) li.appendChild(el('span', 'muted', r.medium));
+          li.appendChild(link(r.url));
+          ul.appendChild(li);
+        });
+        wrap.appendChild(ul);
+        box.appendChild(wrap);
+      });
+      results.appendChild(box);
+    });
+    return { total: rows.length, shown: shown, groups: progOrder.length };
+  }
+
+  function renderSession(rows){
+    var byP = {}, pOrder = [];
+    rows.forEach(function(r){
+      var key = r.programme || 'Other';
+      if (!byP[key]) { byP[key] = []; pOrder.push(key); }
+      byP[key].push(r);
+    });
+    pOrder.sort(function(a, b){ return pname(a).localeCompare(pname(b), 'en', { numeric: true }); });
+    var shown = 0;
+    pOrder.forEach(function(pk){
+      if (shown >= CAP) return;
+      var items = byP[pk];
+      var bySess = {}, sOrder = [];
+      items.forEach(function(r){
+        var k = r.sessions || UI.t('notStated');
+        if (!bySess[k]) { bySess[k] = []; sOrder.push(k); }
+        bySess[k].push(r);
+      });
+      sOrder = sessionsDesc(sOrder);
+      var box = el('details', 'pgrp');
+      if (pOrder.length === 1) box.open = true;
+      var h = el('summary', '', pshort(pk));
+      h.appendChild(el('small', '', ccodes(pk) + ' · ' + UI.t('assignmentsN')(items.length)));
+      box.appendChild(h);
+      sOrder.forEach(function(k){
+        if (shown >= CAP) return;
+        var sub = el('div', 'course');
+        sub.appendChild(el('h3', '', k));
+        var ul = el('ul', '');
+        bySess[k].slice().sort(function(a, b){
+          return a.course.localeCompare(b.course, 'en', { numeric: true });
+        }).forEach(function(r){
+          if (shown >= CAP) return;
+          shown++;
+          var li = el('li', '');
+          li.appendChild(el('span', 'code', r.course || pname(r.programme)));
+          if (r.title) li.appendChild(el('span', 'ttl', r.title));
+          if (r.medium) li.appendChild(el('span', 'muted', r.medium));
+          li.appendChild(link(r.url));
+          ul.appendChild(li);
+        });
+        sub.appendChild(ul);
+        box.appendChild(sub);
+      });
+      results.appendChild(box);
+    });
+    return { total: rows.length, shown: shown, groups: pOrder.length };
+  }
+
+  // Session index: every session, newest first; contents are built when opened
+  function fillSessionGroup(box, rows){
+    var byP = {}, pOrder = [];
+    rows.forEach(function(r){
+      var key = r.programme || 'Other';
+      if (!byP[key]) { byP[key] = []; pOrder.push(key); }
+      byP[key].push(r);
+    });
+    pOrder.sort(function(a, b){ return pname(a).localeCompare(pname(b), 'en', { numeric: true }); });
+    pOrder.forEach(function(pk){
+      var sub = el('details', 'pgrp');
+      var sum = el('summary', '', pshort(pk));
+      sum.appendChild(el('small', '', ccodes(pk) + ' · ' + UI.t('assignmentsN')(byP[pk].length)));
+      sub.appendChild(sum);
+      var ul = el('ul', '');
+      byP[pk].slice().sort(function(a, b){ return a.course.localeCompare(b.course, 'en', { numeric: true }); }).forEach(function(r){
+        var li = el('li', '');
+        li.appendChild(el('span', 'code', r.course || pname(r.programme)));
+        if (r.title) li.appendChild(el('span', 'ttl', r.title));
+        if (r.medium) li.appendChild(el('span', 'muted', r.medium));
+        li.appendChild(link(r.url));
+        ul.appendChild(li);
+      });
+      sub.appendChild(ul);
+      box.appendChild(sub);
+    });
+  }
+  function renderSessionIndex(){
+    var bySess = {}, order = [];
+    // One group per individual session; an assignment appears under each session it is offered in
+    data.master.forEach(function(r){
+      if (med.value && (r.medium || '').split(/\s*[\/,]\s*/).indexOf(med.value) === -1) return;
+      var ks = (r.sessions || UI.t('notStated')).split(/,\s*/);
+      ks.forEach(function(k, i){
+        k = k.trim();
+        if (!k || ks.indexOf(k) !== i) return;
+        if (!bySess[k]) { bySess[k] = []; order.push(k); }
+        bySess[k].push(r);
+      });
+    });
+    order = sessionsDesc(order);
+    order.forEach(function(k){
+      var box = el('details', 'pgrp');
+      var sum = el('summary', '', k);
+      sum.appendChild(el('small', '', UI.t('assignmentsN')(bySess[k].length)));
+      box.appendChild(sum);
+      var built = false;
+      box.addEventListener('toggle', function(){
+        if (box.open && !built) { built = true; fillSessionGroup(box, bySess[k]); }
+      });
+      results.appendChild(box);
+    });
+    count.textContent = UI.t('sessionsN')(order.length) + ' · ' + UI.t('assignmentsN')(data.master.length);
+  }
+
+  // Course-code index: rows sorted by normalised course code, so code queries jump straight to matches.
+  var CODE_IDX = null;
+  function buildCodeIdx(){
+    CODE_IDX = data.master.map(function(r, i){ return { cn: norm(r.course), i: i }; });
+    CODE_IDX.sort(function(a, b){ return a.cn < b.cn ? -1 : (a.cn > b.cn ? 1 : 0); });
+  }
+  function codeCandidates(prefix){
+    if (!CODE_IDX) buildCodeIdx();
+    var lo = 0, hi = CODE_IDX.length;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (CODE_IDX[mid].cn < prefix) lo = mid + 1; else hi = mid; }
+    var out = [];
+    for (var k = lo; k < CODE_IDX.length && CODE_IDX[k].cn.indexOf(prefix) === 0; k++) out.push(CODE_IDX[k].i);
+    return out;
+  }
+  function render(){
+    results.textContent = '';
+    var term = norm(q.value);
+    var p = prog.value, s = sel.value, m = med.value;
+    if (!term && !p && !s && !m){
+      if (view === 'session') { renderSessionIndex(); return; }
+      count.textContent = '';
+      results.appendChild(el('p', 'hint', UI.t('hintSearch')));
+      return;
+    }
+    HL = q.value.trim();
+    var codeQuery = term && /\d/.test(term) && /^[a-z]+\d/.test(term);
+    var pool = codeQuery ? codeCandidates(term).map(function(i){ return data.master[i]; }) : data.master;
+    var rows = pool.filter(function(r){
+      if (codeQuery) r._hit = 2;
+      if (p && (r.programme || '').split(/,\s*/).indexOf(p) === -1) return false;
+      if (s && (r.sessions || '').split(/,\s*/).indexOf(s) === -1) return false;
+      if (m && (r.medium || '').split(/\s*[\/,]\s*/).indexOf(m) === -1) return false;
+      if (!term) return true;
+      if (!r._s) r._s = norm(r.course + ' ' + (r.title || '') + ' ' + r.programme + ' ' + pnames(r.programme) + ' ' + r.sessions);
+      if (r._s.indexOf(term) === -1) return false;
+      if (!r._ct) r._ct = norm(r.course + ' ' + (r.title || ''));
+      if (!r._pn) r._pn = norm(r.programme + ' ' + pnames(r.programme));
+      r._hit = r._pn.indexOf(term) !== -1 ? 3 : (r._ct.indexOf(term) !== -1 ? 2 : 1);
+      return true;
+    });
+    if (!rows.length){
+      results.appendChild(el('p', 'hint', UI.t('nothing')));
+      count.textContent = UI.t('assignmentsN')(0);
+      return;
+    }
+    var info = view === 'course' ? renderProgramme(rows) : renderSession(rows);
+    var txt = UI.t('assignmentsN')(info.total);
+    if (info.shown < info.total) txt += UI.t('showing')(info.shown);
+    count.textContent = txt;
+  }
+
+  var LEVEL = ["Bachelor's Programmes", "Master's Programmes", "PG Diploma Programmes", "PG Certificate Programmes", "Diploma Programmes", "Certificate Programmes"];
+  function rank(g){ var i = LEVEL.indexOf(g); return i === -1 ? 99 : i; }
+  function levelLabel(g){ var i = LEVEL.indexOf(g); var names = UI.t('levels'); return (i === -1 || !names) ? g : names[i]; }
+  function renderProgPages(){
+    progBox.textContent = '';
+    var term = norm(q.value);
+    var groups = {}, order = [];
+    data.programme.forEach(function(p){
+      if (term && norm(p.label + ' ' + p.group).indexOf(term) === -1) return;
+      if (!groups[p.group]) { groups[p.group] = []; order.push(p.group); }
+      groups[p.group].push(p);
+    });
+    if (!order.length){
+      progBox.appendChild(el('p', 'hint', term ? UI.t('noPagesMatch') : UI.t('noPages')));
+      return;
+    }
+    order.sort(function(a, b){ return rank(a) - rank(b); });
+    order.forEach(function(g){
+      var box = el('details', 'pgrp');
+      if (term) box.open = true;
+      var sum = el('summary', '', levelLabel(g));
+      sum.appendChild(el('small', '', UI.t('pagesN')(groups[g].length)));
+      box.appendChild(sum);
+      var ul = el('ul', '');
+      groups[g].forEach(function(p){
+        var li = el('li', '');
+        li.appendChild(el('span', '', p.label));
+        li.appendChild(link(p.url));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      progBox.appendChild(box);
+    });
+  }
+
+  function setView(v){
+    view = v;
+    vCourse.setAttribute('aria-pressed', String(v === 'course'));
+    vSession.setAttribute('aria-pressed', String(v === 'session'));
+    render();
+  }
+
+  var progs = {}, sessions = {};
+  data.master.forEach(function(r){
+    (r.programme || '').split(/,\s*/).forEach(function(c){ if (c) progs[c] = true; });
+    (r.sessions || '').split(/,\s*/).forEach(function(t){ if (t) sessions[t] = true; });
+  });
+  var progCodes = Object.keys(progs).sort(function(a, b){ return pname(a).localeCompare(pname(b), 'en', { numeric: true }); });
+  fillSelect(prog, progCodes);
+  Array.prototype.forEach.call(prog.options, function(o){
+    if (o.value && PROG[o.value]) o.textContent = PROG[o.value].alias + ' (' + o.value + ')';
+  });
+  fillSelect(sel, sessionsDesc(Object.keys(sessions)));
+  var mediums = {};
+  data.master.forEach(function(r){ (r.medium || '').split(/\s*[\/,]\s*/).forEach(function(v){ if (v) mediums[v] = true; }); });
+  fillSelect(med, Object.keys(mediums).sort());
+
+  var qTimer = 0;
+  q.addEventListener('input', function(){ clearTimeout(qTimer); qTimer = setTimeout(function(){ render(); renderProgPages(); }, 80); });
+  document.addEventListener('uilang', function(){ render(); renderProgPages(); });
+  prog.addEventListener('change', render);
+  sel.addEventListener('change', render);
+  med.addEventListener('change', render);
+  vCourse.addEventListener('click', function(){ setView('course'); });
+  vSession.addEventListener('click', function(){ setView('session'); });
+
+  render();
+  renderProgPages();
+  }
+  var READY = null;
+  window.ensureAssignments = function(){
+    if (!READY) {
+      READY = fetch('assignments-data.json')
+        .then(function(r){ if (!r.ok) throw new Error('data'); return r.json(); })
+        .then(function(d){ initAssignments(d); })
+        .catch(function(){ READY = null; var m = document.getElementById('ares'); if (m) m.textContent = UI.t('loadErr'); });
+    }
+    return READY;
+  };
+  if (location.hash === '#assignments') window.ensureAssignments();
+})();
+</script>
 </body>
 </html>
