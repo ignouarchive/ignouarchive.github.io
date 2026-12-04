@@ -5,7 +5,7 @@ compatibility_date = "2025-01-01"
 # Public configuration. Secrets are NOT stored here; see README.md.
 [vars]
 # OAuth client ID from Google Cloud Console (not secret).
-GOOGLE_CLIENT_ID = "REPLACE_WITH_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+GOOGLE_CLIENT_ID = "953560020639-8mvoh107c3h7vfknfbk40vq42d6of9iu.apps.googleusercontent.com"
 # Must exactly match an "Authorized redirect URI" in the Google OAuth client.
 REDIRECT_URI = "https://ignouarchive-github-io.ignouarchive.workers.dev/auth/google/callback"
 # Pages allowed to receive a session. Comma-separated, no trailing slash.
