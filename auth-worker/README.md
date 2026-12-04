@@ -6,7 +6,7 @@ The site (`auth.js`) talks to a small Cloudflare Worker (`src/index.js`). The Wo
 
 1. **Google Cloud Console → APIs & Services → Credentials → Create credentials → OAuth client ID**
    - Application type: *Web application*
-   - Authorized redirect URI: `https://ignouarchive-github-io.ignouarchive.workers.dev/auth/google/callback`
+   - Authorized redirect URI: `https://ignou-archive-signin.ignouarchive.workers.dev/auth/google/callback`
    - Copy the **Client ID** and **Client secret**.
    - On the OAuth consent screen, add the app name, support email, and the `openid`, `email`, `profile` scopes. Publish it, or add test users while it is in testing.
 
@@ -25,9 +25,9 @@ The site (`auth.js`) talks to a small Cloudflare Worker (`src/index.js`). The Wo
    ```sh
    npx wrangler deploy
    ```
-   The Worker is served at `https://ignouarchive-github-io.ignouarchive.workers.dev`, so no custom route is needed.
+   The Worker is served at `https://ignou-archive-signin.ignouarchive.workers.dev`, so no custom route is needed.
 
-5. **Turn it on for the site.** In `auth.js`, set `AUTH_BASE` to `https://ignouarchive-github-io.ignouarchive.workers.dev`. It is empty for now, so the sign-in button stays hidden until the Worker is live.
+5. **Turn it on for the site.** In `auth.js`, set `AUTH_BASE` to `https://ignou-archive-signin.ignouarchive.workers.dev`. It is empty for now, so the sign-in button stays hidden until the Worker is live.
 
 ## How it works
 

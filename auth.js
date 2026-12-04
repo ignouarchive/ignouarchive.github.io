@@ -3,7 +3,7 @@
    Signed in: a small profile badge sitting on the top edge of the feedback icon. Its panel shows the account and Sign out.
    AUTH_BASE is empty until the Worker is deployed; while empty, nothing is shown. */
 (function(){
-  var AUTH_BASE = 'https://ignouarchive-github-io.ignouarchive.workers.dev';
+  var AUTH_BASE = 'https://ignou-archive-signin.ignouarchive.workers.dev';
   var TOKEN_KEY = 'archive_auth_token';
   var store = {
     get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
