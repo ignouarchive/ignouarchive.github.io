@@ -39,11 +39,14 @@
   btn.style.cssText = 'min-height:44px;padding:.4rem .9rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;max-width:12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
   hdr.insertBefore(btn, hdr.firstChild);
 
-  var note = document.createElement('span');
-  note.className = 'auth-note';
-  note.setAttribute('role', 'status');
-  note.style.cssText = 'font-size:.85rem;margin-right:.4rem';
-  hdr.insertBefore(note, btn);
+  var note = null;
+  if (failed) {
+    note = document.createElement('span');
+    note.className = 'auth-note';
+    note.setAttribute('role', 'status');
+    note.style.cssText = 'font-size:.85rem;margin-right:.4rem';
+    hdr.insertBefore(note, btn);
+  }
 
   function showSignedOut(){
     btn.textContent = tr('signIn');
@@ -58,15 +61,13 @@
     var label = user.name || user.email || tr('signOut');
     btn.textContent = tr('signOut');
     btn.title = tr('signedInAs').replace('{name}', label);
-    note.textContent = user.name || user.email || '';
     btn.onclick = function(){
       store.del(TOKEN_KEY);
-      note.textContent = '';
       showSignedOut();
     };
   }
 
-  if (failed) {
+  if (note) {
     note.textContent = tr('signInFailed');
   }
 
