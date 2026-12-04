@@ -110,7 +110,7 @@
     };
   }
 
-  // Student details, saved per account in this browser only. Nothing is fetched from IGNOU.
+  // Student details, saved on the Worker per account. Nothing is fetched from IGNOU.
   var PROFILE_FIELDS = [
     ['enrollment', 'Enrollment no.'],
     ['name', 'Name'],
@@ -121,13 +121,6 @@
     ['study', 'Study Centre']
   ];
   var PORTAL_URL = 'https://onlinerr.ignou.ac.in/';
-
-  function loadProfile(sub){
-    try { return JSON.parse(store.get('archive_profile_' + sub) || '{}') || {}; } catch(e){ return {}; }
-  }
-  function saveProfile(sub, data){
-    store.set('archive_profile_' + sub, JSON.stringify(data));
-  }
 
   function fieldRow(label, value){
     var row = document.createElement('div');
@@ -142,10 +135,27 @@
     return row;
   }
 
-  function renderDetails(user){
-    var data = loadProfile(user.sub);
+  function button(text, primary){
+    var b = document.createElement('button');
+    b.type = primary ? 'submit' : 'button';
+    b.textContent = text;
+    b.style.cssText = primary
+      ? 'min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid transparent;background:var(--ink,#111);color:var(--card,#fff)'
+      : 'min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit';
+    return b;
+  }
+
+  function renderDetails(user, data){
     var box = document.createElement('div');
     box.style.cssText = 'margin-top:.8rem;font-size:.92rem';
+
+    if (!data) {
+      var loading = document.createElement('div');
+      loading.style.cssText = 'color:var(--muted,#555)';
+      loading.textContent = 'Loading details…';
+      box.appendChild(loading);
+      return box;
+    }
 
     var filled = PROFILE_FIELDS.filter(function(f){ return data[f[0]]; });
     if (filled.length) {
@@ -159,11 +169,8 @@
 
     var actions = document.createElement('div');
     actions.style.cssText = 'margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.5rem';
-    var edit = document.createElement('button');
-    edit.type = 'button';
-    edit.textContent = filled.length ? 'Edit details' : 'Add enrollment no.';
-    edit.style.cssText = 'min-height:40px;padding:.35rem .9rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit';
-    edit.addEventListener('click', function(){ renderForm(user, box); });
+    var edit = button(filled.length ? 'Edit details' : 'Add enrollment no.', false);
+    edit.addEventListener('click', function(){ renderForm(user, box, data); });
     actions.appendChild(edit);
     box.appendChild(actions);
 
@@ -182,8 +189,7 @@
     return box;
   }
 
-  function renderForm(user, box){
-    var data = loadProfile(user.sub);
+  function renderForm(user, box, data){
     var form = document.createElement('form');
     form.style.cssText = 'margin-top:.8rem;font-size:.92rem';
     var inputs = {};
@@ -200,33 +206,59 @@
       form.appendChild(lab);
       inputs[f[0]] = inp;
     });
+
+    var msg = document.createElement('div');
+    msg.setAttribute('role', 'status');
+    msg.style.cssText = 'margin-top:.5rem;font-size:.85rem;color:var(--muted,#555)';
+
     var row = document.createElement('div');
     row.style.cssText = 'margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap';
-    var save = document.createElement('button');
-    save.type = 'submit';
-    save.textContent = 'Save';
-    save.style.cssText = 'min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid transparent;background:var(--ink,#111);color:var(--card,#fff)';
-    var cancel = document.createElement('button');
-    cancel.type = 'button';
-    cancel.textContent = 'Cancel';
-    cancel.style.cssText = 'min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit';
-    cancel.addEventListener('click', function(){ panel.replaceChild(renderDetails(user), form); });
+    var save = button('Save', true);
+    var cancel = button('Cancel', false);
+    cancel.addEventListener('click', function(){ panel.replaceChild(renderDetails(user, data), form); });
     row.appendChild(save);
     row.appendChild(cancel);
     form.appendChild(row);
+    form.appendChild(msg);
 
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var next = {};
-      PROFILE_FIELDS.forEach(function(f){
-        var v = inputs[f[0]].value.trim();
-        if (v) next[f[0]] = v;
-      });
-      saveProfile(user.sub, next);
-      panel.replaceChild(renderDetails(user), form);
+      PROFILE_FIELDS.forEach(function(f){ next[f[0]] = inputs[f[0]].value; });
+      save.disabled = true;
+      msg.textContent = 'Saving…';
+      fetch(AUTH_BASE + '/auth/profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + store.get(TOKEN_KEY) },
+        body: JSON.stringify(next)
+      })
+        .then(function(r){ if (!r.ok) throw new Error('save'); return r.json(); })
+        .then(function(res){
+          panel.replaceChild(renderDetails(user, res.profile || {}), form);
+        })
+        .catch(function(){
+          save.disabled = false;
+          msg.textContent = 'Could not save. Check your connection and try again.';
+        });
     });
 
     panel.replaceChild(form, box);
+  }
+
+  function loadDetails(user, box){
+    fetch(AUTH_BASE + '/auth/profile', { headers: { Authorization: 'Bearer ' + store.get(TOKEN_KEY) } })
+      .then(function(r){ return r.ok ? r.json() : { profile: {} }; })
+      .then(function(res){
+        if (box.parentNode) panel.replaceChild(renderDetails(user, res.profile || {}), box);
+      })
+      .catch(function(){
+        if (box.parentNode) {
+          var err = document.createElement('div');
+          err.style.cssText = 'margin-top:.8rem;font-size:.85rem;color:var(--muted,#555)';
+          err.textContent = 'Details could not be loaded. Try again later.';
+          panel.replaceChild(err, box);
+        }
+      });
   }
 
   function showSignedIn(user){
@@ -256,12 +288,13 @@
     mail.textContent = user.email || '';
     panel.appendChild(who);
     panel.appendChild(mail);
-    panel.appendChild(renderDetails(user));
 
-    var out = document.createElement('button');
-    out.type = 'button';
-    out.textContent = tr('signOut');
-    out.style.cssText = 'margin-top:.9rem;min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit';
+    var box = renderDetails(user, null);
+    panel.appendChild(box);
+    loadDetails(user, box);
+
+    var out = button(tr('signOut'), false);
+    out.style.marginTop = '.9rem';
     out.addEventListener('click', function(){
       store.del(TOKEN_KEY);
       showSignedOut();

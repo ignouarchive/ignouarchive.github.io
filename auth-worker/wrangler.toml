@@ -11,3 +11,8 @@ REDIRECT_URI = "https://ignou-archive-signin.ignouarchive.workers.dev/auth/googl
 # Pages allowed to receive a session. Comma-separated, no trailing slash.
 ALLOWED_ORIGINS = "https://ignouarchive.github.io,https://archive.letsprepare.in"
 
+
+# Student profiles, one record per account (KV namespace "ignou-archive-signin-profiles").
+[[kv_namespaces]]
+binding = "PROFILES"
+id = "88cfc40f36ba475085798503a90b79aa"

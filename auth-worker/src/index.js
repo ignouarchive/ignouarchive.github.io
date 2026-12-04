@@ -96,8 +96,8 @@ function corsHeaders(env, requestOrigin) {
   if (requestOrigin && allowedOrigins(env).includes(requestOrigin)) {
     return {
       'Access-Control-Allow-Origin': requestOrigin,
-      'Access-Control-Allow-Headers': 'Authorization',
-      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+      'Access-Control-Allow-Methods': 'GET, PUT, OPTIONS',
       'Vary': 'Origin',
     };
   }
@@ -203,6 +203,47 @@ async function handleMe(request, env) {
   return json({ user }, 200, cors);
 }
 
+// ---------- student profile (stored in KV, one record per account) ----------
+
+const PROFILE_FIELDS = ['enrollment', 'name', 'programme', 'courses', 'session', 'rc', 'study'];
+const PROFILE_MAX_LEN = 120;
+
+async function sessionFrom(request, env) {
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  return token ? verifyToken(token, env.SESSION_SECRET) : null;
+}
+
+async function handleGetProfile(request, env) {
+  const cors = corsHeaders(env, request.headers.get('Origin'));
+  const p = await sessionFrom(request, env);
+  if (!p) return json({ error: 'not_signed_in' }, 401, cors);
+  const raw = await env.PROFILES.get('profile:' + p.sub);
+  return json({ profile: raw ? JSON.parse(raw) : {} }, 200, cors);
+}
+
+async function handlePutProfile(request, env) {
+  const cors = corsHeaders(env, request.headers.get('Origin'));
+  const p = await sessionFrom(request, env);
+  if (!p) return json({ error: 'not_signed_in' }, 401, cors);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: 'bad_json' }, 400, cors);
+  }
+
+  const clean = {};
+  for (const f of PROFILE_FIELDS) {
+    const v = typeof body[f] === 'string' ? body[f].trim() : '';
+    if (v.length > PROFILE_MAX_LEN) return json({ error: 'too_long', field: f }, 400, cors);
+    if (v) clean[f] = v;
+  }
+  await env.PROFILES.put('profile:' + p.sub, JSON.stringify(clean));
+  return json({ profile: clean }, 200, cors);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -221,6 +262,12 @@ export default {
       }
       if (request.method === 'GET' && url.pathname === '/auth/me') {
         return await handleMe(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/auth/profile') {
+        return await handleGetProfile(request, env);
+      }
+      if (request.method === 'PUT' && url.pathname === '/auth/profile') {
+        return await handlePutProfile(request, env);
       }
     } catch {
       return json({ error: 'server_error' }, 500, corsHeaders(env, origin));

@@ -32,6 +32,7 @@ The site (`auth.js`) talks to a small Cloudflare Worker (`src/index.js`). The Wo
 ## How it works
 
 - `/auth/google/start?return=<page>` sends the browser to Google. The `state` value is signed and expires after 10 minutes.
+- `GET /auth/profile` and `PUT /auth/profile` read and save the student details for the signed-in account. They are stored in the `PROFILES` KV namespace.
 - `/auth/google/callback` exchanges the code for an ID token, checks issuer, audience and expiry, and redirects back to the page with `#auth=<session>`.
 - The page stores the session token in `localStorage` and sends it as `Authorization: Bearer ...` to `/auth/me`.
 - Sessions last 90 days. Signing out deletes the token in the browser.
@@ -39,6 +40,7 @@ The site (`auth.js`) talks to a small Cloudflare Worker (`src/index.js`). The Wo
 ## Limits to know about
 
 - **No server-side sign-out.** Tokens stay valid until they expire, even after "Sign out". Revoking one early would need a store (for example Workers KV).
+- **Student details are stored as entered.** They are kept in KV, keyed by the Google account ID. Nothing is fetched from IGNOU.
 - **The token is in `localStorage`.** Any script running on the page could read it. Acceptable for an archive with no sensitive data. Do not store anything more sensitive behind this login.
 - **Only Google.** The Outlook, Yahoo, Zoho and WhatsApp strings in the pages are not wired up.
 - **Labels are English.** `auth.js` reads `UI.t()` if the page exposes it. The archive pages keep their translations in their own inline script, so the labels stay English until that is connected.
