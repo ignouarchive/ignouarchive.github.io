@@ -5,6 +5,7 @@
 (function(){
   var AUTH_BASE = 'https://ignou-archive-signin.ignouarchive.workers.dev';
   var TOKEN_KEY = 'archive_auth_token';
+  var USER_KEY = 'archive_auth_user';
   var store = {
     get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
     set: function(k, v){ try { localStorage.setItem(k, v); } catch(e){} },
@@ -390,6 +391,7 @@
     btn.style.display = 'none';
     profile.style.display = 'inline-flex';
     setHeaderRoom(true);
+    store.set(USER_KEY, JSON.stringify({ sub: user.sub, email: user.email || '', name: user.name || '', picture: user.picture || '' }));
 
     profile.innerHTML = '';
     if (user.picture) {
@@ -423,23 +425,46 @@
     out.style.marginTop = '.9rem';
     out.addEventListener('click', function(){
       store.del(TOKEN_KEY);
+      store.del(USER_KEY);
       showSignedOut();
     });
     panel.appendChild(out);
   }
 
+  // Returning visitor: show the cached account straight away, then confirm it with the Worker.
   var token = store.get(TOKEN_KEY);
-  showSignedOut();
-  if (!token) return;
+  var cached = null;
+  try { cached = JSON.parse(store.get(USER_KEY) || 'null'); } catch(e){ cached = null; }
+
+  if (!token) {
+    showSignedOut();
+    return;
+  }
+  if (cached && cached.sub) {
+    showSignedIn(cached);
+  } else {
+    // Hide the sign-in button while the account is confirmed, so it never flashes for a signed-in user.
+    btn.style.display = 'none';
+    setHeaderRoom(true);
+  }
 
   fetch(AUTH_BASE + '/auth/me', { headers: { Authorization: 'Bearer ' + token } })
-    .then(function(r){ return r.ok ? r.json() : { user: null }; })
+    .then(function(r){
+      if (r.status === 401 || r.status === 403) return { user: null };
+      return r.ok ? r.json() : null;
+    })
     .then(function(data){
-      if (data && data.user) {
+      if (data === null) { if (!cached || !cached.sub) showSignedOut(); return; } // server problem: keep any cached view
+      if (data.user) {
         showSignedIn(data.user);
       } else {
         store.del(TOKEN_KEY); // expired or invalid
+        store.del(USER_KEY);
+        showSignedOut();
       }
     })
-    .catch(function(){ /* offline: stay signed out, keep token for next visit */ });
+    .catch(function(){
+      // Offline: keep the cached account if there is one, otherwise show sign-in.
+      if (!cached || !cached.sub) showSignedOut();
+    });
 })();
