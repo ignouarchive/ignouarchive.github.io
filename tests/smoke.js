@@ -1,0 +1,79 @@
+// Smoke test for the homepage. Run from the repo root while a static server is up:
+//   python3 -m http.server 8000 &
+//   BASE_URL=http://localhost:8000 node tests/smoke.js
+// Needs the playwright package. Exits with status 1 if any check fails.
+const { chromium } = require('playwright');
+
+const BASE = process.env.BASE_URL || 'http://localhost:8000';
+const results = [];
+const check = (name, ok, detail = '') => results.push({ name, ok, detail });
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  const pageErrors = [];
+  const cspErrors = [];
+  page.on('pageerror', (e) => pageErrors.push(e.message));
+  page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) cspErrors.push(m.text()); });
+
+  await page.goto(BASE + '/index.html', { waitUntil: 'load' });
+  await page.waitForTimeout(500);
+
+  // Tabs: each path opens its own panel.
+  for (const tab of ['courses', 'contacts', 'links']) {
+    await page.goto(BASE + '/index.html#' + tab, { waitUntil: 'load' });
+    await page.waitForTimeout(150);
+    const visible = await page.evaluate(() => [...document.querySelectorAll('[data-panel]')].filter((e) => !e.hidden).map((e) => e.dataset.panel));
+    check(`tab #${tab} opens its panel`, visible.length === 1 && visible[0] === tab, visible.join(','));
+  }
+
+  // Course search: code order and programme matching.
+  await page.goto(BASE + '/index.html', { waitUntil: 'load' });
+  await page.waitForTimeout(300);
+  const shownFor = async (q) => {
+    await page.fill('#q', q);
+    await page.waitForTimeout(200);
+    return page.evaluate(() => [...document.querySelectorAll('#res li')].filter((li) => !li.hidden).map((li) => li.querySelector('b').textContent));
+  };
+  const meg = await shownFor('MEG');
+  const sorted = [...meg].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  check('MEG results are in code order', JSON.stringify(meg) === JSON.stringify(sorted), meg.slice(0, 5).join(','));
+  const maeg = await shownFor('MAEG');
+  check('MAEG finds its courses', maeg.length >= 17, `found ${maeg.length}`);
+  const old = await shownFor('MEDS-41');
+  check('old code MEDS-41 finds MEDS-041', old.includes('MEDS-041'), old.join(','));
+  await page.fill('#q', '');
+
+  // Assignments tab: data loads only when the tab opens, and the hero search hides.
+  await page.goto(BASE + '/index.html', { waitUntil: 'load' });
+  await page.waitForTimeout(300);
+  await page.click('.tab[data-tab="assignments"]');
+  await page.waitForTimeout(1500);
+  await page.fill('#aq', 'MCS');
+  await page.waitForTimeout(400);
+  const rows = await page.evaluate(() => document.querySelectorAll('#ares .pgrp').length);
+  check('assignments load after the tab opens', rows > 0, `${rows} groups`);
+  const heroHidden = await page.evaluate(() => document.querySelector('.hero .search').offsetParent === null);
+  check('hero search hidden on assignments', heroHidden);
+
+  // Assignments search with the old redirect page.
+  const redirect = await page.goto(BASE + '/assignments.html', { waitUntil: 'load' });
+  await page.waitForTimeout(500);
+  check('assignments.html redirects to the tab', (await page.evaluate(() => location.hash)) === '#assignments');
+
+  // Security policy and offline support.
+  check('no Content Security Policy violations', cspErrors.length === 0, cspErrors.slice(0, 2).join(' | '));
+  check('no page errors', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
+  const sw = await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!r; });
+  check('service worker registered', sw);
+
+  await browser.close();
+  let failed = 0;
+  for (const r of results) {
+    console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? '  (' + r.detail + ')' : ''}`);
+    if (!r.ok) failed++;
+  }
+  console.log(`${results.length - failed}/${results.length} checks passed`);
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.error('test run failed:', e.message); process.exit(1); });
