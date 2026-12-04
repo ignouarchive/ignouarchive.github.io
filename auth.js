@@ -2,7 +2,7 @@
    Adds a Sign in / Sign out control to the header (.hdr-tools). Nothing else on the page changes.
    AUTH_BASE is empty until the Worker is deployed; while empty, nothing is shown. */
 (function(){
-  var AUTH_BASE = ''; // set to 'https://auth.letsprepare.in' once the Worker is deployed
+  var AUTH_BASE = ''; // set to 'https://ignouarchive-github-io.ignouarchive.workers.dev' once the Worker is deployed
   var TOKEN_KEY = 'archive_auth_token';
   var store = {
     get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
