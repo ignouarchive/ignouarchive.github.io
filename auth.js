@@ -1,6 +1,6 @@
 /* Google sign-in for the archive pages. Talks to the Cloudflare Worker in auth-worker/.
    Signed out: a Sign in button in the header (.hdr-tools).
-   Signed in: a small profile icon stacked directly above the feedback icon. Its panel shows the account and Sign out.
+   Signed in: the profile icon replaces the feedback icon. Its panel shows the account, student details, feedback and Sign out.
    AUTH_BASE is empty until the Worker is deployed; while empty, nothing is shown. */
 (function(){
   var AUTH_BASE = 'https://ignou-archive-signin.ignouarchive.workers.dev';
@@ -26,15 +26,6 @@
   var hdr = document.querySelector('.hdr-tools');
   if (!hdr) return;
   var feedback = document.getElementById('feedbackLink');
-  var header = document.querySelector('header.top');
-  var basePadTop = header ? parseFloat(getComputedStyle(header).paddingTop) || 0 : 0;
-
-  // The profile icon sits above the feedback icon. Make room for it inside the header
-  // so it never overflows the top edge.
-  function setHeaderRoom(on){
-    if (!header) return;
-    header.style.paddingTop = (on ? basePadTop + 52 : basePadTop) + 'px';
-  }
 
   // 1. Pick up a token or an error that the Worker put in the URL fragment after Google sign-in.
   var hash = window.location.hash || '';
@@ -81,7 +72,7 @@
   profile.setAttribute('aria-expanded', 'false');
   profile.setAttribute('aria-label', tr('account'));
   profile.title = tr('account');
-  profile.style.cssText = 'display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:44px;height:44px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;align-items:center;justify-content:center';
+  profile.style.cssText = 'display:none;width:44px;height:44px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;align-items:center;justify-content:center';
   profile.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
   if (feedback) anchor.insertBefore(profile, feedback); else anchor.appendChild(profile);
 
@@ -90,7 +81,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', tr('account'));
   panel.hidden = true;
-  panel.style.cssText = 'position:absolute;top:0;right:calc(100% + 10px);z-index:50;width:300px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto;padding:.9rem;border-radius:12px;border:1px solid var(--line,#c9c4b8);background:var(--card,#fff);color:var(--ink,#111);box-shadow:0 8px 24px rgba(0,0,0,.18)';
+  panel.style.cssText = 'position:absolute;top:calc(100% + 8px);right:0;z-index:50;width:300px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto;padding:.9rem;border-radius:12px;border:1px solid var(--line,#c9c4b8);background:var(--card,#fff);color:var(--ink,#111);box-shadow:0 8px 24px rgba(0,0,0,.18)';
   anchor.appendChild(panel);
 
   function togglePanel(open){
@@ -109,7 +100,7 @@
   });
 
   function showSignedOut(){
-    setHeaderRoom(false);
+    if (feedback) feedback.style.display = '';
     profile.style.display = 'none';
     togglePanel(false);
     btn.style.display = '';
@@ -389,8 +380,8 @@
 
   function showSignedIn(user){
     btn.style.display = 'none';
+    if (feedback) feedback.style.display = 'none';
     profile.style.display = 'inline-flex';
-    setHeaderRoom(true);
     store.set(USER_KEY, JSON.stringify({ sub: user.sub, email: user.email || '', name: user.name || '', picture: user.picture || '' }));
 
     profile.innerHTML = '';
@@ -428,6 +419,13 @@
       store.del(USER_KEY);
       showSignedOut();
     });
+    var fb = button('Send feedback', false);
+    fb.style.marginTop = '.9rem';
+    fb.addEventListener('click', function(){
+      togglePanel(false);
+      if (feedback) feedback.click();
+    });
+    panel.appendChild(fb);
     panel.appendChild(out);
   }
 
@@ -445,7 +443,6 @@
   } else {
     // Hide the sign-in button while the account is confirmed, so it never flashes for a signed-in user.
     btn.style.display = 'none';
-    setHeaderRoom(true);
   }
 
   fetch(AUTH_BASE + '/auth/me', { headers: { Authorization: 'Bearer ' + token } })
