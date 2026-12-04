@@ -18,7 +18,7 @@
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
-const SESSION_DAYS = 14;
+const SESSION_DAYS = 90;
 const STATE_MINUTES = 10;
 
 // ---------- base64url helpers (UTF-8 safe) ----------

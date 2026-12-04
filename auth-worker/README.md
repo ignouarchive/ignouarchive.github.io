@@ -34,7 +34,7 @@ The site (`auth.js`) talks to a small Cloudflare Worker (`src/index.js`). The Wo
 - `/auth/google/start?return=<page>` sends the browser to Google. The `state` value is signed and expires after 10 minutes.
 - `/auth/google/callback` exchanges the code for an ID token, checks issuer, audience and expiry, and redirects back to the page with `#auth=<session>`.
 - The page stores the session token in `localStorage` and sends it as `Authorization: Bearer ...` to `/auth/me`.
-- Sessions last 14 days. Signing out deletes the token in the browser.
+- Sessions last 90 days. Signing out deletes the token in the browser.
 
 ## Limits to know about
 
