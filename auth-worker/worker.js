@@ -9,7 +9,7 @@
  *   YAHOO_CLIENT_ID, YAHOO_CLIENT_SECRET
  *   ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET
  *   WA_TOKEN, WA_PHONE_NUMBER_ID, WA_OTP_TEMPLATE (approved authentication template name)
- * Vars (wrangler.toml): SITE, ZOHO_ACCOUNTS
+ * Vars (wrangler.toml): SITE (comma-separated list of site origins), ZOHO_ACCOUNTS
  * Optional KV binding OTP_KV: enables per-number limits on WhatsApp codes (strongly recommended).
  *
  * Redirect URI to register with every provider: https://<worker-host>/auth/callback
@@ -105,8 +105,11 @@ function endpoints(p, env) {
   return null;
 }
 
+function sites(env) {
+  return String(env.SITE || '').split(',').map((x) => x.trim()).filter(Boolean);
+}
 function allowedReturn(ret, env) {
-  return typeof ret === 'string' && (ret === env.SITE || ret.startsWith(env.SITE + '/'));
+  return typeof ret === 'string' && sites(env).some((site) => ret === site || ret.startsWith(site + '/'));
 }
 function callbackUrl(url) {
   return url.origin + '/auth/callback';
@@ -255,8 +258,10 @@ async function waVerify(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const reqOrigin = request.headers.get('origin') || '';
     const cors = {
-      'access-control-allow-origin': env.SITE,
+      'access-control-allow-origin': sites(env).includes(reqOrigin) ? reqOrigin : (sites(env)[0] || ''),
+      'vary': 'origin',
       'access-control-allow-headers': 'content-type, authorization',
       'access-control-allow-methods': 'GET, POST, OPTIONS',
     };
