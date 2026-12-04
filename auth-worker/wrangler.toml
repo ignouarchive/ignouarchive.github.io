@@ -9,7 +9,7 @@ GOOGLE_CLIENT_ID = "REPLACE_WITH_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
 # Must exactly match an "Authorized redirect URI" in the Google OAuth client.
 REDIRECT_URI = "https://auth.letsprepare.in/auth/google/callback"
 # Pages allowed to receive a session. Comma-separated, no trailing slash.
-ALLOWED_ORIGINS = "https://ignouarchive.github.io,https://archive.letsprepare.in"
+ALLOWED_ORIGINS = "https://ignouarchive.github.io"
 
 # Route the Worker to the auth subdomain (edit to match your zone).
 # [[routes]]
