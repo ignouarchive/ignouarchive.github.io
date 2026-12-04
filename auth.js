@@ -1,6 +1,6 @@
 /* Google sign-in for the archive pages. Talks to the Cloudflare Worker in auth-worker/.
    Signed out: a Sign in button in the header (.hdr-tools).
-   Signed in: a small profile badge sitting on the top edge of the feedback icon. Its panel shows the account and Sign out.
+   Signed in: a small profile icon stacked directly above the feedback icon. Its panel shows the account and Sign out.
    AUTH_BASE is empty until the Worker is deployed; while empty, nothing is shown. */
 (function(){
   var AUTH_BASE = 'https://ignou-archive-signin.ignouarchive.workers.dev';
@@ -57,7 +57,7 @@
   // Anchor that holds the feedback icon, so the profile badge can sit on its top edge.
   var anchor = document.createElement('span');
   anchor.className = 'auth-anchor';
-  anchor.style.cssText = 'position:relative;display:inline-flex;flex:none';
+  anchor.style.cssText = 'position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:6px;flex:none';
   if (feedback) {
     hdr.insertBefore(anchor, feedback);
     anchor.appendChild(feedback);
@@ -71,16 +71,16 @@
   profile.setAttribute('aria-expanded', 'false');
   profile.setAttribute('aria-label', tr('account'));
   profile.title = tr('account');
-  profile.style.cssText = 'display:none;position:absolute;top:-8px;right:-8px;z-index:2;width:26px;height:26px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:2px solid var(--green,#163B32);background:var(--card,#fff);color:var(--ink,#111);align-items:center;justify-content:center';
+  profile.style.cssText = 'display:none;width:30px;height:30px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;align-items:center;justify-content:center';
   profile.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
-  anchor.appendChild(profile);
+  if (feedback) anchor.insertBefore(profile, feedback); else anchor.appendChild(profile);
 
   var panel = document.createElement('div');
   panel.className = 'auth-panel';
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', tr('account'));
   panel.hidden = true;
-  panel.style.cssText = 'position:absolute;top:calc(100% + 8px);right:0;z-index:50;min-width:230px;max-width:280px;padding:.9rem;border-radius:12px;border:1px solid var(--line,#c9c4b8);background:var(--card,#fff);color:var(--ink,#111);box-shadow:0 8px 24px rgba(0,0,0,.18)';
+  panel.style.cssText = 'position:absolute;top:0;right:calc(100% + 10px);z-index:50;min-width:230px;max-width:280px;padding:.9rem;border-radius:12px;border:1px solid var(--line,#c9c4b8);background:var(--card,#fff);color:var(--ink,#111);box-shadow:0 8px 24px rgba(0,0,0,.18)';
   anchor.appendChild(panel);
 
   function togglePanel(open){
@@ -120,9 +120,9 @@
       img.src = user.picture;
       img.alt = '';
       img.referrerPolicy = 'no-referrer';
-      img.width = 22;
-      img.height = 22;
-      img.style.cssText = 'width:22px;height:22px;border-radius:50%;object-fit:cover';
+      img.width = 26;
+      img.height = 26;
+      img.style.cssText = 'width:26px;height:26px;border-radius:50%;object-fit:cover';
       profile.appendChild(img);
     } else {
       profile.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
