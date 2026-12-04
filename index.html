@@ -4067,6 +4067,9 @@ function showTab(name, mode){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.tab===name)));
   // mode: true = already reflects the URL, 'replace' = search switching tabs (no new history entry), default = a user click.
   if(name==='assignments' && window.ensureAssignments) window.ensureAssignments();
+  // The Assignments tab has its own search, so hide the hero search there.
+  const heroSearch=document.querySelector('.hero .search');
+  if(heroSearch) heroSearch.style.display = name==='assignments' ? 'none' : '';
   if(mode!==true && location.hash!=='#'+name) history[mode==='replace'?'replaceState':'pushState'](null,'','#'+name);
 }
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
