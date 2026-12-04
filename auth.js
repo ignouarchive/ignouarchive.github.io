@@ -80,7 +80,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', tr('account'));
   panel.hidden = true;
-  panel.style.cssText = 'position:absolute;top:0;right:calc(100% + 10px);z-index:50;min-width:230px;max-width:280px;padding:.9rem;border-radius:12px;border:1px solid var(--line,#c9c4b8);background:var(--card,#fff);color:var(--ink,#111);box-shadow:0 8px 24px rgba(0,0,0,.18)';
+  panel.style.cssText = 'position:absolute;top:0;right:calc(100% + 10px);z-index:50;width:300px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto;padding:.9rem;border-radius:12px;border:1px solid var(--line,#c9c4b8);background:var(--card,#fff);color:var(--ink,#111);box-shadow:0 8px 24px rgba(0,0,0,.18)';
   anchor.appendChild(panel);
 
   function togglePanel(open){
@@ -110,6 +110,125 @@
     };
   }
 
+  // Student details, saved per account in this browser only. Nothing is fetched from IGNOU.
+  var PROFILE_FIELDS = [
+    ['enrollment', 'Enrollment no.'],
+    ['name', 'Name'],
+    ['programme', 'Programme'],
+    ['courses', 'Course codes'],
+    ['session', 'Session'],
+    ['rc', 'Regional Centre'],
+    ['study', 'Study Centre']
+  ];
+  var PORTAL_URL = 'https://onlinerr.ignou.ac.in/';
+
+  function loadProfile(sub){
+    try { return JSON.parse(store.get('archive_profile_' + sub) || '{}') || {}; } catch(e){ return {}; }
+  }
+  function saveProfile(sub, data){
+    store.set('archive_profile_' + sub, JSON.stringify(data));
+  }
+
+  function fieldRow(label, value){
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:.5rem;margin-top:.25rem;overflow-wrap:anywhere';
+    var k = document.createElement('span');
+    k.style.cssText = 'color:var(--muted,#555);min-width:6.5rem';
+    k.textContent = label;
+    var v = document.createElement('span');
+    v.textContent = value;
+    row.appendChild(k);
+    row.appendChild(v);
+    return row;
+  }
+
+  function renderDetails(user){
+    var data = loadProfile(user.sub);
+    var box = document.createElement('div');
+    box.style.cssText = 'margin-top:.8rem;font-size:.92rem';
+
+    var filled = PROFILE_FIELDS.filter(function(f){ return data[f[0]]; });
+    if (filled.length) {
+      filled.forEach(function(f){ box.appendChild(fieldRow(f[1], data[f[0]])); });
+    } else {
+      var none = document.createElement('div');
+      none.style.cssText = 'color:var(--muted,#555)';
+      none.textContent = 'No student details saved yet.';
+      box.appendChild(none);
+    }
+
+    var actions = document.createElement('div');
+    actions.style.cssText = 'margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.5rem';
+    var edit = document.createElement('button');
+    edit.type = 'button';
+    edit.textContent = filled.length ? 'Edit details' : 'Add enrollment no.';
+    edit.style.cssText = 'min-height:40px;padding:.35rem .9rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit';
+    edit.addEventListener('click', function(){ renderForm(user, box); });
+    actions.appendChild(edit);
+    box.appendChild(actions);
+
+    var portal = document.createElement('p');
+    portal.style.cssText = 'margin:.7rem 0 0;font-size:.85rem';
+    var link = document.createElement('a');
+    link.href = PORTAL_URL;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Official IGNOU student portal';
+    link.style.cssText = 'color:inherit';
+    portal.appendChild(document.createTextNode('Copy your details from the '));
+    portal.appendChild(link);
+    portal.appendChild(document.createTextNode('.'));
+    box.appendChild(portal);
+    return box;
+  }
+
+  function renderForm(user, box){
+    var data = loadProfile(user.sub);
+    var form = document.createElement('form');
+    form.style.cssText = 'margin-top:.8rem;font-size:.92rem';
+    var inputs = {};
+    PROFILE_FIELDS.forEach(function(f){
+      var lab = document.createElement('label');
+      lab.style.cssText = 'display:block;margin-top:.5rem';
+      lab.textContent = f[1];
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.value = data[f[0]] || '';
+      inp.maxLength = 120;
+      inp.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin-top:.2rem;padding:.4rem .5rem;font:inherit;border-radius:8px;border:1px solid var(--line,#c9c4b8);background:transparent;color:inherit';
+      lab.appendChild(inp);
+      form.appendChild(lab);
+      inputs[f[0]] = inp;
+    });
+    var row = document.createElement('div');
+    row.style.cssText = 'margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap';
+    var save = document.createElement('button');
+    save.type = 'submit';
+    save.textContent = 'Save';
+    save.style.cssText = 'min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid transparent;background:var(--ink,#111);color:var(--card,#fff)';
+    var cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.textContent = 'Cancel';
+    cancel.style.cssText = 'min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit';
+    cancel.addEventListener('click', function(){ panel.replaceChild(renderDetails(user), form); });
+    row.appendChild(save);
+    row.appendChild(cancel);
+    form.appendChild(row);
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var next = {};
+      PROFILE_FIELDS.forEach(function(f){
+        var v = inputs[f[0]].value.trim();
+        if (v) next[f[0]] = v;
+      });
+      saveProfile(user.sub, next);
+      panel.replaceChild(renderDetails(user), form);
+    });
+
+    panel.replaceChild(form, box);
+  }
+
   function showSignedIn(user){
     btn.style.display = 'none';
     profile.style.display = 'inline-flex';
@@ -135,16 +254,18 @@
     var mail = document.createElement('div');
     mail.style.cssText = 'font-size:.85rem;color:var(--muted,#555);overflow-wrap:anywhere;margin-top:.15rem';
     mail.textContent = user.email || '';
+    panel.appendChild(who);
+    panel.appendChild(mail);
+    panel.appendChild(renderDetails(user));
+
     var out = document.createElement('button');
     out.type = 'button';
     out.textContent = tr('signOut');
-    out.style.cssText = 'margin-top:.8rem;min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit';
+    out.style.cssText = 'margin-top:.9rem;min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit';
     out.addEventListener('click', function(){
       store.del(TOKEN_KEY);
       showSignedOut();
     });
-    panel.appendChild(who);
-    panel.appendChild(mail);
     panel.appendChild(out);
   }
 
