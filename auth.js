@@ -1,6 +1,6 @@
 /* Google sign-in for the archive pages. Talks to the Cloudflare Worker in auth-worker/.
    Signed out: a Sign in button in the header (.hdr-tools).
-   Signed in: a small profile icon beside the feedback icon. Its panel shows the account and Sign out.
+   Signed in: a small profile badge sitting on the top edge of the feedback icon. Its panel shows the account and Sign out.
    AUTH_BASE is empty until the Worker is deployed; while empty, nothing is shown. */
 (function(){
   var AUTH_BASE = 'https://ignouarchive-github-io.ignouarchive.workers.dev';
@@ -54,21 +54,26 @@
     hdr.insertBefore(note, btn);
   }
 
-  // Profile icon and panel (signed in).
-  var wrap = document.createElement('span');
-  wrap.className = 'auth-wrap';
-  wrap.style.cssText = 'position:relative;display:none;align-items:center';
+  // Anchor that holds the feedback icon, so the profile badge can sit on its top edge.
+  var anchor = document.createElement('span');
+  anchor.className = 'auth-anchor';
+  anchor.style.cssText = 'position:relative;display:inline-flex;flex:none';
+  if (feedback) {
+    hdr.insertBefore(anchor, feedback);
+    anchor.appendChild(feedback);
+  }
 
+  // Profile badge and panel (signed in).
   var profile = document.createElement('button');
   profile.type = 'button';
-  profile.className = 'fb auth-profile';
+  profile.className = 'auth-profile';
   profile.setAttribute('aria-haspopup', 'dialog');
   profile.setAttribute('aria-expanded', 'false');
   profile.setAttribute('aria-label', tr('account'));
   profile.title = tr('account');
-  profile.style.cssText = 'width:36px;height:36px;padding:0;overflow:hidden';
-  profile.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
-  wrap.appendChild(profile);
+  profile.style.cssText = 'display:none;position:absolute;top:-8px;right:-8px;z-index:2;width:26px;height:26px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:2px solid var(--green,#163B32);background:var(--card,#fff);color:var(--ink,#111);align-items:center;justify-content:center';
+  profile.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
+  anchor.appendChild(profile);
 
   var panel = document.createElement('div');
   panel.className = 'auth-panel';
@@ -76,9 +81,7 @@
   panel.setAttribute('aria-label', tr('account'));
   panel.hidden = true;
   panel.style.cssText = 'position:absolute;top:calc(100% + 8px);right:0;z-index:50;min-width:230px;max-width:280px;padding:.9rem;border-radius:12px;border:1px solid var(--line,#c9c4b8);background:var(--card,#fff);color:var(--ink,#111);box-shadow:0 8px 24px rgba(0,0,0,.18)';
-  wrap.appendChild(panel);
-
-  hdr.insertBefore(wrap, feedback || null);
+  anchor.appendChild(panel);
 
   function togglePanel(open){
     panel.hidden = !open;
@@ -89,14 +92,14 @@
     togglePanel(panel.hidden);
   });
   document.addEventListener('click', function(e){
-    if (!panel.hidden && !wrap.contains(e.target)) togglePanel(false);
+    if (!panel.hidden && !anchor.contains(e.target)) togglePanel(false);
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !panel.hidden) { togglePanel(false); profile.focus(); }
   });
 
   function showSignedOut(){
-    wrap.style.display = 'none';
+    profile.style.display = 'none';
     togglePanel(false);
     btn.style.display = '';
     btn.textContent = tr('signIn');
@@ -109,7 +112,7 @@
 
   function showSignedIn(user){
     btn.style.display = 'none';
-    wrap.style.display = 'inline-flex';
+    profile.style.display = 'inline-flex';
 
     profile.innerHTML = '';
     if (user.picture) {
@@ -117,12 +120,12 @@
       img.src = user.picture;
       img.alt = '';
       img.referrerPolicy = 'no-referrer';
-      img.width = 28;
-      img.height = 28;
-      img.style.cssText = 'width:28px;height:28px;border-radius:50%;object-fit:cover';
+      img.width = 22;
+      img.height = 22;
+      img.style.cssText = 'width:22px;height:22px;border-radius:50%;object-fit:cover';
       profile.appendChild(img);
     } else {
-      profile.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
+      profile.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
     }
 
     panel.innerHTML = '';
