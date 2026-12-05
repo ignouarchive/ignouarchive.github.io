@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ignou-archive-signin.ignouarchive.workers.dev https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://ignou-archive-signin.ignouarchive.workers.dev https://api.web3forms.com https://cloudflareinsights.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IGNOU Archive</title>
 <meta name="description" content="Links to official IGNOU pages, course books and Regional Centre contacts for learners.">
@@ -4643,5 +4643,6 @@ if ('serviceWorker' in navigator) {
   if (location.hash === '#assignments') window.ensureAssignments();
 })();
 </script>
+<script>(function(){var t={'ignouarchive.github.io':'3c6cef53f0324d0c86c8ba14d37e9ba8','archive.letsprepare.in':'71684a14449a4799a2c9423867982578'}[location.hostname];if(!t)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "'+t+'"}');document.body.appendChild(s);})();</script>
 </body>
 </html>
