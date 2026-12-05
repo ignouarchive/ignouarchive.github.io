@@ -4193,7 +4193,10 @@ function showTab(name, mode){
   // The Assignments tab has its own search, so hide the hero search there.
   const heroSearch=document.querySelector('.hero .search');
   if(heroSearch) heroSearch.style.display = name==='assignments' ? 'none' : '';
-  if(mode!==true && location.hash!=='#'+name) history[mode==='replace'?'replaceState':'pushState'](null,'','#'+name);
+  if(mode!==true && location.hash!=='#'+name){
+    // Some embedded views refuse address changes; the tab still switches.
+    try{ history[mode==='replace'?'replaceState':'pushState'](null,'','#'+name); }catch{/* address bar unavailable */}
+  }
 }
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 window.addEventListener('popstate',()=>showTab(tabFromHash(), true));
