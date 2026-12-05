@@ -16,7 +16,7 @@
     signIn: 'Sign in', signOut: 'Sign out', account: 'Account',
     errState: 'The sign-in link expired. Please try again.',
     cancel: 'Cancel', deleteData: 'Delete my data', deleteYes: 'Delete',
-    saveCourse: 'Save course', unsaveCourse: 'Remove from saved', savedOnly: 'Saved only', submitted: 'Submitted',
+    saveCourse: 'Save course', unsaveCourse: 'Remove from saved', savedOnly: 'Saved only',
     exportSaved: 'Download saved list', importSaved: 'Restore from file', printSaved: 'Print saved list', importErr: 'That file is not a saved list.',
     deleteAsk: 'This permanently deletes your saved student details from our server and signs you out on this device. It cannot be undone.',
     deleteErr: 'Could not delete your data. Please try again.'
@@ -113,7 +113,7 @@
   // The page applies the saved language after this script runs, so rebuild on every change.
   document.addEventListener('uilang', rerender);
 
-  // ---------- saved courses and submitted assignments (signed-in users only) ----------
+  // ---------- saved courses (signed-in users only) ----------
   var saved = { courses: [], assignments: [] };
   var savedReady = false;
   var savedTimer = null;
@@ -135,9 +135,6 @@
       '#res li.has-star{position:relative}' +
       'body.signed-in #res li.has-star > a{padding-right:2.6rem}' +
       'body.signed-in #res .save-star{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);margin:0}' +
-      '.track{display:none;align-items:center;gap:.35rem;margin-left:.5rem;font-size:.85rem}' +
-      'body.signed-in .track{display:inline-flex}' +
-      '.due{font-size:.8rem;color:var(--muted,#555);margin-left:.45rem;white-space:nowrap}' +
       '.recent h3{font-size:1rem;margin:1rem 0 .4rem}' +
       '#print-area{display:none}' +
       '@media print{body > *:not(#print-area){display:none !important}#print-area{display:block;color:#000;background:#fff;font:14px/1.5 serif}#print-area li{margin:.2rem 0}}';
@@ -200,29 +197,16 @@
     savePending();
   }
 
-  function setAssignment(url, on){
-    var i = saved.assignments.indexOf(url);
-    if (on && i === -1) saved.assignments.push(url);
-    if (!on && i !== -1) saved.assignments.splice(i, 1);
-    savePending();
-  }
-
-  function syncAssignmentBoxes(){
-    document.querySelectorAll('#ares input[data-url]').forEach(function(cb){
-      cb.checked = saved.assignments.indexOf(cb.dataset.url) !== -1;
-    });
-  }
-
   function savePending(){
     clearTimeout(savedTimer);
     savedTimer = setTimeout(function(){
       fetch(AUTH_BASE + '/auth/saved', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + store.get(TOKEN_KEY) },
-        body: JSON.stringify(saved)
+        body: JSON.stringify({ courses: saved.courses, assignments: [] })
       })
         .then(function(r){ if (!r.ok) throw new Error('save'); return r.json(); })
-        .then(function(d){ saved = d.saved; labelSaved(); syncAssignmentBoxes(); })
+        .then(function(d){ saved = { courses: d.saved.courses || [], assignments: [] }; labelSaved(); })
         .catch(function(){ /* keep the change on screen; the next change sends it again */ });
     }, 400);
   }
@@ -232,10 +216,11 @@
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){
         if (!d || !d.saved) return;
-        saved = d.saved;
+        saved = { courses: d.saved.courses || [], assignments: [] };
         savedReady = true;
         labelSaved();
-        syncAssignmentBoxes();
+        // Submitted-assignment marks are no longer kept; clear any saved earlier.
+        if ((d.saved.assignments || []).length) savePending();
       })
       .catch(function(){ /* offline: controls stay, state loads next time */ });
   }
@@ -248,22 +233,11 @@
     var only = document.getElementById('savedOnly');
     if (only) only.setAttribute('aria-pressed', 'false');
     labelSaved();
-    syncAssignmentBoxes();
   }
-
-  // Read by the assignment list, so each row's checkbox starts in the right state.
-  window.ArchiveSaved = {
-    hasAssignment: function(url){ return saved.assignments.indexOf(url) !== -1; }
-  };
-
-  document.addEventListener('change', function(e){
-    var t = e.target;
-    if (t && t.matches && t.matches('#ares input[data-url]')) setAssignment(t.dataset.url, t.checked);
-  });
 
   // ---------- backup and print of the saved list ----------
   function exportSaved(){
-    var text = JSON.stringify({ courses: saved.courses, assignments: saved.assignments }, null, 2);
+    var text = JSON.stringify({ courses: saved.courses }, null, 2);
     var blob = new Blob([text], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -278,7 +252,7 @@
   function importSavedFile(file, msg){
     file.text().then(function(text){
       var d = JSON.parse(text);
-      var ok = d && Array.isArray(d.courses) && Array.isArray(d.assignments);
+      var ok = d && Array.isArray(d.courses);
       if (!ok) throw new Error('shape');
       var clean = function(arr, max){
         return arr.filter(function(x){ return typeof x === 'string' && x.trim() && x.trim().length <= max; })
@@ -286,10 +260,9 @@
           .filter(function(x, i, all){ return all.indexOf(x) === i; })
           .slice(0, 500);
       };
-      saved = { courses: clean(d.courses, 40), assignments: clean(d.assignments, 200) };
+      saved = { courses: clean(d.courses, 40), assignments: [] };
       msg.textContent = '';
       labelSaved();
-      syncAssignmentBoxes();
       savePending();
     }).catch(function(){
       msg.textContent = tr('importErr');
@@ -314,11 +287,6 @@
       var row = star ? star.closest('li') : null;
       var title = row && row.querySelector('span') ? row.querySelector('span').textContent : '';
       li.textContent = code + (title ? ' — ' + title : '');
-      ul.appendChild(li);
-    });
-    saved.assignments.forEach(function(url){
-      var li = document.createElement('li');
-      li.textContent = url;
       ul.appendChild(li);
     });
     area.appendChild(ul);
