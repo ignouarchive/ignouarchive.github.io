@@ -17,7 +17,6 @@
     errState: 'The sign-in link expired. Please try again.',
     cancel: 'Cancel', deleteData: 'Delete my data', deleteYes: 'Delete',
     saveCourse: 'Save course', unsaveCourse: 'Remove from saved', savedOnly: 'Saved only',
-    exportSaved: 'Download saved list', importSaved: 'Restore from file', printSaved: 'Print saved list', importErr: 'That file is not a saved list.',
     deleteAsk: 'This permanently deletes your saved student details from our server and signs you out on this device. It cannot be undone.',
     deleteErr: 'Could not delete your data. Please try again.'
   };
@@ -136,8 +135,7 @@
       'body.signed-in #res li.has-star > a{padding-right:2.6rem}' +
       'body.signed-in #res .save-star{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);margin:0}' +
       '.recent h3{font-size:1rem;margin:1rem 0 .4rem}' +
-      '#print-area{display:none}' +
-      '@media print{body > *:not(#print-area){display:none !important}#print-area{display:block;color:#000;background:#fff;font:14px/1.5 serif}#print-area li{margin:.2rem 0}}';
+      '';
     document.head.appendChild(st);
   }
 
@@ -233,64 +231,6 @@
     var only = document.getElementById('savedOnly');
     if (only) only.setAttribute('aria-pressed', 'false');
     labelSaved();
-  }
-
-  // ---------- backup and print of the saved list ----------
-  function exportSaved(){
-    var text = JSON.stringify({ courses: saved.courses }, null, 2);
-    var blob = new Blob([text], { type: 'application/json' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'ignou-archive-saved.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  }
-
-  function importSavedFile(file, msg){
-    file.text().then(function(text){
-      var d = JSON.parse(text);
-      var ok = d && Array.isArray(d.courses);
-      if (!ok) throw new Error('shape');
-      var clean = function(arr, max){
-        return arr.filter(function(x){ return typeof x === 'string' && x.trim() && x.trim().length <= max; })
-          .map(function(x){ return x.trim(); })
-          .filter(function(x, i, all){ return all.indexOf(x) === i; })
-          .slice(0, 500);
-      };
-      saved = { courses: clean(d.courses, 40), assignments: [] };
-      msg.textContent = '';
-      labelSaved();
-      savePending();
-    }).catch(function(){
-      msg.textContent = tr('importErr');
-    });
-  }
-
-  function printSaved(){
-    var area = document.getElementById('print-area');
-    if (!area){
-      area = document.createElement('div');
-      area.id = 'print-area';
-      document.body.appendChild(area);
-    }
-    area.textContent = '';
-    var h = document.createElement('h1');
-    h.textContent = 'IGNOU Archive';
-    area.appendChild(h);
-    var ul = document.createElement('ul');
-    saved.courses.forEach(function(code){
-      var li = document.createElement('li');
-      var star = document.querySelector('.save-star[data-code="' + code.replace(/"/g, '') + '"]');
-      var row = star ? star.closest('li') : null;
-      var title = row && row.querySelector('span') ? row.querySelector('span').textContent : '';
-      li.textContent = code + (title ? ' — ' + title : '');
-      ul.appendChild(li);
-    });
-    area.appendChild(ul);
-    window.print();
   }
 
   function showSignedOut(){
@@ -611,31 +551,6 @@
     var box = renderDetails(user, null);
     panel.appendChild(box);
     loadDetails(user, box);
-
-    var expBtn = button(tr('exportSaved'), false);
-    expBtn.style.marginTop = '.9rem';
-    expBtn.addEventListener('click', exportSaved);
-    var impBtn = button(tr('importSaved'), false);
-    impBtn.style.marginTop = '.5rem';
-    var fileIn = document.createElement('input');
-    fileIn.type = 'file';
-    fileIn.accept = 'application/json,.json';
-    fileIn.hidden = true;
-    var backupMsg = document.createElement('p');
-    backupMsg.style.cssText = 'margin:.4rem 0 0;color:var(--muted,#555);font-size:.9rem';
-    impBtn.addEventListener('click', function(){ fileIn.click(); });
-    fileIn.addEventListener('change', function(){
-      if (fileIn.files && fileIn.files[0]) importSavedFile(fileIn.files[0], backupMsg);
-      fileIn.value = '';
-    });
-    var prtBtn = button(tr('printSaved'), false);
-    prtBtn.style.marginTop = '.5rem';
-    prtBtn.addEventListener('click', printSaved);
-    panel.appendChild(expBtn);
-    panel.appendChild(impBtn);
-    panel.appendChild(fileIn);
-    panel.appendChild(backupMsg);
-    panel.appendChild(prtBtn);
 
     var del = button(tr('deleteData'), false);
     del.style.marginTop = '.9rem';
