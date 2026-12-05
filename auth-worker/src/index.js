@@ -97,7 +97,7 @@ function corsHeaders(env, requestOrigin) {
     return {
       'Access-Control-Allow-Origin': requestOrigin,
       'Access-Control-Allow-Headers': 'Authorization, Content-Type',
-      'Access-Control-Allow-Methods': 'GET, PUT, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, PUT, DELETE, OPTIONS',
       'Vary': 'Origin',
     };
   }
@@ -245,6 +245,14 @@ async function handlePutProfile(request, env) {
   return json({ profile: clean }, 200, cors);
 }
 
+async function handleDeleteProfile(request, env) {
+  const cors = corsHeaders(env, request.headers.get('Origin'));
+  const p = await sessionFrom(request, env);
+  if (!p) return json({ error: 'not_signed_in' }, 401, cors);
+  await env.PROFILES.delete('profile:' + p.sub);
+  return json({ ok: true }, 200, cors);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -266,6 +274,9 @@ export default {
       }
       if (request.method === 'GET' && url.pathname === '/auth/profile') {
         return await handleGetProfile(request, env);
+      }
+      if (request.method === 'DELETE' && url.pathname === '/auth/profile') {
+        return await handleDeleteProfile(request, env);
       }
       if (request.method === 'PUT' && url.pathname === '/auth/profile') {
         return await handlePutProfile(request, env);

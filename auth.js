@@ -14,7 +14,10 @@
 
   var EN = {
     signIn: 'Sign in', signOut: 'Sign out', account: 'Account',
-    errState: 'The sign-in link expired. Please try again.'
+    errState: 'The sign-in link expired. Please try again.',
+    cancel: 'Cancel', deleteData: 'Delete my data', deleteYes: 'Delete',
+    deleteAsk: 'This permanently deletes your saved student details from our server and signs you out on this device. It cannot be undone.',
+    deleteErr: 'Could not delete your data. Please try again.'
   };
   function tr(k){
     var v = (window.UI && UI.t) ? UI.t(k) : undefined;
@@ -421,6 +424,46 @@
     var box = renderDetails(user, null);
     panel.appendChild(box);
     loadDetails(user, box);
+
+    var del = button(tr('deleteData'), false);
+    del.style.marginTop = '.9rem';
+    var delBox = document.createElement('div');
+    delBox.hidden = true;
+    delBox.style.cssText = 'margin-top:.6rem;font-size:.9rem';
+    var ask = document.createElement('p');
+    ask.style.margin = '0 0 .5rem';
+    ask.textContent = tr('deleteAsk');
+    var yes = button(tr('deleteYes'), false);
+    var no = button(tr('cancel'), false);
+    var err = document.createElement('p');
+    err.style.cssText = 'margin:.5rem 0 0;color:var(--muted,#555)';
+    delBox.appendChild(ask);
+    delBox.appendChild(yes);
+    delBox.appendChild(no);
+    delBox.appendChild(err);
+    del.addEventListener('click', function(){ delBox.hidden = !delBox.hidden; err.textContent = ''; });
+    no.addEventListener('click', function(){ delBox.hidden = true; });
+    yes.addEventListener('click', function(){
+      yes.disabled = true;
+      err.textContent = '';
+      fetch(AUTH_BASE + '/auth/profile', {
+        method: 'DELETE',
+        headers: { Authorization: 'Bearer ' + store.get(TOKEN_KEY) }
+      })
+        .then(function(r){
+          // 401 means the session has already expired, so there is nothing left to delete on the server.
+          if (r.status !== 401 && !r.ok) throw new Error('delete');
+          store.del(TOKEN_KEY);
+          store.del(USER_KEY);
+          showSignedOut();
+        })
+        .catch(function(){
+          yes.disabled = false;
+          err.textContent = tr('deleteErr');
+        });
+    });
+    panel.appendChild(del);
+    panel.appendChild(delBox);
 
     var out = button(tr('signOut'), false);
     out.style.marginTop = '.9rem';
