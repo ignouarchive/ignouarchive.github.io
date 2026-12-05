@@ -16,6 +16,7 @@
     signIn: 'Sign in', signOut: 'Sign out', account: 'Account',
     errState: 'The sign-in link expired. Please try again.',
     cancel: 'Cancel', deleteData: 'Delete my data', deleteYes: 'Delete',
+    saveCourse: 'Save course', unsaveCourse: 'Remove from saved', savedOnly: 'Saved only', submitted: 'Submitted',
     deleteAsk: 'This permanently deletes your saved student details from our server and signs you out on this device. It cannot be undone.',
     deleteErr: 'Could not delete your data. Please try again.'
   };
@@ -111,8 +112,154 @@
   // The page applies the saved language after this script runs, so rebuild on every change.
   document.addEventListener('uilang', rerender);
 
+  // ---------- saved courses and submitted assignments (signed-in users only) ----------
+  var saved = { courses: [], assignments: [] };
+  var savedReady = false;
+  var savedTimer = null;
+  var savedCss = false;
+
+  function injectSavedCss(){
+    if (savedCss) return;
+    savedCss = true;
+    var st = document.createElement('style');
+    st.textContent =
+      '.save-star{display:none;margin-right:.35rem;border:0;background:none;color:var(--muted,#555);font-size:1rem;line-height:1;cursor:pointer;padding:.1rem .25rem;vertical-align:middle}' +
+      'body.signed-in .save-star{display:inline-block}' +
+      '.save-star.on{color:var(--brass,#8A621B)}' +
+      '.saved-bar{display:none;margin:.5rem 0}' +
+      'body.signed-in .saved-bar{display:flex}' +
+      '#savedOnly{border:1px solid var(--line,#ccc);border-radius:999px;background:transparent;color:inherit;padding:.35rem .8rem;font:500 .85rem/1.2 system-ui,sans-serif;cursor:pointer}' +
+      '#savedOnly[aria-pressed="true"]{background:var(--green,#163b32);color:var(--on-green,#fff)}' +
+      '#res.saved-only > li:not(.is-saved){display:none}' +
+      '#res li.has-star{position:relative}' +
+      'body.signed-in #res li.has-star > a{padding-right:2.6rem}' +
+      'body.signed-in #res .save-star{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);margin:0}' +
+      '.track{display:none;align-items:center;gap:.35rem;margin-left:.5rem;font-size:.85rem}' +
+      'body.signed-in .track{display:inline-flex}';
+    document.head.appendChild(st);
+  }
+
+  function courseCodeOf(li){ var b = li.querySelector('b'); return b ? b.textContent.trim() : ''; }
+
+  function ensureCourseControls(){
+    var res = document.getElementById('res');
+    if (!res || res.dataset.saveReady) return;
+    res.dataset.saveReady = '1';
+    injectSavedCss();
+    res.querySelectorAll('li').forEach(function(li){
+      var code = courseCodeOf(li);
+      if (!code) return;
+      var star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'save-star';
+      star.dataset.code = code;
+      star.textContent = '★';
+      li.classList.add('has-star');
+      star.addEventListener('click', function(){ toggleCourse(code); });
+      li.insertBefore(star, li.firstChild);
+    });
+    var bar = document.createElement('div');
+    bar.className = 'saved-bar';
+    var only = document.createElement('button');
+    only.type = 'button';
+    only.id = 'savedOnly';
+    only.setAttribute('aria-pressed', 'false');
+    only.addEventListener('click', function(){
+      var on = res.classList.toggle('saved-only');
+      only.setAttribute('aria-pressed', String(on));
+    });
+    bar.appendChild(only);
+    res.parentNode.insertBefore(bar, res);
+    labelSaved();
+  }
+
+  function labelSaved(){
+    var only = document.getElementById('savedOnly');
+    if (only) only.textContent = tr('savedOnly');
+    document.querySelectorAll('.save-star').forEach(function(b){
+      var on = saved.courses.indexOf(b.dataset.code) !== -1;
+      var label = (on ? tr('unsaveCourse') : tr('saveCourse')) + ' ' + b.dataset.code;
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', label);
+      b.title = label;
+      b.classList.toggle('on', on);
+      var li = b.parentNode;
+      if (li && li.classList) li.classList.toggle('is-saved', on);
+    });
+  }
+
+  function toggleCourse(code){
+    var i = saved.courses.indexOf(code);
+    if (i === -1) saved.courses.push(code); else saved.courses.splice(i, 1);
+    labelSaved();
+    savePending();
+  }
+
+  function setAssignment(url, on){
+    var i = saved.assignments.indexOf(url);
+    if (on && i === -1) saved.assignments.push(url);
+    if (!on && i !== -1) saved.assignments.splice(i, 1);
+    savePending();
+  }
+
+  function syncAssignmentBoxes(){
+    document.querySelectorAll('#ares input[data-url]').forEach(function(cb){
+      cb.checked = saved.assignments.indexOf(cb.dataset.url) !== -1;
+    });
+  }
+
+  function savePending(){
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(function(){
+      fetch(AUTH_BASE + '/auth/saved', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + store.get(TOKEN_KEY) },
+        body: JSON.stringify(saved)
+      })
+        .then(function(r){ if (!r.ok) throw new Error('save'); return r.json(); })
+        .then(function(d){ saved = d.saved; labelSaved(); syncAssignmentBoxes(); })
+        .catch(function(){ /* keep the change on screen; the next change sends it again */ });
+    }, 400);
+  }
+
+  function loadSaved(){
+    fetch(AUTH_BASE + '/auth/saved', { headers: { Authorization: 'Bearer ' + store.get(TOKEN_KEY) } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !d.saved) return;
+        saved = d.saved;
+        savedReady = true;
+        labelSaved();
+        syncAssignmentBoxes();
+      })
+      .catch(function(){ /* offline: controls stay, state loads next time */ });
+  }
+
+  function clearSaved(){
+    saved = { courses: [], assignments: [] };
+    savedReady = false;
+    var res = document.getElementById('res');
+    if (res) res.classList.remove('saved-only');
+    var only = document.getElementById('savedOnly');
+    if (only) only.setAttribute('aria-pressed', 'false');
+    labelSaved();
+    syncAssignmentBoxes();
+  }
+
+  // Read by the assignment list, so each row's checkbox starts in the right state.
+  window.ArchiveSaved = {
+    hasAssignment: function(url){ return saved.assignments.indexOf(url) !== -1; }
+  };
+
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (t && t.matches && t.matches('#ares input[data-url]')) setAssignment(t.dataset.url, t.checked);
+  });
+
   function showSignedOut(){
     view = 'out';
+    document.body.classList.remove('signed-in');
+    clearSaved();
     if (feedback) feedback.style.display = '';
     profile.style.display = 'none';
     togglePanel(false);
@@ -392,6 +539,9 @@
 
   function showSignedIn(user){
     view = { user: user };
+    document.body.classList.add('signed-in');
+    ensureCourseControls();
+    if (!savedReady) loadSaved();
     btn.style.display = 'none';
     if (feedback) feedback.style.display = 'none';
     profile.style.display = 'inline-flex';

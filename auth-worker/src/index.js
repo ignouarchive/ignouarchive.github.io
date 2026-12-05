@@ -250,7 +250,52 @@ async function handleDeleteProfile(request, env) {
   const p = await sessionFrom(request, env);
   if (!p) return json({ error: 'not_signed_in' }, 401, cors);
   await env.PROFILES.delete('profile:' + p.sub);
+  await env.PROFILES.delete('saved:' + p.sub);
   return json({ ok: true }, 200, cors);
+}
+
+// ---------- saved courses and submitted assignments (one record per account) ----------
+
+const SAVED_LISTS = { courses: 40, assignments: 200 };
+const SAVED_MAX_ITEMS = 500;
+
+async function handleGetSaved(request, env) {
+  const cors = corsHeaders(env, request.headers.get('Origin'));
+  const p = await sessionFrom(request, env);
+  if (!p) return json({ error: 'not_signed_in' }, 401, cors);
+  const raw = await env.PROFILES.get('saved:' + p.sub);
+  const saved = raw ? JSON.parse(raw) : { courses: [], assignments: [] };
+  return json({ saved }, 200, cors);
+}
+
+async function handlePutSaved(request, env) {
+  const cors = corsHeaders(env, request.headers.get('Origin'));
+  const p = await sessionFrom(request, env);
+  if (!p) return json({ error: 'not_signed_in' }, 401, cors);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: 'bad_json' }, 400, cors);
+  }
+
+  const clean = { courses: [], assignments: [] };
+  for (const [list, max] of Object.entries(SAVED_LISTS)) {
+    const arr = Array.isArray(body[list]) ? body[list] : [];
+    if (arr.length > SAVED_MAX_ITEMS) return json({ error: 'too_many', field: list }, 400, cors);
+    const items = new Set();
+    for (const x of arr) {
+      if (typeof x !== 'string') continue;
+      const v = x.trim();
+      if (!v) continue;
+      if (v.length > max) return json({ error: 'too_long', field: list }, 400, cors);
+      items.add(v);
+    }
+    clean[list] = [...items];
+  }
+  await env.PROFILES.put('saved:' + p.sub, JSON.stringify(clean));
+  return json({ saved: clean }, 200, cors);
 }
 
 export default {
@@ -274,6 +319,12 @@ export default {
       }
       if (request.method === 'GET' && url.pathname === '/auth/profile') {
         return await handleGetProfile(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/auth/saved') {
+        return await handleGetSaved(request, env);
+      }
+      if (request.method === 'PUT' && url.pathname === '/auth/saved') {
+        return await handlePutSaved(request, env);
       }
       if (request.method === 'DELETE' && url.pathname === '/auth/profile') {
         return await handleDeleteProfile(request, env);
