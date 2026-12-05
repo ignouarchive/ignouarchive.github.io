@@ -1386,6 +1386,7 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 .res a{border-radius:var(--m3-shape-l);padding:.75rem 1rem;background:var(--card)}
 .res a:hover,.res a:focus-visible{background:var(--m3-state-hover);border-color:var(--line)}
 .res b{font:600 .95rem/1.4 Figtree,system-ui,sans-serif}
+#ext a{grid-template-columns:minmax(0,1fr)}
 .found{font:500 .875rem/1.25 Figtree,system-ui,sans-serif;color:var(--muted)}
 .more-link .go{display:inline-flex;align-items:center;min-height:2.5rem;padding:.5rem 1.25rem;border-radius:999px;background:var(--green);color:var(--on-green);border:0;font:500 .875rem/1 Figtree,system-ui,sans-serif;text-decoration:none;box-shadow:none}
 .more-link .go:hover{background:color-mix(in srgb, var(--green) 88%, var(--on-green))}
@@ -4164,13 +4165,22 @@ function loadExt(){
   if(!extLoading) extLoading=fetch('egk-index.json').then(r=>r.json()).then(j=>{EXT=j.map(([t,p])=>({t,p,s:t.toLowerCase()})); return EXT;}).catch(()=>{EXT=[]; return EXT;});
   return extLoading;
 }
+// Course codes first (by prefix, then number), then other titles A-Z.
+const EGK_CODE=/^([A-Z]{2,})-?\s?(\d+)/;
+function egkOrder(a,b){
+  const ma=EGK_CODE.exec(a.t), mb=EGK_CODE.exec(b.t);
+  if(ma&&mb) return ma[1].localeCompare(mb[1]) || (+ma[2]-+mb[2]) || a.t.localeCompare(b.t);
+  if(ma) return -1;
+  if(mb) return 1;
+  return a.t.localeCompare(b.t);
+}
 function renderExt(w, raw, allowTab){
   const token=++extToken, ext=document.getElementById('ext'), extFound=document.getElementById('extFound');
   if(!raw || raw.length<3 || !w.length){ ext.hidden=true; extFound.hidden=true; ext.textContent=''; return; }
   loadExt().then(list=>{
     if(token!==extToken) return;
-    const hits=[]; let total=0;
-    for(const it of list){ if(w.every(x=>it.s.includes(x))){ total++; if(hits.length<100) hits.push(it); } }
+    const all=list.filter(it=>w.every(x=>it.s.includes(x))).sort(egkOrder);
+    const total=all.length, hits=all.slice(0,100);
     ext.textContent='';
     for(const it of hits){
       const li=document.createElement('li'), a=document.createElement('a');
