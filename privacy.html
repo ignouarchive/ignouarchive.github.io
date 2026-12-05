@@ -29,7 +29,7 @@ a { color: var(--accent); }
 <p>IGNOU Archive is an unofficial student guide. It is not run by or affiliated with IGNOU. It links to official IGNOU and Egyankosh pages.</p>
 
 <h2>Browsing without signing in</h2>
-<p>The site uses Cloudflare Web Analytics to count page views. It does not use cookies, does not use advertising, and does not record who you are or follow you between sites. The site also stores two small settings in your browser: your chosen theme and language.</p>
+<p>The site uses Cloudflare Web Analytics to count page views. It does not use cookies, does not use advertising, and does not record who you are or follow you between sites. The site also keeps three small settings in your browser: your chosen colour theme, your language, and the state you pick for regional centre details. It also keeps an offline copy of its pages, so they can open without a connection.</p>
 
 <h2>Signing in with Google</h2>
 <p>If you sign in, Google tells us your account ID, name, email address and profile picture. Our sign-in service keeps these:</p>
@@ -37,7 +37,7 @@ a { color: var(--accent); }
   <li>In your browser, for 90 days: a signed session token, and a copy of your name, email and picture so the page can show them.</li>
   <li>On our server: the student details you choose to save (enrollment number, name, programme, course codes, session, Regional Centre and Study Centre), stored against your Google account ID.</li>
 </ul>
-<p>Signing out removes the session token from your browser. The session stays valid until it expires, and the server keeps your saved details until they are removed.</p>
+<p>Signing out removes the session token, and the saved name, email and picture, from your browser. The session stays valid until it expires, and the server keeps your saved details until they are removed.</p>
 
 <h2>Student details</h2>
 <p>Saving details is optional. The site does not fetch anything from IGNOU. The programme and course lists come from the archive's own data. You enter everything yourself and can change it at any time.</p>
@@ -48,7 +48,9 @@ a { color: var(--accent); }
 <h2>Third parties</h2>
 <ul>
   <li>Google, for sign-in.</li>
-  <li>Cloudflare, which runs the sign-in service.</li>
+  <li>Cloudflare, which runs the sign-in service and Web Analytics.</li>
+<li>GitHub, which hosts the site at ignouarchive.github.io.</li>
+<li>Hostinger, which hosts the mirror at archive.letsprepare.in.</li>
   <li>Web3Forms, which handles feedback.</li>
   <li>Google Fonts, which serves the page's typefaces.</li>
 </ul>
