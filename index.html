@@ -1411,7 +1411,7 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 #assignments .count,#assignments .hint{color:var(--muted)}
 #assignments .prog,#assignments .sess{background:var(--card);border-color:var(--line)}
 #assignments .prog > h2,#assignments .sess > h2,#assignments .course{border-color:var(--line)}
-#assignments mark{background:var(--brass-soft);color:inherit;border-radius:2px;padding:0 .1em}
+#assignments mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--brass,currentColor);text-underline-offset:.15em}
 #assignments .course,#assignments .sess li{color:var(--ink)}
 #assignments .pgrp{background:var(--card);border:1px solid var(--line);border-radius:10px}
 #assignments .course li .muted,#assignments .count,#assignments .hint{color:var(--muted)}
@@ -1422,7 +1422,7 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 #assignments .seg{display:inline-flex;overflow:hidden;border-radius:999px;border:1px solid var(--line);background:transparent;padding:.2rem}
 #assignments .seg button{border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.5rem 1rem;background:transparent;color:var(--ink)}
 #assignments .seg button:hover{background:var(--m3-state-hover)}
-#assignments .seg button[aria-pressed="true"]{background:var(--brass-soft);color:var(--ink);box-shadow:none}
+#assignments .seg button[aria-pressed="true"]{background:var(--green);color:var(--on-green);box-shadow:none}
 #assignments .count{font:500 .875rem/1.25 Figtree,system-ui,sans-serif;color:var(--muted)}
 #assignments .prog,#assignments .sess,#assignments .pgrp{border-radius:var(--m3-shape-l);border:0;background:var(--card);box-shadow:0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent)}
 #assignments .pgrp > summary{font-weight:600;display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline;list-style-position:inside;padding:.42rem .7rem;font-size:.95rem;font:600 1rem/1.4 Figtree,system-ui,sans-serif;border-radius:var(--m3-shape-l)}
@@ -1743,7 +1743,7 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
       <h2 id="aprogs-h" data-i18n="progsH">Programme pages</h2>
       <div id="aprogbox"></div>
     </section>
-    <footer class="fine" data-i18n="fine">Unofficial. Not run by or affiliated with IGNOU.</footer>
+    <p class="fine" data-i18n="fine">Unofficial. Not run by or affiliated with IGNOU.</p>
   </section>
   <section id="courses" class="panel" data-panel="courses" hidden>
     <h2 data-i18n="navBooks">Course books</h2>
