@@ -4820,7 +4820,7 @@ if ('serviceWorker' in navigator) {
   function load(){
     if(!LOADING) LOADING=fetch('pyq.json').then(function(r){ if(!r.ok) throw new Error('data'); return r.json(); })
       .then(function(d){ DATA=d; var total=0; for(var k in d.sessions) total+=d.sessions[k];
-        pnote.textContent='Partial list: the first 10 papers of each session are in. About '+total.toLocaleString('en-IN')+' papers in all.';
+        pnote.textContent='Papers from IGNOU’s session lists: '+total.toLocaleString('en-IN')+' in all.';
         render(); return d; })
       .catch(function(){ pnote.textContent='Question papers could not be loaded. Try again later.'; });
     return LOADING;
@@ -4828,16 +4828,20 @@ if ('serviceWorker' in navigator) {
   function render(){
     if(!DATA) return;
     var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    var hits=DATA.rows.filter(function(r){ return !w.length || w.every(function(x){ return r.course.toLowerCase().indexOf(x)>-1; }); });
-    pcount.textContent = hits.length+(hits.length===1?' paper':' papers');
+    // rows are [session, course, path]; the PDF lives at ignou.ac.in + path
+    var hits=DATA.rows.filter(function(r){ return !w.length || w.every(function(x){ return r[1].toLowerCase().indexOf(x)>-1; }); });
+    var CAP=300, shown=hits.slice(0,CAP);
+    pcount.textContent = hits.length>CAP
+      ? 'Showing '+CAP+' of '+hits.length+' papers. Type a course code to narrow the list.'
+      : hits.length+(hits.length===1?' paper':' papers');
     var html='', last=null;
-    hits.forEach(function(r){
-      if(r.session!==last){
+    shown.forEach(function(r){
+      if(r[0]!==last){
         if(last!==null) html+='</ul>';
-        html+='<h3>'+esc(label(r.session))+'</h3><ul class="res">';
-        last=r.session;
+        html+='<h3>'+esc(label(r[0]))+'</h3><ul class="res">';
+        last=r[0];
       }
-      html+='<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener"><b>'+esc(r.course)+'</b><span>Question paper (PDF)</span></a></li>';
+      html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(r[1])+'</b><span>Question paper (PDF)</span></a></li>';
     });
     if(last!==null) html+='</ul>';
     pres.innerHTML=html;
