@@ -1508,6 +1508,7 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
         <button type="button" class="tab" data-tab="courses" aria-pressed="false" data-i18n="navBooks">Course books</button>
         <button type="button" class="tab" data-tab="contacts" aria-pressed="false" data-i18n="navContacts">Contacts</button>
         <button type="button" class="tab" data-tab="assignments" aria-pressed="false" data-i18n="navAssign">Assignments</button>
+        <button type="button" class="tab" data-tab="pyq" aria-pressed="false">Question papers</button>
       </nav>
     <div class="hero">
       <div class="search">
@@ -1800,6 +1801,17 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
       <div id="aprogbox"></div>
     </section>
     <p class="fine" data-i18n="fine">Unofficial. Not run by or affiliated with IGNOU.</p>
+  </section>
+  <section id="pyq" class="panel" data-panel="pyq" hidden>
+    <style>#pres h3{font:600 .95rem/1.4 Figtree,system-ui,sans-serif;margin:1.1rem 0 .35rem}</style>
+    <h2>Previous Year Question Papers</h2>
+    <div class="controls" role="search">
+      <input id="pq" type="search" placeholder="Course code, e.g. MLI-01" aria-label="Search question papers by course code" autocomplete="off">
+    </div>
+    <p class="count" id="pcount" aria-live="polite"></p>
+    <p class="fine" id="pnote"></p>
+    <div id="pres"></div>
+    <p class="fine">Unofficial. Not run by or affiliated with IGNOU.</p>
   </section>
   <section id="courses" class="panel" data-panel="courses" hidden>
     <h2 data-i18n="navBooks">Course books</h2>
@@ -4140,7 +4152,7 @@ function codePrefix(prefix){
   return out;
 }
 // Each tab has its own path (#links, #courses, #contacts), so it can be linked and the back button works.
-const TABS=['links','courses','contacts','assignments'];
+const TABS=['links','courses','contacts','assignments','pyq'];
 function tabFromHash(){ const h=location.hash.slice(1); return TABS.includes(h)?h:'links'; }
 function showTab(name, mode){
   document.querySelectorAll('[data-panel]').forEach(p=>{p.hidden = p.dataset.panel!==name;});
@@ -4797,5 +4809,45 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 <script>(function(){var t={'ignouarchive.github.io':'3c6cef53f0324d0c86c8ba14d37e9ba8','archive.letsprepare.in':'71684a14449a4799a2c9423867982578'}[location.hostname];if(!t)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "'+t+'"}');document.body.appendChild(s);})();</script>
+<script>
+// Previous year question papers: data loaded when the tab opens.
+(function(){
+  var DATA=null, LOADING=null;
+  var pq=document.getElementById('pq'), pres=document.getElementById('pres');
+  var pcount=document.getElementById('pcount'), pnote=document.getElementById('pnote');
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function label(s){ return s.replace(/^([A-Za-z]+)(\d{4})$/, '$1 $2'); }
+  function load(){
+    if(!LOADING) LOADING=fetch('pyq.json').then(function(r){ if(!r.ok) throw new Error('data'); return r.json(); })
+      .then(function(d){ DATA=d; var total=0; for(var k in d.sessions) total+=d.sessions[k];
+        pnote.textContent='Partial list: the first 10 papers of each session are in. About '+total.toLocaleString('en-IN')+' papers in all.';
+        render(); return d; })
+      .catch(function(){ pnote.textContent='Question papers could not be loaded. Try again later.'; });
+    return LOADING;
+  }
+  function render(){
+    if(!DATA) return;
+    var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var hits=DATA.rows.filter(function(r){ return !w.length || w.every(function(x){ return r.course.toLowerCase().indexOf(x)>-1; }); });
+    pcount.textContent = hits.length+(hits.length===1?' paper':' papers');
+    var html='', last=null;
+    hits.forEach(function(r){
+      if(r.session!==last){
+        if(last!==null) html+='</ul>';
+        html+='<h3>'+esc(label(r.session))+'</h3><ul class="res">';
+        last=r.session;
+      }
+      html+='<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener"><b>'+esc(r.course)+'</b><span>Question paper (PDF)</span></a></li>';
+    });
+    if(last!==null) html+='</ul>';
+    pres.innerHTML=html;
+  }
+  var tab=document.querySelector('.tab[data-tab="pyq"]');
+  if(tab) tab.addEventListener('click', load);
+  window.addEventListener('hashchange', function(){ if(location.hash==='#pyq') load(); });
+  pq.addEventListener('input', function(){ load().then(render); });
+  if(location.hash==='#pyq') load();
+})();
+</script>
 </body>
 </html>

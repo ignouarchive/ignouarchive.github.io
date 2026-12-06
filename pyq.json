@@ -1,0 +1,211 @@
+{
+ "partial": true,
+ "sessions": {
+  "June2026": 3201,
+  "Dec2025": 2814,
+  "June2025": 2612,
+  "Dec2024": 2602
+ },
+ "rows": [
+  {
+   "session": "June2026",
+   "course": "MIO-005",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MIO-005.pdf"
+  },
+  {
+   "session": "June2026",
+   "course": "MLIL-001",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MLIL-001.pdf"
+  },
+  {
+   "session": "June2026",
+   "course": "MLIL-002",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MLIL-002.pdf"
+  },
+  {
+   "session": "June2026",
+   "course": "MLIL-003",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MLIL-003.pdf"
+  },
+  {
+   "session": "June2026",
+   "course": "MLIL-004",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MLIL-004.pdf"
+  },
+  {
+   "session": "June2026",
+   "course": "MLIL-005",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MLIL-005.pdf"
+  },
+  {
+   "session": "June2026",
+   "course": "MLIL-006",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MLIL-006.pdf"
+  },
+  {
+   "session": "June2026",
+   "course": "MLIL-007",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MLIL-007.pdf"
+  },
+  {
+   "session": "June2026",
+   "course": "RDE-101",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/RDE-101.pdf"
+  },
+  {
+   "session": "June2026",
+   "course": "RDE-102",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/RDE-102.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "ACC-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/ACC-01.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "ACS-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/ACS-01.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "ACS-01-ORIYA",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/ACS-01-ORIYA.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "AEC-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/AEC-01.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "AED-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/AED-01.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "AFW-1(E)-BHDA-101",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/AFW-1(E)-BHDA-101.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "AHE01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/AHE01.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "AMK-1",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/AMK-1.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "AMT-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/AMT-01.pdf"
+  },
+  {
+   "session": "Dec2025",
+   "course": "ANC-1-ORIYA",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/ANC-1-ORIYA.pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "ACC-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/ACC-01.pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "ACS-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/ACS-01.pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "ACS-01(ORIYA)",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/ACS-01(ORIYA).pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "AEC-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/AEC-01.pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "AED-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/AED-01.pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "AFW-1(E),BHDA-101",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/AFW-1(E)-BHDA-101.pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "AHE-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/AHE-01.pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "AMK-1",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/AMK-1.pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "AMT-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/AMT-01.pdf"
+  },
+  {
+   "session": "June2025",
+   "course": "ANC-1(ORIYA)",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/ANC-1(ORIYA).pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "ACC-1",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/ACC-1.pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "ACS-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/ACS-01.pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "ACS-01_ORIYA",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/ACS-01_ORIYA.pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "AEC-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/AEC-01.pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "AED-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/AED-01.pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "AFW-1_E,BHDA-101",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/AFW-1_E,BHDA-101.pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "AHE-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/AHE-01.pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "AMK-1",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/AMK-1.pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "AMT-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/AMT-01.pdf"
+  },
+  {
+   "session": "Dec2024",
+   "course": "ANC-01",
+   "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/ANC-01.pdf"
+  }
+ ]
+}
