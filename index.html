@@ -4240,9 +4240,12 @@ function showTab(name, mode){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.tab===name)));
   // mode: true = already reflects the URL, 'replace' = search switching tabs (no new history entry), default = a user click.
   if(name==='assignments' && window.ensureAssignments) window.ensureAssignments();
-  // Assignments and Question papers have their own search, so hide the header search there.
+  // Assignments, Question papers, Links and Contacts have no header search, so hide it there.
+  // Clearing the query on those tabs stops a stale filter from hiding their lists.
   const heroSearch=document.querySelector('.hero .search');
-  if(heroSearch) heroSearch.style.display = (name==='assignments' || name==='pyq') ? 'none' : '';
+  const noSearch = name==='assignments' || name==='pyq' || name==='links' || name==='contacts';
+  if(heroSearch) heroSearch.style.display = noSearch ? 'none' : '';
+  if(noSearch && q.value){ q.value=''; runSearch(); }
   if(mode!==true && location.hash!=='#'+name){
     // Some embedded views refuse address changes; the tab still switches.
     try{ history[mode==='replace'?'replaceState':'pushState'](null,'','#'+name); }catch{/* address bar unavailable */}
