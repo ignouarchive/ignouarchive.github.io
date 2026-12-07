@@ -1525,6 +1525,19 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
 .auth-confirm{margin-top:.6rem;font-size:.9rem}
 .auth-confirm p,.auth-err{margin:0 0 .5rem}
 .auth-err{color:var(--muted)}
+
+/* Course index (#res): one card, book icon, title, course code label, chevron */
+#res{list-style:none;margin:0;padding:0;display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#res li + li{border-top:1px dashed var(--line)}
+#res li a{display:grid;grid-template-columns:2.6rem 1fr auto;column-gap:.9rem;align-items:center;padding:.95rem 1rem;background:none;border:0;border-radius:0;text-decoration:none;color:var(--ink);transition:background .15s}
+#res li a:hover{background:var(--well)}
+#res li a::before{content:"";grid-column:1;grid-row:1 / span 2;width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;background:var(--brass);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M2 6.5h6.5a3 3 0 0 1 3 3V20a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 6.5h-6.5a3 3 0 0 0-3 3V20a2 2 0 0 1 2-2H22z'/%3E%3C/svg%3E") center/1.05rem no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M2 6.5h6.5a3 3 0 0 1 3 3V20a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 6.5h-6.5a3 3 0 0 0-3 3V20a2 2 0 0 1 2-2H22z'/%3E%3C/svg%3E") center/1.05rem no-repeat;justify-self:center}
+#res li a span{grid-column:2;grid-row:1;font:500 1rem/1.35 Figtree,system-ui,sans-serif;color:var(--ink)}
+#res li a b{grid-column:2;grid-row:2;margin-top:.2rem;font:600 .85rem/1.2 Figtree,system-ui,sans-serif;color:var(--brass);text-decoration:none}
+#res li a span:empty{display:none}
+#res li a:has(span:empty) b{grid-row:1}
+#res li a::after{content:"";grid-column:3;grid-row:1 / span 2;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);justify-self:center}
+#res li a:has(span:empty)::before{grid-row:1}
 </style>
 </head>
 <body>
