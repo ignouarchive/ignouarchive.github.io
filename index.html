@@ -1488,6 +1488,43 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 #assignments .dl{font:500 .95rem/1.4 Figtree,system-ui,sans-serif}
 #assignments h1,#assignments h2{font-family:"Libre Caslon Text",Georgia,serif}
 #assignments :focus-visible{border-radius:2px;outline:3px solid var(--brass-soft);outline-offset:0;box-shadow:0 0 0 2px var(--brass)}
+/* Visual refresh: Question papers page (calmer type, one row style, fewer borders) */
+#pyq h2{font-size:1.5rem;margin:.25rem 0 .9rem}
+#pyq .count{margin:.6rem 0 0;font-weight:600}
+#pyq .fine{margin:.2rem 0 0;color:var(--muted);font-size:.85rem}
+#pres h3{font:600 .75rem/1.3 Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:1.5rem 0 .5rem}
+#pres ul.res{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+#pres .res a{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.75rem .9rem;border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+#pres .res a:hover{border-color:var(--line-strong)}
+#pres .res b{font-weight:600}
+#pres .res span{font-size:.8rem;color:var(--muted)}
+
+/* Visual refresh (all sections): one heading size, one card style for result lists */
+main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.01em}
+.res a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;transition:border-color .15s}
+.res a:hover{border-color:var(--line-strong)}
+.quick .cat h3,.quick h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:1.2rem 0 .4rem}
+
+/* Header tidy-up: one-line tab bar that scrolls sideways, quieter controls */
+.top{padding:.6rem 0 .5rem}
+.top .bar{gap:.5rem;padding-bottom:.4rem}
+.top .brand{font-size:1.15rem}
+.top .tabs2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-.35rem;padding-inline:.35rem}
+.top .tabs2::-webkit-scrollbar{display:none}
+.top .tabs2 .tab{flex:none;white-space:nowrap;font-size:.9rem;padding:.45rem .6rem}
+.top select{font-size:.85rem;padding:.3rem .5rem}
+
+/* Profile panel: one card, stacked actions */
+.auth-panel{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:none;padding:1rem}
+.auth-name{font:600 1rem/1.3 Figtree,system-ui,sans-serif;overflow-wrap:anywhere}
+.auth-mail{font-size:.85rem;color:var(--muted);margin-top:.15rem;overflow-wrap:anywhere}
+.auth-panel .auth-btn{display:flex;width:100%;justify-content:center;align-items:center;min-height:42px;margin-top:.5rem;padding:.5rem 1rem;border-radius:999px;font:500 .9rem/1 Figtree,system-ui,sans-serif;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.auth-panel .auth-btn:hover{border-color:var(--line-strong)}
+.auth-panel .auth-btn-primary{background:var(--green);color:var(--on-green);border-color:transparent}
+.auth-panel .auth-btn:disabled{opacity:.5;cursor:default}
+.auth-confirm{margin-top:.6rem;font-size:.9rem}
+.auth-confirm p,.auth-err{margin:0 0 .5rem}
+.auth-err{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1803,10 +1840,17 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
     <p class="fine" data-i18n="fine">Unofficial. Not run by or affiliated with IGNOU.</p>
   </section>
   <section id="pyq" class="panel" data-panel="pyq" hidden>
-    <style>#pres h3{font:600 .95rem/1.4 Figtree,system-ui,sans-serif;margin:1.1rem 0 .35rem}</style>
+    <style>
+      #pres h3{font:600 .95rem/1.4 Figtree,system-ui,sans-serif;margin:1.1rem 0 .35rem}
+      #pyq .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .6rem}
+      #pyq .controls input[type=search]{flex:1 1 260px;min-width:0;height:3.5rem;border-radius:var(--m3-shape-xl);padding:0 1.1rem;border:0;background:var(--well);box-shadow:none}
+      #pyq .controls input[type=search]:focus{outline:2px solid var(--brass-soft);outline-offset:1px}
+      #pyq #pcsv{border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:1rem 1.1rem;background:var(--green);color:var(--on-green);border:0;cursor:pointer}
+    </style>
     <h2>Previous Year Question Papers</h2>
     <div class="controls" role="search">
       <input id="pq" type="search" placeholder="Course code, e.g. MLI-01" aria-label="Search question papers by course code" autocomplete="off">
+      <button type="button" id="pcsv">Download list (CSV)</button>
     </div>
     <p class="count" id="pcount" aria-live="polite"></p>
     <p class="fine" id="pnote"></p>
@@ -4159,9 +4203,9 @@ function showTab(name, mode){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.tab===name)));
   // mode: true = already reflects the URL, 'replace' = search switching tabs (no new history entry), default = a user click.
   if(name==='assignments' && window.ensureAssignments) window.ensureAssignments();
-  // The Assignments tab has its own search, so hide the hero search there.
+  // Assignments and Question papers have their own search, so hide the header search there.
   const heroSearch=document.querySelector('.hero .search');
-  if(heroSearch) heroSearch.style.display = name==='assignments' ? 'none' : '';
+  if(heroSearch) heroSearch.style.display = (name==='assignments' || name==='pyq') ? 'none' : '';
   if(mode!==true && location.hash!=='#'+name){
     // Some embedded views refuse address changes; the tab still switches.
     try{ history[mode==='replace'?'replaceState':'pushState'](null,'','#'+name); }catch{/* address bar unavailable */}
@@ -4834,22 +4878,46 @@ if ('serviceWorker' in navigator) {
     pcount.textContent = hits.length>CAP
       ? 'Showing '+CAP+' of '+hits.length+' papers. Type a course code to narrow the list.'
       : hits.length+(hits.length===1?' paper':' papers');
-    var html='', last=null;
+    // Group by course: one heading per course, one link per session under it.
+    var order=Object.keys(DATA.sessions);
+    var groups={}, names=[];
     shown.forEach(function(r){
-      if(r[0]!==last){
-        if(last!==null) html+='</ul>';
-        html+='<h3>'+esc(label(r[0]))+'</h3><ul class="res">';
-        last=r[0];
-      }
-      html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(r[1])+'</b><span>Question paper (PDF)</span></a></li>';
+      if(!groups[r[1]]){ groups[r[1]]=[]; names.push(r[1]); }
+      groups[r[1]].push(r);
     });
-    if(last!==null) html+='</ul>';
+    names.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
+    var html='';
+    names.forEach(function(c){
+      html+='<h3>'+esc(c)+'</h3><ul class="res">';
+      groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
+        html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+      });
+      html+='</ul>';
+    });
     pres.innerHTML=html;
   }
+  // Keep the chosen tab visible in the sideways-scrolling tab bar.
+  document.querySelectorAll('.tabs2 .tab').forEach(function(t){
+    t.addEventListener('click', function(){ t.scrollIntoView({block:'nearest', inline:'nearest'}); });
+  });
   var tab=document.querySelector('.tab[data-tab="pyq"]');
   if(tab) tab.addEventListener('click', load);
   window.addEventListener('hashchange', function(){ if(location.hash==='#pyq') load(); });
   pq.addEventListener('input', function(){ load().then(render); });
+  // CSV of every paper matching the current search (not only the 300 shown).
+  function csvField(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }
+  document.getElementById('pcsv').addEventListener('click', function(){
+    if(!DATA) return;
+    var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var hits=DATA.rows.filter(function(r){ return !w.length || w.every(function(x){ return r[1].toLowerCase().indexOf(x)>-1; }); });
+    var lines=['session,course,pdf_url'];
+    hits.forEach(function(r){ lines.push([csvField(label(r[0])), csvField(r[1]), csvField('https://www.ignou.ac.in'+r[2])].join(',')); });
+    var blob=new Blob([lines.join('\r\n')+'\r\n'], {type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='ignou-question-papers'+(w.length?'-'+w.join('-').replace(/[^a-z0-9-]/g,''):'')+'.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
   if(location.hash==='#pyq') load();
 })();
 </script>

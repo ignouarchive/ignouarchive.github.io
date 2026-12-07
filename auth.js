@@ -85,7 +85,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', tr('account'));
   panel.hidden = true;
-  panel.style.cssText = 'position:absolute;top:calc(100% + 8px);right:0;z-index:50;width:300px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto;padding:.9rem;border-radius:12px;border:1px solid var(--line,#c9c4b8);background:var(--card,#fff);color:var(--ink,#111);box-shadow:0 8px 24px rgba(0,0,0,.18)';
+  panel.style.cssText = 'position:absolute;top:calc(100% + 8px);right:0;z-index:50;width:300px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto';
   anchor.appendChild(panel);
 
   function togglePanel(open){
@@ -296,9 +296,7 @@
     var b = document.createElement('button');
     b.type = primary ? 'submit' : 'button';
     b.textContent = text;
-    b.style.cssText = primary
-      ? 'min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid transparent;background:var(--ink,#111);color:var(--card,#fff)'
-      : 'min-height:40px;padding:.35rem 1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit';
+    b.className = primary ? 'auth-btn auth-btn-primary' : 'auth-btn';
     return b;
   }
 
@@ -540,10 +538,10 @@
 
     panel.innerHTML = '';
     var who = document.createElement('div');
-    who.style.cssText = 'font-weight:600;overflow-wrap:anywhere';
+    who.className = 'auth-name';
     who.textContent = user.name || '';
     var mail = document.createElement('div');
-    mail.style.cssText = 'font-size:.85rem;color:var(--muted,#555);overflow-wrap:anywhere;margin-top:.15rem';
+    mail.className = 'auth-mail';
     mail.textContent = user.email || '';
     panel.appendChild(who);
     panel.appendChild(mail);
@@ -553,17 +551,15 @@
     loadDetails(user, box);
 
     var del = button(tr('deleteData'), false);
-    del.style.marginTop = '.9rem';
-    var delBox = document.createElement('div');
+        var delBox = document.createElement('div');
     delBox.hidden = true;
-    delBox.style.cssText = 'margin-top:.6rem;font-size:.9rem';
+    delBox.className = 'auth-confirm';
     var ask = document.createElement('p');
-    ask.style.margin = '0 0 .5rem';
-    ask.textContent = tr('deleteAsk');
+        ask.textContent = tr('deleteAsk');
     var yes = button(tr('deleteYes'), false);
     var no = button(tr('cancel'), false);
     var err = document.createElement('p');
-    err.style.cssText = 'margin:.5rem 0 0;color:var(--muted,#555)';
+    err.className = 'auth-err';
     delBox.appendChild(ask);
     delBox.appendChild(yes);
     delBox.appendChild(no);
@@ -593,15 +589,13 @@
     panel.appendChild(delBox);
 
     var out = button(tr('signOut'), false);
-    out.style.marginTop = '.9rem';
-    out.addEventListener('click', function(){
+        out.addEventListener('click', function(){
       store.del(TOKEN_KEY);
       store.del(USER_KEY);
       showSignedOut();
     });
     var fb = button(tr('feedbackTitle'), false);
-    fb.style.marginTop = '.9rem';
-    fb.addEventListener('click', function(){
+        fb.addEventListener('click', function(){
       togglePanel(false);
       if (feedback) feedback.click();
     });
