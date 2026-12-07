@@ -379,22 +379,22 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
   var PALETTES=[['system','Follow system'],['light','Classic light'],['dark','Classic dark'],['amoled','AMOLED black'],['latte','Catppuccin Latte'],['mocha','Catppuccin Mocha'],['tokyo','Tokyo Night'],['nord','Nord'],['gruvbox','Gruvbox'],['rose','Rosé Pine'],['solar','Solarized Light'],['sakura','Sakura'],['ocean','Ocean'],['lavender','Lavender'],['sandstone','Sandstone'],['forest','Forest']];
   var LANGS=[['en','English'],['hi','हिन्दी'],['or','ଓଡ଼ିଆ'],['bn','বাংলা'],['gu','ગુજરાતી'],['mr','मराठी'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['ta','தமிழ்'],['te','తెలుగు'],['ur','اردو']];
   var T={
-    en:{skip:'Skip to links',navLinks:'Links',navBooks:'Course books',navContacts:'Contacts',navAssign:'Assignments',theme:'Theme',language:'Language',
+    en:{navPyq:"Question papers",pyqH:"Previous Year Question Papers",pyqCsv:"Download list (CSV)",selState:"Select state",helpdesk:"All India helpdesk numbers",pyqErr:"Question papers could not be loaded. Try again later.",pyqNote:function(n){return "Papers from IGNOU’s session lists: "+n+" in all.";},pyqShowing:function(c,t){return "Showing {c} of {t} papers. Type a course code to narrow the list.".replace("{c}",c).replace("{t}",t);},skip:'Skip to links',navLinks:'Links',navBooks:'Course books',navContacts:'Contacts',navAssign:'Assignments',theme:'Theme',language:'Language',
         searchLabel:'Search course codes and titles',searchPh:'MCS-202 or British Poetry',quickLinks:'Quick links',contactsH:'Regional Centre contacts',
         catStudent:'Student services',catAdmission:'Admission',catAssign:'Assignments',catBooks:'Books and reading',catStatus:'Status',catExams:'Exams and results',catFaq:'FAQs',
         coursesFound:function(n){return n+(n===1?' item':' items')+' found';},noCourse:'No course matches. Use Search eGyanKosh to look it up there.',
         empty:'Nothing matches. Try a shorter word or a course code.',searchEg:'Search eGyanKosh',asPh:'Course code or title, e.g. MCS-202',moreEgk:function(n,shown){return n+' more on eGyanKosh'+(n>shown?' (first '+shown+' shown)':'');},allProgs:'All programmes',allSess:'All sessions',allMeds:'All mediums',byProg:'By programme',bySess:'By session',progsH:'Programme pages',fine:'Unofficial. Not run by or affiliated with IGNOU.',hintSearch:'Search a course code or title, or choose a programme or session.',nothing:'Nothing matches. Try a shorter code, such as MCS-202, or clear the filters.',notStated:'Session not stated',showing:function(n){return ' · showing the first '+n+'. Narrow the search to see the rest.';},assignmentsN:function(n){return n+(n===1?' assignment':' assignments');},coursesN:function(n){return n+(n===1?' course':' courses');},sessionsN:function(n){return n+' sessions';},pagesN:function(n){return n+(n===1?' page':' pages');},noPages:'No programme pages.',noPagesMatch:'No programme pages match.',levels:["Bachelor's Programmes","Master's Programmes",'PG Diploma Programmes','PG Certificate Programmes','Diploma Programmes','Certificate Programmes']},
-    hi:{skip:'लिंक पर जाएँ',navLinks:'लिंक',navBooks:'पाठ्यपुस्तकें',navContacts:'संपर्क',navAssign:'असाइनमेंट',theme:'थीम',language:'भाषा',
+    hi:{navPyq:"प्रश्न-पत्र",pyqH:"पिछले वर्षों के प्रश्न-पत्र",pyqCsv:"सूची डाउनलोड करें (CSV)",selState:"राज्य चुनें",helpdesk:"अखिल भारतीय हेल्पडेस्क नंबर",pyqErr:"प्रश्न-पत्र लोड नहीं हो सके। बाद में फिर कोशिश करें।",pyqNote:function(n){return "IGNOU की सत्र सूचियों के प्रश्न-पत्र: कुल "+n+" ।";},pyqShowing:function(c,t){return "कुल {t} में से {c} प्रश्न-पत्र दिखाए गए। सूची सीमित करने के लिए कोर्स कोड लिखें।".replace("{c}",c).replace("{t}",t);},skip:'लिंक पर जाएँ',navLinks:'लिंक',navBooks:'पाठ्यपुस्तकें',navContacts:'संपर्क',navAssign:'असाइनमेंट',theme:'थीम',language:'भाषा',
         searchLabel:'लिंक और कोर्स कोड खोजें',searchPh:'प्रवेश, असाइनमेंट, MCS-202',quickLinks:'त्वरित लिंक',contactsH:'क्षेत्रीय केंद्र संपर्क',
         catStudent:'छात्र सेवाएँ',catAdmission:'प्रवेश',catAssign:'असाइनमेंट',catBooks:'किताबें और पढ़ाई',catStatus:'स्थिति',catExams:'परीक्षा और परिणाम',catFaq:'अक्सर पूछे जाने वाले प्रश्न',
         coursesFound:function(n){return n+' आइटम मिले';},noCourse:'कोई कोर्स नहीं मिला। eGyanKosh पर खोजें।',
         empty:'कोई मेल नहीं मिला। छोटा शब्द या कोर्स कोड आज़माएँ।',searchEg:'eGyanKosh पर खोजें',asPh:'कोर्स कोड या शीर्षक, जैसे MCS-202',moreEgk:function(n,shown){return 'eGyanKosh पर '+n+' और'+(n>shown?' (पहले '+shown+' दिखाए गए)':'');},allProgs:'सभी कार्यक्रम',allSess:'सभी सत्र',allMeds:'सभी माध्यम',byProg:'कार्यक्रम के अनुसार',bySess:'सत्र के अनुसार',progsH:'कार्यक्रम पृष्ठ',fine:'अनौपचारिक। IGNOU द्वारा संचालित या संबद्ध नहीं।',hintSearch:'कोर्स कोड या शीर्षक खोजें, या कार्यक्रम या सत्र चुनें।',nothing:'कोई मेल नहीं मिला। MCS-202 जैसा छोटा कोड आज़माएँ, या फ़िल्टर हटाएँ।',notStated:'सत्र उल्लेखित नहीं',showing:function(n){return ' · पहले '+n+' दिखाए गए। बाकी देखने के लिए खोज सीमित करें।';},assignmentsN:function(n){return n+' असाइनमेंट';},coursesN:function(n){return n+' कोर्स';},sessionsN:function(n){return n+' सत्र';},pagesN:function(n){return n+' पृष्ठ';},noPages:'कोई कार्यक्रम पृष्ठ नहीं।',noPagesMatch:'कोई कार्यक्रम पृष्ठ नहीं मिला।',levels:['स्नातक कार्यक्रम','स्नातकोत्तर कार्यक्रम','पीजी डिप्लोमा कार्यक्रम','पीजी सर्टिफिकेट कार्यक्रम','डिप्लोमा कार्यक्रम','सर्टिफिकेट कार्यक्रम']},
-    or:{skip:'ଲିଙ୍କ୍‌କୁ ଯାଆନ୍ତୁ',navLinks:'ଲିଙ୍କ୍',navBooks:'କୋର୍ସ ବହି',navContacts:'ଯୋଗାଯୋଗ',navAssign:'ଆସାଇନମେଣ୍ଟ',theme:'ଥିମ୍',language:'ଭାଷା',
+    or:{navPyq:"ପ୍ରଶ୍ନପତ୍ର",pyqH:"ଗତ ବର୍ଷର ପ୍ରଶ୍ନପତ୍ର",pyqCsv:"ତାଲିକା ଡାଉନଲୋଡ୍ କରନ୍ତୁ (CSV)",selState:"ରାଜ୍ୟ ବାଛନ୍ତୁ",helpdesk:"ସମଗ୍ର ଭାରତ ହେଲ୍ପଡେସ୍କ ନମ୍ବର",pyqErr:"ପ୍ରଶ୍ନପତ୍ର ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",pyqNote:function(n){return "IGNOU ର ସେସନ ତାଲିକାରୁ ପ୍ରଶ୍ନପତ୍ର: ମୋଟ "+n+" ।";},pyqShowing:function(c,t){return "ମୋଟ {t} ମଧ୍ୟରୁ {c} ଦେଖାଯାଉଛି। ତାଲିକା ସୀମିତ କରିବାକୁ କୋର୍ସ କୋଡ୍ ଲେଖନ୍ତୁ।".replace("{c}",c).replace("{t}",t);},skip:'ଲିଙ୍କ୍‌କୁ ଯାଆନ୍ତୁ',navLinks:'ଲିଙ୍କ୍',navBooks:'କୋର୍ସ ବହି',navContacts:'ଯୋଗାଯୋଗ',navAssign:'ଆସାଇନମେଣ୍ଟ',theme:'ଥିମ୍',language:'ଭାଷା',
         searchLabel:'ଲିଙ୍କ୍ ଓ କୋର୍ସ କୋଡ୍ ଖୋଜନ୍ତୁ',searchPh:'ନାମଲେଖା, ଆସାଇନମେଣ୍ଟ, MCS-202',quickLinks:'ଦ୍ରୁତ ଲିଙ୍କ୍',contactsH:'ଆଞ୍ଚଳିକ କେନ୍ଦ୍ର ଯୋଗାଯୋଗ',
         catStudent:'ଛାତ୍ର ସେବା',catAdmission:'ନାମଲେଖା',catAssign:'ଆସାଇନମେଣ୍ଟ',catBooks:'ବହି ଓ ପଢ଼ା',catStatus:'ସ୍ଥିତି',catExams:'ପରୀକ୍ଷା ଓ ଫଳାଫଳ',catFaq:'ପ୍ରଶ୍ନୋତ୍ତର',
         coursesFound:function(n){return n+' ଟି ଆଇଟମ୍ ମିଳିଲା';},noCourse:'କୌଣସି କୋର୍ସ ମେଳ ଖାଉନାହିଁ। eGyanKosh ରେ ଖୋଜନ୍ତୁ।',
         empty:'କିଛି ମେଳ ଖାଉନାହିଁ। ଛୋଟ ଶବ୍ଦ ବା କୋର୍ସ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ।',searchEg:'eGyanKosh ରେ ଖୋଜନ୍ତୁ',asPh:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା, ଯେପରି MCS-202',moreEgk:function(n,shown){return 'eGyanKosh ରେ ଆହୁରି '+n+' ଟି'+(n>shown?' (ପ୍ରଥମ '+shown+' ଦେଖାଯାଉଛି)':'');},allProgs:'ସମସ୍ତ ପ୍ରୋଗ୍ରାମ',allSess:'ସମସ୍ତ ସେସନ୍',allMeds:'ସମସ୍ତ ମାଧ୍ୟମ',byProg:'ପ୍ରୋଗ୍ରାମ ଅନୁସାରେ',bySess:'ସେସନ୍ ଅନୁସାରେ',progsH:'ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା',fine:'ଅନଧିକୃତ। IGNOU ଦ୍ୱାରା ପରିଚାଳିତ ବା ସଂଯୁକ୍ତ ନୁହେଁ।',hintSearch:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା ଖୋଜନ୍ତୁ, କିମ୍ବା ପ୍ରୋଗ୍ରାମ ବା ସେସନ୍ ବାଛନ୍ତୁ।',nothing:'କିଛି ମେଳ ଖାଉନାହିଁ। MCS-202 ପରି ଛୋଟ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ଫିଲ୍ଟର୍ ସଫା କରନ୍ତୁ।',notStated:'ସେସନ୍ ଉଲ୍ଲେଖ ନାହିଁ',showing:function(n){return ' · ପ୍ରଥମ '+n+' ଦେଖାଯାଉଛି। ବାକିଗୁଡ଼ିକ ଦେଖିବାକୁ ଖୋଜ ସୀମିତ କରନ୍ତୁ।';},assignmentsN:function(n){return n+' ଟି ଆସାଇନମେଣ୍ଟ';},coursesN:function(n){return n+' ଟି କୋର୍ସ';},sessionsN:function(n){return n+' ଟି ସେସନ୍';},pagesN:function(n){return n+' ଟି ପୃଷ୍ଠା';},noPages:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ନାହିଁ।',noPagesMatch:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ମେଳ ଖାଉନାହିଁ।',levels:['ସ୍ନାତକ ପ୍ରୋଗ୍ରାମ','ସ୍ନାତକୋତ୍ତର ପ୍ରୋଗ୍ରାମ','ପିଜି ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ପିଜି ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ','ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ']},
-    bn:{skip:"লিংকে যান",
+    bn:{navPyq:"প্রশ্নপত্র",pyqH:"আগের বছরের প্রশ্নপত্র",pyqCsv:"তালিকা ডাউনলোড করুন (CSV)",selState:"রাজ্য বেছে নিন",helpdesk:"সারা ভারতের হেল্পডেস্ক নম্বর",pyqErr:"প্রশ্নপত্র লোড করা যায়নি। পরে আবার চেষ্টা করুন।",pyqNote:function(n){return "IGNOU-এর সেশন তালিকার প্রশ্নপত্র: মোট "+n+" টি।";},pyqShowing:function(c,t){return "মোট {t}টির মধ্যে {c}টি দেখানো হচ্ছে। তালিকা সীমিত করতে কোর্স কোড লিখুন।".replace("{c}",c).replace("{t}",t);},skip:"লিংকে যান",
         navLinks:"লিংক",
         navBooks:"কোর্সের বই",
         navContacts:"যোগাযোগ",
@@ -436,7 +436,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
         noPages:"কোনো প্রোগ্রাম পাতা নেই।",
         noPagesMatch:"কোনো প্রোগ্রাম পাতা মেলেনি।",
         levels:["স্নাতক প্রোগ্রাম","স্নাতকোত্তর প্রোগ্রাম","পিজি ডিপ্লোমা প্রোগ্রাম","পিজি সার্টিফিকেট প্রোগ্রাম","ডিপ্লোমা প্রোগ্রাম","সার্টিফিকেট প্রোগ্রাম"]},
-    gu:{skip:"લિંક્સ પર જાઓ",
+    gu:{navPyq:"પ્રશ્નપત્રો",pyqH:"ગત વર્ષોના પ્રશ્નપત્રો",pyqCsv:"યાદી ડાઉનલોડ કરો (CSV)",selState:"રાજ્ય પસંદ કરો",helpdesk:"અખિલ ભારતીય હેલ્પડેસ્ક નંબર",pyqErr:"પ્રશ્નપત્રો લોડ થઈ શક્યા નહીં. પછી ફરી પ્રયાસ કરો.",pyqNote:function(n){return "IGNOU ની સત્ર યાદીઓના પ્રશ્નપત્રો: કુલ "+n+".";},pyqShowing:function(c,t){return "કુલ {t} માંથી {c} બતાવ્યા. યાદી મર્યાદિત કરવા કોર્સ કોડ લખો.".replace("{c}",c).replace("{t}",t);},skip:"લિંક્સ પર જાઓ",
         navLinks:"લિંક્સ",
         navBooks:"કોર્સ પુસ્તકો",
         navContacts:"સંપર્ક",
@@ -453,7 +453,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
         catBooks:"પુસ્તકો અને વાંચન",
         catStatus:"સ્થિતિ",
         catExams:"પરીક્ષા અને પરિણામ",
-        catFaq:"FAQs",
+        catFaq:"વારંવાર પૂછાતા પ્રશ્નો",
         coursesFound:function(n){return ""+n+" આઇટમ મળી";},
         noCourse:"કોઈ કોર્સ મળ્યો નથી. ત્યાં શોધવા eGyanKosh વાપરો.",
         empty:"કંઈ મળ્યું નથી. ટૂંકો શબ્દ અથવા કોર્સ કોડ અજમાવો.",
@@ -478,7 +478,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
         noPages:"કોઈ પ્રોગ્રામ પાનું નથી.",
         noPagesMatch:"કોઈ પ્રોગ્રામ પાનું મળ્યું નથી.",
         levels:["સ્નાતક પ્રોગ્રામ","અનુસ્નાતક પ્રોગ્રામ","PG ડિપ્લોમા પ્રોગ્રામ","PG સર્ટિફિકેટ પ્રોગ્રામ","ડિપ્લોમા પ્રોગ્રામ","સર્ટિફિકેટ પ્રોગ્રામ"]},
-    mr:{skip:"दुव्यांवर जा",
+    mr:{navPyq:"प्रश्नपत्रिका",pyqH:"मागील वर्षांची प्रश्नपत्रिका",pyqCsv:"यादी डाउनलोड करा (CSV)",selState:"राज्य निवडा",helpdesk:"अखिल भारतीय हेल्पडेस्क क्रमांक",pyqErr:"प्रश्नपत्रिका लोड होऊ शकल्या नाहीत. नंतर पुन्हा प्रयत्न करा.",pyqNote:function(n){return "IGNOU च्या सत्र यादीतील प्रश्नपत्रिका: एकूण "+n+".";},pyqShowing:function(c,t){return "एकूण {t} पैकी {c} दाखवले. यादी मर्यादित करण्यासाठी कोर्स कोड टाइप करा.".replace("{c}",c).replace("{t}",t);},skip:"दुव्यांवर जा",
         navLinks:"दुवे",
         navBooks:"अभ्यासक्रमाची पुस्तके",
         navContacts:"संपर्क",
@@ -520,7 +520,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
         noPages:"कार्यक्रमाची पाने नाहीत.",
         noPagesMatch:"कोणतेही कार्यक्रम पान जुळले नाही.",
         levels:["पदवी कार्यक्रम","पदव्युत्तर कार्यक्रम","PG डिप्लोमा कार्यक्रम","PG प्रमाणपत्र कार्यक्रम","डिप्लोमा कार्यक्रम","प्रमाणपत्र कार्यक्रम"]},
-    kn:{skip:"ಲಿಂಕ್‌ಗಳಿಗೆ ಹೋಗಿ",
+    kn:{navPyq:"ಪ್ರಶ್ನೆ ಪತ್ರಿಕೆಗಳು",pyqH:"ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆ ಪತ್ರಿಕೆಗಳು",pyqCsv:"ಪಟ್ಟಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (CSV)",selState:"ರಾಜ್ಯ ಆಯ್ಕೆ ಮಾಡಿ",helpdesk:"ಅಖಿಲ ಭಾರತ ಹೆಲ್ಪ್‌ಡೆಸ್ಕ್ ಸಂಖ್ಯೆಗಳು",pyqErr:"ಪ್ರಶ್ನೆ ಪತ್ರಿಕೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",pyqNote:function(n){return "IGNOU ನ ಸೆಷನ್ ಪಟ್ಟಿಗಳ ಪ್ರಶ್ನೆ ಪತ್ರಿಕೆಗಳು: ಒಟ್ಟು "+n+" .";},pyqShowing:function(c,t){return "{t} ರಲ್ಲಿ {c} ತೋರಿಸಲಾಗಿದೆ. ಪಟ್ಟಿ ಕಿರಿದಾಗಿಸಲು ಕೋರ್ಸ್ ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ.".replace("{c}",c).replace("{t}",t);},skip:"ಲಿಂಕ್‌ಗಳಿಗೆ ಹೋಗಿ",
         navLinks:"ಲಿಂಕ್‌ಗಳು",
         navBooks:"ಕೋರ್ಸ್ ಪುಸ್ತಕಗಳು",
         navContacts:"ಸಂಪರ್ಕ",
@@ -562,7 +562,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
         noPages:"ಕಾರ್ಯಕ್ರಮದ ಪುಟಗಳಿಲ್ಲ.",
         noPagesMatch:"ಯಾವ ಕಾರ್ಯಕ್ರಮದ ಪುಟವೂ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ.",
         levels:["ಬ್ಯಾಚುಲರ್ ಕಾರ್ಯಕ್ರಮಗಳು","ಮಾಸ್ಟರ್ ಕಾರ್ಯಕ್ರಮಗಳು","PG ಡಿಪ್ಲೊಮಾ ಕಾರ್ಯಕ್ರಮಗಳು","PG ಸರ್ಟಿಫಿಕೇಟ್ ಕಾರ್ಯಕ್ರಮಗಳು","ಡಿಪ್ಲೊಮಾ ಕಾರ್ಯಕ್ರಮಗಳು","ಸರ್ಟಿಫಿಕೇಟ್ ಕಾರ್ಯಕ್ರಮಗಳು"]},
-    ml:{skip:"ലിങ്കുകളിലേക്ക് പോകുക",
+    ml:{navPyq:"ചോദ്യപേപ്പറുകൾ",pyqH:"മുൻ വർഷങ്ങളിലെ ചോദ്യപേപ്പറുകൾ",pyqCsv:"പട്ടിക ഡൗൺലോഡ് ചെയ്യുക (CSV)",selState:"സംസ്ഥാനം തിരഞ്ഞെടുക്കുക",helpdesk:"അഖിലേന്ത്യാ ഹെൽപ്‌ഡെസ്ക് നമ്പറുകൾ",pyqErr:"ചോദ്യപേപ്പറുകൾ ലോഡ് ചെയ്യാനായില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",pyqNote:function(n){return "IGNOU-വിന്റെ സെഷൻ പട്ടികകളിലെ ചോദ്യപേപ്പറുകൾ: ആകെ "+n+" .";},pyqShowing:function(c,t){return "ആകെ {t}-ൽ {c} കാണിക്കുന്നു. പട്ടിക ചുരുക്കാൻ കോഴ്സ് കോഡ് ടൈപ്പ് ചെയ്യുക.".replace("{c}",c).replace("{t}",t);},skip:"ലിങ്കുകളിലേക്ക് പോകുക",
         navLinks:"ലിങ്കുകൾ",
         navBooks:"കോഴ്സ് പുസ്തകങ്ങൾ",
         navContacts:"ബന്ധപ്പെടുക",
@@ -604,7 +604,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
         noPages:"പ്രോഗ്രാം പേജുകളൊന്നുമില്ല.",
         noPagesMatch:"പൊരുത്തപ്പെടുന്ന പ്രോഗ്രാം പേജുകളൊന്നുമില്ല.",
         levels:["ബിരുദ പ്രോഗ്രാമുകൾ","ബിരുദാനന്തര പ്രോഗ്രാമുകൾ","PG ഡിപ്ലോമ പ്രോഗ്രാമുകൾ","PG സർട്ടിഫിക്കറ്റ് പ്രോഗ്രാമുകൾ","ഡിപ്ലോമ പ്രോഗ്രാമുകൾ","സർട്ടിഫിക്കറ്റ് പ്രോഗ്രാമുകൾ"]},
-    ta:{skip:"இணைப்புகளுக்குச் செல்",
+    ta:{navPyq:"வினாத்தாள்கள்",pyqH:"முந்தைய ஆண்டுகளின் வினாத்தாள்கள்",pyqCsv:"பட்டியலைப் பதிவிறக்கு (CSV)",selState:"மாநிலத்தைத் தேர்ந்தெடுக்கவும்",helpdesk:"அனைத்திந்திய உதவி மைய எண்கள்",pyqErr:"வினாத்தாள்களை ஏற்ற முடியவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.",pyqNote:function(n){return "IGNOU அமர்வுப் பட்டியல்களின் வினாத்தாள்கள்: மொத்தம் "+n+" .";},pyqShowing:function(c,t){return "மொத்தம் {t}-இல் {c} காட்டப்படுகின்றன. பட்டியலைக் குறைக்க பாடக் குறியீட்டை உள்ளிடவும்.".replace("{c}",c).replace("{t}",t);},skip:"இணைப்புகளுக்குச் செல்",
         navLinks:"இணைப்புகள்",
         navBooks:"பாடப் புத்தகங்கள்",
         navContacts:"தொடர்பு",
@@ -646,7 +646,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
         noPages:"நிரல் பக்கங்கள் இல்லை.",
         noPagesMatch:"பொருந்தும் நிரல் பக்கங்கள் இல்லை.",
         levels:["இளநிலை நிரல்கள்","முதுநிலை நிரல்கள்","PG டிப்ளோமா நிரல்கள்","PG சான்றிதழ் நிரல்கள்","டிப்ளோமா நிரல்கள்","சான்றிதழ் நிரல்கள்"]},
-    te:{skip:"లింకులకు వెళ్లండి",
+    te:{navPyq:"ప్రశ్నపత్రాలు",pyqH:"గత సంవత్సరాల ప్రశ్నపత్రాలు",pyqCsv:"జాబితాను డౌన్‌లోడ్ చేయండి (CSV)",selState:"రాష్ట్రాన్ని ఎంచుకోండి",helpdesk:"అఖిల భారత హెల్ప్‌డెస్క్ నంబర్లు",pyqErr:"ప్రశ్నపత్రాలను లోడ్ చేయలేకపోయాం. తర్వాత మళ్లీ ప్రయత్నించండి.",pyqNote:function(n){return "IGNOU సెషన్ జాబితాల ప్రశ్నపత్రాలు: మొత్తం "+n+" .";},pyqShowing:function(c,t){return "మొత్తం {t} లో {c} చూపిస్తోంది. జాబితాను తగ్గించడానికి కోర్సు కోడ్ టైప్ చేయండి.".replace("{c}",c).replace("{t}",t);},skip:"లింకులకు వెళ్లండి",
         navLinks:"లింకులు",
         navBooks:"కోర్సు పుస్తకాలు",
         navContacts:"సంప్రదింపులు",
@@ -688,7 +688,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
         noPages:"ప్రోగ్రామ్ పేజీలు లేవు.",
         noPagesMatch:"సరిపోలే ప్రోగ్రామ్ పేజీలు లేవు.",
         levels:["బ్యాచిలర్ ప్రోగ్రామ్‌లు","మాస్టర్ ప్రోగ్రామ్‌లు","PG డిప్లొమా ప్రోగ్రామ్‌లు","PG సర్టిఫికేట్ ప్రోగ్రామ్‌లు","డిప్లొమా ప్రోగ్రామ్‌లు","సర్టిఫికేట్ ప్రోగ్రామ్‌లు"]},
-    ur:{skip:"لنکس پر جائیں",
+    ur:{navPyq:"سوالنامے",pyqH:"پچھلے سال کے سوالنامے",pyqCsv:"فہرست ڈاؤن لوڈ کریں (CSV)",selState:"ریاست منتخب کریں",helpdesk:"آل انڈیا ہیلپ ڈیسک نمبرز",pyqErr:"سوالنامے لوڈ نہیں ہو سکے۔ بعد میں دوبارہ کوشش کریں۔",pyqNote:function(n){return "IGNOU کی سیشن فہرستوں کے سوالنامے: کل "+n+" ۔";},pyqShowing:function(c,t){return "کل {t} میں سے {c} دکھائے گئے۔ فہرست محدود کرنے کے لیے کورس کوڈ لکھیں۔".replace("{c}",c).replace("{t}",t);},skip:"لنکس پر جائیں",
         navLinks:"لنکس",
         navBooks:"کورس کتابیں",
         navContacts:"رابطہ",
@@ -1528,23 +1528,41 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
 
 /* Course index (#res): one card, book icon, title, course code label, chevron */
 #res{list-style:none;margin:0;padding:0;display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-#res li + li{border-top:1px dashed var(--line)}
-#res li a{display:grid;grid-template-columns:2.6rem 1fr auto;column-gap:.9rem;align-items:center;padding:.95rem 1rem;background:none;border:0;border-radius:0;text-decoration:none;color:var(--ink);transition:background .15s}
-#res li a:hover{background:var(--well)}
-#res li a::before{content:"";grid-column:1;grid-row:1 / span 2;width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;background:var(--brass);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M2 6.5h6.5a3 3 0 0 1 3 3V20a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 6.5h-6.5a3 3 0 0 0-3 3V20a2 2 0 0 1 2-2H22z'/%3E%3C/svg%3E") center/1.05rem no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M2 6.5h6.5a3 3 0 0 1 3 3V20a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 6.5h-6.5a3 3 0 0 0-3 3V20a2 2 0 0 1 2-2H22z'/%3E%3C/svg%3E") center/1.05rem no-repeat;justify-self:center}
-#res li a span{grid-column:2;grid-row:1;font:500 1rem/1.35 Figtree,system-ui,sans-serif;color:var(--ink)}
-#res li a b{grid-column:2;grid-row:2;margin-top:.2rem;font:600 .85rem/1.2 Figtree,system-ui,sans-serif;color:var(--brass);text-decoration:none}
-#res li a span:empty{display:none}
-#res li a:has(span:empty) b{grid-row:1}
-#res li a::after{content:"";grid-column:3;grid-row:1 / span 2;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);justify-self:center}
-#res li a:has(span:empty)::before{grid-row:1}
+#res li + li, .grp-list li + li{border-top:1px dashed var(--line)}
+#res li a, .grp-list li a{display:grid;grid-template-columns:2.6rem 1fr auto;column-gap:.9rem;align-items:center;padding:.95rem 1rem;background:none;border:0;border-radius:0;text-decoration:none;color:var(--ink);transition:background .15s}
+#res li a, .grp-list li a:hover{background:var(--well)}
+#res li a, .grp-list li a::before{content:"";grid-column:1;grid-row:1 / span 2;width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;background:var(--brass);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M2 6.5h6.5a3 3 0 0 1 3 3V20a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 6.5h-6.5a3 3 0 0 0-3 3V20a2 2 0 0 1 2-2H22z'/%3E%3C/svg%3E") center/1.05rem no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M2 6.5h6.5a3 3 0 0 1 3 3V20a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 6.5h-6.5a3 3 0 0 0-3 3V20a2 2 0 0 1 2-2H22z'/%3E%3C/svg%3E") center/1.05rem no-repeat;justify-self:center}
+#res li a, .grp-list li a span{grid-column:2;grid-row:1;font:500 1rem/1.35 Figtree,system-ui,sans-serif;color:var(--ink)}
+#res li a, .grp-list li a b{grid-column:2;grid-row:2;margin-top:.2rem;font:600 .85rem/1.2 Figtree,system-ui,sans-serif;color:var(--brass);text-decoration:none}
+#res li a, .grp-list li a span:empty{display:none}
+#res li a, .grp-list li a:has(span:empty) b{grid-row:1}
+#res li a, .grp-list li a::after{content:"";grid-column:3;grid-row:1 / span 2;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);justify-self:center}
+#res li a, .grp-list li a:has(span:empty)::before{grid-row:1}
 </style>
 
 <style>
 /* Assignments: the selected By programme / By session pill gets a brass outline only, no fill */
 #assignments .seg button[aria-pressed="true"]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--brass)}
+/* Footer: sits at the bottom of the screen on short pages and follows the content on long ones; the page scrolls as a whole */
+body{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+main.wrap{flex:1 0 auto}
+.panel{overflow:visible}
+footer.fineprint{margin-top:1rem}
+/* Footer: info icon before the disclaimer */
+footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertical-align:-.15rem;margin-right:.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 /* Assignments: space between the panel heading and its search box */
 #assignments > h2{margin:0 0 .9rem}
+/* Programme groups: collapsed by default; open to show their courses */
+.grp .grp-group{margin:0;padding:0;border:0;border-radius:0;background:none}
+.grp-group + .grp-group{border-top:1px solid var(--line)}
+.grp details > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto 1rem;column-gap:.85rem;align-items:center;padding:.9rem 1rem}
+.grp details > summary::-webkit-details-marker{display:none}
+.grp details > summary::after{content:"";width:.45rem;height:.45rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);justify-self:center}
+.grp details[open] > summary::after{transform:rotate(45deg)}
+.grp details[open] > summary{border-bottom:1px dashed var(--line)}
+.grp-list{list-style:none;margin:0;padding:0}
+.grp-list li + li{border-top:1px dashed var(--line)}
+#res li.ingrp{display:none}
 /* Search and course index: programme-group header, code column, title with programme name */
 .grp{margin:0 0 .6rem;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .grp[hidden]{display:none}
@@ -1554,16 +1572,16 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
 .grp-row b{display:block;font:700 .95rem/1.25 Figtree,system-ui,sans-serif;color:var(--brass);overflow-wrap:anywhere}
 .grp-row span{display:block;font:500 1rem/1.35 Figtree,system-ui,sans-serif;color:var(--ink)}
 .grp-row small{font:500 .8rem/1.2 Figtree,system-ui,sans-serif;color:var(--muted);white-space:nowrap}
-#res li a{grid-template-columns:2.6rem minmax(4.6rem,max-content) minmax(0,1fr) auto;column-gap:.85rem;row-gap:.1rem}
-#res li a b{grid-column:2;grid-row:1 / span 2;margin:0;font:700 .95rem/1.25 Figtree,system-ui,sans-serif;color:var(--brass);white-space:nowrap}
-#res li a > small{grid-column:2;grid-row:3;font:500 .72rem/1.2 Figtree,system-ui,sans-serif;color:var(--muted)}
-#res li a span{grid-column:3;grid-row:1;align-self:end;font:500 1rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);min-width:0;overflow-wrap:anywhere}
-#res li a em.sub{grid-column:3;grid-row:2;align-self:start;font:400 .85rem/1.3 Figtree,system-ui,sans-serif;font-style:normal;color:var(--muted);min-width:0;overflow-wrap:anywhere}
-#res li a span:empty{display:none}
-#res li a:has(span:empty) span{display:none}
-#res li a:has(span:empty) em.sub{grid-row:1;align-self:center}
-#res li a::after{grid-column:4;grid-row:1 / span 2}
-#res li a::before{grid-column:1;grid-row:1 / span 2}
+#res li a, .grp-list li a{grid-template-columns:2.6rem minmax(4.6rem,max-content) minmax(0,1fr) auto;column-gap:.85rem;row-gap:.1rem}
+#res li a, .grp-list li a b{grid-column:2;grid-row:1 / span 2;margin:0;font:700 .95rem/1.25 Figtree,system-ui,sans-serif;color:var(--brass);white-space:nowrap}
+#res li a, .grp-list li a > small{grid-column:2;grid-row:3;font:500 .72rem/1.2 Figtree,system-ui,sans-serif;color:var(--muted)}
+#res li a, .grp-list li a span{grid-column:3;grid-row:1;align-self:end;font:500 1rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+#res li a, .grp-list li a em.sub{grid-column:3;grid-row:2;align-self:start;font:400 .85rem/1.3 Figtree,system-ui,sans-serif;font-style:normal;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+#res li a, .grp-list li a span:empty{display:none}
+#res li a, .grp-list li a:has(span:empty) span{display:none}
+#res li a, .grp-list li a:has(span:empty) em.sub{grid-row:1;align-self:center}
+#res li a, .grp-list li a::after{grid-column:4;grid-row:1 / span 2}
+#res li a, .grp-list li a::before{grid-column:1;grid-row:1 / span 2}
 </style>
 </head>
 <body>
@@ -1584,7 +1602,7 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
         <button type="button" class="tab" data-tab="courses" aria-pressed="false" data-i18n="navBooks">Course books</button>
         <button type="button" class="tab" data-tab="contacts" aria-pressed="false" data-i18n="navContacts">Contacts</button>
         <button type="button" class="tab" data-tab="assignments" aria-pressed="false" data-i18n="navAssign">Assignments</button>
-        <button type="button" class="tab" data-tab="pyq" aria-pressed="false">Question papers</button>
+        <button type="button" class="tab" data-tab="pyq" aria-pressed="false" data-i18n="navPyq">Question papers</button>
       </nav>
     <div class="hero">
       <div class="search">
@@ -1639,9 +1657,9 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
   <section id="contacts" class="panel" data-panel="contacts" hidden>
     <h2 data-i18n="contactsH">Regional Centre contacts</h2>
     <div class="picker">
-      <label for="state">Select state</label>
+      <label for="state" data-i18n="selState">Select state</label>
       <select id="state">
-        <option value="">Select state</option>
+        <option value="" data-i18n="selState">Select state</option>
         <option>Andaman and Nicobar Islands</option>
         <option>Andhra Pradesh</option>
         <option>Arunachal Pradesh</option>
@@ -1834,7 +1852,7 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
     </div>
 
     <details class="all-india">
-      <summary>All India helpdesk numbers</summary>
+      <summary data-i18n="helpdesk">All India helpdesk numbers</summary>
     <ul class="desk">
       <li><strong>General enquiries</strong><span><a href="mailto:ssc@ignou.ac.in">ssc@ignou.ac.in</a></span><span><a href="tel:01129572513">011-29572513</a><a href="tel:01129572514">011-29572514</a></span></li>
       <li><strong>Admission and registration</strong><span><a href="mailto:csrc@ignou.ac.in">csrc@ignou.ac.in</a></span><span><a href="tel:01129571528">011-29571528</a><a href="tel:01129571301">011-29571301</a></span></li>
@@ -1886,10 +1904,10 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
       #pyq .controls input[type=search]:focus{outline:2px solid var(--brass-soft);outline-offset:1px}
       #pyq #pcsv{border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:1rem 1.1rem;background:var(--green);color:var(--on-green);border:0;cursor:pointer}
     </style>
-    <h2>Previous Year Question Papers</h2>
+    <h2 data-i18n="pyqH">Previous Year Question Papers</h2>
     <div class="controls" role="search">
       <input id="pq" type="search" placeholder="Course code, e.g. MLI-01" aria-label="Search question papers by course code" autocomplete="off">
-      <button type="button" id="pcsv">Download list (CSV)</button>
+      <button type="button" id="pcsv" data-i18n="pyqCsv">Download list (CSV)</button>
     </div>
     <p class="count" id="pcount" aria-live="polite"></p>
     <p class="fine" id="pnote"></p>
@@ -4205,7 +4223,7 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
 </ul>
   </section>
 </main>
-<footer class="fineprint"><div class="wrap"><p>archive.letsprepare.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in.</p>
+<footer class="fineprint"><div class="wrap"><p><svg class="info-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.5v.01"/></svg>archive.letsprepare.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in.</p>
 <p><a href="privacy.html">Privacy</a></p>
 </div></footer>
 <script>
@@ -4274,12 +4292,26 @@ function egkOrder(a,b){
   if(mb) return 1;
   return a.t.localeCompare(b.t);
 }
+// An eGyanKosh result is a duplicate when the same page is already listed as a course row,
+// or when it is a programme page for a programme whose group header is already shown.
+// Course code as letters + number, leading zeros dropped (MEG-05 and MEG-005 match).
+function codeKey(x){ var m=/^([a-z]+)0*(\d+)/i.exec(String(x||'').replace(/[^a-z0-9]/gi,'')); return m ? (m[1]+m[2]).toLowerCase() : ''; }
+function isDupEgk(it){
+  const href='https://egyankosh.ac.in'+it.p;
+  if(courseItems.some(c=>{ const a=c.li.querySelector('a'); return a && a.getAttribute('href')===href; })) return true;
+  const lead=/^([A-Za-z]+-?\s?\d+)/.exec(it.t||'');
+  const key=lead ? codeKey(lead[1]) : '';
+  if(key && courseItems.some(c=>codeKey(c.li.querySelector('b').textContent)===key)) return true;
+  const shownCodes=[...document.querySelectorAll('#grp summary b')].flatMap(b=>b.textContent.split(',').map(x=>x.trim().toUpperCase()));
+  const m=/\(([A-Za-z][A-Za-z0-9]*)\)\s*$/.exec(it.t||'');
+  return !!(m && shownCodes.indexOf(m[1].toUpperCase())!==-1);
+}
 function renderExt(w, raw, allowTab){
   const token=++extToken, ext=document.getElementById('ext'), extFound=document.getElementById('extFound');
   if(!raw || raw.length<3 || !w.length){ ext.hidden=true; extFound.hidden=true; ext.textContent=''; return; }
   loadExt().then(list=>{
     if(token!==extToken) return;
-    const all=list.filter(it=>w.every(x=>it.s.includes(x))).sort(egkOrder);
+    const all=list.filter(it=>w.every(x=>it.s.includes(x))&&!isDupEgk(it)).sort(egkOrder);
     const total=all.length, hits=all.slice(0,100);
     ext.textContent='';
     for(const it of hits){
@@ -4304,22 +4336,30 @@ function renderGroups(nraw, raw){
     }
     for(const [name,codes] of byName) for(const [code,nm] of Object.entries(PROG_NAMES)) if(nm===name&&!codes.includes(code)) codes.push(code);
     for(const [name,codes] of byName){
-      const n=courseItems.filter(it=>!it.li.hidden&&codes.some(c=>it.pc.has(c))).length;
-      if(n) hits.push({name,codes,n});
+      const members=courseItems.filter(it=>!it.li.hidden&&codes.some(c=>it.pc.has(c)));
+      if(members.length) hits.push({name,codes,n:members.length,members});
     }
     hits.sort((a,b)=>b.n-a.n);
   }
   box.textContent='';
+  const placed=new Set();
   for(const g of hits.slice(0,3)){
-    const row=document.createElement('div'); row.className='grp-row';
+    const det=document.createElement('details'); det.className='grp-group';
+    const sum=document.createElement('summary'); sum.className='grp-row';
     const ic=document.createElement('span'); ic.className='gi'; ic.setAttribute('aria-hidden','true');
     const mid=document.createElement('div');
     const codes=document.createElement('b'); codes.textContent=g.codes.join(', ');
     const name=document.createElement('span'); name.textContent=g.name;
     mid.append(codes,name);
     const cnt=document.createElement('small'); cnt.textContent=UI.t('coursesN')(g.n);
-    row.append(ic,mid,cnt); box.appendChild(row);
+    sum.append(ic,mid,cnt);
+    const ul=document.createElement('ul'); ul.className='grp-list';
+    g.members.forEach(it=>{ ul.appendChild(it.li.cloneNode(true)); placed.add(it.li); });
+    det.append(sum,ul); box.appendChild(det);
   }
+  courseItems.forEach(it=>it.li.classList.toggle('ingrp', placed.has(it.li)));
+  const remaining=courseItems.filter(it=>!it.li.hidden&&!placed.has(it.li)).length;
+  res.hidden=remaining===0;
   box.hidden=!hits.length;
 }
 function runSearch(){
@@ -4822,7 +4862,6 @@ if ('serviceWorker' in navigator) {
     var codeQuery = term && /\d/.test(term) && /^[a-z]+\d/.test(term);
     var pool = codeQuery ? codeCandidates(term).map(function(i){ return data.master[i]; }) : data.master;
     var rows = pool.filter(function(r){
-      if (codeQuery) r._hit = 2;
       if (p && (r.programme || '').split(/,\s*/).indexOf(p) === -1) return false;
       if (s && (r.sessions || '').split(/,\s*/).indexOf(s) === -1) return false;
       if (m && (r.medium || '').split(/\s*[/,]\s*/).indexOf(m) === -1) return false;
@@ -4831,7 +4870,12 @@ if ('serviceWorker' in navigator) {
       if (r._s.indexOf(term) === -1) return false;
       if (!r._ct) r._ct = norm(r.course + ' ' + (r.title || ''));
       if (!r._pn) r._pn = norm(r.programme + ' ' + pnames(r.programme));
-      r._hit = r._pn.indexOf(term) !== -1 ? 3 : (r._ct.indexOf(term) !== -1 ? 2 : 1);
+      // Priority: programme code (6), course code starts with term (5), course code contains it (4), programme name (3), course title (2), other (1).
+      if (!r._cd) r._cd = norm(r.course);
+      if (!r._pc) r._pc = String(r.programme || '').split(/,\s*/).map(norm);
+      var cdAt = r._cd.indexOf(term);
+      var pcHit = r._pc.some(function(c){ return c.indexOf(term) === 0; });
+      r._hit = pcHit ? 6 : (cdAt === 0 ? 5 : (cdAt !== -1 ? 4 : (r._pn.indexOf(term) !== -1 ? 3 : (r._ct.indexOf(term) !== -1 ? 2 : 1))));
       return true;
     });
     if (!rows.length){
@@ -4933,25 +4977,33 @@ if ('serviceWorker' in navigator) {
 (function(){
   var DATA=null, LOADING=null;
   var pq=document.getElementById('pq'), pres=document.getElementById('pres');
+  var TOTAL=0;
+  function tx(k){ try { var v=window.UI && window.UI.t(k); return v; } catch(e){ return null; } }
   var pcount=document.getElementById('pcount'), pnote=document.getElementById('pnote');
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function label(s){ return s.replace(/^([A-Za-z]+)(\d{4})$/, '$1 $2'); }
   function load(){
     if(!LOADING) LOADING=fetch('pyq.json').then(function(r){ if(!r.ok) throw new Error('data'); return r.json(); })
-      .then(function(d){ DATA=d; var total=0; for(var k in d.sessions) total+=d.sessions[k];
-        pnote.textContent='Papers from IGNOU’s session lists: '+total.toLocaleString('en-IN')+' in all.';
+      .then(function(d){ DATA=d; TOTAL=0; for(var k in d.sessions) TOTAL+=d.sessions[k];
+        setNote();
         render(); return d; })
-      .catch(function(){ pnote.textContent='Question papers could not be loaded. Try again later.'; });
+      .catch(function(){ pnote.textContent=tx('pyqErr')||'Question papers could not be loaded. Try again later.'; });
     return LOADING;
   }
+  function setNote(){
+    var f=tx('pyqNote');
+    pnote.textContent = typeof f==='function' ? f(TOTAL.toLocaleString('en-IN')) : 'Papers from IGNOU’s session lists: '+TOTAL.toLocaleString('en-IN')+' in all.';
+  }
+  document.addEventListener('uilang', function(){ setNote(); if(DATA) render(); });
   function render(){
     if(!DATA) return;
     var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     // rows are [session, course, path]; the PDF lives at ignou.ac.in + path
     var hits=DATA.rows.filter(function(r){ return !w.length || w.every(function(x){ return r[1].toLowerCase().indexOf(x)>-1; }); });
     var CAP=300, shown=hits.slice(0,CAP);
+    var sh=tx('pyqShowing');
     pcount.textContent = hits.length>CAP
-      ? 'Showing '+CAP+' of '+hits.length+' papers. Type a course code to narrow the list.'
+      ? (typeof sh==='function' ? sh(CAP, hits.length) : 'Showing '+CAP+' of '+hits.length+' papers. Type a course code to narrow the list.')
       : hits.length+(hits.length===1?' paper':' papers');
     // Group by course: one heading per course, one link per session under it.
     var order=Object.keys(DATA.sessions);
