@@ -380,7 +380,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
   var LANGS=[['en','English'],['hi','हिन्दी'],['or','ଓଡ଼ିଆ'],['bn','বাংলা'],['gu','ગુજરાતી'],['mr','मराठी'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['ta','தமிழ்'],['te','తెలుగు'],['ur','اردو']];
   var T={
     en:{skip:'Skip to links',navLinks:'Links',navBooks:'Course books',navContacts:'Contacts',navAssign:'Assignments',theme:'Theme',language:'Language',
-        searchLabel:'Search links and course codes',searchPh:'Admission, assignment, MCS-202',quickLinks:'Quick links',contactsH:'Regional Centre contacts',
+        searchLabel:'Search course codes and titles',searchPh:'MCS-202 or British Poetry',quickLinks:'Quick links',contactsH:'Regional Centre contacts',
         catStudent:'Student services',catAdmission:'Admission',catAssign:'Assignments',catBooks:'Books and reading',catStatus:'Status',catExams:'Exams and results',catFaq:'FAQs',
         coursesFound:function(n){return n+(n===1?' item':' items')+' found';},noCourse:'No course matches. Use Search eGyanKosh to look it up there.',
         empty:'Nothing matches. Try a shorter word or a course code.',searchEg:'Search eGyanKosh',asPh:'Course code or title, e.g. MCS-202',moreEgk:function(n,shown){return n+' more on eGyanKosh'+(n>shown?' (first '+shown+' shown)':'');},allProgs:'All programmes',allSess:'All sessions',allMeds:'All mediums',byProg:'By programme',bySess:'By session',progsH:'Programme pages',fine:'Unofficial. Not run by or affiliated with IGNOU.',hintSearch:'Search a course code or title, or choose a programme or session.',nothing:'Nothing matches. Try a shorter code, such as MCS-202, or clear the filters.',notStated:'Session not stated',showing:function(n){return ' · showing the first '+n+'. Narrow the search to see the rest.';},assignmentsN:function(n){return n+(n===1?' assignment':' assignments');},coursesN:function(n){return n+(n===1?' course':' courses');},sessionsN:function(n){return n+' sessions';},pagesN:function(n){return n+(n===1?' page':' pages');},noPages:'No programme pages.',noPagesMatch:'No programme pages match.',levels:["Bachelor's Programmes","Master's Programmes",'PG Diploma Programmes','PG Certificate Programmes','Diploma Programmes','Certificate Programmes']},
@@ -1541,6 +1541,10 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
 </style>
 
 <style>
+/* Assignments: the selected By programme / By session pill gets a brass outline only, no fill */
+#assignments .seg button[aria-pressed="true"]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--brass)}
+/* Assignments: space between the panel heading and its search box */
+#assignments > h2{margin:0 0 .9rem}
 /* Search and course index: programme-group header, code column, title with programme name */
 .grp{margin:0 0 .6rem;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .grp[hidden]{display:none}
@@ -1584,8 +1588,8 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
       </nav>
     <div class="hero">
       <div class="search">
-        <label for="q" data-i18n="searchLabel">Search links and course codes</label>
-        <input id="q" type="search" data-i18n-ph="searchPh" placeholder="Admission, assignment, MCS-202" autocomplete="off">
+        <label for="q" data-i18n="searchLabel">Search course codes and titles</label>
+        <input id="q" type="search" data-i18n-ph="searchPh" placeholder="MCS-202 or British Poetry" autocomplete="off">
       </div>
     </div>
   </div>
