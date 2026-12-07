@@ -1548,6 +1548,8 @@ body{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
 main.wrap{flex:1 0 auto}
 .panel{overflow:visible}
 footer.fineprint{margin-top:1rem}
+/* Panel headings: same spacing on every search tab */
+#courses > h2,#pyq > h2{margin:0 0 .9rem}
 /* CSV download buttons on the search tabs */
 .csv-btn{display:inline-block;margin:.6rem 0 .2rem;border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.7rem 1.1rem;background:var(--green);color:var(--on-green);border:0;cursor:pointer}
 /* CSV options panel under the Download .csv buttons */
@@ -1613,12 +1615,6 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
         <button type="button" class="tab" data-tab="assignments" aria-pressed="false" data-i18n="navAssign">Assignments</button>
         <button type="button" class="tab" data-tab="pyq" aria-pressed="false" data-i18n="navPyq">Question papers</button>
       </nav>
-    <div class="hero">
-      <div class="search">
-        <label for="q" data-i18n="searchLabel">Search course codes and titles</label>
-        <input id="q" type="search" data-i18n-ph="searchPh" placeholder="MCS-202 or British Poetry" autocomplete="off">
-      </div>
-    </div>
   </div>
 </header>
 <main class="wrap">
@@ -1931,6 +1927,10 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
   </section>
   <section id="courses" class="panel" data-panel="courses" hidden>
     <h2 data-i18n="navBooks">Course books</h2>
+    <div class="search">
+      <label for="q" data-i18n="searchLabel">Search course codes and titles</label>
+      <input id="q" type="search" data-i18n-ph="searchPh" placeholder="MCS-202 or British Poetry" autocomplete="off">
+    </div>
     <p class="found" id="found" role="status"></p>
     <button type="button" id="qcsv" class="csv-btn" data-i18n="dlCsv" hidden>Download .csv</button>
     <details class="csv-opts" id="qopts" hidden>
