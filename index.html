@@ -62,6 +62,8 @@
 }
 
 :root[data-palette="light"] {
+  --fill: #8A621B;
+  --on-fill: #F4F5F0;
   --paper: #F4F5F0;
   --card: #FFFFFF;
   --well: #E5EAE4;
@@ -79,6 +81,8 @@
 }
 
 :root[data-palette="dark"] {
+  --fill: #DFB358;
+  --on-fill: #111916;
   --paper: #111916;
   --card: #182420;
   --well: #202F2A;
@@ -96,6 +100,8 @@
 }
 
 :root[data-palette="amoled"] {
+  --fill: #E2B75B;
+  --on-fill: #050506;
   --paper: #050506;
   --card: #101114;
   --well: #181A1F;
@@ -113,6 +119,8 @@
 }
 
 :root[data-palette="latte"] {
+  --fill: #1E66F5;
+  --on-fill: #FFFFFF;
   --paper: #EFF1F5;
   --card: #FFFFFF;
   --well: #E2E6EE;
@@ -187,6 +195,8 @@
 }
 
 :root[data-palette="gruvbox"] {
+  --fill: #FABD2F;
+  --on-fill: #282828;
   --paper: #282828;
   --card: #32302F;
   --well: #3C3836;
@@ -204,6 +214,8 @@
 }
 
 :root[data-palette="rose"] {
+  --fill: #EBBCBA;
+  --on-fill: #191724;
   --paper: #191724;
   --card: #1F1D2E;
   --well: #26233A;
@@ -221,6 +233,8 @@
 }
 
 :root[data-palette="solar"] {
+  --fill: #8F6C00;
+  --on-fill: #FDF6E3;
   --paper: #FDF6E3;
   --card: #FFFDF6;
   --well: #EEE8D5;
@@ -238,6 +252,8 @@
 }
 
 :root[data-palette="sakura"] {
+  --fill: #A12D5D;
+  --on-fill: #FFF7F9;
   --paper: #FFF7F9;
   --card: #FFFFFF;
   --well: #F9E6EC;
@@ -255,6 +271,8 @@
 }
 
 :root[data-palette="ocean"] {
+  --fill: #4FD1C5;
+  --on-fill: #0B1B29;
   --paper: #0B1B29;
   --card: #12293D;
   --well: #18364F;
@@ -291,6 +309,8 @@
 }
 
 :root[data-palette="sandstone"] {
+  --fill: #8F591E;
+  --on-fill: #F5EFE6;
   --paper: #F5EFE6;
   --card: #FCF9F2;
   --well: #EAE0D0;
@@ -308,6 +328,8 @@
 }
 
 :root[data-palette="forest"] {
+  --fill: #74C69D;
+  --on-fill: #0F1E18;
   --paper: #0F1E18;
   --card: #162B23;
   --well: #1D372D;
@@ -497,6 +519,8 @@
 
 /* Mode variants for the existing accent themes (System / Light / Dark tabs). Their own blocks above are unchanged. */
 :root[data-palette="amoled"][data-mode="light"] {
+  --fill: #8B6619;
+  --on-fill: #F8F7F4;
   --paper: #F8F7F4;
   --card: #FFFFFF;
   --well: #EEEAE2;
@@ -536,6 +560,8 @@
 }
 
 :root[data-palette="rose"][data-mode="light"] {
+  --fill: #7F2825;
+  --on-fill: #F8F4F4;
   --paper: #F8F4F4;
   --card: #FFFFFF;
   --well: #ECE4E4;
@@ -553,6 +579,8 @@
 }
 
 :root[data-palette="ocean"][data-mode="light"] {
+  --fill: #228179;
+  --on-fill: #FFFFFF;
   --paper: #F4F8F8;
   --card: #FFFFFF;
   --well: #E3EDEC;
@@ -570,6 +598,8 @@
 }
 
 :root[data-palette="forest"][data-mode="light"] {
+  --fill: #2F7452;
+  --on-fill: #F5F7F6;
   --paper: #F5F7F6;
   --card: #FFFFFF;
   --well: #E5EBE8;
@@ -587,6 +617,8 @@
 }
 
 :root[data-palette="latte"][data-mode="dark"] {
+  --fill: #6D9BF8;
+  --on-fill: #12151C;
   --paper: #12151C;
   --card: #1B1F28;
   --well: #252B37;
@@ -604,6 +636,8 @@
 }
 
 :root[data-palette="solar"][data-mode="dark"] {
+  --fill: #FBD86A;
+  --on-fill: #1C1A12;
   --paper: #1C1A12;
   --card: #28251B;
   --well: #373325;
@@ -621,6 +655,8 @@
 }
 
 :root[data-palette="sakura"][data-mode="dark"] {
+  --fill: #DE87AB;
+  --on-fill: #1A1416;
   --paper: #1A1416;
   --card: #251D20;
   --well: #33282D;
@@ -639,6 +675,8 @@
 
 
 :root[data-palette="sandstone"][data-mode="dark"] {
+  --fill: #E4B581;
+  --on-fill: #1B1713;
   --paper: #1B1713;
   --card: #26211D;
   --well: #342E28;
@@ -919,7 +957,7 @@
 .tcard[aria-pressed="true"] .tsw{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
 .tcard[aria-pressed="true"] .tname{font-weight:700}
 .theme-foot{display:flex;justify-content:flex-end;margin-top:.9rem}
-.theme-foot button{min-height:44px;padding:.4rem 1.2rem;border-radius:999px;border:0;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));font:500 .9rem/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.theme-foot button{min-height:44px;padding:.4rem 1.2rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));font:500 .9rem/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .theme-sheet :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 html:lang(hi), html:lang(hi) *{font-family:"Noto Sans Devanagari",Figtree,system-ui,sans-serif}
 html:lang(or), html:lang(or) *{font-family:"Noto Sans Oriya",Figtree,system-ui,sans-serif}
@@ -971,7 +1009,7 @@ main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:
   }catch{ document.documentElement.setAttribute('data-palette','dark'); document.documentElement.setAttribute('data-mode', matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }
   var PALETTES=[['light','Classic light'],['dark','Classic dark'],['amoled','AMOLED black'],['latte','Catppuccin Latte'],['mocha','Catppuccin Mocha'],['tokyo','Tokyo Night'],['nord','Nord'],['gruvbox','Gruvbox'],['rose','Rosé Pine'],['solar','Solarized Light'],['sakura','Sakura'],['ocean','Ocean'],['lavender','Lavender'],['sandstone','Sandstone'],['forest','Forest']];
   var THEMES=[["light", "Classic light", "#111916", "#F4F5F0", "#8A621B", "#163B32"], ["dark", "Classic dark", "#111916", "#F4F5F0", "#DFB358", "#A3B5AD"], ["amoled", "AMOLED black", "#050506", "#F8F7F4", "#E2B75B", "#9AA0AC"], ["latte", "Catppuccin Latte", "#12151C", "#EFF1F5", "#1E66F5", "#8839EF"], ["mocha", "Catppuccin Mocha", "#1E1E2E", "#EFF1F5", "#CBA6F7", "#A6E3A1"], ["tokyo", "Tokyo Night", "#1A1B26", "#F5F6FA", "#7AA2F7", "#7DCFFF"], ["nord", "Nord", "#2E3440", "#ECEFF4", "#88C0D0", "#81A1C1"], ["gruvbox", "Gruvbox", "#282828", "#F9F7F3", "#FABD2F", "#B8BB26"], ["rose", "Rosé Pine", "#191724", "#F8F4F4", "#EBBCBA", "#C4A7E7"], ["solar", "Solarized Light", "#1C1A12", "#FDF6E3", "#8F6C00", "#268BD2"], ["sakura", "Sakura", "#1A1416", "#FFF7F9", "#A12D5D", "#E8A2B8"], ["ocean", "Ocean", "#0B1B29", "#F4F8F8", "#4FD1C5", "#38BDF8"], ["lavender", "Lavender", "#171324", "#F8F6FC", "#9575CD", "#E2D6FF"], ["sandstone", "Sandstone", "#1B1713", "#F5EFE6", "#8F591E", "#C9A27A"], ["forest", "Forest", "#0F1E18", "#F5F7F6", "#74C69D", "#A3D9B1"], ["greenapple", "Green Apple", "#111A13", "#F4FBF5", "#66BB6A", "#B8E6C1"], ["midnight", "Midnight Dusk", "#181216", "#FDF5F8", "#E91E63", "#81C784"], ["strawberry", "Strawberry Daiquiri", "#241718", "#FDF6F6", "#E57373", "#F2C18D"], ["tako", "Tako", "#1C1B24", "#FBF8F3", "#F5A623", "#A99CE0"], ["teal", "Teal & Turquoise", "#131C1C", "#F2FAF9", "#00BFA5", "#E57373"], ["tidal", "Tidal Wave", "#0B1D33", "#F3F8FC", "#4FC3F7", "#80CBC4"], ["yinyang", "Yin & Yang", "#141414", "#FAFAFA", "#FFFFFF", "#B0B0B0"], ["yotsuba", "Yotsuba", "#1E1714", "#FDF7F4", "#FF8A65", "#C5D8A4"], ["mono", "Monochrome", "#0A0A0A", "#FFFFFF", "#FFFFFF", "#D4D4D4"]];
-  var LANGS=[['en','English'],['hi','हिन्दी'],['or','ଓଡ଼ିଆ'],['bn','বাংলা'],['gu','ગુજરાતી'],['mr','मराठी'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['ta','தமிழ்'],['te','తెలుగు'],['ur','اردو'],['pa','ਪੰਜਾਬੀ']];
+  var LANGS=[['bn','বাংলা'],['en','English'],['gu','ગુજરાતી'],['hi','हिन्दी'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['mr','मराठी'],['or','ଓଡ଼ିଆ'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['ur','اردو']];
   var T={
     en:{csvOpts:"CSV options",csvCols:"Columns",csvRows:"Rows",csvAll:"All matching results",csvCodeOnly:"Only code matches",csvCourseRows:"Course rows only",csvEgk:"eGyanKosh results only",dlCsv:"Download .csv",navPyq:"Question papers",pyqH:"Previous Year Question Papers",pyqCsv:"Download list (CSV)",selState:"Select state",helpdesk:"All India helpdesk numbers",pyqErr:"Question papers could not be loaded. Try again later.",pyqNote:function(n){return "Papers from IGNOU’s session lists: "+n+" in all.";},pyqShowing:function(c,t){return "Showing {c} of {t} papers. Type a course code to narrow the list.".replace("{c}",c).replace("{t}",t);},skip:'Skip to links',navLinks:'Links',navBooks:'Course books',navContacts:'Contacts',navAssign:'Assignments',themeSystem:"System",themeLight:"Light",themeDark:"Dark",themeDone:"Done",theme:'Theme',language:'Language',
         searchLabel:'Search course codes and titles',searchPh:'MCS-202 or British Poetry',quickLinks:'Quick links',contactsH:'Regional Centre contacts',
@@ -2209,7 +2247,7 @@ footer.fineprint{margin-top:1rem}
 .csv-bar .csv-opts{margin:0;padding:0;border:0}
 .csv-bar .csv-opts[open]{flex-basis:100%;order:10;border-top:1px solid var(--line);padding-top:.8rem}
 /* CSV download buttons on the search tabs */
-.csv-btn{display:inline-block;margin:.6rem 0 .2rem;border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.7rem 1.1rem;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:0;cursor:pointer}
+.csv-btn{display:inline-block;margin:.6rem 0 .2rem;border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.7rem 1.1rem;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:1px solid var(--line-strong);cursor:pointer}
 /* CSV options panel under the Download .csv buttons */
 .csv-opts{margin:.4rem 0 .6rem;font:500 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
 .csv-opts summary{cursor:pointer;color:var(--muted);padding:.3rem 0}
@@ -2573,7 +2611,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
       #pyq .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .6rem}
       #pyq .controls input[type=search]{flex:1 1 260px;min-width:0;height:3.5rem;border-radius:var(--m3-shape-xl);padding:0 1.1rem;border:0;background:var(--well);box-shadow:none}
       #pyq .controls input[type=search]:focus{outline:2px solid var(--brass-soft);outline-offset:1px}
-      #pyq #pcsv{border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:1rem 1.1rem;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:0;cursor:pointer}
+      #pyq #pcsv{border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:1rem 1.1rem;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:1px solid var(--line-strong);cursor:pointer}
     </style>
     <h2 data-i18n="pyqH">Previous Year Question Papers</h2>
     <div class="controls" role="search">
