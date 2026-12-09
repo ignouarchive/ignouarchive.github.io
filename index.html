@@ -812,6 +812,9 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 .quick .cat a:hover{background:var(--m3-state-hover)}
 .res a:hover,.res a:focus-visible{background:var(--m3-state-hover);border-color:var(--line)}
 .res b{font:600 .95rem/1.4 Figtree,system-ui,sans-serif}
+/* Recently viewed: space between the heading and its card */
+#recent h3{margin:0 0 .7rem}
+#recent .res{margin-top:0}
 #ext a{grid-template-columns:minmax(0,1fr)}
 .found{font:500 .875rem/1.25 Figtree,system-ui,sans-serif;color:var(--muted)}
 .more-link .go{display:inline-flex;align-items:center;min-height:2.5rem;padding:.5rem 1.25rem;border-radius:999px;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:0;font:500 .875rem/1 Figtree,system-ui,sans-serif;box-shadow:none}
@@ -835,7 +838,8 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 .hdr-tools .ctl select{padding:0 .4rem}
 .hdr-tools .theme,.hdr-tools .hdr-auth{padding:0 .75rem}
 .hdr-tools .fb{width:var(--hdr-h);height:var(--hdr-h)}.hdr-tools .fb svg{width:16px;height:16px}
-#assignments *:not(.csv-bar):not(.csv-bar *):not(.seg):not(.seg *):not(.hint){box-sizing:border-box;margin:0;padding:0}
+#assignments *{box-sizing:border-box;margin:0;padding:0}
+#assignments .csv-bar{margin:.9rem 0 1rem}
 #assignments h1,#assignments h2,#assignments h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.2;text-wrap:balance}
 #assignments h2{font-size:1.4rem}
 #assignments h3{font-family:Figtree,system-ui,sans-serif;font-size:1rem;font-weight:600}
@@ -876,7 +880,7 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 #assignments .course > h3{display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:baseline;margin-bottom:.05rem}
 #assignments .course li{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline;padding:.12rem 0;font-size:.88rem}
 #assignments .pgrp li{padding:.28rem .7rem;font-size:.88rem}
-#assignments .hint{color:var(--muted);padding:.4rem 0;font:500 .9rem/1.35 Figtree,system-ui,sans-serif}
+#assignments .hint{color:var(--muted);padding:.4rem 0}
 #assignments .fine{border-top:1px solid var(--line);color:var(--muted);margin-top:.8rem;padding-top:.4rem;font-size:.8rem}
 #assignments .progs{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.4rem}
 #assignments .progs > h2{margin-bottom:.35rem;font-size:1.1rem}
@@ -949,6 +953,16 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
 .hdr-tools .theme{padding:.15rem .75rem;min-height:0}
 /* the sign-in button carries inline font and padding, so these need !important */
 .hdr-tools .auth-btn{font-size:.8rem!important;padding:.15rem .75rem!important;min-height:0!important}
+/* Header control sizes (wider screens): the larger set; the title font is unchanged */
+@media (min-width:401px){
+.hdr-tools{--hdr-h:2.5rem;gap:.4rem}
+.hdr-tools .ctl,.hdr-tools .ctl select,.hdr-tools .theme,.hdr-tools .hdr-auth,.hdr-tools .auth-btn{font-size:.9rem!important}
+.hdr-tools .ctl select{width:7.5rem;height:var(--hdr-h);padding:0 .5rem!important;box-sizing:border-box}
+.hdr-tools .theme{height:var(--hdr-h);padding:0 1rem!important;min-height:0}
+.hdr-tools .hdr-auth,.hdr-tools .auth-btn{height:var(--hdr-h)!important;padding:0 1rem!important;min-height:0!important}
+.hdr-tools .fb,.hdr-tools .auth-anchor{width:var(--hdr-h);height:var(--hdr-h)}
+.hdr-tools .fb svg{width:20px;height:20px}
+}
 .fb{width:38px;height:38px}.fb svg{width:20px;height:20px}
 @media (max-width:640px){.top .brand{font-size:1.35rem}}
 
@@ -975,7 +989,8 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
 #res li a::after, .grp-list li a::after{content:"";width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);justify-self:center}
 #res li a:has(span:empty)::before, .grp-list li a:has(span:empty)::before{grid-row:1}
 /* Assignments: the selected By programme / By session pill gets a brass outline only, no fill */
-#assignments .seg button[aria-pressed="true"]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--brass)}
+#assignments .seg button[aria-pressed="true"]{background:var(--brass-soft);color:var(--ink);box-shadow:none}
+#assignments .seg{background:var(--well)}
 /* Footer: sits at the bottom of the screen on short pages and follows the content on long ones; the page scrolls as a whole */
 body{height:auto;min-height:100dvh;overflow:visible}
 main.wrap{flex:1 0 auto}
@@ -5485,11 +5500,8 @@ if ('serviceWorker' in navigator) {
       }
       return w.every(function(x){ return h.indexOf(x)>-1; });
     });
-    var CAP=300, shown=hits.slice(0,CAP);
-    var sh=tx('pyqShowing');
-    pcount.textContent = hits.length>CAP
-      ? (typeof sh==='function' ? sh(CAP, hits.length) : 'Showing '+CAP+' of '+hits.length+' papers. Type a course code to narrow the list.')
-      : hits.length+(hits.length===1?' paper':' papers');
+    var shown=hits;
+    pcount.textContent = hits.length+(hits.length===1?' paper':' papers');
     // Group by programme (as on the Course books tab); under each programme, one heading per course with a link per session.
     var order=Object.keys(DATA.sessions);
     var collate=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
