@@ -909,6 +909,8 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
 .res a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;transition:border-color .15s}
 .res a:hover{border-color:var(--line-strong)}
 .quick .cat h3,.quick h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:1.2rem 0 .4rem}
+/* the first block's top margin is not cut at a column top, so it sat lower than the other headers */
+.quick > .cat:first-child h3{margin-top:0}
 
 /* Header tidy-up: one-line tab bar that scrolls sideways, quieter controls */
 .top{padding:.6rem 0 .5rem}
