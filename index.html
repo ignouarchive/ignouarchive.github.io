@@ -827,7 +827,7 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 .hdr-tools .fb{width:var(--hdr-h);height:var(--hdr-h)}
 .hdr-tools .auth-anchor{height:var(--hdr-h)}
 .hdr-tools .hdr-auth{height:var(--hdr-h);min-height:0;padding:0 1rem;font:500 .9rem/1 Figtree,system-ui,sans-serif;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
-@media (max-width:400px){.hdr-tools{--hdr-h:2.25rem;gap:.35rem}.hdr-tools .theme,.hdr-tools .hdr-auth{padding:0 .6rem;font-size:.8rem}.hdr-tools .ctl{font-size:.8rem}.hdr-tools .ctl select{width:4.6rem;padding:0 .2rem}}.tabs2 a.tab{display:inline-block;text-decoration:none}@media (max-width:480px){.top .tabs2{gap:0}.top .tabs2 .tab,.top .tabs2 a.tab{font-size:.9rem;padding:.5rem .45rem}}@media (max-width:400px){.top .tabs2 .tab,.top .tabs2 a.tab{font-size:.85rem;padding:.45rem .3rem}}@media (max-width:340px){.top .tabs2{display:grid;grid-template-columns:1fr 1fr;justify-items:start;row-gap:.1rem}}@media (max-width:520px){.hdr-tools{width:100%;margin-left:0}}
+@media (max-width:400px){.hdr-tools{--hdr-h:2.25rem;gap:.35rem}.hdr-tools .theme,.hdr-tools .hdr-auth{padding:0 .6rem;font-size:.8rem}.hdr-tools .ctl{font-size:.8rem}.hdr-tools .ctl select{width:5.1rem;padding:0 .15rem}.hdr-tools .theme,.hdr-tools .hdr-auth{padding:0 .5rem}}.tabs2 a.tab{display:inline-block;text-decoration:none}@media (max-width:480px){.top .tabs2{gap:0}.top .tabs2 .tab,.top .tabs2 a.tab{font-size:.9rem;padding:.5rem .45rem}}@media (max-width:400px){.top .tabs2 .tab,.top .tabs2 a.tab{font-size:.85rem;padding:.45rem .3rem}}@media (max-width:340px){.top .tabs2{display:grid;grid-template-columns:1fr 1fr;justify-items:start;row-gap:.1rem}}@media (max-width:520px){.hdr-tools{width:100%;margin-left:0}}
 #assignments *:not(.csv-bar):not(.csv-bar *):not(.seg):not(.seg *):not(.hint){box-sizing:border-box;margin:0;padding:0}
 #assignments h1,#assignments h2,#assignments h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.2;text-wrap:balance}
 #assignments h2{font-size:1.4rem}
@@ -973,6 +973,9 @@ footer.fineprint{margin-top:1rem}
 #pyq .pyq-grp{margin:.5rem 0}
 #pyq .pyq-prog{font-size:1.2rem;cursor:pointer;padding:.4rem 0}
 #pyq .pyq-n{font-size:.875rem;color:var(--muted);font-family:Figtree,system-ui,sans-serif}
+#pyq .pyq-letter{margin:.9rem 0 0;border-top:1px solid var(--line);padding-top:.5rem}
+#pyq .pyq-alpha{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.5rem;line-height:1.2;cursor:pointer;padding:.3rem 0}
+#pyq .pyq-letter > .pyq-grp{margin-left:.25rem}
 .csv-bar > p{margin:0}
 .csv-bar .csv-btn{margin:0}
 .csv-bar .csv-opts{margin:0;padding:0;border:0}
@@ -5459,16 +5462,12 @@ if ('serviceWorker' in navigator) {
     });
     pyqLast=hits; pyqTerms=w;
     pcsv.hidden=!w.length||!hits.length; popts.hidden=pcsv.hidden;
-    var CAP=300, shown=hits.slice(0,CAP);
-    var sh=tx('pyqShowing');
-    pcount.textContent = hits.length>CAP
-      ? (typeof sh==='function' ? sh(CAP, hits.length) : 'Showing '+CAP+' of '+hits.length+' papers. Type a course code to narrow the list.')
-      : hits.length+(hits.length===1?' paper':' papers');
-    // Group by programme (as on the Course books tab); under each programme, one heading per course with a link per session.
+    // Every matching paper is listed (no cap). Programmes are sorted A–Z and grouped under letter headings.
+    pcount.textContent = hits.length+(hits.length===1?' paper':' papers');
     var order=Object.keys(DATA.sessions);
     var collate=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
     var groups={}, names=[];
-    shown.forEach(function(r){
+    hits.forEach(function(r){
       if(!groups[r[1]]){ groups[r[1]]=[]; names.push(r[1]); }
       groups[r[1]].push(r);
     });
@@ -5478,23 +5477,38 @@ if ('serviceWorker' in navigator) {
       if(!byProg[key]){ byProg[key]=[]; progs.push(key); }
       byProg[key].push(c);
     });
-    progs.sort(function(a,b){
-      var ca=a.indexOf('C:')===0, cb=b.indexOf('C:')===0;
-      if(ca!==cb) return ca?1:-1;
-      return collate.compare(groupTitle(a), groupTitle(b));
+    progs.sort(function(a,b){ return collate.compare(groupTitle(a), groupTitle(b)); });
+    function letterOf(grp){
+      var ch=groupTitle(grp).replace(/^[^A-Za-z]+/, '').charAt(0).toUpperCase();
+      return /[A-Z]/.test(ch) ? ch : '#';
+    }
+    var letters={}, letterOrder=[];
+    progs.forEach(function(grp){
+      var L=letterOf(grp);
+      if(!letters[L]){ letters[L]={progs:[], papers:0, html:''}; letterOrder.push(L); }
+      letters[L].progs.push(grp);
+    });
+    letterOrder.sort(function(a,b){ if(a==='#') return 1; if(b==='#') return -1; return a<b?-1:a>b?1:0; });
+    letterOrder.forEach(function(L){
+      var block='';
+      letters[L].progs.forEach(function(grp){
+        var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
+        letters[L].papers+=papers;
+        block+='<details class="pyq-grp"'+(w.length?' open':'')+'><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
+        byProg[grp].sort(function(a,b){ return collate.compare(a,b); }).forEach(function(c){
+          block+='<h3>'+esc(c)+'</h3><ul class="res">';
+          groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
+            block+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+          });
+          block+='</ul>';
+        });
+        block+='</details>';
+      });
+      letters[L].html=block;
     });
     var html='';
-    progs.forEach(function(grp){
-      var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
-      html+='<details class="pyq-grp"'+(w.length?' open':'')+'><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
-      byProg[grp].sort(function(a,b){ return collate.compare(a,b); }).forEach(function(c){
-        html+='<h3>'+esc(c)+'</h3><ul class="res">';
-        groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
-          html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
-        });
-        html+='</ul>';
-      });
-      html+='</details>';
+    letterOrder.forEach(function(L){
+      html+='<details class="pyq-letter"'+(w.length?' open':'')+'><summary class="pyq-alpha">'+esc(L)+' <span class="pyq-n">('+letters[L].papers+')</span></summary>'+letters[L].html+'</details>';
     });
     pres.innerHTML=html;
   }
