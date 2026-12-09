@@ -46,8 +46,7 @@
   // Sign-in button (signed out).
   var btn = document.createElement('button');
   btn.type = 'button';
-  btn.className = 'auth-btn';
-  btn.style.cssText = 'min-height:44px;padding:.4rem .9rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;white-space:nowrap';
+  btn.className = 'auth-btn hdr-auth';
   hdr.insertBefore(btn, feedback || null);
 
   if (failed) {
