@@ -954,9 +954,10 @@ footer.fineprint{margin-top:1rem}
 #courses > h2,#pyq > h2{margin:0 0 .9rem}
 /* Spacing around the Download .csv button and its options (both search tabs) */
 /* One row for the result count, Download button and CSV options (every search tab) */
-.csv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.2rem 0 1rem}
+.csv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.9rem 0 1rem}
+#pyq .pyq-prog{font-size:1.2rem;margin:1.4rem 0 .2rem}
 .csv-bar > p{margin:0}
-.csv-bar .csv-btn,#pyq #pcsv{margin:0}
+.csv-bar .csv-btn{margin:0}
 .csv-bar .csv-opts{margin:0;padding:0;border:0}
 .csv-bar .csv-opts[open]{flex-basis:100%;order:10;border-top:1px solid var(--line);padding-top:.8rem}
 /* CSV download buttons on the search tabs */
@@ -1006,7 +1007,6 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
       #pyq .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .6rem}
       #pyq .controls input[type=search]{flex:1 1 260px;min-width:0;height:3.5rem;border-radius:var(--m3-shape-xl);padding:0 1.1rem;border:0;background:var(--well);box-shadow:none}
       #pyq .controls input[type=search]:focus{outline:2px solid var(--brass-soft);outline-offset:1px}
-      #pyq #pcsv{border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:1rem 1.1rem;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:1px solid var(--line-strong);cursor:pointer}
 </style>
 <script>
 /* Shared UI controls: colour palette and interface language. Choices are stored per viewer. */
@@ -1027,17 +1027,17 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
     en:{csvOpts:"CSV options",csvCols:"Columns",csvRows:"Rows",csvAll:"All matching results",csvCodeOnly:"Only code matches",csvCourseRows:"Course rows only",csvEgk:"eGyanKosh results only",dlCsv:"Download .csv",navPyq:"Question papers",pyqH:"Previous Year Question Papers",pyqCsv:"Download list (CSV)",selState:"Select state",helpdesk:"All India helpdesk numbers",pyqErr:"Question papers could not be loaded. Try again later.",pyqNote:function(n){return "Papers from IGNOU’s session lists: "+n+" in all.";},pyqShowing:function(c,t){return "Showing {c} of {t} papers. Type a course code to narrow the list.".replace("{c}",c).replace("{t}",t);},skip:'Skip to links',navLinks:'Links',navBooks:'Course books',navContacts:'Contacts',navAssign:'Assignments',themeSystem:"System",themeLight:"Light",themeDark:"Dark",themeDone:"Done",theme:'Theme',language:'Language',
         searchLabel:'Search course codes and titles',searchPh:'MCS-202 or British Poetry',quickLinks:'Quick links',contactsH:'Regional Centre contacts',
         catStudent:'Student services',catAdmission:'Admission',catAssign:'Assignments',catBooks:'Books and reading',catStatus:'Status',catExams:'Exams and results',catFaq:'FAQs',
-        coursesFound:function(n){return n+(n===1?' item':' items')+' found';},noCourse:'No course matches. Use Search eGyanKosh to look it up there.',
+        coursesFound:function(n){return n+(n===1?' item':' items')+' found';},noCourse:'No course matches.',
         empty:'Nothing matches. Try a shorter word or a course code.',searchEg:'Search eGyanKosh',asPh:'Course code or title, e.g. MCS-202',moreEgk:function(n,shown){return n+' more on eGyanKosh'+(n>shown?' (first '+shown+' shown)':'');},allProgs:'All programmes',allSess:'All sessions',allMeds:'All mediums',byProg:'By programme',bySess:'By session',progsH:'Programme pages',fine:'Unofficial. Not run by or affiliated with IGNOU.',hintSearch:'Search a course code or title, or choose a programme or session.',nothing:'Nothing matches. Try a shorter code, such as MCS-202, or clear the filters.',notStated:'Session not stated',showing:function(n){return ' · showing the first '+n+'. Narrow the search to see the rest.';},assignmentsN:function(n){return n+(n===1?' assignment':' assignments');},coursesN:function(n){return n+(n===1?' course':' courses');},sessionsN:function(n){return n+' sessions';},pagesN:function(n){return n+(n===1?' page':' pages');},noPages:'No programme pages.',noPagesMatch:'No programme pages match.',levels:["Bachelor's Programmes","Master's Programmes",'PG Diploma Programmes','PG Certificate Programmes','Diploma Programmes','Certificate Programmes']},
     hi:{csvOpts:"CSV विकल्प",csvCols:"कॉलम",csvRows:"पंक्तियाँ",csvAll:"मिलते सभी परिणाम",csvCodeOnly:"केवल कोड से मेल खाने वाले",csvCourseRows:"केवल कोर्स पंक्तियाँ",csvEgk:"केवल eGyanKosh परिणाम",dlCsv:"CSV डाउनलोड करें",navPyq:"प्रश्न-पत्र",pyqH:"पिछले वर्षों के प्रश्न-पत्र",pyqCsv:"सूची डाउनलोड करें (CSV)",selState:"राज्य चुनें",helpdesk:"अखिल भारतीय हेल्पडेस्क नंबर",pyqErr:"प्रश्न-पत्र लोड नहीं हो सके। बाद में फिर कोशिश करें।",pyqNote:function(n){return "IGNOU की सत्र सूचियों के प्रश्न-पत्र: कुल "+n+" ।";},pyqShowing:function(c,t){return "कुल {t} में से {c} प्रश्न-पत्र दिखाए गए। सूची सीमित करने के लिए कोर्स कोड लिखें।".replace("{c}",c).replace("{t}",t);},skip:'लिंक पर जाएँ',navLinks:'लिंक',navBooks:'पाठ्यपुस्तकें',navContacts:'संपर्क',navAssign:'असाइनमेंट',themeSystem:"सिस्टम",themeLight:"हल्का",themeDark:"गहरा",themeDone:"हो गया",theme:'थीम',language:'भाषा',
         searchLabel:'लिंक और कोर्स कोड खोजें',searchPh:'प्रवेश, असाइनमेंट, MCS-202',quickLinks:'त्वरित लिंक',contactsH:'क्षेत्रीय केंद्र संपर्क',
         catStudent:'छात्र सेवाएँ',catAdmission:'प्रवेश',catAssign:'असाइनमेंट',catBooks:'किताबें और पढ़ाई',catStatus:'स्थिति',catExams:'परीक्षा और परिणाम',catFaq:'अक्सर पूछे जाने वाले प्रश्न',
-        coursesFound:function(n){return n+' आइटम मिले';},noCourse:'कोई कोर्स नहीं मिला। eGyanKosh पर खोजें।',
+        coursesFound:function(n){return n+' आइटम मिले';},noCourse:'कोई कोर्स नहीं मिला।',
         empty:'कोई मेल नहीं मिला। छोटा शब्द या कोर्स कोड आज़माएँ।',searchEg:'eGyanKosh पर खोजें',asPh:'कोर्स कोड या शीर्षक, जैसे MCS-202',moreEgk:function(n,shown){return 'eGyanKosh पर '+n+' और'+(n>shown?' (पहले '+shown+' दिखाए गए)':'');},allProgs:'सभी कार्यक्रम',allSess:'सभी सत्र',allMeds:'सभी माध्यम',byProg:'कार्यक्रम के अनुसार',bySess:'सत्र के अनुसार',progsH:'कार्यक्रम पृष्ठ',fine:'अनौपचारिक। IGNOU द्वारा संचालित या संबद्ध नहीं।',hintSearch:'कोर्स कोड या शीर्षक खोजें, या कार्यक्रम या सत्र चुनें।',nothing:'कोई मेल नहीं मिला। MCS-202 जैसा छोटा कोड आज़माएँ, या फ़िल्टर हटाएँ।',notStated:'सत्र उल्लेखित नहीं',showing:function(n){return ' · पहले '+n+' दिखाए गए। बाकी देखने के लिए खोज सीमित करें।';},assignmentsN:function(n){return n+' असाइनमेंट';},coursesN:function(n){return n+' कोर्स';},sessionsN:function(n){return n+' सत्र';},pagesN:function(n){return n+' पृष्ठ';},noPages:'कोई कार्यक्रम पृष्ठ नहीं।',noPagesMatch:'कोई कार्यक्रम पृष्ठ नहीं मिला।',levels:['स्नातक कार्यक्रम','स्नातकोत्तर कार्यक्रम','पीजी डिप्लोमा कार्यक्रम','पीजी सर्टिफिकेट कार्यक्रम','डिप्लोमा कार्यक्रम','सर्टिफिकेट कार्यक्रम']},
     or:{csvOpts:"CSV ବିକଳ୍ପ",csvCols:"କଲମ୍",csvRows:"ସାରି",csvAll:"ମେଳ ଖାଉଥିବା ସମସ୍ତ ଫଳାଫଳ",csvCodeOnly:"କେବଳ କୋଡ୍ ମେଳ ଖାଉଥିବା",csvCourseRows:"କେବଳ କୋର୍ସ ସାରି",csvEgk:"କେବଳ eGyanKosh ଫଳାଫଳ",dlCsv:"CSV ଡାଉନଲୋଡ୍ କରନ୍ତୁ",navPyq:"ପ୍ରଶ୍ନପତ୍ର",pyqH:"ଗତ ବର୍ଷର ପ୍ରଶ୍ନପତ୍ର",pyqCsv:"ତାଲିକା ଡାଉନଲୋଡ୍ କରନ୍ତୁ (CSV)",selState:"ରାଜ୍ୟ ବାଛନ୍ତୁ",helpdesk:"ସମଗ୍ର ଭାରତ ହେଲ୍ପଡେସ୍କ ନମ୍ବର",pyqErr:"ପ୍ରଶ୍ନପତ୍ର ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",pyqNote:function(n){return "IGNOU ର ସେସନ ତାଲିକାରୁ ପ୍ରଶ୍ନପତ୍ର: ମୋଟ "+n+" ।";},pyqShowing:function(c,t){return "ମୋଟ {t} ମଧ୍ୟରୁ {c} ଦେଖାଯାଉଛି। ତାଲିକା ସୀମିତ କରିବାକୁ କୋର୍ସ କୋଡ୍ ଲେଖନ୍ତୁ।".replace("{c}",c).replace("{t}",t);},skip:'ଲିଙ୍କ୍‌କୁ ଯାଆନ୍ତୁ',navLinks:'ଲିଙ୍କ୍',navBooks:'କୋର୍ସ ବହି',navContacts:'ଯୋଗାଯୋଗ',navAssign:'ଆସାଇନମେଣ୍ଟ',themeSystem:"ସିଷ୍ଟମ",themeLight:"ଉଜ୍ଜ୍ୱଳ",themeDark:"ଗାଢ଼",themeDone:"ହେଲା",theme:'ଥିମ୍',language:'ଭାଷା',
         searchLabel:'ଲିଙ୍କ୍ ଓ କୋର୍ସ କୋଡ୍ ଖୋଜନ୍ତୁ',searchPh:'ନାମଲେଖା, ଆସାଇନମେଣ୍ଟ, MCS-202',quickLinks:'ଦ୍ରୁତ ଲିଙ୍କ୍',contactsH:'ଆଞ୍ଚଳିକ କେନ୍ଦ୍ର ଯୋଗାଯୋଗ',
         catStudent:'ଛାତ୍ର ସେବା',catAdmission:'ନାମଲେଖା',catAssign:'ଆସାଇନମେଣ୍ଟ',catBooks:'ବହି ଓ ପଢ଼ା',catStatus:'ସ୍ଥିତି',catExams:'ପରୀକ୍ଷା ଓ ଫଳାଫଳ',catFaq:'ପ୍ରଶ୍ନୋତ୍ତର',
-        coursesFound:function(n){return n+' ଟି ଆଇଟମ୍ ମିଳିଲା';},noCourse:'କୌଣସି କୋର୍ସ ମେଳ ଖାଉନାହିଁ। eGyanKosh ରେ ଖୋଜନ୍ତୁ।',
+        coursesFound:function(n){return n+' ଟି ଆଇଟମ୍ ମିଳିଲା';},noCourse:'କୌଣସି କୋର୍ସ ମେଳ ଖାଉନାହିଁ।',
         empty:'କିଛି ମେଳ ଖାଉନାହିଁ। ଛୋଟ ଶବ୍ଦ ବା କୋର୍ସ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ।',searchEg:'eGyanKosh ରେ ଖୋଜନ୍ତୁ',asPh:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା, ଯେପରି MCS-202',moreEgk:function(n,shown){return 'eGyanKosh ରେ ଆହୁରି '+n+' ଟି'+(n>shown?' (ପ୍ରଥମ '+shown+' ଦେଖାଯାଉଛି)':'');},allProgs:'ସମସ୍ତ ପ୍ରୋଗ୍ରାମ',allSess:'ସମସ୍ତ ସେସନ୍',allMeds:'ସମସ୍ତ ମାଧ୍ୟମ',byProg:'ପ୍ରୋଗ୍ରାମ ଅନୁସାରେ',bySess:'ସେସନ୍ ଅନୁସାରେ',progsH:'ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା',fine:'ଅନଧିକୃତ। IGNOU ଦ୍ୱାରା ପରିଚାଳିତ ବା ସଂଯୁକ୍ତ ନୁହେଁ।',hintSearch:'କୋର୍ସ କୋଡ୍ ବା ଶିରୋନାମା ଖୋଜନ୍ତୁ, କିମ୍ବା ପ୍ରୋଗ୍ରାମ ବା ସେସନ୍ ବାଛନ୍ତୁ।',nothing:'କିଛି ମେଳ ଖାଉନାହିଁ। MCS-202 ପରି ଛୋଟ କୋଡ୍ ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ଫିଲ୍ଟର୍ ସଫା କରନ୍ତୁ।',notStated:'ସେସନ୍ ଉଲ୍ଲେଖ ନାହିଁ',showing:function(n){return ' · ପ୍ରଥମ '+n+' ଦେଖାଯାଉଛି। ବାକିଗୁଡ଼ିକ ଦେଖିବାକୁ ଖୋଜ ସୀମିତ କରନ୍ତୁ।';},assignmentsN:function(n){return n+' ଟି ଆସାଇନମେଣ୍ଟ';},coursesN:function(n){return n+' ଟି କୋର୍ସ';},sessionsN:function(n){return n+' ଟି ସେସନ୍';},pagesN:function(n){return n+' ଟି ପୃଷ୍ଠା';},noPages:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ନାହିଁ।',noPagesMatch:'କୌଣସି ପ୍ରୋଗ୍ରାମ ପୃଷ୍ଠା ମେଳ ଖାଉନାହିଁ।',levels:['ସ୍ନାତକ ପ୍ରୋଗ୍ରାମ','ସ୍ନାତକୋତ୍ତର ପ୍ରୋଗ୍ରାମ','ପିଜି ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ପିଜି ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ','ଡିପ୍ଲୋମା ପ୍ରୋଗ୍ରାମ','ସର୍ଟିଫିକେଟ୍ ପ୍ରୋଗ୍ରାମ']},
     bn:{csvOpts:"CSV বিকল্প",csvCols:"কলাম",csvRows:"সারি",csvAll:"মিলে যাওয়া সব ফলাফল",csvCodeOnly:"শুধু কোড মেলা ফলাফল",csvCourseRows:"শুধু কোর্সের সারি",csvEgk:"শুধু eGyanKosh ফলাফল",dlCsv:"CSV ডাউনলোড করুন",navPyq:"প্রশ্নপত্র",pyqH:"আগের বছরের প্রশ্নপত্র",pyqCsv:"তালিকা ডাউনলোড করুন (CSV)",selState:"রাজ্য বেছে নিন",helpdesk:"সারা ভারতের হেল্পডেস্ক নম্বর",pyqErr:"প্রশ্নপত্র লোড করা যায়নি। পরে আবার চেষ্টা করুন।",pyqNote:function(n){return "IGNOU-এর সেশন তালিকার প্রশ্নপত্র: মোট "+n+" টি।";},pyqShowing:function(c,t){return "মোট {t}টির মধ্যে {c}টি দেখানো হচ্ছে। তালিকা সীমিত করতে কোর্স কোড লিখুন।".replace("{c}",c).replace("{t}",t);},skip:"লিংকে যান",
         navLinks:"লিংক",
@@ -1058,7 +1058,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
         catExams:"পরীক্ষা ও ফলাফল",
         catFaq:"প্রশ্নোত্তর (FAQ)",
         coursesFound:function(n){return ""+n+" টি আইটেম পাওয়া গেছে";},
-        noCourse:"কোনো কোর্স মেলেনি। সেখানে খুঁজতে eGyanKosh ব্যবহার করুন।",
+        noCourse:"কোনো কোর্স মেলেনি।",
         empty:"কিছু মেলেনি। ছোট শব্দ বা কোর্স কোড চেষ্টা করুন।",
         searchEg:"eGyanKosh-এ খুঁজুন",
         asPh:"কোর্স কোড বা শিরোনাম, যেমন MCS-202",
@@ -1100,7 +1100,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
         catExams:"પરીક્ષા અને પરિણામ",
         catFaq:"વારંવાર પૂછાતા પ્રશ્નો",
         coursesFound:function(n){return ""+n+" આઇટમ મળી";},
-        noCourse:"કોઈ કોર્સ મળ્યો નથી. ત્યાં શોધવા eGyanKosh વાપરો.",
+        noCourse:"કોઈ કોર્સ મળ્યો નથી.",
         empty:"કંઈ મળ્યું નથી. ટૂંકો શબ્દ અથવા કોર્સ કોડ અજમાવો.",
         searchEg:"eGyanKosh પર શોધો",
         asPh:"કોર્સ કોડ અથવા શીર્ષક, દા.ત. MCS-202",
@@ -1142,7 +1142,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
         catExams:"परीक्षा व निकाल",
         catFaq:"वारंवार विचारले जाणारे प्रश्न",
         coursesFound:function(n){return ""+n+" आयटम सापडले";},
-        noCourse:"कोणताही अभ्यासक्रम जुळला नाही. तेथे शोधण्यासाठी eGyanKosh वापरा.",
+        noCourse:"कोणताही अभ्यासक्रम जुळला नाही.",
         empty:"काहीही जुळले नाही. लहान शब्द किंवा अभ्यासक्रम कोड वापरून पहा.",
         searchEg:"eGyanKosh वर शोधा",
         asPh:"अभ्यासक्रम कोड किंवा शीर्षक, उदा. MCS-202",
@@ -1184,7 +1184,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
         catExams:"ಪರೀಕ್ಷೆ ಮತ್ತು ಫಲಿತಾಂಶಗಳು",
         catFaq:"ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು",
         coursesFound:function(n){return ""+n+" ಐಟಂಗಳು ಕಂಡುಬಂದಿವೆ";},
-        noCourse:"ಯಾವ ಕೋರ್ಸ್ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ. ಅಲ್ಲಿ ಹುಡುಕಲು eGyanKosh ಬಳಸಿ.",
+        noCourse:"ಯಾವ ಕೋರ್ಸ್ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ.",
         empty:"ಏನೂ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ. ಚಿಕ್ಕ ಪದ ಅಥವಾ ಕೋರ್ಸ್ ಕೋಡ್ ಪ್ರಯತ್ನಿಸಿ.",
         searchEg:"eGyanKosh ನಲ್ಲಿ ಹುಡುಕಿ",
         asPh:"ಕೋರ್ಸ್ ಕೋಡ್ ಅಥವಾ ಶೀರ್ಷಿಕೆ, ಉದಾ. MCS-202",
@@ -1226,7 +1226,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
         catExams:"പരീക്ഷകളും ഫലങ്ങളും",
         catFaq:"പതിവ് ചോദ്യങ്ങൾ",
         coursesFound:function(n){return ""+n+" ഇനങ്ങൾ കണ്ടെത്തി";},
-        noCourse:"ഒരു കോഴ്സും പൊരുത്തപ്പെട്ടില്ല. അവിടെ തിരയാൻ eGyanKosh ഉപയോഗിക്കുക.",
+        noCourse:"ഒരു കോഴ്സും പൊരുത്തപ്പെട്ടില്ല.",
         empty:"ഒന്നും പൊരുത്തപ്പെട്ടില്ല. ചെറിയ വാക്കോ കോഴ്സ് കോഡോ പരീക്ഷിക്കുക.",
         searchEg:"eGyanKosh-ൽ തിരയുക",
         asPh:"കോഴ്സ് കോഡ് അല്ലെങ്കിൽ തലക്കെട്ട്, ഉദാ. MCS-202",
@@ -1268,7 +1268,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
         catExams:"தேர்வுகளும் முடிவுகளும்",
         catFaq:"அடிக்கடி கேட்கப்படும் கேள்விகள்",
         coursesFound:function(n){return ""+n+" உருப்படிகள் கிடைத்தன";},
-        noCourse:"எந்தப் பாடமும் பொருந்தவில்லை. அங்கு தேட eGyanKosh ஐப் பயன்படுத்தவும்.",
+        noCourse:"எந்தப் பாடமும் பொருந்தவில்லை.",
         empty:"எதுவும் பொருந்தவில்லை. குறுகிய சொல்லையோ பாடக் குறியீட்டையோ முயற்சிக்கவும்.",
         searchEg:"eGyanKosh இல் தேடு",
         asPh:"பாடக் குறியீடு அல்லது தலைப்பு, எ.கா. MCS-202",
@@ -1310,7 +1310,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
         catExams:"పరీక్షలు మరియు ఫలితాలు",
         catFaq:"తరచుగా అడిగే ప్రశ్నలు",
         coursesFound:function(n){return ""+n+" అంశాలు కనుగొనబడ్డాయి";},
-        noCourse:"ఏ కోర్సూ సరిపోలలేదు. అక్కడ వెతకడానికి eGyanKosh ఉపయోగించండి.",
+        noCourse:"ఏ కోర్సూ సరిపోలలేదు.",
         empty:"ఏదీ సరిపోలలేదు. చిన్న పదం లేదా కోర్సు కోడ్ ప్రయత్నించండి.",
         searchEg:"eGyanKosh లో వెతకండి",
         asPh:"కోర్సు కోడ్ లేదా శీర్షిక, ఉదా. MCS-202",
@@ -1352,7 +1352,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
         catExams:"امتحانات اور نتائج",
         catFaq:"عمومی سوالات",
         coursesFound:function(n){return ""+n+" آئٹمز ملے";},
-        noCourse:"کوئی کورس نہیں ملا۔ وہاں تلاش کے لیے eGyanKosh استعمال کریں۔",
+        noCourse:"کوئی کورس نہیں ملا۔",
         empty:"کچھ نہیں ملا۔ مختصر لفظ یا کورس کوڈ آزمائیں۔",
         searchEg:"eGyanKosh پر تلاش کریں",
         asPh:"کورس کوڈ یا عنوان، مثلاً MCS-202",
@@ -1378,7 +1378,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
     pa:{skip:'ਲਿੰਕਾਂ ਤੇ ਜਾਓ',navLinks:'ਲਿੰਕ',navBooks:'ਕੋਰਸ ਕਿਤਾਬਾਂ',navContacts:'ਸੰਪਰਕ',navAssign:'ਅਸਾਈਨਮੈਂਟ',theme:'ਥੀਮ',language:'ਭਾਸ਼ਾ',
         searchLabel:'ਲਿੰਕ ਅਤੇ ਕੋਰਸ ਕੋਡ ਖੋਜੋ',searchPh:'ਦਾਖ਼ਲਾ, ਅਸਾਈਨਮੈਂਟ, MCS-202',quickLinks:'ਤੁਰੰਤ ਲਿੰਕ',contactsH:'ਖੇਤਰੀ ਕੇਂਦਰ ਸੰਪਰਕ',
         catStudent:'ਵਿਦਿਆਰਥੀ ਸੇਵਾਵਾਂ',catAdmission:'ਦਾਖ਼ਲਾ',catAssign:'ਅਸਾਈਨਮੈਂਟ',catBooks:'ਕਿਤਾਬਾਂ ਅਤੇ ਪੜ੍ਹਾਈ',catStatus:'ਸਥਿਤੀ',catExams:'ਪ੍ਰੀਖਿਆਵਾਂ ਅਤੇ ਨਤੀਜੇ',catFaq:'ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ',
-        coursesFound:function(n){return n+(n===1?' ਆਈਟਮ':' ਆਈਟਮਾਂ')+' ਮਿਲੀਆਂ';},noCourse:'ਕੋਈ ਕੋਰਸ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ। ਉੱਥੇ ਦੇਖਣ ਲਈ eGyanKosh ਖੋਜ ਵਰਤੋ।',
+        coursesFound:function(n){return n+(n===1?' ਆਈਟਮ':' ਆਈਟਮਾਂ')+' ਮਿਲੀਆਂ';},noCourse:'ਕੋਈ ਕੋਰਸ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।',
         empty:'ਕੁਝ ਵੀ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ। ਛੋਟਾ ਸ਼ਬਦ ਜਾਂ ਕੋਰਸ ਕੋਡ ਅਜ਼ਮਾਓ।',searchEg:'eGyanKosh ਖੋਜੋ',asPh:'ਕੋਰਸ ਕੋਡ ਜਾਂ ਸਿਰਲੇਖ, ਜਿਵੇਂ MCS-202',
         moreEgk:function(n,shown){return n+' ਹੋਰ eGyanKosh ਉੱਤੇ'+(n>shown?' (ਪਹਿਲੇ '+shown+' ਦਿਖਾਏ ਗਏ)':'');},allProgs:'ਸਾਰੇ ਪ੍ਰੋਗਰਾਮ',allSess:'ਸਾਰੇ ਸੈਸ਼ਨ',allMeds:'ਸਾਰੇ ਮਾਧਿਅਮ',
         byProg:'ਪ੍ਰੋਗਰਾਮ ਅਨੁਸਾਰ',bySess:'ਸੈਸ਼ਨ ਅਨੁਸਾਰ',progsH:'ਪ੍ਰੋਗਰਾਮ ਪੰਨੇ',fine:'ਅਧਿਕਾਰਤ ਨਹੀਂ। IGNOU ਵੱਲੋਂ ਨਹੀਂ ਚਲਾਇਆ ਜਾਂਦਾ ਜਾਂ ਇਸ ਨਾਲ ਸੰਬੰਧਿਤ ਨਹੀਂ।',
@@ -2179,7 +2179,6 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
       <h2 id="aprogs-h" data-i18n="progsH">Programme pages</h2>
       <div id="aprogbox"></div>
     </section>
-    <p class="fine" data-i18n="fine">Unofficial. Not run by or affiliated with IGNOU.</p>
   </section>
   <section id="pyq" class="panel" data-panel="pyq" hidden>
 
@@ -2189,11 +2188,9 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
     </div>
     <div class="csv-bar">
     <p class="count" id="pcount" aria-live="polite"></p>
-      <button type="button" id="pcsv" data-i18n="pyqCsv">Download list (CSV)</button>
     </div>
     <p class="fine" id="pnote"></p>
     <div id="pres"></div>
-    <p class="fine">Unofficial. Not run by or affiliated with IGNOU.</p>
   </section>
   <section id="courses" class="panel" data-panel="courses" hidden>
     <h2 data-i18n="navBooks">Course books</h2>
@@ -2210,7 +2207,6 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
       <label><span data-i18n="csvRows">Rows</span> <select id="qrows"><option value="all" data-i18n="csvAll">All matching results</option><option value="course" data-i18n="csvCourseRows">Course rows only</option><option value="egk" data-i18n="csvEgk">eGyanKosh results only</option></select></label>
     </details>
     </div>
-    <p class="more-link"><a id="find" class="go" href="https://egyankosh.ac.in/community-list" target="_blank" rel="noopener" data-i18n="searchEg">Search eGyanKosh</a></p>
 <section id="recent" class="recent" hidden></section>
     <div class="grp" id="grp" hidden></div>
 <ul class="res" id="res">
@@ -4524,7 +4520,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k
 
 const q=$('#q'), cats=[...document.querySelectorAll('.cat')], empty=$('#empty');
 const PROG_NAMES={"MSCENV":"MSCENV","CPY":"Certificate Programme in Yoga","BAFEDU":"Bachelor of Arts (Education)","CNIN":"Certificate in Newborn and Infant Nursing","CULOL":"Certificate in Urdu Language (Online)","BSCAEY":"Bachelor of Science (Applied Science - Energy)","BASOH":"Bachelor of Arts (Honours) Sociology","CCH":"Certificate in Community Health","MAJDMOL":"Master of Arts (Journalism and Digital Media) (Online)","MBAOL":"Master of Business Administration (Online)","PGDIDMOL":"PG Diploma in Digital Media (Online)","PGDWAM":"Post Graduate Diploma in Waste Management","PGDPSM":"Post Graduate Diploma in Pharmaceutical Sales Management","MAHI":"Master of Arts (History)","DCYP":"Diploma in Youth in Development Work","PGDIBO":"Post Graduate Diploma in International Business Operations","PGCAP":"Post Graduate Certificate in Agriculture Policy","CSLC":"Certificate in Spanish Language & Culture","MAEVS":"Master of Arts (Environmental Studies)","MBA":"Master of Business Administration","BAG(CBCS)":"Bachelor of Arts (General) CBCS","BAAUD":"Bachelor of Arts in Applied Urdu","BAPCH":"Bachelor of Arts (Honours) Psychology","CPAHM":"Certificate in Performing Arts Hindustani Music","CPF":"Certificate in Poultry Farming","BCA_NEW":"Bachelor of Computer Applications","CSWATT":"Certificate in Solid Wastes Treatment Techniques","PGCAPOL":"PG Certificate in Agriculture Policy (Online)","MHDOL":"Master of Arts (Hindi) (Online)","BAFVTM":"Bachelor of Arts (Vocational Studies) Tourism Management","MEG":"Master of Arts (English)","DCEOL":"Diploma in Creative Writing in English (Online)","MAUD":"Master of Arts (Urdu)","MSCAST":"Master of Science (Applied Statistics)","CMCHN":"Certificate in Maternal and Child Health Nursing","BAVTM":"Bachelor of Arts (Vocational Studies) Tourism Management","MSCBCH":"Master of Science (Biochemistry)","DBPOFA":"Diploma in Business Process Outsourcing - Finance and Accounting","CIB":"Certificate in Beekeeping","PGDIOM":"Post Graduate Diploma in Operations Management","BAVMSME":"Bachelor of Arts (Vocational Studies) MSME","DECE":"Diploma in Early Childhood Care and Education","MBAOM":"Master of Business Administration – Operations Management","MSK":"स्नातकोत्तर कला उपाधि (संस्कृत) (एम.एस.के)","DVAPFV":"Diploma in Value Added Products from Fruits & Vegetables","CSLCOL":"Certificate in Spanish Language and Culture (Online)","CCJSW":"Certificate in Criminal Justice Social Work","PGDNOV":"Post Graduate Diploma in The Novel","MAEGOY":"Master of Arts (English) (Online)","MAAN":"Master of Arts (Anthropology)","CES":"Certificate in Environmental Studies","DDT":"Diploma in Dairy Technology","MP":"Management Programme","PGDFSQM":"Post Graduate Diploma in Food Safety and Quality Management","MAPY":"Master of Arts (Philosophy)","BAFEC":"Bachelor of Arts(Economics)","PGDMIDI":"Post Graduate Diploma in Migration and Diaspora","MAANY":"Master of Arts (Anthropology)","MBF":"Master of Business Administration (Banking and Finance)","DTG":"Diploma in Teaching German as a Foreign Language","PGDIFM":"Post Graduate Diploma in Financial Management","PGJMC":"Post Graduate Diploma in Journalism and Mass Communication","PGDHUE":"PG Diploma in Human Values and Ethics","BCA_NEWOL":"Bachelor of Computer Applications (Online)","PGDEMA":"Post Graduate Diploma in Educational Management and Administration","DTH":"Diploma in Theatre Arts","DACM":"Diploma in Agricultural Cost Management","MCAOL":"Master of Computer Applications (Online)","PGCMHT":"Post Graduate Certificate in Malayalam-Hindi Translation","MSCIS":"Master of Science (Information Security)","CTRBSOL":"Certificate in Tribal Studies (Online)","PGDHE":"Post Graduate Diploma in Higher Education","BSCFFAD":"Bachelor of Science (Fabric and Apparel Design)","MSCHSC":"Master of Science (Home Science-Community Development and Extension Management)","BAFHSC":"Bachelor of Arts (Home Science)","CCP":"Certificate in Consumer Protection","MAAUD":"Master of Arts (Applied Urdu)","CTRBS":"Certificate in Tribal Studies","PGDDM":"Post Graduate Diploma in Disaster Management","PGJMCOL":"PG Diploma in Journalism and Mass Communication (Online)","MABGS":"स्नातकोत्तर कला उपाधि (भगवद्गीता अध्ययन) (एम.ए.बी.जी.एस)","MAPS":"Master of Arts (Political Science)","PGCCC":"Post Graduate Certificate in Climate Change","MAHD":"स्नातकोत्तर कला उपाधि (हिंदी) (एम.ए.एच.डी)","MAEG":"Master of Arts (English)","PGDSHST":"Post Graduate Diploma in Sindhi-Hindi-Sindhi Translation","MSWC":"Master of Social Work (Counselling)","PGDECFE":"Post Graduate Diploma in Early Childhood and Foundational Stage Education","BAMSAPS":"Bachelor of Arts (Applied Skills-MSME)","PGDIMM":"Post Graduate Diploma in Marketing Management","MSCCFT":"Master of Science (Counselling and Family Therapy)","PGDAB":"Post Graduate Diploma in Agribusiness","MFAP":"Master of Fine Arts - Painting","BSW":"Bachelor of Social Work","CWHM":"Certificate in Water Harvesting & Management","MADVSOY":"Master of Arts (Development Studies) (Online)","MTTM":"Master of Tourism and Travel Management","BAFJDM":"Bachelor of Arts (Journalism and Digital Media)","PGDENOHOL":"PG Diploma in Environmental and Occupational Health (Online)","CJL":"CJL","CIS":"Certificate in Sericulture","BSWGOL":"Bachelor of Social Work (Online)","DCCN":"Diploma in Critical Care Nursing","CMAD":"Certificate in Mobile Application Development","CSWM":"Certificate in Solid Waste Management","BASKH":"Bachelor of Arts (Honours) Sanskrit","MAUS":"Master of Arts (Urban Studies)","BAFSK":"कला स्नातक (संस्कृत)","B.ED":"Bachelor of Education","BCOMG":"Bachelor of Commerce (General) CBCS","MSCGG":"Master of Science (Geography)","MAJEM":"Master of Arts (Journalism and Electronic Media)","CFE":"Certificate in Functional English (Basic Level)","MBAABM":"Master of Business Administration (Agribusiness Management)","CVG":"वैदिक गणित में प्रमाण पत्र कार्यक्रम","MAAE":"Master of Arts (Adult Education)","ACISE":"Advanced Certificate in Information Security","BAFUD":"Bachelor of Arts(Urdu)","PGDPFHS":"Post Graduate Diploma in Population and Family Health Studies","DTS":"Diploma in Tourism Studies","DPVE":"Diploma in Value Education","BSCG":"Bachelor of Science (General) CBCS","PGDEME":"Post Graduate Diploma in Electronic Media","BSCFBC":"Bachelor of Science (Biochemistry)","BSCANH":"Bachelor of Science (Honours) Anthropology","BAFFSM":"Bachelor of Arts (Facility and Services Management)","PGDCA_NEW":"Post Graduate Diploma in Computer Applications","PGDWI":"Post Graduate Diploma in Writings from India","CBCS":"CBCS (mixed programmes: B.A. and BSCANH CBCS pages)","MHD":"Master of Arts (Hindi)","MAMIDI":"Master of Arts Migration and Diaspora","MSCIDS":"Master of Science (Industrial Safety)","MAJMC":"Master of Arts (Journalism and Mass Communication)","DULOL":"Diploma in Urdu Language (Online)","PGDWM":"Post Graduate Diploma in Writings from the Margins","BAAHD":"अनुप्रयुक्त हिंदी में स्नातक उपाधि","PGDRPC":"Post Graduate Diploma in Rehabilitation Psychology","PGDIPR":"Post Graduate Diploma in Intellectual Property Rights","CPDT":"Certificate in Professional Development of Teachers","MSCFSQM":"Master of Science in Food Safety and Quality Management","PGDCSR":"Post Graduate Diploma in Corporate Social Responsibility","PGDEML":"Post Graduate Diploma in Environmental Management & Law","BTSOL":"Bachelor of Tourism Studies (Online)","BFSW":"Bachelor of Social Work","CPAKM":"Certificate in Performing Arts Karnatak Music","MADP":"Master of Arts (Drawing & Painting)","ACPSD":"Appreciation Course on Population and Sustainable Development","CFDE":"Certificate in Fashion Design","PGDBP":"Post Graduate Diploma in Book Publishing","CGSL":"Certificate in Gender in Law","PGDWGSR":"Post Graduate Diploma in Women’s & Gender Studies","BCOMOL":"Bachelor of Commerce (Online)","MSW":"Master of Social Work","PGDAML":"Post Graduate Diploma in American Literature","CLTA":"Certificate Programme on Life and Thought of Dr.B.R. Ambedkar","MEGOL":"Master of Arts (English) (Online)","PGDINDS":"Post Graduate Diploma in Industrial Safety","DAQ":"Diploma in Aquaculture","MSCRWEE":"Master of Science (Renewable Energy and Environment)","MPS":"Master of Arts (Political Science)","BAFPS":"Bachelor of Arts(Political Science)","MBAHM":"Master of Business Administration – Human Resource Management","CLIS":"Certificate in Library and Information Science","CTS":"Certificate in Tourism Studies","BAG":"Bachelor of Arts (General) CBCS","CGHC":"Certificate in Geriatric Health and Care","BAFHD":"कला स्नातक (हिंदी)","PGDBLT":"Post Graduate Diploma in British Literature","PGDHHM":"Post Graduate Diploma in Hospital and Health Management","MSCPH":"Master of Science (Physics)","MSKOL":"Master of Arts (Sanskrit) (Online)","PGCINDS":"Post Graduate Certificate in Industrial Safety","PGDAST":"Post Graduate Diploma in Applied Statistics","CSWCJS":"Certificate in Social Work and Criminal Justice System","BSCFAN":"Bachelor of Science (Anthropology)","BAFHI":"Bachelor of Arts(History)","MAENOH":"Master of Arts (Environmental and Occupational Health)","BAUDH":"Bachelor of Arts Urdu (Honours)","MCA_NEW":"Master of Computer Applications","BAHIH":"Bachelor of Arts (Honours) History","BDPP":"Bachelor's Degree Programme","PGDT":"Post Graduate Diploma in Translation","MAPFHS":"Master of Arts (Population and Family Health Studies)","DMT":"Diploma in Meat Technology","PGDDRRM":"Post Graduate Diploma in Disaster Risk Reduction and Management","MSCMACS":"MSCMACS","CITOL":"Certificate in Information Technology (Online)","PGDET":"Post Graduate Diploma in Educational Technology","PGDGM":"Post Graduate Diploma in Geriatric Medicine","DWM":"Diploma in Watershed Management","MPA":"Master of Arts (Public Administration)","DIPP":"Diploma in Paralegal Practice","PGDISM":"Post Graduate Diploma in Services Management","MTTM_NEW":"Master of Tourism and Travel Management","DOHRT":"Diploma in Horticulture","CHCWM":"Certificate in Health Care Waste Management","PGDWGS":"PGDWGS","PGDFCS":"Post Graduate Diploma in Folklore and Culture Studies","PGDIHRM":"Post Graduate Diploma in Human Resource Management","BBARIL":"Bachelor of Business Administration (Retailing)","BBA":"Bachelor of Business Administration","CTSOL":"Certificate in Tourism Studies (Online)","BAPSH":"Bachelor of Arts (Honours) Political Science","DUL":"Diploma in Urdu Language","BAGS":"Bachelor of Arts (Gender Studies)","BSCFMT":"Bachelor of Science (Mathematics)","BAFSO":"Bachelor of Arts(Sociology)","BAFPC":"Bachelor of Arts (Psychology) FYUP","MCOM":"Master of Commerce","CGAS":"Certificate in Gender, Agriculture and Sustainable Development","COF":"Certificate in Organic Farming","BAM(FYUP)":"Bachelor of Arts (FYUP)","PGDNLEG":"Post Graduate Diploma in New Literatures in English","MSCCHEM":"Master of Science (Chemistry)","BSCM":"Bachelor of Science","PGCBHT":"Post Graduate Certificate in Bangla-Hindi Translation","PGDESD":"Post Graduate Diploma in Environment and Sustainable Development","DMOP":"Diploma in Modern Office Practice","MARD":"Master of Arts (Rural Development)","MARDOL":"Master of Arts (Rural Development) (Online)","MATS":"Master of Arts (Translation Studies)","DTSOL":"Diploma in Tourism Studies (Online)","BDP":"Bachelor of Arts Four Year Undergraduate Programme (FYUG)","CVAP":"Certificate in Visual Arts – Painting","MAJMCOL":"Master of Arts (Journalism and Mass Communication) (Online)","MBACN":"Master of Business Administration (Construction Management)","BAAPS":"Bachelor of Arts (Applied Skills)","MSO":"Master of Arts (Sociology)","MADVS":"Master of Arts (Development Studies)","MSCAIML":"Master of Science (Artificial Intelligence and Machine Learning)","BFTTM":"Bachelor of Tourism and Travel Management","BPAFHM":"Bachelor of Performing Arts–Hindustani Music","PGDSLM":"Post Graduate Diploma in School Leadership and Management","PGDTRBS":"Post Graduate Diploma in Tribal Studies","BAECH":"Bachelor of Arts (Honours) Economics","DAFE":"Diploma in HIV and Family Education","MSWOL":"Master of Social Work (Online)","BTS":"Bachelor of Arts in Tourism Studies","PGDCFT":"PG Diploma in Counselling and Family Therapy","MAHV":"स्नातकोत्तर कला उपाधि (हिंदी व्यावसायिक लेखन) (एम.ए.एच.वी.)","MAWGSR":"Master of Arts (Women and Gender Studies)","PGDUPDL":"Post Graduate Diploma in Urban Planning and Development","PGDENOH":"Post Graduate Diploma in (Environmental and Occupational Health)","CESEIHI":"Certificate in Early Childhood Special Education Enabling Inclusion- Hearing Impairment","BSCFFSQM":"Bachelor of Science (Food Safety and Quality Management)","CPATHA":"Certificate in Performing Arts – Theatre Arts","CPEL":"Certificate in Persian Language","PGDCOUN":"Post Graduate Diploma in Social Work Counselling","PGJMCT":"PG Diploma in Journalism and Mass Communication (Tamil)","MARUS":"Master of Arts (Russian)","MBALS":"Master of Business Administration (Logistics & Supply Chain Management)","CSCDM":"Certificate in Smart City Development and Management","CUL":"Certificate in Urdu Language","BSCAPS":"Bachelor of Science (Applied Skills)","CVAA":"Certificate in Visual Arts – Applied Art","BCAOL":"Bachelor of Computer Applications (Online)","BAFPY":"Bachelor of Arts(Philosophy)","ACPDM":"Advanced Certificate in Power Distribution Management","PGDIDM":"Post Graduate Diploma in Digital Media","MCOMOL":"Master of Commerce (Online)","BAMSME":"Bachelor of Arts (Micro, Small & Medium Enterprises)","MAPSOY":"Master of Arts (Political Science) (Online)","BAEGH":"Bachelor of Arts English (Honours)","MSCANCHEM":"Master of Science (Analytical Chemistry)","MIL":"Modern Indian Languages","MAJDM":"Master of Arts (Journalism and Digital Media)","MAEDU":"Master of Arts (Education)","MAHUE":"Master of Arts in Human Values and Ethics","MAEC":"Master of Arts (Economics)","MLIS":"Master of Library and Information Science","BAFSM":"Bachelor of Arts (Facility and Services Management)","DFDR":"Diploma in Fashion Design and Retail","QPNM":"Nurse Manager (Qualification Pack)","CAFE":"Certificate in HIV and Family Education","BAHDH":"Bachelor of Arts (Honours) Hindi","MAER":"Master of Arts (Entrepreneurship)","BFTTMOL":"Bachelor of Tourism & Travel Management (Online)","MASO":"Master of Arts (Sociology)","CFL":"Certificate in French Language","MBAFM":"Master of Business Administration –Financial Management","DSCDM":"Diploma in Smart City Development and Management","DWED":"Diploma in Women’s Empowerment and Development","CTE":"Certificate in Teaching of English as a Second Language","CAHC":"Certificate in Adolescent Health and Counseling","PGDMCH":"Post Graduate Diploma in Maternal and Child Health","MBAHCHM":"Master of Business Administration (Health Care and Hospital Management)","PGDIS":"Post Graduate Diploma in Information Security","PGDAW":"Post Graduate Diploma in Animal Welfare","PGDHRM":"PG Diploma in Human Resource Management","MACSR":"Master of Arts (Corporate Social Responsibility)","MAH":"Master of Arts (History)","DCE":"Diploma in Creative Writing in English","BTMAPS":"Bachelor of Arts (Applied Skills-Tourism Management)","MBAMM":"Master of Business Administration – Marketing Management","PGSKT":"Post Graduate Diploma in Sanskrit Sahitya mein Vigyan (संस्कृत साहित्य में विज्ञान में स्नातकोत्तर डिप्लोमा)","BAFEG":"Bachelor of Arts (English)","MAGD":"Master of Arts (Gender and Development Studies)","BAFPA":"Bachelor of Arts(Public Administration)","BSCN(PB)":"Bachelor of Science Nursing (Post Basic)","PGCMDM":"Post Graduate Certificate in Medical Management of CBRNE Disasters","PGCAR":"Post Graduate Certificate in Anuvaad evam Rupantaran mein Snatakottar Pramanpatra","DAPMER":"Diploma in Apparel Merchandising","CIT":"Certificate in Information Technology","BAPAH":"Bachelor of Arts (Honours) Public Administration","CFLOL":"Certificate in French Language (Online)","PGCPP":"Post Graduate Certificate in Patent Practice","BAASK":"अनुप्रयुक्त संस्कृत में स्नातक उपाधि","MPATHA":"Master of Performing Arts (Theatre Arts)","BAM":"Bachelor of Arts","MATSOL":"Master of Arts (Translation Studies) (Online)","CNCC":"Certificate in Nutrition and Child Care","MAFCS":"Master of Arts (Folklore and Culture Studies)","BCOMF":"Bachelor of Commerce","MAPC":"Master of Arts (Psychology)","MAFL":"Master of Arts (French)","BCOMAPS":"Bachelor of Commerce (Applied Skills)","CPSCM":"Certificate in Peace Studies and Conflict Management","PGDDVS":"Post Graduate Diploma in Development Studies","MSCDSA":"Master of Science (Data Science and Analytics)","PGDMH":"Post Graduate Diploma in Mental Health"};
-const courses=$('#courses'), res=$('#res'), found=$('#found'), go=$('#find');
+const courses=$('#courses'), res=$('#res'), found=$('#found');
 // Course rows are shown in natural code order (MEG-04 before MEG-10).
 const rows=[...res.querySelectorAll('li')].sort((a,b)=>a.querySelector('b').textContent.localeCompare(b.querySelector('b').textContent,'en',{numeric:true}));
 rows.forEach(li=>res.appendChild(li));
@@ -4705,7 +4701,6 @@ function runSearch(){
   found.textContent=!raw?'':courseHits?UI.t('coursesFound')(courseHits):UI.t('noCourse');
   const m=raw.match(/^([a-z]+)[\s-]*(\d+)$/i);
   const query=m?m[1].toUpperCase()+'-'+m[2]:raw;
-  go.href=raw?'https://egyankosh.ac.in/simple-search?query='+encodeURIComponent(query):'https://egyankosh.ac.in/community-list';
   empty.hidden=!raw||linkHits+courseHits>0;
   empty.textContent=UI.t('empty');
   renderExt(w, raw, allowTab);
@@ -5353,6 +5348,53 @@ if ('serviceWorker' in navigator) {
     pnote.textContent = typeof f==='function' ? f(TOTAL.toLocaleString('en-IN')) : 'Papers from IGNOU’s session lists: '+TOTAL.toLocaleString('en-IN')+' in all.';
   }
   document.addEventListener('uilang', function(){ setNote(); if(DATA) renderPyq(); });
+  // Programme of a course, from the Course books list (data-progs): by exact code, then by code with
+  // leading zeros dropped, then by the letter prefix when only one programme uses that prefix.
+  var CODE_PROG=null;
+  function codeProg(){
+    if(CODE_PROG) return CODE_PROG;
+    var exact={}, canon={}, pref={};
+    document.querySelectorAll('#res li[data-progs]').forEach(function(li){
+      var b=li.querySelector('b'); if(!b) return;
+      var code=b.textContent.trim().toUpperCase();
+      var pg=(li.getAttribute('data-progs')||'').split(' ')[0];
+      if(!code||!pg) return;
+      if(!exact[code]) exact[code]=pg;
+      var m=code.match(/^([A-Z]+)-?0*(\d+)/);
+      if(m && !canon[m[1]+'-'+m[2]]) canon[m[1]+'-'+m[2]]=pg;
+      var pr=(code.match(/^[A-Z]+/)||[''])[0];
+      if(pr){ (pref[pr]=pref[pr]||{})[pg]=1; }
+    });
+    var prefOne={};
+    Object.keys(pref).forEach(function(pr){ var ks=Object.keys(pref[pr]); if(ks.length===1) prefOne[pr]=ks[0]; });
+    CODE_PROG={exact:exact, canon:canon, pref:prefOne};
+    return CODE_PROG;
+  }
+  function progOf(course){
+    var u=String(course).toUpperCase().replace(/^\d+\s+/,'');
+    var m=u.match(/^([A-Z]+)-?0*(\d+)/);
+    var map=codeProg();
+    var base=(u.match(/^[A-Z]+-?\d+/)||[''])[0];
+    if(map.exact[base]) return map.exact[base];
+    if(m && map.canon[m[1]+'-'+m[2]]) return map.canon[m[1]+'-'+m[2]];
+    var pr=(u.match(/^[A-Z]+/)||[''])[0];
+    if(pr && map.pref[pr]) return map.pref[pr];
+    return 'C:'+pr;
+  }
+  // Heading for a group: a programme name, or for courses not in the Course books list, their course-code prefix.
+  function groupKey(course){
+    var k=progOf(course);
+    return k.indexOf('C:')===0 ? k : progLabel(k);
+  }
+  // Names for course-code groups whose subject is confirmed in the programme guides.
+  var CODE_LABEL={BBYCT:'Botany (BBYCT)', BCHCT:'Chemistry (BCHCT)', BCHS:'Chemistry skills (BCHS)', BECC:'Economics (BECC)', BECE:'Economics electives (BECE)', BECM:'Economics minor (BECM)', BLIE:'Library and Information Science (BLIE)', AEC:'Ability enhancement courses (AEC)'};
+  function groupTitle(key){
+    if(key.indexOf('C:')===0){ var pr=key.slice(2); return CODE_LABEL[pr] || pr || 'Other papers'; }
+    return key;
+  }
+  function progLabel(pg){
+    return (typeof PROG_NAMES!=='undefined' && PROG_NAMES[pg]) || pg;
+  }
   function renderPyq(){
     if(!DATA) return;
     var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -5363,21 +5405,35 @@ if ('serviceWorker' in navigator) {
     pcount.textContent = hits.length>CAP
       ? (typeof sh==='function' ? sh(CAP, hits.length) : 'Showing '+CAP+' of '+hits.length+' papers. Type a course code to narrow the list.')
       : hits.length+(hits.length===1?' paper':' papers');
-    // Group by course: one heading per course, one link per session under it.
+    // Group by programme (as on the Course books tab); under each programme, one heading per course with a link per session.
     var order=Object.keys(DATA.sessions);
+    var collate=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
     var groups={}, names=[];
     shown.forEach(function(r){
       if(!groups[r[1]]){ groups[r[1]]=[]; names.push(r[1]); }
       groups[r[1]].push(r);
     });
-    names.sort(function(a,b){ return a.toLowerCase().localeCompare(b.toLowerCase()); });
-    var html='';
+    var byProg={}, progs=[];
     names.forEach(function(c){
-      html+='<h3>'+esc(c)+'</h3><ul class="res">';
-      groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
-        html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+      var key=groupKey(c);
+      if(!byProg[key]){ byProg[key]=[]; progs.push(key); }
+      byProg[key].push(c);
+    });
+    progs.sort(function(a,b){
+      var ca=a.indexOf('C:')===0, cb=b.indexOf('C:')===0;
+      if(ca!==cb) return ca?1:-1;
+      return collate.compare(groupTitle(a), groupTitle(b));
+    });
+    var html='';
+    progs.forEach(function(grp){
+      html+='<h2 class="pyq-prog">'+esc(groupTitle(grp))+'</h2>';
+      byProg[grp].sort(function(a,b){ return collate.compare(a,b); }).forEach(function(c){
+        html+='<h3>'+esc(c)+'</h3><ul class="res">';
+        groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
+          html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+        });
+        html+='</ul>';
       });
-      html+='</ul>';
     });
     pres.innerHTML=html;
   }
@@ -5389,20 +5445,6 @@ if ('serviceWorker' in navigator) {
   if(tab) tab.addEventListener('click', load);
   window.addEventListener('hashchange', function(){ if(location.hash==='#pyq') load(); });
   pq.addEventListener('input', function(){ load().then(renderPyq); });
-  // CSV of every paper matching the current search (not only the 300 shown).
-  function csvField(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }
-  document.getElementById('pcsv').addEventListener('click', function(){
-    if(!DATA) return;
-    var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    var hits=DATA.rows.filter(function(r){ return !w.length || w.every(function(x){ return r[1].toLowerCase().indexOf(x)>-1; }); });
-    var lines=['session,course,pdf_url'];
-    hits.forEach(function(r){ lines.push([csvField(label(r[0])), csvField(r[1]), csvField('https://www.ignou.ac.in'+r[2])].join(',')); });
-    var blob=new Blob([lines.join('\r\n')+'\r\n'], {type:'text/csv;charset=utf-8'});
-    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-    a.download='ignou-question-papers'+(w.length?'-'+w.join('-').replace(/[^a-z0-9-]/g,''):'')+'.csv';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
-  });
   if(location.hash==='#pyq') load();
 })();
 </script>
