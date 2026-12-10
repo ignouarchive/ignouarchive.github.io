@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Regenerates two editable sections of index.html from JSON files:
-//   data/quick-links.json      -> Quick links (between quick-links:start/end markers)
-//   data/regional-centres.json -> Regional Centre contacts (between centres:start/end markers)
+//   data/quick-links.json      -> partials/quick-links.html (loaded into index.html at run time)
+//   data/regional-centres.json -> partials/centres.html (loaded into index.html at run time)
 //   data/helpdesk.json         -> All India helpdesk list (between helpdesk:start/end markers)
 //   courses.json               -> Course books list (between courses:start/end markers)
 // Usage: node scripts/build-content.js          (write)
@@ -92,17 +92,31 @@ function replaceBetween(html, startMark, endMark, body) {
 }
 
 let html = fs.readFileSync(indexPath, 'utf8');
-let next = replaceBetween(html, '<!-- quick-links:start -->', '<!-- quick-links:end -->', '    ' + renderQuick(linksData));
-next = replaceBetween(next, '<!-- centres:start -->', '<!-- centres:end -->', renderCentres(centresData) + '\n    </div>');
-next = replaceBetween(next, '<!-- helpdesk:start -->', '<!-- helpdesk:end -->', renderHelpdesk(helpdeskData));
+// Quick links and Regional Centre contacts live in partials/, loaded by js/partials.js.
+const partials = {
+  'partials/quick-links.html': renderQuick(linksData) + '\n',
+  'partials/centres.html': renderCentres(centresData) + '\n',
+};
+let next = replaceBetween(html, '<!-- helpdesk:start -->', '<!-- helpdesk:end -->', renderHelpdesk(helpdeskData));
 next = replaceBetween(next, '<!-- courses:start -->', '<!-- courses:end -->', renderCourses(courseRows));
 
+let partialsOut = true;
+for (const [rel, body] of Object.entries(partials)) {
+  const file = path.join(root, rel);
+  const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  if (current !== body) partialsOut = false;
+  if (!process.argv.includes('--check') && current !== body) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, body, 'utf8');
+  }
+}
+
 if (process.argv.includes('--check')) {
-  if (next !== html) {
-    console.error('index.html is out of date with data/*.json; run: node scripts/build-content.js');
+  if (next !== html || !partialsOut) {
+    console.error('index.html or partials/ is out of date with data/*.json; run: node scripts/build-content.js');
     process.exit(1);
   }
-  console.log('index.html matches data/*.json');
+  console.log('index.html and partials/ match data/*.json');
 } else {
   if (next !== html) fs.writeFileSync(indexPath, next, 'utf8');
   console.log(`wrote ${linksData.categories.length} link groups, ${centresData.states.length} states and ${helpdeskData.rows.length} helpdesk rows and ${courseRows.length} course rows to index.html`);

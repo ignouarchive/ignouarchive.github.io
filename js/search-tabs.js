@@ -1,3 +1,5 @@
+// Runs once the quick links and Regional Centre contacts are in the page (see js/partials.js).
+partialsReady.then(function(){
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{/* storage unavailable */}}};
 
@@ -304,3 +306,4 @@ document.addEventListener('keydown',function(e){
   q.select();
 });
 showState();
+});

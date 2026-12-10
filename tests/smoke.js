@@ -19,6 +19,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
 
   await page.goto(BASE + '/index.html', { waitUntil: 'load' });
   await page.waitForTimeout(500);
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-partials') === 'ready', null, { timeout: 15000 });
 
   // Tabs: each path opens its own panel.
   for (const tab of ['courses', 'contacts', 'links']) {

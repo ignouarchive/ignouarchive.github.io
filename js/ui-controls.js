@@ -825,6 +825,8 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
   }
   function fill(sel,list){ if(!sel) return; list.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];sel.appendChild(o);}); }
   window.UI={t:t,lang:lang};
+  // The quick links arrive after load (js/partials.js); translate them once they are in place.
+  document.addEventListener('partials-ready',function(){ applyLang(lang()); });
   document.addEventListener('DOMContentLoaded',function(){
     var ls=document.getElementById('lang');
     fill(ls,LANGS); buildThemes();

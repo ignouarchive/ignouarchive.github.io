@@ -34,7 +34,7 @@ so the content stays accurate.
 After editing any data file (`courses.json`, `pyq.json`, `data/*.json`), regenerate the HTML and check it:
 
 ```
-node scripts/build-content.js          # writes the changes into index.html
+node scripts/build-content.js          # writes index.html, and partials/ for quick links and Regional Centre contacts
 node scripts/build-content.js --check  # fails if index.html is out of date
 ```
 
