@@ -111,11 +111,14 @@
     var body = {access_key: FB_KEY, subject: 'IGNOU Archive feedback: ' + ftype[1], from_name: who.name || who.email, email: who.email, message: 'Type: ' + ftype[1] + '\n\nFrom: ' + (who.name ? who.name + ' <' + who.email + '>' : who.email) + '\n\n' + text + '\n\nPage: ' + location.href};
     if (hp.checked) body.botcheck = true;
     body['h-captcha-response'] = token;
-    fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(body)})
+    // Form-encoded, as in Web3Forms' own captcha example, so the h-captcha-response field is read.
+    var form = new URLSearchParams();
+    Object.keys(body).forEach(function(k){ form.append(k, String(body[k])); });
+    fetch(ENDPOINT, {method:'POST', headers:{'Accept':'application/json'}, body: form})
       .then(function(r){ return r.json().catch(function(){ return {}; }); })
       .then(function(j){
         if (j && j.success) { note.textContent = tr('fbDone'); msg.value = ''; }
-        else { note.textContent = tr('fbFail'); }
+        else { note.textContent = tr('fbFail') + (j && j.message ? ' (' + String(j.message).slice(0, 160) + ')' : ''); }
       })
       .catch(function(){ note.textContent = tr('fbFail'); })
       .then(function(){
