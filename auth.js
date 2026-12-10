@@ -16,9 +16,11 @@
     signIn: 'Sign in', signOut: 'Sign out', account: 'Account',
     errState: 'The sign-in link expired. Please try again.',
     cancel: 'Cancel', deleteData: 'Delete my data', deleteYes: 'Delete',
+    deleteAsk: 'This permanently deletes your saved student details and saved courses from our server, and signs you out on this device. It cannot be undone.',
+    deleteType: 'Type DELETEMYDATA to confirm',
+    deleteWrong: 'Type DELETEMYDATA exactly as shown.',
+    deleteErr: 'Could not delete your data. Please try again.',
     saveCourse: 'Save course', unsaveCourse: 'Remove from saved', savedOnly: 'Saved only',
-    deleteAsk: 'This permanently deletes your saved student details from our server and signs you out on this device. It cannot be undone.',
-    deleteErr: 'Could not delete your data. Please try again.'
   };
   function tr(k){
     var v = (window.UI && UI.t) ? UI.t(k) : undefined;
@@ -512,7 +514,6 @@
     ensureCourseControls();
     if (!savedReady) loadSaved();
     btn.style.display = 'none';
-    if (feedback) feedback.style.display = 'none';
     profile.style.display = 'inline-flex';
     store.set(USER_KEY, JSON.stringify({ sub: user.sub, email: user.email || '', name: user.name || '', picture: user.picture || '' }));
 
@@ -545,25 +546,45 @@
     panel.appendChild(box);
     loadDetails(user, box);
 
+
+
+    // Delete my data: the user types DELETEMYDATA, then confirms.
     var del = button(tr('deleteData'), false);
-        var delBox = document.createElement('div');
+    var delBox = document.createElement('div');
     delBox.hidden = true;
     delBox.className = 'auth-confirm';
     var ask = document.createElement('p');
-        ask.textContent = tr('deleteAsk');
+    ask.textContent = tr('deleteAsk');
+    var typeLabel = document.createElement('label');
+    typeLabel.textContent = tr('deleteType');
+    var typed = document.createElement('input');
+    typed.type = 'text';
+    typed.autocomplete = 'off';
+    typed.spellcheck = false;
+    typed.style.cssText = 'display:block;width:100%;box-sizing:border-box;padding:.5rem .6rem;font:inherit;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;margin:.4rem 0';
+    typeLabel.appendChild(typed);
     var yes = button(tr('deleteYes'), false);
+    yes.disabled = true;
     var no = button(tr('cancel'), false);
     var err = document.createElement('p');
     err.className = 'auth-err';
     delBox.appendChild(ask);
+    delBox.appendChild(typeLabel);
     delBox.appendChild(yes);
     delBox.appendChild(no);
     delBox.appendChild(err);
-    del.addEventListener('click', function(){ delBox.hidden = !delBox.hidden; err.textContent = ''; });
+    typed.addEventListener('input', function(){ yes.disabled = typed.value !== 'DELETEMYDATA'; });
+    del.addEventListener('click', function(){
+      delBox.hidden = !delBox.hidden;
+      err.textContent = '';
+      typed.value = '';
+      yes.disabled = true;
+    });
     no.addEventListener('click', function(){ delBox.hidden = true; });
     yes.addEventListener('click', function(){
-      yes.disabled = true;
       err.textContent = '';
+      if (typed.value !== 'DELETEMYDATA') { err.textContent = tr('deleteWrong'); return; }
+      yes.disabled = true;
       fetch(AUTH_BASE + '/auth/profile', {
         method: 'DELETE',
         headers: { Authorization: 'Bearer ' + store.get(TOKEN_KEY) }
@@ -576,7 +597,7 @@
           showSignedOut();
         })
         .catch(function(){
-          yes.disabled = false;
+          yes.disabled = typed.value !== 'DELETEMYDATA';
           err.textContent = tr('deleteErr');
         });
     });
@@ -589,12 +610,6 @@
       store.del(USER_KEY);
       showSignedOut();
     });
-    var fb = button(tr('feedbackTitle'), false);
-        fb.addEventListener('click', function(){
-      togglePanel(false);
-      if (feedback) feedback.click();
-    });
-    panel.appendChild(fb);
     panel.appendChild(out);
   }
 
