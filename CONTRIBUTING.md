@@ -31,7 +31,16 @@ so the content stays accurate.
 | Assignments | `assignments-data.json` | Programme and course codes must match the IGNOU list. |
 | eGyanKosh index | `egk-index.json` | Generated from eGyanKosh. Please report errors rather than editing by hand. |
 
-Data files will move out of `index.html` over time, so check the file before editing.
+After editing any data file (`courses.json`, `pyq.json`, `data/*.json`), regenerate the HTML and check it:
+
+```
+node scripts/build-content.js          # writes the changes into index.html
+node scripts/build-content.js --check  # fails if index.html is out of date
+```
+
+Quick links, Regional Centre contacts, the helpdesk list and the course books list
+are generated this way. Do not edit the HTML between the `<!-- …:start -->` and
+`<!-- …:end -->` markers by hand.
 
 ## Standards for every change
 

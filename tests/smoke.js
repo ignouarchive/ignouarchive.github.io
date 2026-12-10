@@ -29,7 +29,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
   }
 
   // Course search: code order and programme matching.
-  await page.goto(BASE + '/index.html', { waitUntil: 'load' });
+  await page.goto(BASE + '/index.html#courses', { waitUntil: 'load' });
   await page.waitForTimeout(300);
   const shownFor = async (q) => {
     await page.fill('#q', q);
@@ -54,7 +54,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
   await page.waitForTimeout(400);
   const rows = await page.evaluate(() => document.querySelectorAll('#ares .pgrp').length);
   check('assignments load after the tab opens', rows > 0, `${rows} groups`);
-  const heroHidden = await page.evaluate(() => document.querySelector('.hero .search').offsetParent === null);
+  const heroHidden = await page.evaluate(() => document.querySelector('#q').offsetParent === null);
   check('hero search hidden on assignments', heroHidden);
 
   // Assignments search with the old redirect page.
@@ -67,6 +67,33 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
   check('no page errors', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
   const sw = await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!r; });
   check('service worker registered', sw);
+
+  // Generated sections (see scripts/build-content.js) and sign-in gating.
+  await page.goto(BASE + '/index.html#links', { waitUntil: 'load' });
+  await page.waitForTimeout(300);
+  const counts = await page.evaluate(() => ({
+    groups: document.querySelectorAll('.quick .cat').length,
+    links: document.querySelectorAll('.quick .cat li a').length,
+    states: document.querySelectorAll('#centres .state').length,
+    centres: document.querySelectorAll('#centres details.rc').length,
+    desk: document.querySelectorAll('.desk li').length,
+    courses: document.querySelectorAll('#res li').length,
+  }));
+  check('quick links: 7 groups, 20 links', counts.groups === 7 && counts.links === 20, JSON.stringify(counts));
+  check('regional centres: 32 states, 57 centres', counts.states === 32 && counts.centres === 57, `${counts.states}/${counts.centres}`);
+  check('helpdesk: 17 rows', counts.desk === 17, `${counts.desk}`);
+  check('course books: all rows rendered', counts.courses === 2297, `${counts.courses}`);
+  const signedOut = await page.evaluate(() => ({
+    fb: getComputedStyle(document.getElementById('feedbackLink')).display !== 'none',
+    suggest: [...document.querySelectorAll('.suggest-row')].every((r) => getComputedStyle(r).display === 'none'),
+  }));
+  check('feedback button visible to all', signedOut.fb);
+  check('suggest-an-edit hidden when signed out', signedOut.suggest);
+  await page.click('#feedbackLink');
+  await page.waitForTimeout(150);
+  const note = await page.evaluate(() => (document.querySelector('.fb-note') || {}).textContent || '');
+  check('feedback asks signed-out users to sign in', /signed-in/i.test(note), note);
+  await page.keyboard.press('Escape');
 
   await browser.close();
   let failed = 0;

@@ -3,6 +3,7 @@
 //   data/quick-links.json      -> Quick links (between quick-links:start/end markers)
 //   data/regional-centres.json -> Regional Centre contacts (between centres:start/end markers)
 //   data/helpdesk.json         -> All India helpdesk list (between helpdesk:start/end markers)
+//   courses.json               -> Course books list (between courses:start/end markers)
 // Usage: node scripts/build-content.js          (write)
 //        node scripts/build-content.js --check  (exit 1 if index.html is out of date)
 'use strict';
@@ -14,9 +15,10 @@ const indexPath = path.join(root, 'index.html');
 const linksData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'quick-links.json'), 'utf8'));
 const centresData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'regional-centres.json'), 'utf8'));
 const helpdeskData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'helpdesk.json'), 'utf8'));
+const courseRows = JSON.parse(fs.readFileSync(path.join(root, 'courses.json'), 'utf8'));
 
 // Text is escaped; `note` and `channel` fields are trusted inline HTML (links only).
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#x27;');
 const attr = (s) => esc(s).replace(/"/g, '&quot;');
 const ext = (url) => `href="${attr(url)}" target="_blank" rel="noopener"`;
 
@@ -67,6 +69,21 @@ function renderHelpdesk(data) {
   return `    <ul class="desk">\n${rows.join('\n')}\n    </ul>`;
 }
 
+function renderCourse(r) {
+  const attrs = [];
+  if (r.progs) attrs.push(`data-progs="${attr(r.progs)}"`);
+  if (r.alias) attrs.push(`data-alias="${attr(r.alias)}"`);
+  const open = attrs.length ? `<li ${attrs.join(' ')}>` : '<li>';
+  const small = r.alsoCode ? `<small>(also ${esc(r.alsoCode)})</small>` : '';
+  // Zero-width break after a slash that has no space after it, so long titles wrap cleanly.
+  const title = esc(r.title).replace(/\/(?! )/g, '/&#8203;');
+  return `${open}<a ${ext(r.url)}><b>${esc(r.code)}</b>${small}<span>${title}</span></a></li>`;
+}
+
+function renderCourses(rows) {
+  return '<ul class="res" id="res">\n' + rows.map(renderCourse).join('\n') + '\n</ul>';
+}
+
 function replaceBetween(html, startMark, endMark, body) {
   const a = html.indexOf(startMark);
   const b = html.indexOf(endMark);
@@ -78,6 +95,7 @@ let html = fs.readFileSync(indexPath, 'utf8');
 let next = replaceBetween(html, '<!-- quick-links:start -->', '<!-- quick-links:end -->', '    ' + renderQuick(linksData));
 next = replaceBetween(next, '<!-- centres:start -->', '<!-- centres:end -->', renderCentres(centresData) + '\n    </div>');
 next = replaceBetween(next, '<!-- helpdesk:start -->', '<!-- helpdesk:end -->', renderHelpdesk(helpdeskData));
+next = replaceBetween(next, '<!-- courses:start -->', '<!-- courses:end -->', renderCourses(courseRows));
 
 if (process.argv.includes('--check')) {
   if (next !== html) {
@@ -87,5 +105,5 @@ if (process.argv.includes('--check')) {
   console.log('index.html matches data/*.json');
 } else {
   if (next !== html) fs.writeFileSync(indexPath, next, 'utf8');
-  console.log(`wrote ${linksData.categories.length} link groups, ${centresData.states.length} states and ${helpdeskData.rows.length} helpdesk rows to index.html`);
+  console.log(`wrote ${linksData.categories.length} link groups, ${centresData.states.length} states and ${helpdeskData.rows.length} helpdesk rows and ${courseRows.length} course rows to index.html`);
 }
