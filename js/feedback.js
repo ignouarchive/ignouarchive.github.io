@@ -30,10 +30,12 @@
     '.fb-acts{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem;flex-wrap:wrap}' +
     '.fb-note{min-height:1.4em;margin:.6rem 0 0;font-size:.9rem}' +
     '.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
-    '.fb-captcha{margin:.6rem 0;min-height:78px}';
+    '.fb-captcha{margin:.6rem 0;min-height:78px}' +
+    '.fb-challenge{display:flex;justify-content:center;margin:.4rem 0}' +
+    '.fb-challenge:empty{display:none}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send, capBox, capId = null;
+  var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send, capBox, capChallenge, capId = null;
   // hCaptcha (Web3Forms spam protection). Loaded the first time the dialog opens.
   var HC_SITEKEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2'; // Web3Forms free-plan site key
   var hcLoading = null;
@@ -52,7 +54,8 @@
   }
   function renderCaptcha(){
     if (capId !== null) { window.hcaptcha.reset(capId); return; }
-    capId = window.hcaptcha.render(capBox, { sitekey: HC_SITEKEY });
+    // The puzzle is drawn inside the dialog; the dialog is a modal layer, so it would hide a popup outside it.
+    capId = window.hcaptcha.render(capBox, { sitekey: HC_SITEKEY, 'challenge-container': capChallenge });
   }
   var FB_TYPES = [['bug','Report a bug or error','fbTypeBug'], ['suggestion','Suggestion','fbTypeSuggestion'], ['query','Query','fbTypeQuery'], ['other','Others','fbTypeOther']];
   function txo(k, fb){ var v = tr(k); return (v && v !== k) ? v : fb; }
@@ -85,7 +88,8 @@
     form.appendChild(lblType); form.appendChild(typeBox);
     form.appendChild(lblMsg); form.appendChild(msg);
     capBox = elAttr('div', {class:'fb-captcha'});
-    form.appendChild(capBox);
+    capChallenge = elAttr('div', {class:'fb-challenge'});
+    form.appendChild(capBox); form.appendChild(capChallenge);
     form.appendChild(hp); form.appendChild(note); form.appendChild(acts);
     dlg.appendChild(head); dlg.appendChild(form);
     document.body.appendChild(dlg);
