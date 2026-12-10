@@ -98,15 +98,14 @@
     out.push(OTHER_EN);
     return out;
   }
-  // The level is read from the programme's name, as published. A programme whose name does not state its level goes under Other programmes.
-  function levelOf(code){
-    var u=String(code||'');
-    var name=(typeof PROG_NAMES!=='undefined' && PROG_NAMES[u]) || '';
-    if(!name) return 6;
+  // Programmes whose published name is missing or does not state the level, where the level is known from IGNOU's own listing.
+  var LEVEL_BY_CODE={BBA:0, BLIE:0};
+  // The level is read from the programme's name, as published. Otherwise the known code list applies. Anything else goes under Other programmes.
+  function levelByName(name){
     if(/PG Diploma|Post[- ]?Graduate Diploma|Postgraduate Diploma/i.test(name)) return 2;
     if(/PG Certificate|Post[- ]?Graduate Certificate|Postgraduate Certificate/i.test(name)) return 3;
-    if(/^(Bachelor|B\.?(A|Sc|Com|B\.?A|Ed|Lib|Voc)\b)/i.test(name) || /^Bachelor of/i.test(name)) return 0;
-    if(/^(Master|M\.?(A|Sc|Com|Ed|Lib|Phil|Tech|C\.?A|B\.?A)\b|MBA|MCA)/i.test(name) || /^Master of/i.test(name)) return 1;
+    if(/^(Bachelor|B\.?(A|Sc|Com|B\.?A|Ed|Lib|Voc)\b)/i.test(name)) return 0;
+    if(/^(Master|M\.?(A|Sc|Com|Ed|Lib|Phil|Tech|C\.?A|B\.?A)\b|MBA|MCA)/i.test(name)) return 1;
     if(/^Diploma|Diploma in/i.test(name)) return 4;
     if(/Certificate/i.test(name)) return 5;
     // Hindi names, as published: स्नातकोत्तर = postgraduate (master's), स्नातक = graduate (bachelor's), प्रमाण पत्र = certificate.
@@ -114,6 +113,14 @@
     if(/स्नातकोत्तर/.test(name)) return 1;
     if(/^स्नातक/.test(name)) return 0;
     if(/प्रमाण पत्र/.test(name)) return 5;
+    return -1;
+  }
+  function levelOf(code){
+    var base=String(code||'').replace(/^C:/,'');
+    var name=(typeof PROG_NAMES!=='undefined' && PROG_NAMES[base]) || '';
+    if(name){ var l=levelByName(name); if(l>=0) return l; }
+    var root=base.split('-')[0];
+    if(LEVEL_BY_CODE.hasOwnProperty(root)) return LEVEL_BY_CODE[root];
     return 6;
   }
   function renderPyq(){

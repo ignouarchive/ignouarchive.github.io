@@ -904,6 +904,8 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 #assignments{--m3-shape-s:8px;--m3-shape-m:12px;--m3-shape-l:16px;--m3-shape-xl:28px;--m3-state-hover:color-mix(in srgb, var(--ink) 8%, transparent)}
 #assignments .controls input[type=search]{height:3.5rem;border-radius:var(--m3-shape-xl);padding:0 1.1rem;border:0;background:var(--well);box-shadow:none}
 #assignments .controls select{border-radius:var(--m3-shape-s);border:1px solid var(--line);background:var(--well)}
+#pyq .controls select{padding:.45rem .5rem;border-radius:var(--m3-shape-s);border:1px solid var(--line);background:var(--well);font:inherit;color:inherit;max-width:100%}
+#pyq .controls select:focus{border-color:var(--line-strong);outline:2px solid var(--brass-soft);outline-offset:1px}
 #assignments .seg{display:inline-flex;overflow:hidden;border-radius:999px;border:1px solid var(--line);background:transparent;padding:.2rem}
 #assignments .seg button{border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.5rem 1rem;background:transparent;color:var(--ink)}
 #assignments .seg button:hover{background:var(--m3-state-hover)}
@@ -998,11 +1000,11 @@ footer.fineprint{margin-top:1rem}
 /* One row for the result count, Download button and CSV options (every search tab) */
 .csv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.9rem 0 1rem}
 #pyq .pyq-grp{margin:.5rem 0}
-#pyq .pyq-prog{font-size:1.2rem;cursor:pointer;padding:.4rem 0}
+#pyq .pyq-prog{font-size:1.15rem;font-weight:600;cursor:pointer;padding:.45rem 0 .45rem .6rem}
 #pyq .pyq-lvl{margin:.6rem 0}
-#pyq .pyq-level{font-size:1.3rem;font-weight:600;cursor:pointer;padding:.5rem 0}
+#pyq .pyq-level{font-size:1.5rem;font-weight:700;cursor:pointer;padding:.6rem 0}
 #pyq .pyq-course{margin:.1rem 0 .1rem .9rem}
-#pyq .pyq-course>summary{cursor:pointer;font-weight:600;padding:.35rem 0;list-style-position:outside}
+#pyq .pyq-course>summary{cursor:pointer;font-size:.95rem;font-weight:500;padding:.3rem 0 .3rem 1.2rem}
 #pyq .pyq-n{font-size:.875rem;color:var(--muted);font-family:Figtree,system-ui,sans-serif}
 .csv-bar > p{margin:0}
 .csv-bar .csv-btn{margin:0}
