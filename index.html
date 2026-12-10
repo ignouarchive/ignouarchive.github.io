@@ -841,6 +841,14 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 #assignments button{cursor:pointer}
 #assignments summary{cursor:pointer}
 #assignments .csv-opts summary{color:var(--muted);padding:.3rem 0}
+/* Assignments CSV bar: same look as Course books (the section reset would otherwise flatten it) */
+#assignments .csv-bar .csv-btn{margin:0;display:inline-block;padding:.7rem 1.1rem;border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:1px solid var(--line-strong);cursor:pointer}
+#assignments .csv-bar .csv-opts{margin:0;padding:0;border:0;font:500 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+#assignments .csv-bar .csv-opts[open]{flex-basis:100%;order:10;border-top:1px solid var(--line);padding-top:.8rem}
+#assignments .csv-bar .csv-opts fieldset{border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin:.5rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .8rem}
+#assignments .csv-bar .csv-opts legend{padding:0 .3rem;color:var(--muted)}
+#assignments .csv-bar .csv-opts fieldset label{display:flex;gap:.4rem;align-items:center;min-width:0;overflow-wrap:anywhere}
+#assignments .csv-bar .csv-opts > label{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 #assignments .controls input[type=search]{flex:1 1 260px;min-width:0}
 #assignments .controls select{max-width:100%}
 #assignments .seg button{border:0;font-weight:500}
@@ -1055,6 +1063,8 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
       #pyq .controls input[type=search]:focus{outline:2px solid var(--brass-soft);outline-offset:1px}
 /* Phones: smaller header controls */
 @media (max-width:400px){.hdr-tools{--hdr-h:1.9rem}.hdr-tools .ctl,.hdr-tools .ctl select,.hdr-tools .theme,.hdr-tools .hdr-auth,.hdr-tools .auth-btn{font-size:.75rem!important}}
+/* Section headings: one size, one line height, equal space above and below */
+#links > h2,section.panel > h2,#assignments > h2,#pyq > h2,#courses > h2,#contacts > h2{font-size:1.4rem;line-height:1.2;margin:.8rem 0;text-wrap:balance}
 </style>
 <script>
 /* Shared UI controls: colour palette and interface language. Choices are stored per viewer. */
@@ -2244,6 +2254,12 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
     </div>
     <div class="csv-bar">
     <p class="count" id="pcount" aria-live="polite"></p>
+    <button type="button" id="pcsv" class="csv-btn" data-i18n="dlCsv" hidden>Download .csv</button>
+    <details class="csv-opts" id="popts" hidden>
+      <summary data-i18n="csvOpts">CSV options</summary>
+      <fieldset><legend data-i18n="csvCols">Columns</legend><label><input type="checkbox" name="pcol" value="session" checked> session</label><label><input type="checkbox" name="pcol" value="course" checked> course</label><label><input type="checkbox" name="pcol" value="programme" checked> programme</label><label><input type="checkbox" name="pcol" value="pdf_url" checked> pdf_url</label></fieldset>
+      <label><span data-i18n="csvRows">Rows</span> <select id="prows"><option value="all" data-i18n="csvAll">All matching results</option><option value="code" data-i18n="csvCodeOnly">Only code matches</option></select></label>
+    </details>
     </div>
     <p class="fine" id="pnote"></p>
     <div id="pres"></div>
@@ -5414,6 +5430,7 @@ if ('serviceWorker' in navigator) {
   var TOTAL=0;
   function tx(k){ try { var v=window.UI && window.UI.t(k); return v; } catch(e){ return null; } }
   var pcount=document.getElementById('pcount'), pnote=document.getElementById('pnote');
+  var pcsv=document.getElementById('pcsv'), popts=document.getElementById('popts'), pyqLast=null, pyqTerms=[];
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function label(s){ return s.replace(/^([A-Za-z]+)(\d{4})$/, '$1 $2'); }
@@ -5494,6 +5511,8 @@ if ('serviceWorker' in navigator) {
       return w.every(function(x){ return h.indexOf(x)>-1; });
     });
     var shown=hits;
+    pyqLast=hits; pyqTerms=w;
+    pcsv.hidden=!w.length||!hits.length; popts.hidden=pcsv.hidden;
     pcount.textContent = hits.length+(hits.length===1?' paper':' papers');
     // Group by programme (as on the Course books tab); under each programme, one heading per course with a link per session.
     var order=Object.keys(DATA.sessions);
@@ -5534,6 +5553,26 @@ if ('serviceWorker' in navigator) {
     });
     pres.innerHTML=html;
   }
+  function pyqCsvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+  pcsv.addEventListener('click', function(){
+    var cols = [].slice.call(popts.querySelectorAll('input[name=pcol]:checked')).map(function(i){ return i.value; });
+    if (!cols.length || !pyqLast || !pyqLast.length) return;
+    var rows = pyqLast;
+    if (document.getElementById('prows').value === 'code' && pyqTerms.length) rows = rows.filter(function(r){ var c = r[1].toLowerCase(); return pyqTerms.every(function(x){ return c.indexOf(x) > -1; }); });
+    if (!rows.length) return;
+    var vals = {
+      session: function(r){ return label(r[0]); },
+      course: function(r){ return r[1]; },
+      programme: function(r){ return groupTitle(groupKey(r[1])); },
+      pdf_url: function(r){ return 'https://www.ignou.ac.in' + r[2]; }
+    };
+    var lines = [cols.join(',')];
+    rows.forEach(function(r){ lines.push(cols.map(function(c){ return pyqCsvCell(vals[c](r)); }).join(',')); });
+    var t = pyqTerms.join(' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    var blob = new Blob([lines.join('\r\n') + '\r\n'], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ignou-question-papers' + (t ? '-' + t : '') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
   // Keep the chosen tab visible in the sideways-scrolling tab bar.
   document.querySelectorAll('.tabs2 .tab').forEach(function(t){
     t.addEventListener('click', function(){ t.scrollIntoView({block:'nearest', inline:'nearest'}); });
