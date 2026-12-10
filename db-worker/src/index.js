@@ -340,8 +340,21 @@ export default {
       if (!env.RUN_TOKEN || auth !== 'Bearer ' + env.RUN_TOKEN) return json({ error: 'unauthorized' }, 401, cors);
       const summary = await runUpdate(env, 'manual');
       // The full error is kept in the runs table; the caller gets a generic message.
-      const reply = Object.assign({}, summary);
-      if (reply.error) reply.error = 'update failed; see the runs table';
+      // Allow-list of fields only. A failed run gets a fixed message, never the raw error.
+      const reply = {
+        trigger: 'manual',
+        status: summary.status,
+        started_at: summary.started_at,
+        finished_at: summary.finished_at ?? null,
+        source_rows: summary.source_rows ?? null,
+        unique_rows: summary.unique_rows ?? null,
+        conflicts: summary.conflicts ?? null,
+        added: summary.added ?? null,
+        changed: summary.changed ?? null,
+        archived: summary.archived ?? null,
+        reactivated: summary.reactivated ?? null,
+      };
+      if (summary.status !== 'ok') reply.error = 'update failed; see the runs table';
       return json(reply, summary.status === 'ok' ? 200 : 500, cors);
     }
 
