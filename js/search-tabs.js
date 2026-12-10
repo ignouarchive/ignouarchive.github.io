@@ -16,7 +16,12 @@ const linkItems=[...document.querySelectorAll('.cat li')].map(li=>({li, s:li.tex
 // codes: the current code plus any older code for the same course (e.g. MEDS-41 for MEDS-041).
 const courseItems=rows.map((li,idx)=>{
   const codes=[li.querySelector('b').textContent, ...(li.dataset.alias||'').split(' ').filter(Boolean)].map(norm);
-  return {li, idx, label:li.querySelector('b').textContent.trim().toLowerCase(), code:codes[0], codes, s:li.textContent.toLowerCase(), pc:new Set((li.dataset.progs||'').split(' ').filter(Boolean))};
+  const label=li.querySelector('b').textContent.trim().toLowerCase();
+  const title=(li.querySelector('span')||{}).textContent||'';
+  const titleLc=title.trim().toLowerCase();
+  // words: every word of the code and title, for word-to-word ranking.
+  const words=(label+' '+titleLc).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return {li, idx, label, title:titleLc, words, code:codes[0], codes, s:li.textContent.toLowerCase(), pc:new Set((li.dataset.progs||'').split(' ').filter(Boolean))};
 });
 // Course-code index: items sorted by normalised code, so a code query finds its matches by binary search.
 const codeSorted=courseItems.flatMap(it=>it.codes.map(c=>({code:c,it}))).sort((a,b)=>a.code<b.code?-1:(a.code>b.code?1:0));
@@ -183,12 +188,15 @@ function runSearch(){
     const ok=exactQ?exactHit:(codeQuery?codeHits.has(it):(w.length>0&&(w.every(x=>it.s.includes(x))||(nraw!==''&&it.codes.some(c=>c.includes(nraw)))||it.pc.has(raw.toUpperCase()))));
     if(it.li.hidden!==!ok) it.li.hidden=!ok; if(ok) courseHits++;
   }
-  // Order: letter-to-letter (the typed text appears as one run), then word-to-word (every word starts a word), then the rest. Original order breaks ties.
+  // Order: 0 starts with the typed text (code or title); 1 word-to-word (every typed word starts a word);
+  // 2 the typed text appears inside a word; 3 the rest. Original order breaks ties.
+  const rawLc=raw.toLowerCase();
   const rankOf=it=>{
-    if(!raw) return 2;
-    if(it.label.includes(raw.toLowerCase())||it.codes.some(c=>c.includes(nraw))) return 0;
-    const words=it.label.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-    return w.every(x=>words.some(t=>t.startsWith(x)))?1:2;
+    if(!raw) return 3;
+    if(it.label.startsWith(rawLc)||it.title.startsWith(rawLc)||it.codes.some(c=>c.startsWith(nraw))) return 0;
+    if(w.every(x=>it.words.some(t=>t.startsWith(x)))) return 1;
+    if(it.label.includes(rawLc)||it.title.includes(rawLc)||it.codes.some(c=>c.includes(nraw))) return 2;
+    return 3;
   };
   const byParent=new Map();
   for(const it of courseItems){ const p=it.li.parentNode; if(!byParent.has(p)) byParent.set(p,[]); byParent.get(p).push(it); }
