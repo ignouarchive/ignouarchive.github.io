@@ -21,8 +21,45 @@ export function decode(s) {
   });
 }
 
+// Text only. Removes comments and tags, decodes entities, and repeats until the
+// text stops changing (so encoded markup such as &lt;!-- --&gt; is removed too),
+// then drops any angle brackets left over. No stored value can contain markup.
+// The scans below use indexOf, not regexes, so they stay linear on bad input.
+function stripComments(s) {
+  let out = '';
+  let i = 0;
+  for (;;) {
+    const a = s.indexOf('<!--', i);
+    if (a < 0) return out + s.slice(i);
+    out += s.slice(i, a);
+    const b = s.indexOf('-->', a + 4);
+    if (b < 0) return out;
+    i = b + 3;
+  }
+}
+
+function stripTags(s) {
+  let out = '';
+  let i = 0;
+  for (;;) {
+    const a = s.indexOf('<', i);
+    if (a < 0) return out + s.slice(i);
+    out += s.slice(i, a) + ' ';
+    const b = s.indexOf('>', a + 1);
+    if (b < 0) return out;
+    i = b + 1;
+  }
+}
+
 function cleanText(html) {
-  return decode(html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' '))
+  let s = String(html);
+  let prev;
+  do {
+    prev = s;
+    s = decode(stripTags(stripComments(s)));
+  } while (s !== prev);
+  return s
+    .replace(/[<>]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -31,15 +68,34 @@ function splitList(s) {
   return s.split(',').map((x) => x.trim()).filter(Boolean);
 }
 
+// Linear-time split of an HTML table into the elements named by tag
+// (e.g. 'tr' or 'td'). Splits on the closing tag instead of using a regex with
+// a lazy [\s\S]*? span, which can slow down quadratically on malformed input.
+function splitElements(html, tag) {
+  const str = String(html);
+  const open = new RegExp('<' + tag + '\\b[^>]*>', 'i');
+  const close = new RegExp('</' + tag + '\\s*>', 'gi');
+  const out = [];
+  let pos = 0;
+  let c;
+  while ((c = close.exec(str))) {
+    const seg = str.slice(pos, c.index);
+    const o = open.exec(seg);
+    if (o) out.push(seg.slice(o.index) + c[0]);
+    pos = close.lastIndex;
+  }
+  return out;
+}
+
 // Pure function: HTML of the listing page -> array of row objects.
 // Column layout (16 cells): 0 no, 1 programmes, 2 course, 3 medium, 4 PDF link,
 // 5 sessions, 6 max marks, 7 weightage, 8 due June, 9 due Dec, 10 last modified.
 // Cells 11-15 are hidden search keys and are ignored.
 export function parseListing(html) {
   const out = [];
-  const rows = html.match(/<tr[\s\S]*?<\/tr>/gi) || [];
+  const rows = splitElements(html, 'tr');
   for (const row of rows) {
-    const cells = row.match(/<td[\s\S]*?<\/td>/gi) || [];
+    const cells = splitElements(row, 'td');
     if (cells.length < 11) continue;
     const href = (cells[4].match(/href\s*=\s*"([^"]+)"/i) || [])[1];
     if (!href || !/\.pdf/i.test(href)) continue; // header and layout rows
@@ -283,7 +339,10 @@ export default {
       const auth = request.headers.get('Authorization') || '';
       if (!env.RUN_TOKEN || auth !== 'Bearer ' + env.RUN_TOKEN) return json({ error: 'unauthorized' }, 401, cors);
       const summary = await runUpdate(env, 'manual');
-      return json(summary, summary.status === 'ok' ? 200 : 500, cors);
+      // The full error is kept in the runs table; the caller gets a generic message.
+      const reply = Object.assign({}, summary);
+      if (reply.error) reply.error = 'update failed; see the runs table';
+      return json(reply, summary.status === 'ok' ? 200 : 500, cors);
     }
 
     return json({ error: 'not found' }, 404, cors);

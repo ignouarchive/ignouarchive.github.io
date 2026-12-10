@@ -500,6 +500,12 @@
       });
   }
 
+  // Only https URLs may be used for the avatar; anything else is dropped.
+  function safeHttpsUrl(u){
+    try { var x = new URL(String(u || ''), location.href); return x.protocol === 'https:' ? x.href : ''; }
+    catch (e) { return ''; }
+  }
+
   function showSignedIn(user){
     view = { user: user };
     document.body.classList.add('signed-in');
@@ -511,9 +517,10 @@
     store.set(USER_KEY, JSON.stringify({ sub: user.sub, email: user.email || '', name: user.name || '', picture: user.picture || '' }));
 
     profile.innerHTML = '';
-    if (user.picture) {
+    var picUrl = safeHttpsUrl(user.picture);
+    if (picUrl) {
       var img = document.createElement('img');
-      img.src = user.picture;
+      img.src = picUrl;
       img.alt = '';
       img.referrerPolicy = 'no-referrer';
       img.width = 40;
