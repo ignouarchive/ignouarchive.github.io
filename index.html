@@ -4655,7 +4655,9 @@ function renderExt(w, raw, allowTab){
   if(!raw || raw.length<3 || !w.length){ ext.hidden=true; extFound.hidden=true; ext.textContent=''; return; }
   loadExt().then(list=>{
     if(token!==extToken) return;
-    const all=list.filter(it=>w.every(x=>it.s.includes(x))&&!isDupEgk(it)).sort(egkOrder);
+    const rq=raw.toLowerCase().trim();
+    const contig=it=>(rq&&it.s.includes(rq))?1:0;
+    const all=list.filter(it=>w.every(x=>it.s.includes(x))&&!isDupEgk(it)).sort((a,b)=>(contig(b)-contig(a))||egkOrder(a,b));
     const total=all.length, hits=all.slice(0,100);
     ext.textContent='';
     for(const it of hits){
@@ -4752,10 +4754,10 @@ function runSearch(){
     const ok=exactQ?exactHit:(codeQuery?codeHits.has(it):(w.length>0&&(w.every(x=>it.s.includes(x))||(nraw!==''&&it.codes.some(c=>c.includes(nraw)))||it.pc.has(raw.toUpperCase()))));
     if(it.li.hidden!==!ok) it.li.hidden=!ok; if(ok) courseHits++;
   }
-  // Order: label starting with the typed text, then a word starting with it, then the rest. Original order breaks ties.
+  // Order: letter-to-letter (the typed text appears as one run), then word-to-word (every word starts a word), then the rest. Original order breaks ties.
   const rankOf=it=>{
     if(!raw) return 2;
-    if(it.label.startsWith(raw.toLowerCase())||it.codes.some(c=>c.startsWith(nraw))) return 0;
+    if(it.label.includes(raw.toLowerCase())||it.codes.some(c=>c.includes(nraw))) return 0;
     const words=it.label.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     return w.every(x=>words.some(t=>t.startsWith(x)))?1:2;
   };
@@ -5111,7 +5113,7 @@ if ('serviceWorker' in navigator) {
       byProg[p][r.course].push(r);
     });
     var pscore = {};
-    rows.forEach(function(r){ var p = r.programme || 'Other'; pscore[p] = Math.max(pscore[p] || 0, r._hit || 0); });
+    rows.forEach(function(r){ var p = r.programme || 'Other'; pscore[p] = Math.max(pscore[p] || 0, (r._lt ? 10 : 0) + (r._hit || 0)); });
     progOrder.sort(function(a, b){ return (pscore[b] - pscore[a]) || pname(a).localeCompare(pname(b), 'en', { numeric: true }); });
     var shown = 0;
     progOrder.forEach(function(p){
@@ -5305,6 +5307,7 @@ if ('serviceWorker' in navigator) {
       var cdAt = r._cd.indexOf(term);
       var pcHit = r._pc.some(function(c){ return c.indexOf(term) === 0; });
       r._hit = pcHit ? 6 : (cdAt === 0 ? 5 : (cdAt !== -1 ? 4 : (r._pn.indexOf(term) !== -1 ? 3 : (r._ct.indexOf(term) !== -1 ? 2 : 1))));
+      r._lt = r._s.indexOf(norm(q.value.trim())) !== -1 ? 1 : 0;
       return true;
     });
     if (!rows.length){
@@ -5506,7 +5509,12 @@ if ('serviceWorker' in navigator) {
       if(!byProg[key]){ byProg[key]=[]; progs.push(key); }
       byProg[key].push(c);
     });
+    var phrase=pq.value.trim().toLowerCase().replace(/\s+/g,' ');
+    var phraseProg={};
+    hits.forEach(function(r){ if(phrase && (renderPyq.hay[r[1]]||'').indexOf(phrase)!==-1) phraseProg[groupKey(r[1])]=true; });
     progs.sort(function(a,b){
+      var pa=phraseProg[a]?0:1, pb=phraseProg[b]?0:1;
+      if(pa!==pb) return pa-pb;
       var ca=a.indexOf('C:')===0, cb=b.indexOf('C:')===0;
       if(ca!==cb) return ca?1:-1;
       return collate.compare(groupTitle(a), groupTitle(b));
