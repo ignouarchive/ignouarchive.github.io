@@ -999,6 +999,10 @@ footer.fineprint{margin-top:1rem}
 .csv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.9rem 0 1rem}
 #pyq .pyq-grp{margin:.5rem 0}
 #pyq .pyq-prog{font-size:1.2rem;cursor:pointer;padding:.4rem 0}
+#pyq .pyq-lvl{margin:.6rem 0}
+#pyq .pyq-level{font-size:1.3rem;font-weight:600;cursor:pointer;padding:.5rem 0}
+#pyq .pyq-course{margin:.1rem 0 .1rem .9rem}
+#pyq .pyq-course>summary{cursor:pointer;font-weight:600;padding:.35rem 0;list-style-position:outside}
 #pyq .pyq-n{font-size:.875rem;color:var(--muted);font-family:Figtree,system-ui,sans-serif}
 .csv-bar > p{margin:0}
 .csv-bar .csv-btn{margin:0}
@@ -1076,8 +1080,12 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
 .suggest-row{margin:.4rem 0 0;display:block}
 /* Profile button: round, same height as the header controls (its inline size is overridden here) */
 .auth-profile{width:var(--hdr-h,2.1rem)!important;height:var(--hdr-h,2.1rem)!important;min-width:var(--hdr-h,2.1rem)!important;flex:0 0 var(--hdr-h,2.1rem)!important;border-radius:50%!important;aspect-ratio:1/1}
+/* Desktop header: one control shape. Pills and the language box share one outline; the feedback icon drops its ring. */
+@media (min-width:641px){.hdr-tools .ctl select{border-radius:999px;border-color:currentColor;background:transparent;padding-left:.9rem}.hdr-tools .fb{border:0;background:transparent}}
 /* Phones: the account panel sits under the header, inside the screen edges */
 @media (max-width:640px){.auth-panel{position:fixed!important;left:16px!important;right:16px!important;top:80px!important;width:auto!important;max-width:none!important;max-height:calc(100vh - 96px)!important}}
+/* Phone: a tighter account panel. Actions sit in a wrapping row of small pills instead of full-width bars. */
+@media (max-width:640px){.auth-panel{padding:.75rem .85rem}.auth-panel .auth-btn{display:inline-flex;width:auto;min-height:36px;margin:.35rem .35rem 0 0;padding:.35rem .8rem;font-size:.85rem}.auth-panel .auth-confirm{margin-top:.4rem}}
 
 /* Desktop: controls, including the profile button, pinned to the right edge of the header line */
 @media (min-width:641px){.top .site-title,.top .brand{margin-right:0}.hdr-tools{margin-left:auto;justify-content:flex-end}}
@@ -1431,6 +1439,8 @@ section.panel:has(> .suggest-row){position:relative}
     <h2 data-i18n="pyqH">Previous Year Question Papers</h2>
     <div class="controls" role="search">
       <input id="pq" type="search" placeholder="Course code, e.g. MLI-01" aria-label="Search question papers by course code" autocomplete="off">
+      <select id="pprog" aria-label="Filter by programme"><option value="" data-i18n="allProgs">All programmes</option></select>
+      <select id="psess" aria-label="Filter by session"><option value="" data-i18n="allSess">All sessions</option></select>
     </div>
     <div class="csv-bar">
     <p class="count" id="pcount" aria-live="polite"></p>

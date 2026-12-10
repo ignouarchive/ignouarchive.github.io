@@ -5,6 +5,7 @@
   var TOTAL=0;
   function tx(k){ try { var v=window.UI && window.UI.t(k); return v; } catch(e){ return null; } }
   var pcount=document.getElementById('pcount'), pnote=document.getElementById('pnote');
+  var pprog=document.getElementById('pprog'), psess=document.getElementById('psess');
   var pcsv=document.getElementById('pcsv'), popts=document.getElementById('popts'), pyqLast=null, pyqTerms=[];
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -13,10 +14,30 @@
     if(!LOADING) LOADING=fetch('pyq.json').then(function(r){ if(!r.ok) throw new Error('data'); return r.json(); })
       .then(function(d){ DATA=d; TOTAL=0; for(var k in d.sessions) TOTAL+=d.sessions[k];
         setNote();
+        fillFilters();
         renderPyq(); return d; })
       .catch(function(){ pnote.textContent=tx('pyqErr')||'Question papers could not be loaded. Try again later.'; });
     return LOADING;
   }
+  // Programme and session filters, as on the Assignments screen: programmes by name, sessions newest first.
+  function fillFilters(){
+    if(!DATA || pprog.options.length>1) return;
+    var seen={}, progs=[];
+    DATA.rows.forEach(function(r){ var k=progOf(r[1]); if(!seen[k]){ seen[k]=true; progs.push(k); } });
+    progs.sort(function(a,b){ return groupTitle(a).localeCompare(groupTitle(b), 'en', {numeric:true}); });
+    progs.forEach(function(k){
+      var code=k.indexOf('C:')===0 ? '' : k;
+      var name=groupTitle(k);
+      var o=document.createElement('option'); o.value=k;
+      o.textContent = code && PROG_NAMES[code] ? PROG_NAMES[code]+' ('+code+')' : name;
+      pprog.appendChild(o);
+    });
+    Object.keys(DATA.sessions).forEach(function(k){
+      var o=document.createElement('option'); o.value=k; o.textContent=label(k); psess.appendChild(o);
+    });
+  }
+  pprog.addEventListener('change', function(){ renderPyq(); });
+  psess.addEventListener('change', function(){ renderPyq(); });
   function setNote(){
     var f=tx('pyqNote');
     pnote.textContent = typeof f==='function' ? f(TOTAL.toLocaleString('en-IN')) : 'Papers from IGNOU’s session lists: '+TOTAL.toLocaleString('en-IN')+' in all.';
@@ -69,13 +90,42 @@
   function progLabel(pg){
     return (typeof PROG_NAMES!=='undefined' && PROG_NAMES[pg]) || pg;
   }
+  var LEVEL_EN=["Bachelor's Programmes","Master's Programmes","PG Diploma Programmes","PG Certificate Programmes","Diploma Programmes","Certificate Programmes"];
+  var OTHER_EN="Other programmes";
+  function levelNames(){
+    var v=tx('levels');
+    var out=(Array.isArray(v) && v.length===6) ? v.slice() : LEVEL_EN.slice();
+    out.push(OTHER_EN);
+    return out;
+  }
+  // The level is read from the programme's name, as published. A programme whose name does not state its level goes under Other programmes.
+  function levelOf(code){
+    var u=String(code||'');
+    var name=(typeof PROG_NAMES!=='undefined' && PROG_NAMES[u]) || '';
+    if(!name) return 6;
+    if(/PG Diploma|Post[- ]?Graduate Diploma|Postgraduate Diploma/i.test(name)) return 2;
+    if(/PG Certificate|Post[- ]?Graduate Certificate|Postgraduate Certificate/i.test(name)) return 3;
+    if(/^(Bachelor|B\.?(A|Sc|Com|B\.?A|Ed|Lib|Voc)\b)/i.test(name) || /^Bachelor of/i.test(name)) return 0;
+    if(/^(Master|M\.?(A|Sc|Com|Ed|Lib|Phil|Tech|C\.?A|B\.?A)\b|MBA|MCA)/i.test(name) || /^Master of/i.test(name)) return 1;
+    if(/^Diploma|Diploma in/i.test(name)) return 4;
+    if(/Certificate/i.test(name)) return 5;
+    // Hindi names, as published: स्नातकोत्तर = postgraduate (master's), स्नातक = graduate (bachelor's), प्रमाण पत्र = certificate.
+    if(/स्नातकोत्तर डिप्लोमा/.test(name)) return 2;
+    if(/स्नातकोत्तर/.test(name)) return 1;
+    if(/^स्नातक/.test(name)) return 0;
+    if(/प्रमाण पत्र/.test(name)) return 5;
+    return 6;
+  }
   function renderPyq(){
     if(!DATA) return;
     var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     // rows are [session, course, path]; the PDF lives at ignou.ac.in + path
     // A search matches the course code or title, and also the programme's code or name (e.g. BCA, or Computer Applications).
     var HAY=renderPyq.hay || (renderPyq.hay={});
+    var pp=pprog.value, ps=psess.value;
     var hits=DATA.rows.filter(function(r){
+      if(pp && progOf(r[1])!==pp) return false;
+      if(ps && r[0]!==ps) return false;
       if(!w.length) return true;
       var h=HAY[r[1]];
       if(h===undefined){
@@ -87,7 +137,7 @@
     });
     var shown=hits;
     pyqLast=hits; pyqTerms=w;
-    pcsv.hidden=!w.length||!hits.length; popts.hidden=pcsv.hidden;
+    pcsv.hidden=!(w.length||pp||ps)||!hits.length; popts.hidden=pcsv.hidden;
     pcount.textContent = hits.length+(hits.length===1?' paper':' papers');
     // Group by programme (as on the Course books tab); under each programme, one heading per course with a link per session.
     var order=Object.keys(DATA.sessions);
@@ -98,9 +148,10 @@
       groups[r[1]].push(r);
     });
     var byProg={}, progs=[];
+    var codeOf={};
     names.forEach(function(c){
       var key=groupKey(c);
-      if(!byProg[key]){ byProg[key]=[]; progs.push(key); }
+      if(!byProg[key]){ byProg[key]=[]; progs.push(key); codeOf[key]=progOf(c); }
       byProg[key].push(c);
     });
     var phrase=pq.value.trim().toLowerCase().replace(/\s+/g,' ');
@@ -113,16 +164,28 @@
       if(ca!==cb) return ca?1:-1;
       return collate.compare(groupTitle(a), groupTitle(b));
     });
+    // Six level headers, as on the Assignments screen; each holds its programmes, and each programme its courses.
+    var LVL=levelNames();
+    var buckets=[[],[],[],[],[],[],[]];
+    progs.forEach(function(grp){ buckets[levelOf(codeOf[grp])].push(grp); });
+    var open=w.length?' open':'';
     var html='';
-    progs.forEach(function(grp){
-      var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
-      html+='<details class="pyq-grp"><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
-      byProg[grp].sort(function(a,b){ return collate.compare(a,b); }).forEach(function(c){
-        html+='<h3>'+esc(c)+'</h3><ul class="res">';
-        groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
-          html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+    buckets.forEach(function(list, li){
+      if(!list.length) return;
+      var lvlPapers=0;
+      list.forEach(function(grp){ byProg[grp].forEach(function(c){ lvlPapers+=groups[c].length; }); });
+      html+='<details class="pyq-lvl"'+open+'><summary class="pyq-level">'+esc(LVL[li])+' <span class="pyq-n">('+list.length+' programmes, '+lvlPapers+' papers)</span></summary>';
+      list.forEach(function(grp){
+        var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
+        html+='<details class="pyq-grp"'+open+'><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
+        byProg[grp].sort(function(a,b){ return collate.compare(a,b); }).forEach(function(c){
+          html+='<details class="pyq-course"><summary>'+esc(c)+'</summary><ul class="res">';
+          groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
+            html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+          });
+          html+='</ul></details>';
         });
-        html+='</ul>';
+        html+='</details>';
       });
       html+='</details>';
     });
