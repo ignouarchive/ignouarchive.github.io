@@ -234,7 +234,7 @@
 
   function showSignedOut(){
     view = 'out';
-    document.body.classList.remove('signed-in');
+    document.body.classList.remove('signed-in'); document.body.classList.remove('verified-user'); window.archiveUser = null;
     clearSaved();
     if (feedback) feedback.style.display = '';
     profile.style.display = 'none';
@@ -627,6 +627,8 @@
       if (data === null) { if (!cached || !cached.sub) showSignedOut(); return; } // server problem: keep any cached view
       if (data.user) {
         showSignedIn(data.user);
+        document.body.classList.add('verified-user'); // set only after the server confirms the session
+        window.archiveUser = { sub: data.user.sub || '', email: data.user.email || '', name: data.user.name || '' }; // verified sign-in only
       } else {
         store.del(TOKEN_KEY); // expired or invalid
         store.del(USER_KEY);

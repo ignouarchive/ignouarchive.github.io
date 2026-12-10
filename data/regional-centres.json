@@ -1,0 +1,1136 @@
+{
+  "states": [
+    {
+      "name": "Andaman and Nicobar Islands",
+      "centres": [
+        {
+          "name": "Port Blair",
+          "open": true,
+          "email": "rcportblair@ignou.ac.in",
+          "phones": [
+            {
+              "display": "03192-242888",
+              "tel": "03192242888"
+            },
+            {
+              "display": "03192-230111",
+              "tel": "03192230111"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Andhra Pradesh",
+      "centres": [
+        {
+          "name": "Vijayawada",
+          "email": "rcvijaywada@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0866-2565253",
+              "tel": "08662565253"
+            },
+            {
+              "display": "0866-2565959",
+              "tel": "08662565959"
+            }
+          ]
+        },
+        {
+          "name": "Visakhapatnam",
+          "email": "rcvisakhapatnam@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0891-2511200",
+              "tel": "08912511200"
+            },
+            {
+              "display": "0891-2511300",
+              "tel": "08912511300"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "centres": [
+        {
+          "name": "Itanagar",
+          "open": true,
+          "email": "rcitanagar@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0360-2954805",
+              "tel": "03602954805"
+            },
+            {
+              "display": "0360-2247536",
+              "tel": "03602247536"
+            },
+            {
+              "display": "0360-2247538",
+              "tel": "03602247538"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Assam",
+      "centres": [
+        {
+          "name": "Guwahati",
+          "email": "rcguwahati@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0361-2343785",
+              "tel": "03612343785"
+            },
+            {
+              "display": "0361-2343771",
+              "tel": "03612343771"
+            },
+            {
+              "display": "0361-2343783",
+              "tel": "03612343783"
+            }
+          ]
+        },
+        {
+          "name": "Jorhat",
+          "email": "rcjorhat@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0376-2301116",
+              "tel": "03762301116"
+            },
+            {
+              "display": "0376-2301114",
+              "tel": "03762301114"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bihar",
+      "centres": [
+        {
+          "name": "Bhagalpur",
+          "email": "rcbhagalpur@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0641-2610055",
+              "tel": "06412610055"
+            },
+            {
+              "display": "0641-2610077",
+              "tel": "06412610077"
+            },
+            {
+              "display": "0641-2905028",
+              "tel": "06412905028"
+            },
+            {
+              "display": "0641-2905029",
+              "tel": "06412905029"
+            }
+          ]
+        },
+        {
+          "name": "Darbhanga",
+          "email": "rcdarbhanga@ignou.ac.in",
+          "phones": [
+            {
+              "display": "06272-251833",
+              "tel": "06272251833"
+            }
+          ]
+        },
+        {
+          "name": "Patna",
+          "email": "rcpatna@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0612-2219541",
+              "tel": "06122219541"
+            },
+            {
+              "display": "0612-2219539",
+              "tel": "06122219539"
+            }
+          ]
+        },
+        {
+          "name": "Saharsa",
+          "email": "rcsaharsa@ignou.ac.in",
+          "phones": [
+            {
+              "display": "06478-219015",
+              "tel": "06478219015"
+            },
+            {
+              "display": "06478-219019",
+              "tel": "06478219019"
+            },
+            {
+              "display": "06478-219014",
+              "tel": "06478219014"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chandigarh",
+      "centres": [
+        {
+          "name": "Chandigarh",
+          "open": true,
+          "email": "rcchandigarh@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0172-2591012",
+              "tel": "01722591012"
+            },
+            {
+              "display": "0172-2591014",
+              "tel": "01722591014"
+            },
+            {
+              "display": "0172-2590277",
+              "tel": "01722590277"
+            },
+            {
+              "display": "0172-2590278",
+              "tel": "01722590278"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chhattisgarh",
+      "centres": [
+        {
+          "name": "Raipur",
+          "open": true,
+          "email": "rcraipur@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0771-2971322",
+              "tel": "07712971322"
+            },
+            {
+              "display": "0771-2283285",
+              "tel": "07712283285"
+            },
+            {
+              "display": "0771-2428285",
+              "tel": "07712428285"
+            },
+            {
+              "display": "0771-5056508",
+              "tel": "07715056508"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Delhi",
+      "centres": [
+        {
+          "name": "Delhi 1",
+          "email": "rcdelhi1@ignou.ac.in",
+          "phones": [
+            {
+              "display": "011-26990083",
+              "tel": "01126990083"
+            },
+            {
+              "display": "011-26990082",
+              "tel": "01126990082"
+            },
+            {
+              "display": "011-26990090",
+              "tel": "01126990090"
+            },
+            {
+              "display": "011-26990091",
+              "tel": "01126990091"
+            }
+          ]
+        },
+        {
+          "name": "Delhi 2",
+          "email": "rcdelhi2@ignou.ac.in",
+          "phones": [
+            {
+              "display": "011-23392374",
+              "tel": "01123392374"
+            },
+            {
+              "display": "011-23392376",
+              "tel": "01123392376"
+            },
+            {
+              "display": "011-23392377",
+              "tel": "01123392377"
+            }
+          ]
+        },
+        {
+          "name": "Delhi 3",
+          "email": "rcdelhi3@ignou.ac.in",
+          "phones": [
+            {
+              "display": "011-25774257",
+              "tel": "01125774257"
+            },
+            {
+              "display": "011-25774255",
+              "tel": "01125774255"
+            },
+            {
+              "display": "011-25774256",
+              "tel": "01125774256"
+            },
+            {
+              "display": "011-25088964",
+              "tel": "01125088964"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Goa",
+      "centres": [
+        {
+          "name": "Panaji",
+          "open": true,
+          "email": "rcpanaji@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0832-2414553",
+              "tel": "08322414553"
+            },
+            {
+              "display": "0832-2462315",
+              "tel": "08322462315"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gujarat",
+      "centres": [
+        {
+          "name": "Ahmedabad",
+          "email": "rcahmedabad@ignou.ac.in",
+          "phones": [
+            {
+              "display": "02717-242975",
+              "tel": "02717242975"
+            },
+            {
+              "display": "02717-242976",
+              "tel": "02717242976"
+            },
+            {
+              "display": "02717-241580",
+              "tel": "02717241580"
+            }
+          ]
+        },
+        {
+          "name": "Rajkot",
+          "email": "rcrajkot@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0281-2572988",
+              "tel": "02812572988"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Haryana",
+      "centres": [
+        {
+          "name": "Karnal",
+          "open": true,
+          "email": "rckarnal@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0184-2271514",
+              "tel": "01842271514"
+            },
+            {
+              "display": "0184-2260075",
+              "tel": "01842260075"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Himachal Pradesh",
+      "centres": [
+        {
+          "name": "Shimla",
+          "open": true,
+          "email": "rcshimla@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0177-2624612",
+              "tel": "01772624612"
+            },
+            {
+              "display": "0177-2624613",
+              "tel": "01772624613"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "centres": [
+        {
+          "name": "Jammu",
+          "email": "rcjammu@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0191-2546529",
+              "tel": "01912546529"
+            },
+            {
+              "display": "0191-2585154",
+              "tel": "01912585154"
+            },
+            {
+              "display": "0191-2579572",
+              "tel": "01912579572"
+            }
+          ]
+        },
+        {
+          "name": "Srinagar",
+          "email": "rcsrinagar@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0194-2953017",
+              "tel": "01942953017"
+            },
+            {
+              "display": "0194-2311251",
+              "tel": "01942311251"
+            },
+            {
+              "display": "0194-2311258",
+              "tel": "01942311258"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jharkhand",
+      "centres": [
+        {
+          "name": "Deoghar",
+          "email": "rcdeoghar@ignou.ac.in",
+          "phones": [
+            {
+              "display": "8986646561",
+              "tel": "8986646561"
+            },
+            {
+              "display": "8986613424",
+              "tel": "8986613424"
+            }
+          ]
+        },
+        {
+          "name": "Ranchi",
+          "email": "rcranchi@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0651-2244688",
+              "tel": "06512244688"
+            },
+            {
+              "display": "0651-2244699",
+              "tel": "06512244699"
+            },
+            {
+              "display": "0651-2244677",
+              "tel": "06512244677"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Karnataka",
+      "centres": [
+        {
+          "name": "Bangalore",
+          "email": "rcbangalore@ignou.ac.in",
+          "phones": [
+            {
+              "display": "080-29607272",
+              "tel": "08029607272"
+            },
+            {
+              "display": "080-26654747",
+              "tel": "08026654747"
+            },
+            {
+              "display": "080-26657376",
+              "tel": "08026657376"
+            }
+          ]
+        },
+        {
+          "name": "Bijapur",
+          "email": "rcbijapur@ignou.ac.in",
+          "phones": [
+            {
+              "display": "08352-252006",
+              "tel": "08352252006"
+            },
+            {
+              "display": "08352-258417",
+              "tel": "08352258417"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kerala",
+      "centres": [
+        {
+          "name": "Cochin",
+          "email": "rccochin@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0484-2340203",
+              "tel": "04842340203"
+            },
+            {
+              "display": "0484-2348189",
+              "tel": "04842348189"
+            }
+          ]
+        },
+        {
+          "name": "Trivandrum",
+          "email": "rctrivandrum@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0471-2344113",
+              "tel": "04712344113"
+            },
+            {
+              "display": "0471-2344120",
+              "tel": "04712344120"
+            },
+            {
+              "display": "0471-2344132",
+              "tel": "04712344132"
+            },
+            {
+              "display": "0471-2344115",
+              "tel": "04712344115"
+            }
+          ]
+        },
+        {
+          "name": "Vatakara",
+          "email": "rcvatakara@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0496-2525281",
+              "tel": "04962525281"
+            },
+            {
+              "display": "0496-2516055",
+              "tel": "04962516055"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Madhya Pradesh",
+      "centres": [
+        {
+          "name": "Bhopal",
+          "email": "rcbhopal@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0755-2578455",
+              "tel": "07552578455"
+            },
+            {
+              "display": "0755-2578454",
+              "tel": "07552578454"
+            },
+            {
+              "display": "0755-2578452",
+              "tel": "07552578452"
+            }
+          ]
+        },
+        {
+          "name": "Jabalpur",
+          "email": "rcjabalpur@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0761-2600411",
+              "tel": "07612600411"
+            },
+            {
+              "display": "0761-2609896",
+              "tel": "07612609896"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Maharashtra",
+      "centres": [
+        {
+          "name": "Mumbai",
+          "email": "rcmumbai@ignou.ac.in",
+          "phones": [
+            {
+              "display": "022-27489764",
+              "tel": "02227489764"
+            },
+            {
+              "display": "022-27455094",
+              "tel": "02227455094"
+            },
+            {
+              "display": "022-25633159",
+              "tel": "02225633159"
+            },
+            {
+              "display": "022-25635540",
+              "tel": "02225635540"
+            }
+          ]
+        },
+        {
+          "name": "Nagpur",
+          "email": "rcnagpur@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0712-2536999",
+              "tel": "07122536999"
+            },
+            {
+              "display": "0712-2538999",
+              "tel": "07122538999"
+            },
+            {
+              "display": "0712-2537999",
+              "tel": "07122537999"
+            }
+          ]
+        },
+        {
+          "name": "Pune",
+          "email": "rcpune@ignou.ac.in",
+          "phones": [
+            {
+              "display": "020-25671867",
+              "tel": "02025671867"
+            },
+            {
+              "display": "020-25670906",
+              "tel": "02025670906"
+            },
+            {
+              "display": "020-25671864",
+              "tel": "02025671864"
+            },
+            {
+              "display": "020-25651321",
+              "tel": "02025651321"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Manipur",
+      "centres": [
+        {
+          "name": "Imphal",
+          "open": true,
+          "email": "rcimphal@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0385-2421191",
+              "tel": "03852421191"
+            },
+            {
+              "display": "0385-2421190",
+              "tel": "03852421190"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Meghalaya",
+      "centres": [
+        {
+          "name": "Shillong",
+          "open": true,
+          "email": "rcshillong@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0364-2551010",
+              "tel": "03642551010"
+            },
+            {
+              "display": "0364-2550102",
+              "tel": "03642550102"
+            },
+            {
+              "display": "0364-2550088",
+              "tel": "03642550088"
+            },
+            {
+              "display": "0364-2521117",
+              "tel": "03642521117"
+            },
+            {
+              "display": "0364-2521271",
+              "tel": "03642521271"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mizoram",
+      "centres": [
+        {
+          "name": "Aizawl",
+          "open": true,
+          "email": "rcaizwal@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0389-2391692",
+              "tel": "03892391692"
+            },
+            {
+              "display": "0389-2395260",
+              "tel": "03892395260"
+            },
+            {
+              "display": "0389-2311693",
+              "tel": "03892311693"
+            },
+            {
+              "display": "0389-2311692",
+              "tel": "03892311692"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nagaland",
+      "centres": [
+        {
+          "name": "Kohima",
+          "open": true,
+          "email": "rckohima@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0370-2260167",
+              "tel": "03702260167"
+            },
+            {
+              "display": "0370-2260366",
+              "tel": "03702260366"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Odisha",
+      "centres": [
+        {
+          "name": "Bhubaneswar",
+          "email": "rcbhubaneswar@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0674-2971071",
+              "tel": "06742971071"
+            },
+            {
+              "display": "0674-2301352",
+              "tel": "06742301352"
+            },
+            {
+              "display": "0674-2301348",
+              "tel": "06742301348"
+            },
+            {
+              "display": "0674-2301250",
+              "tel": "06742301250"
+            }
+          ]
+        },
+        {
+          "name": "Koraput",
+          "email": "rckoraput@ignou.ac.in",
+          "phones": [
+            {
+              "display": "06852-252982",
+              "tel": "06852252982"
+            },
+            {
+              "display": "06852-251535",
+              "tel": "06852251535"
+            },
+            {
+              "display": "9439331223",
+              "tel": "9439331223"
+            }
+          ]
+        },
+        {
+          "name": "Rairangpur",
+          "note": "This newer centre in Mayurbhanj district has no email or phone number listed here yet. Check <a href=\"https://www.ignou.ac.in/\" target=\"_blank\" rel=\"noopener\">ignou.ac.in</a> for its contact details."
+        }
+      ],
+      "channel": "Student updates: <a href=\"https://whatsapp.com/channel/0029VbDuZXw0QeadeS4wkh3M\" target=\"_blank\" rel=\"noopener\">IGNOU Odisha WhatsApp channel</a> (unofficial)."
+    },
+    {
+      "name": "Punjab",
+      "centres": [
+        {
+          "name": "Khanna",
+          "open": true,
+          "email": "rckhanna@ignou.ac.in",
+          "phones": [
+            {
+              "display": "01628-229993",
+              "tel": "01628229993"
+            },
+            {
+              "display": "01628-237361",
+              "tel": "01628237361"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rajasthan",
+      "centres": [
+        {
+          "name": "Jaipur",
+          "email": "rcjaipur@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0141-2785730",
+              "tel": "01412785730"
+            },
+            {
+              "display": "0141-2396427",
+              "tel": "01412396427"
+            },
+            {
+              "display": "0141-2781079",
+              "tel": "01412781079"
+            },
+            {
+              "display": "0141-2396526",
+              "tel": "01412396526"
+            },
+            {
+              "display": "0141-2785763",
+              "tel": "01412785763"
+            },
+            {
+              "display": "0141-2785750",
+              "tel": "01412785750"
+            }
+          ]
+        },
+        {
+          "name": "Jodhpur",
+          "phones": [
+            {
+              "display": "0291-2751424",
+              "tel": "02912751424"
+            },
+            {
+              "display": "0291-2755424",
+              "tel": "02912755424"
+            },
+            {
+              "display": "0291-2753989",
+              "tel": "02912753989"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sikkim",
+      "centres": [
+        {
+          "name": "Gangtok",
+          "open": true,
+          "email": "rcgangtok@ignou.ac.in",
+          "phones": [
+            {
+              "display": "03592-231102",
+              "tel": "03592231102"
+            },
+            {
+              "display": "03592-270923",
+              "tel": "03592270923"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tamil Nadu",
+      "centres": [
+        {
+          "name": "Chennai",
+          "email": "rcchennai@ignou.ac.in",
+          "phones": [
+            {
+              "display": "044-26618040",
+              "tel": "04426618040"
+            },
+            {
+              "display": "044-26618489",
+              "tel": "04426618489"
+            },
+            {
+              "display": "044-24312766",
+              "tel": "04424312766"
+            },
+            {
+              "display": "044-24312979",
+              "tel": "04424312979"
+            }
+          ]
+        },
+        {
+          "name": "Madurai",
+          "email": "rcmadurai@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0452-2380733",
+              "tel": "04522380733"
+            },
+            {
+              "display": "0452-2380775",
+              "tel": "04522380775"
+            },
+            {
+              "display": "0452-2380387",
+              "tel": "04522380387"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Telangana",
+      "centres": [
+        {
+          "name": "Hyderabad",
+          "open": true,
+          "email": "rchyderabad@ignou.ac.in",
+          "phones": [
+            {
+              "display": "040-23117550",
+              "tel": "04023117550"
+            },
+            {
+              "display": "040-23117553",
+              "tel": "04023117553"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tripura",
+      "centres": [
+        {
+          "name": "Agartala",
+          "open": true,
+          "email": "rcagartala@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0381-2516714",
+              "tel": "03812516714"
+            },
+            {
+              "display": "0381-2519391",
+              "tel": "03812519391"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Uttar Pradesh",
+      "centres": [
+        {
+          "name": "Aligarh",
+          "email": "rcaligarah@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0571-2700120",
+              "tel": "05712700120"
+            },
+            {
+              "display": "0571-2701365",
+              "tel": "05712701365"
+            }
+          ]
+        },
+        {
+          "name": "Lucknow",
+          "email": "rclucknow@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0522-2442832",
+              "tel": "05222442832"
+            },
+            {
+              "display": "0522-2746120",
+              "tel": "05222746120"
+            },
+            {
+              "display": "0522-2745114",
+              "tel": "05222745114"
+            }
+          ]
+        },
+        {
+          "name": "Noida",
+          "email": "rcnoida@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0120-2405012",
+              "tel": "01202405012"
+            },
+            {
+              "display": "0120-2405014",
+              "tel": "01202405014"
+            }
+          ]
+        },
+        {
+          "name": "Varanasi",
+          "email": "rcvaranasi@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0542-2368448",
+              "tel": "05422368448"
+            },
+            {
+              "display": "0542-2368022",
+              "tel": "05422368022"
+            },
+            {
+              "display": "0542-2368622",
+              "tel": "05422368622"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Uttarakhand",
+      "centres": [
+        {
+          "name": "Dehradun",
+          "open": true,
+          "email": "rcdehradun@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0135-2789200",
+              "tel": "01352789200"
+            },
+            {
+              "display": "0135-2789205",
+              "tel": "01352789205"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "West Bengal",
+      "centres": [
+        {
+          "name": "Kolkata",
+          "email": "rckolkata@ignou.ac.in",
+          "phones": [
+            {
+              "display": "033-23349850",
+              "tel": "03323349850"
+            },
+            {
+              "display": "033-23592719",
+              "tel": "03323592719"
+            }
+          ]
+        },
+        {
+          "name": "Raghunathganj",
+          "email": "rcraghunathganj@ignou.ac.in",
+          "phones": [
+            {
+              "display": "03483-271555",
+              "tel": "03483271555"
+            },
+            {
+              "display": "03483-271666",
+              "tel": "03483271666"
+            }
+          ]
+        },
+        {
+          "name": "Siliguri",
+          "email": "rcsiliguri@ignou.ac.in",
+          "phones": [
+            {
+              "display": "0353-2526818",
+              "tel": "03532526818"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

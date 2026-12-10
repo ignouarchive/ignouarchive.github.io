@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// Regenerates two editable sections of index.html from JSON files:
+//   data/quick-links.json      -> Quick links (between quick-links:start/end markers)
+//   data/regional-centres.json -> Regional Centre contacts (between centres:start/end markers)
+//   data/helpdesk.json         -> All India helpdesk list (between helpdesk:start/end markers)
+// Usage: node scripts/build-content.js          (write)
+//        node scripts/build-content.js --check  (exit 1 if index.html is out of date)
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const indexPath = path.join(root, 'index.html');
+const linksData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'quick-links.json'), 'utf8'));
+const centresData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'regional-centres.json'), 'utf8'));
+const helpdeskData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'helpdesk.json'), 'utf8'));
+
+// Text is escaped; `note` and `channel` fields are trusted inline HTML (links only).
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const attr = (s) => esc(s).replace(/"/g, '&quot;');
+const ext = (url) => `href="${attr(url)}" target="_blank" rel="noopener"`;
+
+function renderQuick(data) {
+  const cats = data.categories.map((c) => {
+    const ml = c.icon.marginLeft;
+    const mr = Math.abs(ml);
+    const items = c.items.map((it) =>
+      `        <li><a ${ext(it.url)}>${esc(it.label)}</a>${it.note ? `<small>${esc(it.note)}</small>` : ''}</li>`
+    ).join('\n');
+    return `      <div class="cat"><h3><svg class="ci" style="margin-left:${ml}em;margin-right:calc(.35rem + ${mr}em)" viewBox="0 0 24 24" aria-hidden="true"><path d="${attr(c.icon.path)}"/></svg><span data-i18n="${attr(c.i18n)}">${esc(c.heading)}</span></h3><ul>\n${items}\n      </ul></div>`;
+  });
+  return `<div class="quick">\n${cats.join('\n')}\n    </div>`;
+}
+
+function renderCentre(c) {
+  const head = `<summary>Regional Centre ${esc(c.name)}</summary>`;
+  const open = c.open ? ' open' : '';
+  if (c.note) return `        <details class="rc"${open}>${head}<p>${c.note}</p></details>`;
+  let dl = '';
+  if (c.email) dl += `<dt>Email</dt><dd><a href="mailto:${attr(c.email)}">${esc(c.email)}</a></dd>`;
+  if (c.phones && c.phones.length) {
+    dl += '<dt>Phone</dt>' + c.phones.map((p) => `<dd><a href="tel:${attr(p.tel)}">${esc(p.display)}</a></dd>`).join('');
+  }
+  return `        <details class="rc"${open}>${head}<dl>${dl}</dl></details>`;
+}
+
+function renderCentres(data) {
+  return data.states.map((s) => {
+    const parts = [
+      `      <div class="state" hidden data-state="${attr(s.name)}">`,
+      `        <h3>${esc(s.name)}</h3>`,
+      ...s.centres.map(renderCentre),
+    ];
+    if (s.channel) parts.push(`        <p class="channel">${s.channel}</p>`);
+    parts.push('      </div>');
+    return parts.join('\n');
+  }).join('\n');
+}
+
+function renderHelpdesk(data) {
+  const rows = data.rows.map((r) => {
+    const groups = r.groups.map((g) =>
+      `<span>${g.map((l) => `<a href="${attr(l.href)}">${esc(l.text)}</a>`).join('')}</span>`
+    ).join('');
+    return `      <li><strong>${esc(r.label)}</strong>${groups}</li>`;
+  });
+  return `    <ul class="desk">\n${rows.join('\n')}\n    </ul>`;
+}
+
+function replaceBetween(html, startMark, endMark, body) {
+  const a = html.indexOf(startMark);
+  const b = html.indexOf(endMark);
+  if (a < 0 || b < 0 || b < a) throw new Error(`markers ${startMark} / ${endMark} not found in index.html`);
+  return html.slice(0, a + startMark.length) + '\n' + body + '\n    ' + html.slice(b);
+}
+
+let html = fs.readFileSync(indexPath, 'utf8');
+let next = replaceBetween(html, '<!-- quick-links:start -->', '<!-- quick-links:end -->', '    ' + renderQuick(linksData));
+next = replaceBetween(next, '<!-- centres:start -->', '<!-- centres:end -->', renderCentres(centresData) + '\n    </div>');
+next = replaceBetween(next, '<!-- helpdesk:start -->', '<!-- helpdesk:end -->', renderHelpdesk(helpdeskData));
+
+if (process.argv.includes('--check')) {
+  if (next !== html) {
+    console.error('index.html is out of date with data/*.json; run: node scripts/build-content.js');
+    process.exit(1);
+  }
+  console.log('index.html matches data/*.json');
+} else {
+  if (next !== html) fs.writeFileSync(indexPath, next, 'utf8');
+  console.log(`wrote ${linksData.categories.length} link groups, ${centresData.states.length} states and ${helpdeskData.rows.length} helpdesk rows to index.html`);
+}

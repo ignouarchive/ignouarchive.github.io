@@ -1065,6 +1065,10 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
 @media (max-width:400px){.hdr-tools{--hdr-h:1.9rem}.hdr-tools .ctl,.hdr-tools .ctl select,.hdr-tools .theme,.hdr-tools .hdr-auth,.hdr-tools .auth-btn{font-size:.75rem!important}}
 /* Section headings: one size, one line height, equal space above and below */
 #links > h2,section.panel > h2,#assignments > h2,#pyq > h2,#courses > h2,#contacts > h2{font-size:1.4rem;line-height:1.2;margin:.8rem 0;text-wrap:balance}
+.suggest,#assignments .suggest{display:inline-block;min-height:40px;padding:.5rem 0;margin:0;background:none;border:0;font:inherit;font-size:.85rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.suggest:hover{color:var(--ink)}
+.suggest-row{margin:.4rem 0 0;display:none}
+body.verified-user .suggest-row{display:block}
 </style>
 <script>
 /* Shared UI controls: colour palette and interface language. Choices are stored per viewer. */
@@ -1083,7 +1087,7 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
   var LANGS=[['bn','বাংলা'],['en','English'],['gu','ગુજરાતી'],['hi','हिन्दी'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['mr','मराठी'],['or','ଓଡ଼ିଆ'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['ur','اردو']];
   var T={
     en:{csvOpts:"CSV options",csvCols:"Columns",csvRows:"Rows",csvAll:"All matching results",csvCodeOnly:"Only code matches",csvCourseRows:"Course rows only",csvEgk:"eGyanKosh results only",dlCsv:"Download .csv",navPyq:"Question papers",pyqH:"Previous Year Question Papers",pyqCsv:"Download list (CSV)",selState:"Select state",helpdesk:"All India helpdesk numbers",pyqErr:"Question papers could not be loaded. Try again later.",pyqNote:function(n){return "Papers from IGNOU’s session lists: "+n+" in all.";},pyqShowing:function(c,t){return "Showing {c} of {t} papers. Type a course code to narrow the list.".replace("{c}",c).replace("{t}",t);},skip:'Skip to links',navLinks:'Links',navBooks:'Course books',navContacts:'Contacts',navAssign:'Assignments',themeSystem:"System",themeLight:"Light",themeDark:"Dark",themeDone:"Done",theme:'Theme',language:'Language',
-        searchLabel:'Search course codes and titles',searchPh:'MCS-202 or British Poetry',quickLinks:'Quick links',contactsH:'Regional Centre contacts',
+        searchLabel:'Search course codes and titles',searchPh:'MCS-202 or British Poetry',quickLinks:'Quick links',suggestEdit:'Suggest an edit',contactsH:'Regional Centre contacts',
         catStudent:'Student services',catAdmission:'Admission',catAssign:'Assignments',catBooks:'Books and reading',catStatus:'Status',catExams:'Exams and results',catFaq:'FAQs',
         coursesFound:function(n){return n+(n===1?' item':' items')+' found';},noCourse:'No course matches.',
         empty:'Nothing matches. Try a shorter word or a course code.',searchEg:'Search eGyanKosh',asPh:'Course code or title, e.g. MCS-202',moreEgk:function(n,shown){return n+' more on eGyanKosh'+(n>shown?' (first '+shown+' shown)':'');},allProgs:'All programmes',allSess:'All sessions',allMeds:'All mediums',byProg:'By programme',bySess:'By session',progsH:'Programme pages',fine:'Unofficial. Not run by or affiliated with IGNOU.',hintSearch:'Search a course code or title, or choose a programme or session.',nothing:'Nothing matches. Try a shorter code, such as MCS-202, or clear the filters.',notStated:'Session not stated',showing:function(n){return ' · showing the first '+n+'. Narrow the search to see the rest.';},assignmentsN:function(n){return n+(n===1?' assignment':' assignments');},coursesN:function(n){return n+(n===1?' course':' courses');},sessionsN:function(n){return n+' sessions';},pagesN:function(n){return n+(n===1?' page':' pages');},noPages:'No programme pages.',noPagesMatch:'No programme pages match.',levels:["Bachelor's Programmes","Master's Programmes",'PG Diploma Programmes','PG Certificate Programmes','Diploma Programmes','Certificate Programmes']},
@@ -1958,6 +1962,7 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
 <main class="wrap">
   <section id="links" class="panel" data-panel="links">
     <h2 data-i18n="quickLinks">Quick links</h2>
+    <!-- quick-links:start -->
     <div class="quick">
       <div class="cat"><h3><svg class="ci" style="margin-left:-0.175em;margin-right:calc(.35rem + 0.175em)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg><span data-i18n="catStudent">Student services</span></h3><ul>
         <li><a href="https://www.ignou.ac.in/pages/4" target="_blank" rel="noopener">Student services</a></li>
@@ -1994,7 +1999,9 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
         <li><a href="https://ignou-nvs.samarth.edu.in/index.php/site/faq" target="_blank" rel="noopener">Samarth FAQ</a></li>
       </ul></div>
     </div>
+    <!-- quick-links:end -->
     <p class="empty" id="empty" role="status" hidden></p>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Quick links" data-i18n="suggestEdit">Suggest an edit</button></p>
   </section>
 
   <section id="contacts" class="panel" data-panel="contacts" hidden>
@@ -2038,6 +2045,7 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
       </select>
     </div>
     <div id="centres">
+    <!-- centres:start -->
       <div class="state" hidden data-state="Andaman and Nicobar Islands">
         <h3>Andaman and Nicobar Islands</h3>
         <details class="rc" open><summary>Regional Centre Port Blair</summary><dl><dt>Email</dt><dd><a href="mailto:rcportblair@ignou.ac.in">rcportblair@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03192242888">03192-242888</a></dd><dd><a href="tel:03192230111">03192-230111</a></dd></dl></details>
@@ -2193,9 +2201,11 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
         <details class="rc"><summary>Regional Centre Siliguri</summary><dl><dt>Email</dt><dd><a href="mailto:rcsiliguri@ignou.ac.in">rcsiliguri@ignou.ac.in</a></dd><dt>Phone</dt><dd><a href="tel:03532526818">0353-2526818</a></dd></dl></details>
       </div>
     </div>
+    <!-- centres:end -->
 
     <details class="all-india">
       <summary data-i18n="helpdesk">All India helpdesk numbers</summary>
+    <!-- helpdesk:start -->
     <ul class="desk">
       <li><strong>General enquiries</strong><span><a href="mailto:ssc@ignou.ac.in">ssc@ignou.ac.in</a></span><span><a href="tel:01129572513">011-29572513</a><a href="tel:01129572514">011-29572514</a></span></li>
       <li><strong>Admission and registration</strong><span><a href="mailto:csrc@ignou.ac.in">csrc@ignou.ac.in</a></span><span><a href="tel:01129571528">011-29571528</a><a href="tel:01129571301">011-29571301</a></span></li>
@@ -2215,7 +2225,9 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
       <li><strong>Degree and convocation</strong><span><a href="mailto:convocation@ignou.ac.in">convocation@ignou.ac.in</a></span><span><a href="tel:01129572224">011-29572224</a></span></li>
       <li><strong>Transcript</strong><span><a href="mailto:transcript@ignou.ac.in">transcript@ignou.ac.in</a></span><span><a href="tel:01129572210">011-29572210</a></span></li>
     </ul>
+    <!-- helpdesk:end -->
     </details>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Regional Centre contacts" data-i18n="suggestEdit">Suggest an edit</button></p>
   </section>
   <section id="assignments" class="panel" data-panel="assignments" hidden>
     <h2 data-i18n="navAssign">Assignments</h2>
@@ -2245,6 +2257,7 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
       <h2 id="aprogs-h" data-i18n="progsH">Programme pages</h2>
       <div id="aprogbox"></div>
     </section>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Assignments" data-i18n="suggestEdit">Suggest an edit</button></p>
   </section>
   <section id="pyq" class="panel" data-panel="pyq" hidden>
 
@@ -2263,6 +2276,7 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
     </div>
     <p class="fine" id="pnote"></p>
     <div id="pres"></div>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Previous Year Question Papers" data-i18n="suggestEdit">Suggest an edit</button></p>
   </section>
   <section id="courses" class="panel" data-panel="courses" hidden>
     <h2 data-i18n="navBooks">Course books</h2>
@@ -4582,6 +4596,7 @@ var QUICK={"Student services": {"hi": "छात्र सेवाएँ", "or"
 </ul>
     <p class="found" id="extFound" hidden></p>
     <ul class="res" id="ext" hidden></ul>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Course books" data-i18n="suggestEdit">Suggest an edit</button></p>
   </section>
 </main>
 <footer class="fineprint"><div class="wrap"><p><svg class="info-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.5v.01"/></svg>archive.letsprepare.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in.</p>
@@ -4930,7 +4945,7 @@ showState();
     '.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var dlg, form, head, lblType, typeBox, lblMsg, msg, lblName, nameBox, lblMail, mail, hp, note, cancel, send;
+  var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send;
   var FB_TYPES = [['bug','Report a bug or error','fbTypeBug'], ['suggestion','Suggestion','fbTypeSuggestion'], ['query','Query','fbTypeQuery'], ['other','Others','fbTypeOther']];
   function txo(k, fb){ var v = tr(k); return (v && v !== k) ? v : fb; }
 
@@ -4939,8 +4954,6 @@ showState();
     lblType.textContent = txo('fbType', 'Type');
     Array.prototype.forEach.call(typeBox.options, function(o, i){ o.textContent = txo(FB_TYPES[i][2], FB_TYPES[i][1]); });
     lblMsg.textContent = tr('fbMsg');
-    lblName.textContent = tr('fbName');
-    lblMail.textContent = tr('fbMail');
     cancel.textContent = tr('fbCancel');
     send.textContent = tr('fbSend');
     if (!FB_KEY) { note.textContent = tr('fbOff'); send.disabled = true; }
@@ -4955,10 +4968,6 @@ showState();
     FB_TYPES.forEach(function(ft){ var o = elAttr('option', {value: ft[0]}, ft[1]); typeBox.appendChild(o); });
     lblMsg = elAttr('label', {for:'fbMsgBox'});
     msg = elAttr('textarea', {id:'fbMsgBox', required:'required', maxlength:'2000', rows:'5'});
-    lblName = elAttr('label', {for:'fbNameBox'});
-    nameBox = elAttr('input', {id:'fbNameBox', type:'text', maxlength:'120', autocomplete:'name'});
-    lblMail = elAttr('label', {for:'fbMailBox'});
-    mail = elAttr('input', {id:'fbMailBox', type:'email', maxlength:'200', autocomplete:'email'});
     hp = elAttr('input', {type:'checkbox', name:'botcheck', class:'fb-hp', tabindex:'-1', autocomplete:'off', 'aria-hidden':'true'});
     note = elAttr('p', {class:'fb-note', 'aria-live':'polite'});
     cancel = elAttr('button', {type:'button'});
@@ -4967,8 +4976,6 @@ showState();
     acts.appendChild(cancel); acts.appendChild(send);
     form.appendChild(lblType); form.appendChild(typeBox);
     form.appendChild(lblMsg); form.appendChild(msg);
-    form.appendChild(lblName); form.appendChild(nameBox);
-    form.appendChild(lblMail); form.appendChild(mail);
     form.appendChild(hp); form.appendChild(note); form.appendChild(acts);
     dlg.appendChild(head); dlg.appendChild(form);
     document.body.appendChild(dlg);
@@ -4984,32 +4991,46 @@ showState();
     e.preventDefault();
     if (!FB_KEY) return;
     var text = msg.value.trim();
+    var who = window.archiveUser;
+    if (!who || !who.email) { note.textContent = txo('fbSignIn', 'Sign in to send feedback.'); return; }
     if (!text) { note.textContent = tr('fbNeedMsg'); msg.focus(); return; }
     send.disabled = true; note.textContent = tr('fbSending');
     var ftype = FB_TYPES.filter(function(ft){ return ft[0] === typeBox.value; })[0] || FB_TYPES[0];
-    var body = {access_key: FB_KEY, subject: 'IGNOU Archive feedback: ' + ftype[1], from_name: nameBox.value.trim() || 'IGNOU Archive', message: 'Type: ' + ftype[1] + '\n\n' + text + '\n\nPage: ' + location.href};
-    var addr = mail.value.trim();
-    if (addr) body.email = addr;
+    var body = {access_key: FB_KEY, subject: 'IGNOU Archive feedback: ' + ftype[1], from_name: who.name || who.email, email: who.email, message: 'Type: ' + ftype[1] + '\n\nFrom: ' + (who.name ? who.name + ' <' + who.email + '>' : who.email) + '\n\n' + text + '\n\nPage: ' + location.href};
     if (hp.checked) body.botcheck = true;
     fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(body)})
       .then(function(r){ return r.json().catch(function(){ return {}; }); })
       .then(function(j){
-        if (j && j.success) { note.textContent = tr('fbDone'); msg.value = ''; nameBox.value = ''; mail.value = ''; }
+        if (j && j.success) { note.textContent = tr('fbDone'); msg.value = ''; }
         else { note.textContent = tr('fbFail'); }
       })
       .catch(function(){ note.textContent = tr('fbFail'); })
       .then(function(){ send.disabled = !FB_KEY; });
   }
 
-  btn.addEventListener('click', function(){
+  function openFb(type, prefill){
     if (!dlg) build();
-    note.textContent = FB_KEY ? '' : tr('fbOff');
+    // Feedback is for signed-in users: signed-out visitors see the instruction and cannot send.
+    var ok = !!(window.archiveUser && window.archiveUser.email);
+    if (!ok) note.textContent = txo('fbSignIn', 'Feedback is for signed-in users. Sign in to send.');
+    else note.textContent = FB_KEY ? '' : tr('fbOff');
+    send.disabled = !ok || !FB_KEY;
+    if (type) typeBox.value = type;
+    if (prefill && !msg.value) msg.value = prefill;
     dlg.showModal();
     msg.focus();
+  }
+  btn.addEventListener('click', function(){ openFb(); });
+  // "Suggest an edit" buttons open the same dialog, set to Suggestion, with the section named.
+  document.querySelectorAll('[data-suggest]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var sec = b.getAttribute('data-suggest');
+      openFb('suggestion', 'Section: ' + sec + '\n\nWhat should change:\n\nOfficial source (link):\n');
+    });
   });
 })();
 </script>
-<script src="auth.js?v=fixlang1" defer></script>
+<script src="auth.js?v=verified3" defer></script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(function(){ /* offline support is optional */ });

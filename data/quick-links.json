@@ -1,0 +1,155 @@
+{
+  "categories": [
+    {
+      "heading": "Student services",
+      "i18n": "catStudent",
+      "icon": {
+        "path": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0",
+        "marginLeft": -0.175
+      },
+      "items": [
+        {
+          "label": "Student services",
+          "url": "https://www.ignou.ac.in/pages/4"
+        },
+        {
+          "label": "Updates and notices",
+          "url": "https://www.ignou.ac.in/announcements/0?nav=6"
+        },
+        {
+          "label": "Prospectus",
+          "url": "https://www.ignou.ac.in/pages/54"
+        }
+      ]
+    },
+    {
+      "heading": "Admission",
+      "i18n": "catAdmission",
+      "icon": {
+        "path": "M4 20h4L19 9l-4-4L4 16v4Z",
+        "marginLeft": -0.131
+      },
+      "items": [
+        {
+          "label": "Open and distance learning (ODL)",
+          "url": "https://ignouadmission.samarth.edu.in/"
+        },
+        {
+          "label": "Online programmes (OL)",
+          "url": "https://ignouiop.samarth.edu.in/"
+        },
+        {
+          "label": "Fixed intake",
+          "url": "https://ignouflip.samarth.edu.in/"
+        },
+        {
+          "label": "Student portal after admission",
+          "url": "https://ignou.samarth.edu.in/"
+        },
+        {
+          "label": "Re-registration",
+          "url": "https://onlinerr.ignou.ac.in/"
+        }
+      ]
+    },
+    {
+      "heading": "Assignments",
+      "i18n": "catAssign",
+      "icon": {
+        "path": "M6 3h12v18H6zM9 8h6M9 12h6M9 16h4",
+        "marginLeft": -0.219
+      },
+      "items": [
+        {
+          "label": "Programme-wise assignments",
+          "url": "https://webservices.ignou.ac.in/assignments/"
+        },
+        {
+          "label": "Current assignments",
+          "url": "https://www.ignou.ac.in/studentService/download/assignments",
+          "note": "Find your code with Ctrl+F"
+        }
+      ]
+    },
+    {
+      "heading": "Books and reading",
+      "i18n": "catBooks",
+      "icon": {
+        "path": "M4 5h7v14H4zM13 5h7v14h-7z",
+        "marginLeft": -0.131
+      },
+      "items": [
+        {
+          "label": "eGyanKosh (official)",
+          "url": "https://egyankosh.ac.in/"
+        },
+        {
+          "label": "Reader",
+          "url": "https://read.letsprepare.in"
+        },
+        {
+          "label": "Android app",
+          "url": "https://play.google.com/store/apps/details?id=in.letsprepare.ignou"
+        }
+      ]
+    },
+    {
+      "heading": "Status",
+      "i18n": "catStatus",
+      "icon": {
+        "path": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-3 9 2 2 4-4",
+        "marginLeft": -0.087
+      },
+      "items": [
+        {
+          "label": "Parcel status",
+          "url": "https://www.ignou.ac.in/pages/65"
+        },
+        {
+          "label": "Assignment, project and practical marks",
+          "url": "https://isms.ignou.ac.in/changeadmdata/StatusAssignment.asp"
+        }
+      ]
+    },
+    {
+      "heading": "Exams and results",
+      "i18n": "catExams",
+      "icon": {
+        "path": "M5 20V11M12 20V5M19 20v-8",
+        "marginLeft": -0.175
+      },
+      "items": [
+        {
+          "label": "Results and grade card",
+          "url": "https://www.ignou.ac.in/pages/60"
+        },
+        {
+          "label": "Previous question papers",
+          "url": "https://webservices.ignou.ac.in/Pre-Question/"
+        },
+        {
+          "label": "Degree services",
+          "url": "https://onlineservices.ignou.ac.in/idms/"
+        }
+      ]
+    },
+    {
+      "heading": "FAQs",
+      "i18n": "catFaq",
+      "icon": {
+        "path": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 13v.5M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5",
+        "marginLeft": -0.087
+      },
+      "items": [
+        {
+          "label": "Learner FAQs",
+          "url": "https://www.researchgate.net/publication/367966562_Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU"
+        },
+        {
+          "label": "Samarth FAQ",
+          "url": "https://ignou-nvs.samarth.edu.in/index.php/site/faq"
+        }
+      ]
+    }
+  ]
+}

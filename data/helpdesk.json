@@ -1,0 +1,320 @@
+{
+  "rows": [
+    {
+      "label": "General enquiries",
+      "groups": [
+        [
+          {
+            "href": "mailto:ssc@ignou.ac.in",
+            "text": "ssc@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572513",
+            "text": "011-29572513"
+          },
+          {
+            "href": "tel:01129572514",
+            "text": "011-29572514"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Admission and registration",
+      "groups": [
+        [
+          {
+            "href": "mailto:csrc@ignou.ac.in",
+            "text": "csrc@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129571528",
+            "text": "011-29571528"
+          },
+          {
+            "href": "tel:01129571301",
+            "text": "011-29571301"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Admission fee refund",
+      "groups": [
+        [
+          {
+            "href": "mailto:feerefund_srd@ignou.ac.in",
+            "text": "feerefund_srd@ignou.ac.in"
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "label": "Study material",
+      "groups": [
+        [
+          {
+            "href": "mailto:mpdd@ignou.ac.in",
+            "text": "mpdd@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572008",
+            "text": "011-29572008"
+          },
+          {
+            "href": "tel:01129572012",
+            "text": "011-29572012"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Exam form, date sheet and hall ticket",
+      "groups": [
+        [
+          {
+            "href": "mailto:examii@ignou.ac.in",
+            "text": "examii@ignou.ac.in"
+          },
+          {
+            "href": "mailto:halltkt@ignou.ac.in",
+            "text": "halltkt@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572202",
+            "text": "011-29572202"
+          },
+          {
+            "href": "tel:01129572209",
+            "text": "011-29572209"
+          },
+          {
+            "href": "tel:01129571520",
+            "text": "011-29571520"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Exam fee refund",
+      "groups": [
+        [
+          {
+            "href": "mailto:otcsed@ignou.ac.in",
+            "text": "otcsed@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129571325",
+            "text": "011-29571325"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Assignments",
+      "groups": [
+        [
+          {
+            "href": "mailto:assignment@ignou.ac.in",
+            "text": "assignment@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129571319",
+            "text": "011-29571319"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Projects and field work",
+      "groups": [
+        [
+          {
+            "href": "mailto:projects@ignou.ac.in",
+            "text": "projects@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129571307",
+            "text": "011-29571307"
+          },
+          {
+            "href": "tel:01129571321",
+            "text": "011-29571321"
+          },
+          {
+            "href": "tel:01129571324",
+            "text": "011-29571324"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Practicals and lab courses",
+      "groups": [
+        [
+          {
+            "href": "mailto:practicalsed@ignou.ac.in",
+            "text": "practicalsed@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572212",
+            "text": "011-29572212"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Results: master’s degree",
+      "groups": [
+        [
+          {
+            "href": "mailto:mdresult@ignou.ac.in",
+            "text": "mdresult@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572212",
+            "text": "011-29572212"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Results: BA, BCom and BSc",
+      "groups": [
+        [
+          {
+            "href": "mailto:bdpresult@ignou.ac.in",
+            "text": "bdpresult@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572211",
+            "text": "011-29572211"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Results: other bachelor’s degrees",
+      "groups": [
+        [
+          {
+            "href": "mailto:bdresult@ignou.ac.in",
+            "text": "bdresult@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572212",
+            "text": "011-29572212"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Results: diploma and PG diploma",
+      "groups": [
+        [
+          {
+            "href": "mailto:dpresult@ignou.ac.in",
+            "text": "dpresult@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572208",
+            "text": "011-29572208"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Results: certificate",
+      "groups": [
+        [
+          {
+            "href": "mailto:cpresult@ignou.ac.in",
+            "text": "cpresult@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572208",
+            "text": "011-29572208"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Grade card verification",
+      "groups": [
+        [
+          {
+            "href": "mailto:gcverification@ignou.ac.in",
+            "text": "gcverification@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572210",
+            "text": "011-29572210"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Degree and convocation",
+      "groups": [
+        [
+          {
+            "href": "mailto:convocation@ignou.ac.in",
+            "text": "convocation@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572224",
+            "text": "011-29572224"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "Transcript",
+      "groups": [
+        [
+          {
+            "href": "mailto:transcript@ignou.ac.in",
+            "text": "transcript@ignou.ac.in"
+          }
+        ],
+        [
+          {
+            "href": "tel:01129572210",
+            "text": "011-29572210"
+          }
+        ]
+      ]
+    }
+  ]
+}
