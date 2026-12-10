@@ -116,7 +116,7 @@
     var html='';
     progs.forEach(function(grp){
       var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
-      html+='<details class="pyq-grp"'+(w.length?' open':'')+'><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
+      html+='<details class="pyq-grp"><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
       byProg[grp].sort(function(a,b){ return collate.compare(a,b); }).forEach(function(c){
         html+='<h3>'+esc(c)+'</h3><ul class="res">';
         groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
