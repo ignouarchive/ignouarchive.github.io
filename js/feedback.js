@@ -75,6 +75,7 @@
     lblType.textContent = txo('fbType', 'Type');
     Array.prototype.forEach.call(typeBox.options, function(o, i){ o.textContent = txo(FB_TYPES[i][2], FB_TYPES[i][1]); });
     lblMsg.textContent = tr('fbMsg');
+    lblMail.textContent = txo('fbMail', 'Your email (optional, for a reply)');
     cancel.textContent = tr('fbCancel');
     send.textContent = tr('fbSend');
     if (!FB_KEY) { note.textContent = tr('fbOff'); send.disabled = true; }
@@ -97,6 +98,9 @@
     acts.appendChild(cancel); acts.appendChild(send);
     form.appendChild(lblType); form.appendChild(typeBox);
     form.appendChild(lblMsg); form.appendChild(msg);
+    lblMail = elAttr('label', {for:'fbMailBox'});
+    mailBox = elAttr('input', {type:'email', id:'fbMailBox', autocomplete:'email', maxlength:'200'});
+    form.appendChild(lblMail); form.appendChild(mailBox);
     capBox = elAttr('div', {class:'fb-captcha'});
     capChallenge = elAttr('div', {class:'fb-challenge'});
     form.appendChild(capBox); form.appendChild(capChallenge);
@@ -115,8 +119,7 @@
     e.preventDefault();
     if (!FB_KEY) return;
     var text = msg.value.trim();
-    var who = window.archiveUser;
-    if (!who || !who.email) { note.textContent = txo('fbSignIn', 'Sign in to send feedback.'); return; }
+    var who = window.archiveUser || { name: '', email: mailBox.value.trim() };
     if (!text || isTemplateOnly(text)) {
       note.textContent = suggesting ? txo('fbNeedChange', 'Describe what should change before sending.') : tr('fbNeedMsg');
       msg.focus(); return;
@@ -125,7 +128,9 @@
     if (!token) { note.textContent = txo('fbCaptchaNeeded', 'Please complete the security check.'); return; }
     send.disabled = true; note.textContent = tr('fbSending');
     var ftype = FB_TYPES.filter(function(ft){ return ft[0] === typeBox.value; })[0] || FB_TYPES[0];
-    var body = {access_key: FB_KEY, subject: 'IGNOU Archive feedback: ' + ftype[1], from_name: who.name || who.email, email: who.email, message: 'Type: ' + ftype[1] + '\n\nFrom: ' + (who.name ? who.name + ' <' + who.email + '>' : who.email) + '\n\n' + text + '\n\nPage: ' + location.href};
+    var sender = who.name && who.email ? who.name + ' <' + who.email + '>' : (who.email || 'Visitor, not signed in');
+    var body = {access_key: FB_KEY, subject: 'IGNOU Archive feedback: ' + ftype[1], from_name: who.name || who.email || 'Visitor', message: 'Type: ' + ftype[1] + '\n\nFrom: ' + sender + '\n\n' + text + '\n\nPage: ' + location.href};
+    if (who.email) body.email = who.email;
     if (hp.checked) body.botcheck = true;
     body['h-captcha-response'] = token;
     // Form-encoded, as in Web3Forms' own captcha example, so the h-captcha-response field is read.
@@ -153,17 +158,18 @@
     if (!dlg) build();
     // A normal open must not carry over an unfinished suggestion template.
     if (!prefill && isTemplateOnly(msg.value)) msg.value = '';
-    // Feedback is for signed-in users: signed-out visitors see the instruction and cannot send.
-    var ok = !!(window.archiveUser && window.archiveUser.email);
-    if (!ok) note.textContent = txo('fbSignIn', 'Feedback is for signed-in users. Sign in to send.');
-    else note.textContent = FB_KEY ? '' : tr('fbOff');
-    send.disabled = !ok || !FB_KEY;
+    // Sign-in is optional: visitors who are not signed in can send, and may leave an email for a reply.
+    var ok = true;
+    var signedIn = !!(window.archiveUser && window.archiveUser.email);
+    lblMail.hidden = signedIn; mailBox.hidden = signedIn;
+    note.textContent = FB_KEY ? '' : tr('fbOff');
+    send.disabled = !FB_KEY;
     suggesting = !!prefill;
     if (type) typeBox.value = type;
     if (prefill && !msg.value) msg.value = prefill;
     dlg.showModal();
     msg.focus();
-    if (ok && FB_KEY) {
+    if (FB_KEY) {
       loadCaptcha().then(renderCaptcha).catch(function(){
         note.textContent = txo('fbCaptchaFail', 'The security check did not load. Please try again later.');
         send.disabled = true;

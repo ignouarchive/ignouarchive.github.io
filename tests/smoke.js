@@ -85,14 +85,15 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
   check('course books: all rows rendered', counts.courses === 2297, `${counts.courses}`);
   const signedOut = await page.evaluate(() => ({
     fb: getComputedStyle(document.getElementById('feedbackLink')).display !== 'none',
-    suggest: [...document.querySelectorAll('.suggest-row')].every((r) => getComputedStyle(r).display === 'none'),
+    suggest: [...document.querySelectorAll('.suggest-row')].length > 0 && [...document.querySelectorAll('.suggest-row')].every((r) => getComputedStyle(r).display !== 'none'),
   }));
   check('feedback button visible to all', signedOut.fb);
-  check('suggest-an-edit hidden when signed out', signedOut.suggest);
+  check('suggest-an-edit visible when signed out', signedOut.suggest);
   await page.click('#feedbackLink');
   await page.waitForTimeout(150);
   const note = await page.evaluate(() => (document.querySelector('.fb-note') || {}).textContent || '');
-  check('feedback asks signed-out users to sign in', /signed-in/i.test(note), note);
+  const sendable = await page.evaluate(() => !document.querySelector('.fb-dlg button[type=submit]').disabled);
+  check('feedback can be sent without signing in', sendable && !/sign in/i.test(note), note);
   await page.keyboard.press('Escape');
 
   await browser.close();
