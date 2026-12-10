@@ -1076,6 +1076,13 @@ body.verified-user .suggest-row{display:block}
 
 /* Desktop: controls, including the profile button, pinned to the right edge of the header line */
 @media (min-width:641px){.top .site-title,.top .brand{margin-right:0}.hdr-tools{margin-left:auto;justify-content:flex-end}}
+
+/* Suggest-an-edit: a pencil icon at the top right of each section */
+section.panel:has(> .suggest-row){position:relative}
+.suggest-row{position:absolute;top:.25rem;right:0;margin:0;z-index:1}
+.suggest-row .suggest,#assignments .suggest-row .suggest{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;padding:0;margin:0;border:1px solid var(--header-border,currentColor);border-radius:50%;background:transparent;color:var(--muted);text-decoration:none;cursor:pointer}
+.suggest-row .suggest:hover{color:var(--ink)}
+.suggest-row .suggest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 <script src="js/ui-controls.js"></script>
 
@@ -1156,7 +1163,7 @@ body.verified-user .suggest-row{display:block}
     </div>
     <!-- quick-links:end -->
     <p class="empty" id="empty" role="status" hidden></p>
-    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Quick links" data-i18n="suggestEdit">Suggest an edit</button></p>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Quick links" title="Suggest an edit" aria-label="Suggest an edit" data-i18n-title="suggestEdit" data-i18n-aria="suggestEdit"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></p>
   </section>
 
   <section id="contacts" class="panel" data-panel="contacts" hidden>
@@ -1382,7 +1389,7 @@ body.verified-user .suggest-row{display:block}
     </ul>
     <!-- helpdesk:end -->
     </details>
-    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Regional Centre contacts" data-i18n="suggestEdit">Suggest an edit</button></p>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Regional Centre contacts" title="Suggest an edit" aria-label="Suggest an edit" data-i18n-title="suggestEdit" data-i18n-aria="suggestEdit"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></p>
   </section>
   <section id="assignments" class="panel" data-panel="assignments" hidden>
     <h2 data-i18n="navAssign">Assignments</h2>
@@ -1412,7 +1419,7 @@ body.verified-user .suggest-row{display:block}
       <h2 id="aprogs-h" data-i18n="progsH">Programme pages</h2>
       <div id="aprogbox"></div>
     </section>
-    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Assignments" data-i18n="suggestEdit">Suggest an edit</button></p>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Assignments" title="Suggest an edit" aria-label="Suggest an edit" data-i18n-title="suggestEdit" data-i18n-aria="suggestEdit"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></p>
   </section>
   <section id="pyq" class="panel" data-panel="pyq" hidden>
 
@@ -1431,7 +1438,7 @@ body.verified-user .suggest-row{display:block}
     </div>
     <p class="fine" id="pnote"></p>
     <div id="pres"></div>
-    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Previous Year Question Papers" data-i18n="suggestEdit">Suggest an edit</button></p>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Previous Year Question Papers" title="Suggest an edit" aria-label="Suggest an edit" data-i18n-title="suggestEdit" data-i18n-aria="suggestEdit"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></p>
   </section>
   <section id="courses" class="panel" data-panel="courses" hidden>
     <h2 data-i18n="navBooks">Course books</h2>
@@ -3753,7 +3760,7 @@ body.verified-user .suggest-row{display:block}
     <!-- courses:end -->
     <p class="found" id="extFound" hidden></p>
     <ul class="res" id="ext" hidden></ul>
-    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Course books" data-i18n="suggestEdit">Suggest an edit</button></p>
+    <p class="suggest-row"><button type="button" class="suggest" data-suggest="Course books" title="Suggest an edit" aria-label="Suggest an edit" data-i18n-title="suggestEdit" data-i18n-aria="suggestEdit"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></p>
   </section>
 </main>
 <footer class="fineprint"><div class="wrap"><p><svg class="info-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.5v.01"/></svg>archive.letsprepare.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in. <a href="privacy.html">Privacy</a></p>
