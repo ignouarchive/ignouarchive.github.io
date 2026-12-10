@@ -62,8 +62,10 @@
     });
     var prefOne={};
     Object.keys(pref).forEach(function(pr){ var ks=Object.keys(pref[pr]); if(ks.length===1) prefOne[pr]=ks[0]; });
-    CODE_PROG={exact:exact, canon:canon, pref:prefOne};
-    return CODE_PROG;
+    var map={exact:exact, canon:canon, pref:prefOne};
+    // Cache only once the course list partial is in place; an earlier call would see no courses.
+    if(document.documentElement.getAttribute('data-partials')=='ready') CODE_PROG=map;
+    return map;
   }
   function progOf(course){
     var u=String(course).toUpperCase().replace(/^\d+\s+/,'');
@@ -268,5 +270,5 @@
   if(tab) tab.addEventListener('click', load);
   window.addEventListener('hashchange', function(){ if(location.hash==='#pyq') load(); });
   pq.addEventListener('input', function(){ load().then(renderPyq); });
-  if(location.hash==='#pyq') load();
+  window.partialsReady.then(function(){ if(location.hash==='#pyq') load(); });
 })();

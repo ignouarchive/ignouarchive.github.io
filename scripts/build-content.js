@@ -2,8 +2,8 @@
 // Regenerates two editable sections of index.html from JSON files:
 //   data/quick-links.json      -> partials/quick-links.html (loaded into index.html at run time)
 //   data/regional-centres.json -> partials/centres.html (loaded into index.html at run time)
-//   data/helpdesk.json         -> All India helpdesk list (between helpdesk:start/end markers)
-//   courses.json               -> Course books list (between courses:start/end markers)
+//   data/helpdesk.json         -> partials/helpdesk.html (All India helpdesk list, loaded at run time)
+//   courses.json               -> partials/courses.html (Course books list, loaded at run time)
 // Usage: node scripts/build-content.js          (write)
 //        node scripts/build-content.js --check  (exit 1 if index.html is out of date)
 'use strict';
@@ -92,13 +92,14 @@ function replaceBetween(html, startMark, endMark, body) {
 }
 
 let html = fs.readFileSync(indexPath, 'utf8');
-// Quick links and Regional Centre contacts live in partials/, loaded by js/partials.js.
+// Quick links, Regional Centre contacts, helpdesk and the Course books list live in partials/, loaded by js/partials.js.
 const partials = {
   'partials/quick-links.html': renderQuick(linksData) + '\n',
   'partials/centres.html': renderCentres(centresData) + '\n',
+  'partials/courses.html': renderCourses(courseRows) + '\n',
+  'partials/helpdesk.html': renderHelpdesk(helpdeskData) + '\n',
 };
-let next = replaceBetween(html, '<!-- helpdesk:start -->', '<!-- helpdesk:end -->', renderHelpdesk(helpdeskData));
-next = replaceBetween(next, '<!-- courses:start -->', '<!-- courses:end -->', renderCourses(courseRows));
+let next = html;
 
 let partialsOut = true;
 for (const [rel, body] of Object.entries(partials)) {
@@ -119,5 +120,5 @@ if (process.argv.includes('--check')) {
   console.log('index.html and partials/ match data/*.json');
 } else {
   if (next !== html) fs.writeFileSync(indexPath, next, 'utf8');
-  console.log(`wrote ${linksData.categories.length} link groups, ${centresData.states.length} states and ${helpdeskData.rows.length} helpdesk rows and ${courseRows.length} course rows to index.html`);
+  console.log(`wrote ${linksData.categories.length} link groups, ${centresData.states.length} states, ${helpdeskData.rows.length} helpdesk rows and ${courseRows.length} course rows to partials/`);
 }
