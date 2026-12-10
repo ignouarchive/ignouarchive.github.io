@@ -1,7 +1,7 @@
 // Offline support: same-origin GET requests are fetched from the network when
 // possible and stored; when the network is unavailable the stored copy is used.
 // Requests to other sites (sign-in Worker, Egyankosh, feedback) are not touched.
-const CACHE = 'ignou-archive-v1';
+const CACHE = 'ignou-archive-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
