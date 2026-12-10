@@ -1,0 +1,1 @@
+(function(){var t={'ignouarchive.github.io':'3c6cef53f0324d0c86c8ba14d37e9ba8','archive.letsprepare.in':'71684a14449a4799a2c9423867982578'}[location.hostname];if(!t)return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "'+t+'"}');document.body.appendChild(s);})();

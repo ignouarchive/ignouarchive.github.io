@@ -1,0 +1,118 @@
+/* On-site feedback: a small dialog that sends the message to Web3Forms, which emails it to the archive.
+   Set FB_KEY to a free Web3Forms access key (web3forms.com, registered to ignouarchive@gmail.com).
+   Empty = not set up yet: the dialog opens but cannot send. */
+(function(){
+  var FB_KEY = 'dda4ba29-9ccf-4041-8686-3a1494c50727';
+  var ENDPOINT = 'https://api.web3forms.com/submit';
+  var btn = document.getElementById('feedbackLink');
+  if (!btn) return;
+
+  function tr(k){ return (window.UI && UI.t) ? UI.t(k) : k; }
+  function elAttr(tag, attrs, text){
+    var n = document.createElement(tag);
+    if (attrs) for (var a in attrs) n.setAttribute(a, attrs[a]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var css = '.fb-dlg{border:1px solid var(--line,#c9c4b8);border-radius:14px;width:min(92vw,400px);padding:1.25rem;background:var(--card,#fff);color:var(--ink,#111)}' +
+    '.fb-dlg::backdrop{background:rgba(0,0,0,.4)}' +
+    '.fb-dlg h2{margin:0 0 .6rem;font-size:1.2rem}' +
+    '.fb-dlg label{display:block;font-size:.9rem;margin:.6rem 0 .25rem}' +
+    '.fb-dlg textarea,.fb-dlg input[type=email]{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line,#c9c4b8);background:transparent;color:inherit}' +
+    '.fb-dlg textarea{min-height:7rem;resize:vertical}' +
+    '.fb-dlg select{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line,#c9c4b8);background:transparent;color:inherit}' +
+    '.fb-dlg option{color:#111}' +
+    '.fb-dlg button{min-height:44px;padding:.4rem 1.1rem;border-radius:999px;font:inherit;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit}' +
+    '.fb-dlg button[type=submit]{background:var(--ink,#111);color:var(--card,#fff);border-color:transparent}' +
+    '.fb-dlg button:disabled{opacity:.5;cursor:not-allowed}' +
+    '.fb-dlg button:focus-visible,.fb-dlg textarea:focus-visible,.fb-dlg input:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
+    '.fb-acts{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem;flex-wrap:wrap}' +
+    '.fb-note{min-height:1.4em;margin:.6rem 0 0;font-size:.9rem}' +
+    '.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send;
+  var FB_TYPES = [['bug','Report a bug or error','fbTypeBug'], ['suggestion','Suggestion','fbTypeSuggestion'], ['query','Query','fbTypeQuery'], ['other','Others','fbTypeOther']];
+  function txo(k, fb){ var v = tr(k); return (v && v !== k) ? v : fb; }
+
+  function labels(){
+    head.textContent = tr('fbHead');
+    lblType.textContent = txo('fbType', 'Type');
+    Array.prototype.forEach.call(typeBox.options, function(o, i){ o.textContent = txo(FB_TYPES[i][2], FB_TYPES[i][1]); });
+    lblMsg.textContent = tr('fbMsg');
+    cancel.textContent = tr('fbCancel');
+    send.textContent = tr('fbSend');
+    if (!FB_KEY) { note.textContent = tr('fbOff'); send.disabled = true; }
+  }
+
+  function build(){
+    dlg = elAttr('dialog', {class:'fb-dlg', 'aria-labelledby':'fbHeadId'});
+    head = elAttr('h2', {id:'fbHeadId'});
+    form = elAttr('form', {novalidate:'novalidate'});
+    lblType = elAttr('label', {for:'fbTypeBox'});
+    typeBox = elAttr('select', {id:'fbTypeBox'});
+    FB_TYPES.forEach(function(ft){ var o = elAttr('option', {value: ft[0]}, ft[1]); typeBox.appendChild(o); });
+    lblMsg = elAttr('label', {for:'fbMsgBox'});
+    msg = elAttr('textarea', {id:'fbMsgBox', required:'required', maxlength:'2000', rows:'5'});
+    hp = elAttr('input', {type:'checkbox', name:'botcheck', class:'fb-hp', tabindex:'-1', autocomplete:'off', 'aria-hidden':'true'});
+    note = elAttr('p', {class:'fb-note', 'aria-live':'polite'});
+    cancel = elAttr('button', {type:'button'});
+    send = elAttr('button', {type:'submit'});
+    var acts = elAttr('div', {class:'fb-acts'});
+    acts.appendChild(cancel); acts.appendChild(send);
+    form.appendChild(lblType); form.appendChild(typeBox);
+    form.appendChild(lblMsg); form.appendChild(msg);
+    form.appendChild(hp); form.appendChild(note); form.appendChild(acts);
+    dlg.appendChild(head); dlg.appendChild(form);
+    document.body.appendChild(dlg);
+
+    cancel.addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('close', function(){ btn.focus(); });
+    form.addEventListener('submit', submit);
+    document.addEventListener('uilang', labels);
+    labels();
+  }
+
+  function submit(e){
+    e.preventDefault();
+    if (!FB_KEY) return;
+    var text = msg.value.trim();
+    var who = window.archiveUser;
+    if (!who || !who.email) { note.textContent = txo('fbSignIn', 'Sign in to send feedback.'); return; }
+    if (!text) { note.textContent = tr('fbNeedMsg'); msg.focus(); return; }
+    send.disabled = true; note.textContent = tr('fbSending');
+    var ftype = FB_TYPES.filter(function(ft){ return ft[0] === typeBox.value; })[0] || FB_TYPES[0];
+    var body = {access_key: FB_KEY, subject: 'IGNOU Archive feedback: ' + ftype[1], from_name: who.name || who.email, email: who.email, message: 'Type: ' + ftype[1] + '\n\nFrom: ' + (who.name ? who.name + ' <' + who.email + '>' : who.email) + '\n\n' + text + '\n\nPage: ' + location.href};
+    if (hp.checked) body.botcheck = true;
+    fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(body)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(j){
+        if (j && j.success) { note.textContent = tr('fbDone'); msg.value = ''; }
+        else { note.textContent = tr('fbFail'); }
+      })
+      .catch(function(){ note.textContent = tr('fbFail'); })
+      .then(function(){ send.disabled = !FB_KEY; });
+  }
+
+  function openFb(type, prefill){
+    if (!dlg) build();
+    // Feedback is for signed-in users: signed-out visitors see the instruction and cannot send.
+    var ok = !!(window.archiveUser && window.archiveUser.email);
+    if (!ok) note.textContent = txo('fbSignIn', 'Feedback is for signed-in users. Sign in to send.');
+    else note.textContent = FB_KEY ? '' : tr('fbOff');
+    send.disabled = !ok || !FB_KEY;
+    if (type) typeBox.value = type;
+    if (prefill && !msg.value) msg.value = prefill;
+    dlg.showModal();
+    msg.focus();
+  }
+  btn.addEventListener('click', function(){ openFb(); });
+  // "Suggest an edit" buttons open the same dialog, set to Suggestion, with the section named.
+  document.querySelectorAll('[data-suggest]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var sec = b.getAttribute('data-suggest');
+      openFb('suggestion', 'Section: ' + sec + '\n\nWhat should change:\n\nOfficial source (link):\n');
+    });
+  });
+})();

@@ -97,7 +97,7 @@ function corsHeaders(env, requestOrigin) {
     return {
       'Access-Control-Allow-Origin': requestOrigin,
       'Access-Control-Allow-Headers': 'Authorization, Content-Type',
-      'Access-Control-Allow-Methods': 'GET, PUT, DELETE, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, PUT, DELETE, POST, OPTIONS',
       'Vary': 'Origin',
     };
   }
@@ -298,6 +298,47 @@ async function handlePutSaved(request, env) {
   return json({ saved: clean }, 200, cors);
 }
 
+// ---------- feedback: signed-in users only, rate limited, forwarded to Web3Forms ----------
+
+const FB_PER_DAY = 5;          // messages per account per day (soft limit: KV is eventually consistent)
+const FB_MAX_MSG = 2000;
+const FB_TYPES = ['bug', 'suggestion', 'query', 'other'];
+
+async function handleFeedback(request, env) {
+  const cors = corsHeaders(env, request.headers.get('Origin'));
+  const p = await sessionFrom(request, env);
+  if (!p || !p.sub) return json({ error: 'sign_in_required' }, 401, cors);
+
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'bad_request' }, 400, cors); }
+  const type = FB_TYPES.includes(body.type) ? body.type : 'other';
+  const message = String(body.message || '').trim().slice(0, FB_MAX_MSG);
+  const page = String(body.page || '').slice(0, 300);
+  if (!message) return json({ error: 'empty' }, 400, cors);
+
+  const key = 'fb:' + p.sub + ':' + new Date().toISOString().slice(0, 10);
+  const count = parseInt((await env.PROFILES.get(key)) || '0', 10);
+  if (count >= FB_PER_DAY) return json({ error: 'limit' }, 429, cors);
+  await env.PROFILES.put(key, String(count + 1), { expirationTtl: 2 * 86400 });
+
+  const who = p.name ? p.name + ' <' + p.email + '>' : p.email;
+  const form = new URLSearchParams({
+    access_key: env.WEB3FORMS_KEY || '',
+    subject: 'IGNOU Archive feedback: ' + type,
+    from_name: p.name || p.email || 'IGNOU Archive',
+    email: p.email || '',
+    message: 'Type: ' + type + '\n\nFrom: ' + who + '\n\n' + message + '\n\nPage: ' + page,
+  });
+  const r = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body: form,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!j.success) return json({ error: 'send_failed' }, 502, cors);
+  return json({ ok: true }, 200, cors);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -328,6 +369,9 @@ export default {
       }
       if (request.method === 'DELETE' && url.pathname === '/auth/profile') {
         return await handleDeleteProfile(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/auth/feedback') {
+        return await handleFeedback(request, env);
       }
       if (request.method === 'PUT' && url.pathname === '/auth/profile') {
         return await handlePutProfile(request, env);

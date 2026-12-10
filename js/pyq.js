@@ -1,0 +1,172 @@
+// Previous year question papers: data loaded when the tab opens.
+(function(){
+  var DATA=null, LOADING=null;
+  var pq=document.getElementById('pq'), pres=document.getElementById('pres');
+  var TOTAL=0;
+  function tx(k){ try { var v=window.UI && window.UI.t(k); return v; } catch(e){ return null; } }
+  var pcount=document.getElementById('pcount'), pnote=document.getElementById('pnote');
+  var pcsv=document.getElementById('pcsv'), popts=document.getElementById('popts'), pyqLast=null, pyqTerms=[];
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function label(s){ return s.replace(/^([A-Za-z]+)(\d{4})$/, '$1 $2'); }
+  function load(){
+    if(!LOADING) LOADING=fetch('pyq.json').then(function(r){ if(!r.ok) throw new Error('data'); return r.json(); })
+      .then(function(d){ DATA=d; TOTAL=0; for(var k in d.sessions) TOTAL+=d.sessions[k];
+        setNote();
+        renderPyq(); return d; })
+      .catch(function(){ pnote.textContent=tx('pyqErr')||'Question papers could not be loaded. Try again later.'; });
+    return LOADING;
+  }
+  function setNote(){
+    var f=tx('pyqNote');
+    pnote.textContent = typeof f==='function' ? f(TOTAL.toLocaleString('en-IN')) : 'Papers from IGNOU’s session lists: '+TOTAL.toLocaleString('en-IN')+' in all.';
+  }
+  document.addEventListener('uilang', function(){ setNote(); if(DATA) renderPyq(); });
+  // Programme of a course, from the Course books list (data-progs): by exact code, then by code with
+  // leading zeros dropped, then by the letter prefix when only one programme uses that prefix.
+  var CODE_PROG=null;
+  function codeProg(){
+    if(CODE_PROG) return CODE_PROG;
+    var exact={}, canon={}, pref={};
+    document.querySelectorAll('#res li[data-progs]').forEach(function(li){
+      var b=li.querySelector('b'); if(!b) return;
+      var code=b.textContent.trim().toUpperCase();
+      var pg=(li.getAttribute('data-progs')||'').split(' ')[0];
+      if(!code||!pg) return;
+      if(!exact[code]) exact[code]=pg;
+      var m=code.match(/^([A-Z]+)-?0*(\d+)/);
+      if(m && !canon[m[1]+'-'+m[2]]) canon[m[1]+'-'+m[2]]=pg;
+      var pr=(code.match(/^[A-Z]+/)||[''])[0];
+      if(pr){ (pref[pr]=pref[pr]||{})[pg]=1; }
+    });
+    var prefOne={};
+    Object.keys(pref).forEach(function(pr){ var ks=Object.keys(pref[pr]); if(ks.length===1) prefOne[pr]=ks[0]; });
+    CODE_PROG={exact:exact, canon:canon, pref:prefOne};
+    return CODE_PROG;
+  }
+  function progOf(course){
+    var u=String(course).toUpperCase().replace(/^\d+\s+/,'');
+    var m=u.match(/^([A-Z]+)-?0*(\d+)/);
+    var map=codeProg();
+    var base=(u.match(/^[A-Z]+-?\d+/)||[''])[0];
+    if(map.exact[base]) return map.exact[base];
+    if(m && map.canon[m[1]+'-'+m[2]]) return map.canon[m[1]+'-'+m[2]];
+    var pr=(u.match(/^[A-Z]+/)||[''])[0];
+    if(pr && map.pref[pr]) return map.pref[pr];
+    return 'C:'+pr;
+  }
+  // Heading for a group: a programme name, or for courses not in the Course books list, their course-code prefix.
+  function groupKey(course){
+    var k=progOf(course);
+    return k.indexOf('C:')===0 ? k : progLabel(k);
+  }
+  // Names for course-code groups whose subject is confirmed in the programme guides.
+  var CODE_LABEL={BBYCT:'Botany (BBYCT)', BCHCT:'Chemistry (BCHCT)', BCHS:'Chemistry skills (BCHS)', BECC:'Economics (BECC)', BECE:'Economics electives (BECE)', BECM:'Economics minor (BECM)', BLIE:'Library and Information Science (BLIE)', AEC:'Ability enhancement courses (AEC)'};
+  function groupTitle(key){
+    if(key.indexOf('C:')===0){ var pr=key.slice(2); return CODE_LABEL[pr] || pr || 'Other papers'; }
+    return key;
+  }
+  function progLabel(pg){
+    return (typeof PROG_NAMES!=='undefined' && PROG_NAMES[pg]) || pg;
+  }
+  function renderPyq(){
+    if(!DATA) return;
+    var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    // rows are [session, course, path]; the PDF lives at ignou.ac.in + path
+    // A search matches the course code or title, and also the programme's code or name (e.g. BCA, or Computer Applications).
+    var HAY=renderPyq.hay || (renderPyq.hay={});
+    var hits=DATA.rows.filter(function(r){
+      if(!w.length) return true;
+      var h=HAY[r[1]];
+      if(h===undefined){
+        var pg=progOf(r[1]);
+        h=(r[1]+' '+(pg.indexOf('C:')===0 ? groupTitle(pg) : pg+' '+progLabel(pg))).toLowerCase();
+        HAY[r[1]]=h;
+      }
+      return w.every(function(x){ return h.indexOf(x)>-1; });
+    });
+    var shown=hits;
+    pyqLast=hits; pyqTerms=w;
+    pcsv.hidden=!w.length||!hits.length; popts.hidden=pcsv.hidden;
+    pcount.textContent = hits.length+(hits.length===1?' paper':' papers');
+    // Group by programme (as on the Course books tab); under each programme, one heading per course with a link per session.
+    var order=Object.keys(DATA.sessions);
+    var collate=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+    var groups={}, names=[];
+    shown.forEach(function(r){
+      if(!groups[r[1]]){ groups[r[1]]=[]; names.push(r[1]); }
+      groups[r[1]].push(r);
+    });
+    var byProg={}, progs=[];
+    names.forEach(function(c){
+      var key=groupKey(c);
+      if(!byProg[key]){ byProg[key]=[]; progs.push(key); }
+      byProg[key].push(c);
+    });
+    var phrase=pq.value.trim().toLowerCase().replace(/\s+/g,' ');
+    var phraseProg={};
+    hits.forEach(function(r){ if(phrase && (renderPyq.hay[r[1]]||'').indexOf(phrase)!==-1) phraseProg[groupKey(r[1])]=true; });
+    progs.sort(function(a,b){
+      var pa=phraseProg[a]?0:1, pb=phraseProg[b]?0:1;
+      if(pa!==pb) return pa-pb;
+      var ca=a.indexOf('C:')===0, cb=b.indexOf('C:')===0;
+      if(ca!==cb) return ca?1:-1;
+      return collate.compare(groupTitle(a), groupTitle(b));
+    });
+    var html='';
+    progs.forEach(function(grp){
+      var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
+      html+='<details class="pyq-grp"'+(w.length?' open':'')+'><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
+      byProg[grp].sort(function(a,b){ return collate.compare(a,b); }).forEach(function(c){
+        html+='<h3>'+esc(c)+'</h3><ul class="res">';
+        groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
+          html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+        });
+        html+='</ul>';
+      });
+      html+='</details>';
+    });
+    pres.innerHTML=html;
+  }
+  function pyqCsvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+  pcsv.addEventListener('click', function(){
+    var cols = [].slice.call(popts.querySelectorAll('input[name=pcol]:checked')).map(function(i){ return i.value; });
+    if (!cols.length || !pyqLast || !pyqLast.length) return;
+    var rows = pyqLast;
+    if (document.getElementById('prows').value === 'code' && pyqTerms.length) rows = rows.filter(function(r){ var c = r[1].toLowerCase(); return pyqTerms.every(function(x){ return c.indexOf(x) > -1; }); });
+    if (!rows.length) return;
+    var vals = {
+      session: function(r){ return label(r[0]); },
+      course: function(r){ return r[1]; },
+      programme: function(r){ return groupTitle(groupKey(r[1])); },
+      pdf_url: function(r){ return 'https://www.ignou.ac.in' + r[2]; }
+    };
+    var lines = [cols.join(',')];
+    rows.forEach(function(r){ lines.push(cols.map(function(c){ return pyqCsvCell(vals[c](r)); }).join(',')); });
+    var t = pyqTerms.join(' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    var blob = new Blob([lines.join('\r\n') + '\r\n'], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ignou-question-papers' + (t ? '-' + t : '') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
+  // Keep the chosen tab visible in the sideways-scrolling tab bar.
+  document.querySelectorAll('.tabs2 .tab').forEach(function(t){
+    t.addEventListener('click', function(){ t.scrollIntoView({block:'nearest', inline:'nearest'}); });
+  });
+  (function(){
+    var strip=document.querySelector('.top .tabs2');
+    if(!strip) return;
+    function updateFade(){
+      var max=strip.scrollWidth-strip.clientWidth;
+      strip.classList.toggle('fade-start', strip.scrollLeft>2);
+      strip.classList.toggle('fade-end', max>2 && strip.scrollLeft<max-2);
+    }
+    strip.addEventListener('scroll', updateFade, {passive:true});
+    window.addEventListener('resize', updateFade);
+    updateFade();
+  })();
+  var tab=document.querySelector('.tab[data-tab="pyq"]');
+  if(tab) tab.addEventListener('click', load);
+  window.addEventListener('hashchange', function(){ if(location.hash==='#pyq') load(); });
+  pq.addEventListener('input', function(){ load().then(renderPyq); });
+  if(location.hash==='#pyq') load();
+})();

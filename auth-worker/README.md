@@ -18,6 +18,7 @@ The site (`auth.js`) talks to a small Cloudflare Worker (`src/index.js`). The Wo
 3. **Set the secrets** (run from `auth-worker/`, never commit these):
    ```sh
    npx wrangler secret put GOOGLE_CLIENT_SECRET
+   npx wrangler secret put WEB3FORMS_KEY   # feedback form key; moved here from the page
    npx wrangler secret put SESSION_SECRET   # any long random string, e.g. output of: openssl rand -base64 48
    ```
 
