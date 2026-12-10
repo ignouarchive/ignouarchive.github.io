@@ -115,6 +115,32 @@
     if(/प्रमाण पत्र/.test(name)) return 5;
     return -1;
   }
+  // Programmes whose level was found in a web search for "IGNOU <name>" (sources listed in the commit message). Used only where the published name does not state the level.
+  var LEVEL_BY_TEXT={
+    "CJL": 5,
+    "MSCDFSM": 1,
+    "MSCENV": 1,
+    "MSCMACS": 1,
+    "Nurse Manager (Qualification Pack)": 5,
+    "PGDCJ-OLD": 2,
+    "PGDWGS": 2,
+    "अनुप्रयुक्त संस्कृत में स्नातक उपाधि": 0,
+    "अनुप्रयुक्त हिंदी में स्नातक उपाधि": 0,
+    "कला स्नातक (संस्कृत)": 0,
+    "कला स्नातक (हिंदी)": 0,
+    "BENGALI": 0,
+    "Botany (BBYCT)": 0,
+    "BPHE": 0,
+    "CDM": 5,
+    "CFN": 5,
+    "CHR": 5,
+    "CLT": 5,
+    "DNHE": 4,
+    "MAEE": 1,
+    "MAJY": 1,
+    "MCH": 2,
+    "MDJ": 1
+  };
   function levelOf(code){
     var base=String(code||'').replace(/^C:/,'');
     var name=(typeof PROG_NAMES!=='undefined' && PROG_NAMES[base]) || '';
@@ -174,7 +200,11 @@
     // Six level headers, as on the Assignments screen; each holds its programmes, and each programme its courses.
     var LVL=levelNames();
     var buckets=[[],[],[],[],[],[],[]];
-    progs.forEach(function(grp){ buckets[levelOf(codeOf[grp])].push(grp); });
+    progs.forEach(function(grp){
+      var li=levelOf(codeOf[grp]);
+      if(li===6 && LEVEL_BY_TEXT.hasOwnProperty(groupTitle(grp))) li=LEVEL_BY_TEXT[groupTitle(grp)];
+      buckets[li].push(grp);
+    });
     var open=w.length?' open':'';
     var html='';
     buckets.forEach(function(list, li){
