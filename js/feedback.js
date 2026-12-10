@@ -29,10 +29,31 @@
     '.fb-dlg button:focus-visible,.fb-dlg textarea:focus-visible,.fb-dlg input:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
     '.fb-acts{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem;flex-wrap:wrap}' +
     '.fb-note{min-height:1.4em;margin:.6rem 0 0;font-size:.9rem}' +
-    '.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}';
+    '.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
+    '.fb-captcha{margin:.6rem 0;min-height:78px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send;
+  var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send, capBox, capId = null;
+  // hCaptcha (Web3Forms spam protection). Loaded the first time the dialog opens.
+  var HC_SITEKEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2'; // Web3Forms free-plan site key
+  var hcLoading = null;
+  function loadCaptcha(){
+    if (window.hcaptcha && window.hcaptcha.render) return Promise.resolve();
+    if (hcLoading) return hcLoading;
+    hcLoading = new Promise(function(resolve, reject){
+      window.hcOnLoad = function(){ resolve(); };
+      var s = document.createElement('script');
+      s.src = 'https://js.hcaptcha.com/1/api.js?onload=hcOnLoad&render=explicit';
+      s.async = true;
+      s.onerror = function(){ hcLoading = null; reject(new Error('captcha')); };
+      document.head.appendChild(s);
+    });
+    return hcLoading;
+  }
+  function renderCaptcha(){
+    if (capId !== null) { window.hcaptcha.reset(capId); return; }
+    capId = window.hcaptcha.render(capBox, { sitekey: HC_SITEKEY });
+  }
   var FB_TYPES = [['bug','Report a bug or error','fbTypeBug'], ['suggestion','Suggestion','fbTypeSuggestion'], ['query','Query','fbTypeQuery'], ['other','Others','fbTypeOther']];
   function txo(k, fb){ var v = tr(k); return (v && v !== k) ? v : fb; }
 
@@ -63,6 +84,8 @@
     acts.appendChild(cancel); acts.appendChild(send);
     form.appendChild(lblType); form.appendChild(typeBox);
     form.appendChild(lblMsg); form.appendChild(msg);
+    capBox = elAttr('div', {class:'fb-captcha'});
+    form.appendChild(capBox);
     form.appendChild(hp); form.appendChild(note); form.appendChild(acts);
     dlg.appendChild(head); dlg.appendChild(form);
     document.body.appendChild(dlg);
@@ -81,10 +104,13 @@
     var who = window.archiveUser;
     if (!who || !who.email) { note.textContent = txo('fbSignIn', 'Sign in to send feedback.'); return; }
     if (!text) { note.textContent = tr('fbNeedMsg'); msg.focus(); return; }
+    var token = (window.hcaptcha && capId !== null) ? window.hcaptcha.getResponse(capId) : '';
+    if (!token) { note.textContent = txo('fbCaptchaNeeded', 'Please complete the security check.'); return; }
     send.disabled = true; note.textContent = tr('fbSending');
     var ftype = FB_TYPES.filter(function(ft){ return ft[0] === typeBox.value; })[0] || FB_TYPES[0];
     var body = {access_key: FB_KEY, subject: 'IGNOU Archive feedback: ' + ftype[1], from_name: who.name || who.email, email: who.email, message: 'Type: ' + ftype[1] + '\n\nFrom: ' + (who.name ? who.name + ' <' + who.email + '>' : who.email) + '\n\n' + text + '\n\nPage: ' + location.href};
     if (hp.checked) body.botcheck = true;
+    body['h-captcha-response'] = token;
     fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(body)})
       .then(function(r){ return r.json().catch(function(){ return {}; }); })
       .then(function(j){
@@ -92,7 +118,10 @@
         else { note.textContent = tr('fbFail'); }
       })
       .catch(function(){ note.textContent = tr('fbFail'); })
-      .then(function(){ send.disabled = !FB_KEY; });
+      .then(function(){
+        send.disabled = !FB_KEY;
+        if (window.hcaptcha && capId !== null) window.hcaptcha.reset(capId); // a new check for each message
+      });
   }
 
   function openFb(type, prefill){
@@ -106,6 +135,12 @@
     if (prefill && !msg.value) msg.value = prefill;
     dlg.showModal();
     msg.focus();
+    if (ok && FB_KEY) {
+      loadCaptcha().then(renderCaptcha).catch(function(){
+        note.textContent = txo('fbCaptchaFail', 'The security check did not load. Please try again later.');
+        send.disabled = true;
+      });
+    }
   }
   btn.addEventListener('click', function(){ openFb(); });
   // "Suggest an edit" buttons open the same dialog, set to Suggestion, with the section named.
