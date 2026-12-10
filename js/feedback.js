@@ -36,6 +36,7 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send, capBox, capChallenge, capId = null;
+  var suggesting = false; // true while the dialog was opened from a "Suggest an edit" button
   // hCaptcha (Web3Forms spam protection). Loaded the first time the dialog opens.
   var HC_SITEKEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2'; // Web3Forms free-plan site key
   var hcLoading = null;
@@ -52,10 +53,19 @@
     });
     return hcLoading;
   }
+  // Hide the puzzle area once it is solved; show it again if it is closed or expires, so the next puzzle is visible.
+  function showChallenge(on){ capChallenge.style.display = on ? '' : 'none'; }
   function renderCaptcha(){
+    capChallenge.style.display = '';
     if (capId !== null) { window.hcaptcha.reset(capId); return; }
     // The puzzle is drawn inside the dialog; the dialog is a modal layer, so it would hide a popup outside it.
-    capId = window.hcaptcha.render(capBox, { sitekey: HC_SITEKEY, 'challenge-container': capChallenge });
+    capId = window.hcaptcha.render(capBox, {
+      sitekey: HC_SITEKEY,
+      'challenge-container': capChallenge,
+      callback: function(){ showChallenge(false); },
+      'expired-callback': function(){ showChallenge(true); },
+      'close-callback': function(){ showChallenge(true); }
+    });
   }
   var FB_TYPES = [['bug','Report a bug or error','fbTypeBug'], ['suggestion','Suggestion','fbTypeSuggestion'], ['query','Query','fbTypeQuery'], ['other','Others','fbTypeOther']];
   function txo(k, fb){ var v = tr(k); return (v && v !== k) ? v : fb; }
@@ -107,7 +117,10 @@
     var text = msg.value.trim();
     var who = window.archiveUser;
     if (!who || !who.email) { note.textContent = txo('fbSignIn', 'Sign in to send feedback.'); return; }
-    if (!text) { note.textContent = tr('fbNeedMsg'); msg.focus(); return; }
+    if (!text || isTemplateOnly(text)) {
+      note.textContent = suggesting ? txo('fbNeedChange', 'Describe what should change before sending.') : tr('fbNeedMsg');
+      msg.focus(); return;
+    }
     var token = (window.hcaptcha && capId !== null) ? window.hcaptcha.getResponse(capId) : '';
     if (!token) { note.textContent = txo('fbCaptchaNeeded', 'Please complete the security check.'); return; }
     send.disabled = true; note.textContent = tr('fbSending');
@@ -131,13 +144,21 @@
       });
   }
 
+  // The suggestion template (Section, labels) with nothing written under it does not count as a message.
+  function isTemplateOnly(text){
+    var rest = text.replace(/^Section:.*$/m, '').replace(/What should change:/, '').replace(/Official source( link)?( \(optional\))?:/, '').trim();
+    return !rest;
+  }
   function openFb(type, prefill){
     if (!dlg) build();
+    // A normal open must not carry over an unfinished suggestion template.
+    if (!prefill && isTemplateOnly(msg.value)) msg.value = '';
     // Feedback is for signed-in users: signed-out visitors see the instruction and cannot send.
     var ok = !!(window.archiveUser && window.archiveUser.email);
     if (!ok) note.textContent = txo('fbSignIn', 'Feedback is for signed-in users. Sign in to send.');
     else note.textContent = FB_KEY ? '' : tr('fbOff');
     send.disabled = !ok || !FB_KEY;
+    suggesting = !!prefill;
     if (type) typeBox.value = type;
     if (prefill && !msg.value) msg.value = prefill;
     dlg.showModal();
@@ -154,7 +175,8 @@
   document.querySelectorAll('[data-suggest]').forEach(function(b){
     b.addEventListener('click', function(){
       var sec = b.getAttribute('data-suggest');
-      openFb('suggestion', 'Section: ' + sec + '\n\nWhat should change:\n\nOfficial source (link):\n');
+      suggesting = true;
+      openFb('suggestion', 'Section: ' + sec + '\n\nWhat should change:\n\nOfficial source link (optional):\n');
     });
   });
 })();

@@ -1065,6 +1065,12 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
 @media (max-width:400px){.hdr-tools{--hdr-h:1.9rem}.hdr-tools .ctl,.hdr-tools .ctl select,.hdr-tools .theme,.hdr-tools .hdr-auth,.hdr-tools .auth-btn{font-size:.75rem!important}}
 /* Section headings: one size, one line height, equal space above and below */
 #links > h2,section.panel > h2,#assignments > h2,#pyq > h2,#courses > h2,#contacts > h2{font-size:1.4rem;line-height:1.2;margin:.8rem 0;text-wrap:balance}
+/* Phones: the profile icon sits at the far right of the header, after the feedback icon. */
+@media (max-width:600px){
+  .hdr-tools .auth-anchor{display:contents!important}
+  .hdr-tools #feedbackLink{order:1}
+  .hdr-tools .auth-profile{order:2;margin-left:auto!important}
+}
 .suggest,#assignments .suggest{display:inline-block;min-height:40px;padding:.5rem 0;margin:0;background:none;border:0;font:inherit;font-size:.85rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .suggest:hover{color:var(--ink)}
 .suggest-row{margin:.4rem 0 0;display:none}
