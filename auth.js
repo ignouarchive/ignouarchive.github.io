@@ -331,17 +331,6 @@
     actions.appendChild(edit);
     box.appendChild(actions);
 
-    var portal = document.createElement('p');
-    portal.style.cssText = 'margin:.7rem 0 0;font-size:.85rem';
-    var link = document.createElement('a');
-    link.href = PORTAL_URL;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.textContent = tr('portalLink');
-    link.style.cssText = 'color:inherit';
-    portal.appendChild(document.createTextNode(tr('portalHint') + ' '));
-    portal.appendChild(link);
-        box.appendChild(portal);
     return box;
   }
 

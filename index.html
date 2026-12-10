@@ -1069,6 +1069,13 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
 .suggest:hover{color:var(--ink)}
 .suggest-row{margin:.4rem 0 0;display:none}
 body.verified-user .suggest-row{display:block}
+/* Profile button: round, same height as the header controls (its inline size is overridden here) */
+.auth-profile{width:var(--hdr-h,2.1rem)!important;height:var(--hdr-h,2.1rem)!important;min-width:var(--hdr-h,2.1rem)!important;flex:0 0 var(--hdr-h,2.1rem)!important;border-radius:50%!important;aspect-ratio:1/1}
+/* Phones: the account panel sits under the header, inside the screen edges */
+@media (max-width:640px){.auth-panel{position:fixed!important;left:16px!important;right:16px!important;top:80px!important;width:auto!important;max-width:none!important;max-height:calc(100vh - 96px)!important}}
+
+/* Desktop: controls, including the profile button, pinned to the right edge of the header line */
+@media (min-width:641px){.top .site-title,.top .brand{margin-right:0}.hdr-tools{margin-left:auto;justify-content:flex-end}}
 </style>
 <script src="js/ui-controls.js"></script>
 
