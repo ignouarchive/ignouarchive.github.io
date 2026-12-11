@@ -6,7 +6,7 @@
   var cnt = document.getElementById('cCount');
   if (!box || !out || !cnt) return;
 
-  var cities = null, states = null, loading = null;
+  var cities = null, states = null, places = null, loading = null;
 
   function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
@@ -14,11 +14,13 @@
     if (!loading) {
       loading = Promise.all([
         fetch('data/rc-cities.json').then(function(r){ if (!r.ok) throw new Error('cities'); return r.json(); }),
-        fetch('data/regional-centres.json').then(function(r){ if (!r.ok) throw new Error('centres'); return r.json(); })
+        fetch('data/regional-centres.json').then(function(r){ if (!r.ok) throw new Error('centres'); return r.json(); }),
+        fetch('data/rc-places.json').then(function(r){ if (!r.ok) throw new Error('places'); return r.json(); }).catch(function(){ return { states: {} }; })
       ]).then(function(v){
         cities = v[0].centres || [];
         states = v[1].states || [];
-      }).catch(function(){ cities = []; states = []; });
+        places = v[2].states || {};
+      }).catch(function(){ cities = []; states = []; places = {}; });
     }
     return loading;
   }
@@ -72,6 +74,30 @@
     return li;
   }
 
+  // Towns and offices in the single-centre states, from the India Post circle lists.
+  function centreOf(stateName){
+    for (var i = 0; i < states.length; i++) {
+      if (states[i].name === stateName && (states[i].centres || []).length === 1) return { state: stateName, centre: states[i].centres[0] };
+    }
+    return null;
+  }
+
+  function placeRow(name, pin, stateName){
+    var li = el('li', 'centre-row');
+    var head = el('div', 'centre-head');
+    head.appendChild(el('b', '', name));
+    head.appendChild(el('span', 'centre-code', 'PIN ' + pin));
+    li.appendChild(head);
+    var d = centreOf(stateName);
+    li.appendChild(el('p', 'centre-state', stateName));
+    if (!d) return li;
+    var c2 = d.centre;
+    li.appendChild(el('p', 'centre-state', 'Regional Centre ' + c2.name));
+    if (c2.email) { var mp = el('p', 'centre-line'); var mail = el('a', '', c2.email); mail.href = 'mailto:' + c2.email; mp.appendChild(mail); li.appendChild(mp); }
+    (c2.phones || []).forEach(function(ph){ var tp = el('p', 'centre-line'); var a = el('a', '', ph.display); a.href = 'tel:' + ph.tel; tp.appendChild(a); li.appendChild(tp); });
+    return li;
+  }
+
   var seq = 0;
   function render(){
     var my = ++seq;
@@ -81,17 +107,41 @@
     load().then(function(){
       if (my !== seq) return;
       var words = raw.toLowerCase().split(/\s+/).filter(Boolean);
-      var hits = cities.filter(function(c){
+      var hits = /^\d+$/.test(raw.replace(/\s+/g, '')) ? [] : cities.filter(function(c){
         var t = c.city.toLowerCase(), tn = norm(c.city);
         return words.every(function(w){ return t.indexOf(w) !== -1 || tn.indexOf(norm(w)) !== -1; });
       });
+      var placeHits = [];
+      var seen = {};
+      var digits = /^\d{3,6}$/.test(raw.replace(/\s+/g, '')) ? raw.replace(/\s+/g, '') : null;
+      Object.keys(places).forEach(function(st){
+        (places[st] || []).forEach(function(pair){
+          var name = pair[0], pin = pair[1];
+          var ok;
+          if (digits) {
+            ok = pin.indexOf(digits) === 0;
+          } else {
+            // Places match by the start of a word, so "pune" does not match "Narapunenipalli".
+            var nameWords = name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+            ok = words.every(function(w){ var k = norm(w); return nameWords.some(function(t){ return t.indexOf(k) === 0; }); });
+          }
+          if (!ok) return;
+          var key = st + '|' + name + '|' + pin;
+          if (!seen[key]) { seen[key] = true; placeHits.push({ name: name, pin: pin, state: st }); }
+        });
+      });
+      placeHits.sort(function(a, b){ return a.pin.localeCompare(b.pin) || a.name.localeCompare(b.name); });
+      var shownPlaces = placeHits.slice(0, 40);
       out.textContent = '';
       var ul = el('ul', 'centre-list');
       hits.forEach(function(c){ ul.appendChild(row(c)); });
-      if (hits.length) out.appendChild(ul);
+      shownPlaces.forEach(function(p){ ul.appendChild(placeRow(p.name, p.pin, p.state)); });
+      if (hits.length || shownPlaces.length) out.appendChild(ul);
       else out.appendChild(el('p', 'muted', 'No centre matches that city.'));
+      if (placeHits.length > shownPlaces.length) out.appendChild(el('p', 'muted', 'Showing ' + shownPlaces.length + ' of ' + placeHits.length + ' places. Type more of the name to narrow it.'));
+      var total = hits.length + placeHits.length;
       cnt.hidden = false;
-      cnt.textContent = hits.length ? hits.length + (hits.length === 1 ? ' centre' : ' centres') : 'No results';
+      cnt.textContent = total ? total + (total === 1 ? ' match' : ' matches') : 'No results';
     });
   }
 

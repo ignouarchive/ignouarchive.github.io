@@ -26,6 +26,7 @@ const PRECACHE = [
   'assignments-data.json',
   'data/rc-cities.json',
   'data/regional-centres.json',
+  'data/rc-places.json',
   'js/centre-finder.js',
   'icon.svg',
   'manifest.webmanifest',
