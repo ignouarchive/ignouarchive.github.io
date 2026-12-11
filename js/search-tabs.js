@@ -233,8 +233,19 @@ sel.addEventListener('change',showState);
 
 // Recently viewed courses, kept in this browser only.
 var RECENT_KEY = 'recent';
+// Only web links are kept; anything else stored in localStorage is dropped before it reaches a link.
+function safeWebUrl(u){
+  try{ var p = new URL(String(u)); return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : null; }catch{ return null; }
+}
 function readRecent(){
-  try{ var v = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(v) ? v : []; }catch{ return []; }
+  try{
+    var v = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    if (!Array.isArray(v)) return [];
+    return v.map(function(x){
+      var url = x ? safeWebUrl(x.url) : null;
+      return url ? { url: url, code: String(x.code || ''), title: String(x.title || '') } : null;
+    }).filter(Boolean);
+  }catch{ return []; }
 }
 function rememberRecent(item){
   var list = readRecent().filter(function(x){ return x.url !== item.url; });
