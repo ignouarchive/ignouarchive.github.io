@@ -88,6 +88,12 @@
 <main class="wrap">
   <section id="links" class="panel" data-panel="links">
     <h2 data-i18n="quickLinks">Quick links</h2>
+    <div class="cat search-cat">
+      <h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search all</span></h3>
+      <input id="sq" type="search" placeholder="Course code or title, e.g. MCS-202 or British Poetry" aria-label="Search course books, assignments and question papers" autocomplete="off">
+      <p class="found" id="sCount" role="status" hidden></p>
+      <div id="sres"></div>
+    </div>
     <div id="quick-links" data-include="partials/quick-links.html"></div>
     <p class="empty" id="empty" role="status" hidden></p>
     <p class="suggest-row"><button type="button" class="suggest" data-suggest="Quick links" title="Suggest an edit" aria-label="Suggest an edit" data-i18n-title="suggestEdit" data-i18n-aria="suggestEdit"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></p>
@@ -95,6 +101,12 @@
 
   <section id="contacts" class="panel" data-panel="contacts" hidden>
     <h2 data-i18n="contactsH">Regional Centre contacts</h2>
+    <div class="cat search-cat">
+      <h3><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Find a centre by city</span></h3>
+      <input id="cq" type="search" placeholder="City, e.g. Pune" aria-label="Find a regional centre by city" autocomplete="off">
+      <p class="found" id="cCount" role="status" hidden></p>
+      <div id="cres"></div>
+    </div>
     <div class="picker">
       <label for="state" data-i18n="selState">Select state</label>
       <select id="state">
@@ -198,6 +210,10 @@
       <label for="q" data-i18n="searchLabel">Search course codes and titles</label>
       <input id="q" type="search" data-i18n-ph="searchPh" placeholder="MCS-202 or British Poetry" autocomplete="off">
     </div>
+    <section id="savedSec" class="saved-sec" hidden>
+      <h3>Saved courses</h3>
+      <ul id="savedList"></ul>
+    </section>
     <div class="csv-bar">
     <p class="found" id="found" role="status"></p>
     <button type="button" id="qcsv" class="csv-btn" data-i18n="dlCsv" hidden>Download .csv</button>
@@ -226,6 +242,8 @@
 <script src="js/assignments.js"></script>
 <script src="js/analytics.js"></script>
 <script src="js/pyq.js?v=courses1"></script>
+<script src="js/search-all.js"></script>
+<script src="js/centre-finder.js"></script>
 <dialog id="themeSheet" class="theme-sheet" aria-labelledby="themeSheetH">
   <h2 id="themeSheetH" data-i18n="theme">Theme</h2>
   <div class="mode-seg">

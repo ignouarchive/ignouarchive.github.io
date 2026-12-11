@@ -1,9 +1,49 @@
 // Offline support: same-origin GET requests are fetched from the network when
 // possible and stored; when the network is unavailable the stored copy is used.
+// The app shell and the course, paper and assignment lists are stored on install,
+// so they work offline even before a page has been opened online.
 // Requests to other sites (sign-in Worker, Egyankosh, feedback) are not touched.
-const CACHE = 'ignou-archive-v2';
+const CACHE = 'ignou-archive-v3';
+const PRECACHE = [
+  './',
+  'index.html',
+  'styles.css?v=1',
+  'auth.js?v=separate1',
+  'js/analytics.js',
+  'js/assignments.js',
+  'js/feedback.js',
+  'js/partials.js',
+  'js/pyq.js?v=courses1',
+  'js/search-all.js',
+  'js/search-tabs.js',
+  'js/service-worker.js',
+  'js/ui-controls.js',
+  'partials/centres.html',
+  'partials/courses.html',
+  'partials/helpdesk.html',
+  'partials/quick-links.html',
+  'pyq.json',
+  'assignments-data.json',
+  'data/rc-cities.json',
+  'data/regional-centres.json',
+  'js/centre-finder.js',
+  'icon.svg',
+  'manifest.webmanifest',
+];
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => Promise.all(PRECACHE.map((path) => {
+        const url = new URL(path, self.registration.scope).href;
+        // One missing file must not stop the rest from being stored.
+        return fetch(url, { cache: 'reload' })
+          .then((res) => (res.ok ? cache.put(url, res) : null))
+          .catch(() => null);
+      })))
+      .then(() => self.skipWaiting())
+  );
+});
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(

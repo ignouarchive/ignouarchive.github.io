@@ -1,0 +1,238 @@
+{
+  "source": "https://www.ignou.ac.in/pages/22",
+  "centres": [
+    {
+      "code": "224",
+      "city": "Agartala"
+    },
+    {
+      "code": "225",
+      "city": "Ahmedabad"
+    },
+    {
+      "code": "226",
+      "city": "Aizawl"
+    },
+    {
+      "code": "227",
+      "city": "Aligarh"
+    },
+    {
+      "code": "228",
+      "city": "Angul"
+    },
+    {
+      "code": "229",
+      "city": "Bangalore"
+    },
+    {
+      "code": "230",
+      "city": "Bhagalpur"
+    },
+    {
+      "code": "231",
+      "city": "Chandigarh"
+    },
+    {
+      "code": "232",
+      "city": "Chennai"
+    },
+    {
+      "code": "233",
+      "city": "Cochin"
+    },
+    {
+      "code": "234",
+      "city": "Darbhanga"
+    },
+    {
+      "code": "235",
+      "city": "Dehradun"
+    },
+    {
+      "code": "236",
+      "city": "Delhi-1"
+    },
+    {
+      "code": "237",
+      "city": "Delhi-2"
+    },
+    {
+      "code": "238",
+      "city": "Delhi-3"
+    },
+    {
+      "code": "239",
+      "city": "Deoghar"
+    },
+    {
+      "code": "240",
+      "city": "Gangtok"
+    },
+    {
+      "code": "241",
+      "city": "Guwahati"
+    },
+    {
+      "code": "242",
+      "city": "Hyderabad"
+    },
+    {
+      "code": "243",
+      "city": "Imphal"
+    },
+    {
+      "code": "244",
+      "city": "Itanagar"
+    },
+    {
+      "code": "245",
+      "city": "Jabalpur"
+    },
+    {
+      "code": "246",
+      "city": "Jaipur"
+    },
+    {
+      "code": "247",
+      "city": "Jammu"
+    },
+    {
+      "code": "248",
+      "city": "Jodhpur"
+    },
+    {
+      "code": "249",
+      "city": "Jorhat"
+    },
+    {
+      "code": "250",
+      "city": "Karnal"
+    },
+    {
+      "code": "251",
+      "city": "Khanna"
+    },
+    {
+      "code": "252",
+      "city": "Kohima"
+    },
+    {
+      "code": "253",
+      "city": "Kolkata"
+    },
+    {
+      "code": "254",
+      "city": "Koraput"
+    },
+    {
+      "code": "255",
+      "city": "Lucknow"
+    },
+    {
+      "code": "256",
+      "city": "Madurai"
+    },
+    {
+      "code": "257",
+      "city": "Mumbai"
+    },
+    {
+      "code": "258",
+      "city": "Nagpur"
+    },
+    {
+      "code": "259",
+      "city": "Noida"
+    },
+    {
+      "code": "260",
+      "city": "Panaji"
+    },
+    {
+      "code": "261",
+      "city": "Patna"
+    },
+    {
+      "code": "262",
+      "city": "Port Blair"
+    },
+    {
+      "code": "263",
+      "city": "Pune"
+    },
+    {
+      "code": "264",
+      "city": "Raghunathganj"
+    },
+    {
+      "code": "265",
+      "city": "Raipur"
+    },
+    {
+      "code": "266",
+      "city": "Rajkot"
+    },
+    {
+      "code": "267",
+      "city": "Ranchi"
+    },
+    {
+      "code": "268",
+      "city": "Saharsa"
+    },
+    {
+      "code": "269",
+      "city": "Shillong"
+    },
+    {
+      "code": "270",
+      "city": "Shimla"
+    },
+    {
+      "code": "271",
+      "city": "Siliguri"
+    },
+    {
+      "code": "272",
+      "city": "Srinagar"
+    },
+    {
+      "code": "273",
+      "city": "Trivandrum"
+    },
+    {
+      "code": "274",
+      "city": "Varanasi"
+    },
+    {
+      "code": "275",
+      "city": "Vatakara"
+    },
+    {
+      "code": "276",
+      "city": "Vijayawada"
+    },
+    {
+      "code": "277",
+      "city": "Visakhapatnam"
+    },
+    {
+      "code": null,
+      "city": "Bijapur"
+    },
+    {
+      "code": null,
+      "city": "Bhopal"
+    },
+    {
+      "code": null,
+      "city": "Bhubaneswar"
+    },
+    {
+      "code": null,
+      "city": "Rairangpur"
+    }
+  ],
+  "note": "Centres marked code null are in the contact list but not on the IGNOU page; the page gives no code for them."
+}

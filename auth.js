@@ -20,7 +20,7 @@
     deleteType: 'Type DELETEMYDATA to confirm',
     deleteWrong: 'Type DELETEMYDATA exactly as shown.',
     deleteErr: 'Could not delete your data. Please try again.',
-    saveCourse: 'Save course', unsaveCourse: 'Remove from saved', savedOnly: 'Saved only',
+    saveCourse: 'Save course', unsaveCourse: 'Remove from saved', savedOnly: 'Saved only', savedHeading: 'Saved courses', savedRemove: 'Remove',
   };
   function tr(k){
     var v = (window.UI && UI.t) ? UI.t(k) : undefined;
@@ -174,9 +174,51 @@
     labelSaved();
   }
 
+  // Top-of-tab list of saved courses, copied from the course rows so each keeps its link.
+  function renderSavedSection(){
+    var box = document.getElementById('savedSec');
+    var list = document.getElementById('savedList');
+    if (!box || !list) return;
+    list.textContent = '';
+    var signedIn = document.body.classList.contains('signed-in');
+    var shown = 0;
+    if (signedIn) saved.courses.forEach(function(code){
+      var star = document.querySelector('#res .save-star[data-code="' + code.replace(/"/g, '') + '"]');
+      if (!star) return;
+      var row = star.parentNode;
+      var a = row.querySelector('a');
+      var title = row.querySelector('span');
+      var li = document.createElement('li');
+      var link = document.createElement('a');
+      if (a) { link.href = a.href; link.target = '_blank'; link.rel = 'noopener'; }
+      var b = document.createElement('b');
+      b.textContent = code;
+      link.appendChild(b);
+      if (title) {
+        var sp = document.createElement('span');
+        sp.textContent = title.textContent;
+        link.appendChild(sp);
+      }
+      li.appendChild(link);
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'saved-remove';
+      rm.textContent = tr('savedRemove');
+      rm.setAttribute('aria-label', tr('unsaveCourse') + ' ' + code);
+      rm.addEventListener('click', function(){ toggleCourse(code); });
+      li.appendChild(rm);
+      list.appendChild(li);
+      shown++;
+    });
+    var h = box.querySelector('h3');
+    if (h) h.textContent = tr('savedHeading');
+    box.hidden = shown === 0;
+  }
+
   function labelSaved(){
     var only = document.getElementById('savedOnly');
     if (only) only.textContent = tr('savedOnly');
+    renderSavedSection();
     document.querySelectorAll('.save-star').forEach(function(b){
       var on = saved.courses.indexOf(b.dataset.code) !== -1;
       var label = (on ? tr('unsaveCourse') : tr('saveCourse')) + ' ' + b.dataset.code;
@@ -218,6 +260,7 @@
         saved = { courses: d.saved.courses || [], assignments: [] };
         savedReady = true;
         labelSaved();
+        (window.partialsReady || Promise.resolve()).then(renderSavedSection);
         // Submitted-assignment marks are no longer kept; clear any saved earlier.
         if ((d.saved.assignments || []).length) savePending();
       })
