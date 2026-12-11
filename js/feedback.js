@@ -40,7 +40,11 @@
   function labels(){
     head.textContent = tr('fbHead');
     lblType.textContent = txo('fbType', 'Type');
-    Array.prototype.forEach.call(typeBox.options, function(o, i){ o.textContent = txo(FB_TYPES[i][2], FB_TYPES[i][1]); });
+    typeBox.options[0].textContent = txo('fbSelectType', 'Select type of feedback');
+    FB_TYPES.forEach(function(ft){
+      var o = typeBox.querySelector('option[value="' + ft[0] + '"]');
+      if (o) o.textContent = txo(ft[2], ft[1]);
+    });
     lblMsg.textContent = tr('fbMsg');
     lblMail.textContent = txo('fbMail', 'Your email (optional, for a reply)');
     cancel.textContent = tr('fbCancel');
@@ -54,7 +58,10 @@
     form = elAttr('form', {novalidate:'novalidate'});
     lblType = elAttr('label', {for:'fbTypeBox'});
     typeBox = elAttr('select', {id:'fbTypeBox'});
+    // No type is chosen by default: a placeholder asks the visitor to pick one.
+    typeBox.appendChild(elAttr('option', {value:'', disabled:'disabled'}, 'Select type of feedback'));
     FB_TYPES.forEach(function(ft){ var o = elAttr('option', {value: ft[0]}, ft[1]); typeBox.appendChild(o); });
+    typeBox.value = '';
     lblMsg = elAttr('label', {for:'fbMsgBox'});
     msg = elAttr('textarea', {id:'fbMsgBox', required:'required', maxlength:'2000', rows:'5'});
     hp = elAttr('input', {type:'checkbox', name:'botcheck', class:'fb-hp', tabindex:'-1', autocomplete:'off', 'aria-hidden':'true'});
@@ -84,6 +91,10 @@
     if (!FB_KEY) return;
     var text = msg.value.trim();
     var who = window.archiveUser || { name: '', email: mailBox.value.trim() };
+    if (!typeBox.value) {
+      note.textContent = txo('fbNeedType', 'Select a type of feedback before sending.');
+      typeBox.focus(); return;
+    }
     if (!text || isTemplateOnly(text)) {
       note.textContent = suggesting ? txo('fbNeedChange', 'Describe what should change before sending.') : tr('fbNeedMsg');
       msg.focus(); return;
@@ -124,7 +135,7 @@
     note.textContent = FB_KEY ? '' : tr('fbOff');
     send.disabled = !FB_KEY;
     suggesting = !!prefill;
-    if (type) typeBox.value = type;
+    typeBox.value = type || '';
     if (prefill && !msg.value) msg.value = prefill;
     dlg.showModal();
     msg.focus();

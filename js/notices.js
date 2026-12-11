@@ -101,9 +101,28 @@
       });
     }
 
-    selRc.addEventListener('change', render);
-    selCentre.addEventListener('change', render);
-    selProg.addEventListener('change', render);
+    // Filters are kept in the address (?nrc=, ?ncentre=, ?nprog=), so a link opens with the same choices.
+    function hasOption(sel, v){ return [].some.call(sel.options, function(o){ return o.value === v; }); }
+    function readFilters(){
+      var p = new URLSearchParams(location.search);
+      var rc = p.get('nrc'), ce = p.get('ncentre'), pr = p.get('nprog');
+      if (rc && hasOption(selRc, rc)) selRc.value = rc;
+      if (ce && hasOption(selCentre, ce)) selCentre.value = ce;
+      if (pr && hasOption(selProg, pr)) selProg.value = pr;
+    }
+    function writeFilters(){
+      var p = new URLSearchParams(location.search);
+      function put(k, v, dflt){ if (v && v !== dflt) p.set(k, v); else p.delete(k); }
+      put('nrc', selRc.value, 'both');
+      put('ncentre', selCentre.value, '');
+      put('nprog', selProg.value, '');
+      var qs = p.toString();
+      try { history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) { /* address bar unavailable */ }
+    }
+    function onChange(){ writeFilters(); render(); }
+    selRc.addEventListener('change', onChange);
+    selCentre.addEventListener('change', onChange);
+    selProg.addEventListener('change', onChange);
 
     window.noticesReady = Promise.all([
       fetch('data/notices.json').then(function(r){ if (!r.ok) throw new Error('notices'); return r.json(); }),
@@ -111,6 +130,7 @@
     ]).then(function(v){
       all = (v[0].notices || []).slice().sort(function(a, b){ return String(b.date || '').localeCompare(String(a.date || '')); });
       fillSelects(v[1].centres || []);
+      readFilters();
       render();
     }).catch(function(){ all = []; render(); });
 
