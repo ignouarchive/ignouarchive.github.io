@@ -10,13 +10,23 @@
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function label(s){ return s.replace(/^([A-Za-z]+)(\d{4})$/, '$1 $2'); }
+  function fail(){
+    LOADING=null; // a failed load is retried the next time the tab opens
+    pnote.textContent=tx('pyqErr')||'Question papers could not be loaded. Try again later.';
+    return null;
+  }
   function load(){
-    if(!LOADING) LOADING=fetch('pyq.json').then(function(r){ if(!r.ok) throw new Error('data'); return r.json(); })
-      .then(function(d){ DATA=d; TOTAL=0; for(var k in d.sessions) TOTAL+=d.sessions[k];
+    if(!LOADING) LOADING=fetch('pyq.json')
+      .then(function(r){ if(!r.ok) throw new Error('status '+r.status); return r.json(); })
+      .then(function(d){
+        if(!d || !Array.isArray(d.rows) || !d.sessions) throw new Error('shape');
+        DATA=d; TOTAL=0; for(var k in d.sessions) TOTAL+=d.sessions[k];
         setNote();
         fillFilters();
-        renderPyq(); return d; })
-      .catch(function(){ pnote.textContent=tx('pyqErr')||'Question papers could not be loaded. Try again later.'; });
+        renderPyq();
+        return d;
+      })
+      .catch(fail);
     return LOADING;
   }
   // Programme and session filters, as on the Assignments screen: programmes by name, sessions newest first.
@@ -29,7 +39,8 @@
       var code=k.indexOf('C:')===0 ? '' : k;
       var name=groupTitle(k);
       var o=document.createElement('option'); o.value=k;
-      o.textContent = code && PROG_NAMES[code] ? PROG_NAMES[code]+' ('+code+')' : name;
+      var full=(typeof PROG_NAMES!=='undefined' && code && PROG_NAMES[code]) || '';
+      o.textContent = full ? full+' ('+code+')' : name;
       pprog.appendChild(o);
     });
     Object.keys(DATA.sessions).forEach(function(k){
@@ -39,6 +50,7 @@
   pprog.addEventListener('change', function(){ renderPyq(); });
   psess.addEventListener('change', function(){ renderPyq(); });
   function setNote(){
+    if(!DATA) return; // keep the error text until the data is in
     var f=tx('pyqNote');
     pnote.textContent = typeof f==='function' ? f(TOTAL.toLocaleString('en-IN')) : 'Papers from IGNOU’s session lists: '+TOTAL.toLocaleString('en-IN')+' in all.';
   }
@@ -269,6 +281,6 @@
   var tab=document.querySelector('.tab[data-tab="pyq"]');
   if(tab) tab.addEventListener('click', load);
   window.addEventListener('hashchange', function(){ if(location.hash==='#pyq') load(); });
-  pq.addEventListener('input', function(){ load().then(renderPyq); });
+  pq.addEventListener('input', function(){ load().then(function(d){ if(d) renderPyq(); }); });
   window.partialsReady.then(function(){ if(location.hash==='#pyq') load(); });
 })();
