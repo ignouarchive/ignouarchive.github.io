@@ -554,8 +554,11 @@
   function showSignedIn(user){
     view = { user: user };
     document.body.classList.add('signed-in');
-    ensureCourseControls();
-    if (!savedReady) loadSaved();
+    // Stars and saved items need the course rows, which load on demand.
+    var ready = window.loadCourseBooks ? window.loadCourseBooks() : Promise.resolve();
+    ready.then(function () {
+      if (view && view.user) { ensureCourseControls(); if (!savedReady) loadSaved(); }
+    });
     btn.style.display = 'none';
     profile.style.display = 'inline-flex';
     store.set(USER_KEY, JSON.stringify({ sub: user.sub, email: user.email || '', name: user.name || '', picture: user.picture || '' }));

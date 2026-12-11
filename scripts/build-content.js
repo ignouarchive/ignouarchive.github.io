@@ -3,7 +3,7 @@
 //   data/quick-links.json      -> partials/quick-links.html (loaded into index.html at run time)
 //   data/regional-centres.json -> partials/centres.html (loaded into index.html at run time)
 //   data/helpdesk.json         -> partials/helpdesk.html (All India helpdesk list, loaded at run time)
-//   courses.json               -> partials/courses.html (Course books list, loaded at run time)
+//   courses.json               -> data/course-books.html (Course books rows, fetched on first use by js/search-tabs.js)
 // Usage: node scripts/build-content.js          (write)
 //        node scripts/build-content.js --check  (exit 1 if index.html is out of date)
 'use strict';
@@ -81,8 +81,9 @@ function renderCourse(r) {
   return `${open}<a ${ext(r.url)}><b>${esc(r.code)}</b>${small}<span>${title}</span></a></li>`;
 }
 
-function renderCourses(rows) {
-  return '<ul class="res" id="res" hidden>\n' + rows.map(renderCourse).join('\n') + '\n</ul>';
+// The rows are fetched on first use (js/search-tabs.js), so they stay out of the page's first load.
+function renderCourseFragment(rows) {
+  return rows.map(renderCourse).join('\n') + '\n';
 }
 
 function replaceBetween(html, startMark, endMark, body) {
@@ -93,13 +94,15 @@ function replaceBetween(html, startMark, endMark, body) {
 }
 
 let html = fs.readFileSync(indexPath, 'utf8');
-// Quick links, Regional Centre contacts, helpdesk and the Course books list live in partials/, loaded by js/partials.js.
+// Quick links, Regional Centre contacts and helpdesk live in partials/, loaded by js/partials.js.
 const partials = {
   'partials/quick-links.html': renderQuick(linksData) + '\n',
   'partials/centres.html': renderCentres(centresData) + '\n',
-  'partials/courses.html': renderCourses(courseRows) + '\n',
   'partials/helpdesk.html': renderHelpdesk(helpdeskData) + '\n',
 };
+const courseFragmentPath = path.join(root, 'data', 'course-books.html');
+const courseFragment = renderCourseFragment(courseRows);
+const courseFragmentOld = fs.existsSync(courseFragmentPath) ? fs.readFileSync(courseFragmentPath, 'utf8') : '';
 let next = html;
 
 let partialsOut = true;
@@ -113,13 +116,20 @@ for (const [rel, body] of Object.entries(partials)) {
   }
 }
 
+const coursesOut = courseFragment === courseFragmentOld;
+
 if (process.argv.includes('--check')) {
   if (next !== html || !partialsOut) {
     console.error('index.html or partials/ is out of date with data/*.json; run: node scripts/build-content.js');
     process.exit(1);
   }
-  console.log('index.html and partials/ match data/*.json');
+  if (!coursesOut) {
+    console.error('data/course-books.html is out of date with courses.json; run: node scripts/build-content.js');
+    process.exit(1);
+  }
+  console.log('index.html, partials/ and data/course-books.html match data/*.json');
 } else {
   if (next !== html) fs.writeFileSync(indexPath, next, 'utf8');
-  console.log(`wrote ${linksData.categories.length} link groups, ${centresData.states.length} states, ${helpdeskData.rows.length} helpdesk rows and ${courseRows.length} course rows to partials/`);
+  if (!coursesOut) fs.writeFileSync(courseFragmentPath, courseFragment, 'utf8');
+  console.log(`wrote ${linksData.categories.length} link groups, ${centresData.states.length} states, ${helpdeskData.rows.length} helpdesk rows to partials/, and ${courseRows.length} course rows to data/course-books.html`);
 }

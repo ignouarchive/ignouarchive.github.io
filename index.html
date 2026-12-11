@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=2">
-<script src="js/ui-controls.js"></script>
+<script defer src="js/ui-controls.js"></script>
 
 
 
@@ -225,7 +225,8 @@
     </div>
 <section id="recent" class="recent" hidden></section>
     <div class="grp" id="grp" hidden></div>
-<div id="courses-list" data-include="partials/courses.html"></div>
+<ul class="res" id="res" hidden></ul>
+<noscript><p><a href="data/course-books.html">Open the course books list</a></p></noscript>
     <p class="found" id="extFound" hidden></p>
     <ul class="res" id="ext" hidden></ul>
     <p class="suggest-row"><button type="button" class="suggest" data-suggest="Course books" title="Suggest an edit" aria-label="Suggest an edit" data-i18n-title="suggestEdit" data-i18n-aria="suggestEdit"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></p>
@@ -234,17 +235,17 @@
 <footer class="fineprint"><div class="wrap"><p><svg class="info-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.5v.01"/></svg>archive.letsprepare.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in. <a href="privacy.html">Privacy</a></p>
 </div></footer>
 <script src="js/partials.js"></script>
-<script src="js/search-tabs.js"></script>
+<script defer src="js/search-tabs.js"></script>
 
-<script src="js/feedback.js"></script>
+<script defer src="js/feedback.js"></script>
 <script src="auth.js?v=separate1" defer></script>
-<script src="js/service-worker.js"></script>
-<script src="js/assignments.js"></script>
-<script src="js/analytics.js"></script>
-<script src="js/pyq.js?v=courses1"></script>
-<script src="js/search-all.js"></script>
-<script src="js/centre-finder.js"></script>
-<script src="js/study-centres.js"></script>
+<script defer src="js/service-worker.js"></script>
+<script defer src="js/assignments.js"></script>
+<script defer src="js/analytics.js"></script>
+<script defer src="js/pyq.js?v=collapse2"></script>
+<script defer src="js/search-all.js"></script>
+<script defer src="js/centre-finder.js"></script>
+<script defer src="js/study-centres.js"></script>
 <dialog id="themeSheet" class="theme-sheet" aria-labelledby="themeSheetH">
   <h2 id="themeSheetH" data-i18n="theme">Theme</h2>
   <div class="mode-seg">

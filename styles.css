@@ -956,9 +956,10 @@ footer.fineprint{margin-top:1rem}
 /* One row for the result count, Download button and CSV options (every search tab) */
 .csv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.9rem 0 1rem}
 #pyq .pyq-grp{margin:.5rem 0}
-#pyq .pyq-prog{font-size:1.15rem;font-weight:600;cursor:pointer;padding:.45rem 0 .45rem .6rem}
+#pyq .pyq-prog{font-size:1rem;font-weight:500;cursor:pointer;padding:.45rem 0 .45rem .6rem}
 #pyq .pyq-lvl{margin:.6rem 0}
-#pyq .pyq-level{font-size:1.5rem;font-weight:700;cursor:pointer;padding:.6rem 0}
+#pyq .pyq-level{font-size:1.15rem;font-weight:600;cursor:pointer;padding:.6rem 0}
+#pyq .pyq-level .pyq-n,#pyq .pyq-prog .pyq-n{display:block;margin-top:.2rem;font-weight:400}
 #pyq .pyq-course{margin:.1rem 0 .1rem .9rem}
 #pyq .pyq-course>summary{cursor:pointer;font-size:.95rem;font-weight:500;padding:.3rem 0 .3rem 1.2rem}
 #pyq .pyq-n{font-size:.875rem;color:var(--muted);font-family:Figtree,system-ui,sans-serif}

@@ -31,7 +31,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
 
   // Course search: code order and programme matching.
   await page.goto(BASE + '/index.html#courses', { waitUntil: 'load' });
-  await page.waitForTimeout(300);
+  await page.waitForFunction(() => document.querySelectorAll('#res li').length > 0, null, { timeout: 15000 });
   const shownFor = async (q) => {
     await page.fill('#q', q);
     await page.waitForTimeout(200);
@@ -72,6 +72,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
   // Generated sections (see scripts/build-content.js) and sign-in gating.
   await page.goto(BASE + '/index.html#links', { waitUntil: 'load' });
   await page.waitForTimeout(300);
+  await page.evaluate(() => window.loadCourseBooks());
   const counts = await page.evaluate(() => ({
     groups: document.querySelectorAll('.quick .cat').length,
     links: document.querySelectorAll('.quick .cat li a').length,

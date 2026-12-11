@@ -2,6 +2,14 @@
 (function(){
   var DATA=null, LOADING=null;
   var pq=document.getElementById('pq'), pres=document.getElementById('pres');
+  // Paper links per programme group, built on first open.
+  var pyqLists=[];
+  function fillPaper(d){
+    var k=d.getAttribute('data-k'), ul=d.querySelector('ul');
+    if(!ul || k==null || pyqLists[k]==null) return;
+    ul.innerHTML=pyqLists[k]; pyqLists[k]=null;
+  }
+  pres.addEventListener('toggle', function(e){ var d=e.target; if(d && d.classList && d.classList.contains('pyq-course') && d.open) fillPaper(d); }, true);
   var TOTAL=0;
   function tx(k){ try { var v=window.UI && window.UI.t(k); return v; } catch(e){ return null; } }
   var pcount=document.getElementById('pcount'), pnote=document.getElementById('pnote');
@@ -18,6 +26,8 @@
   function load(){
     if(!LOADING) LOADING=fetch('pyq.json')
       .then(function(r){ if(!r.ok) throw new Error('status '+r.status); return r.json(); })
+      // Programme names and levels come from the course rows, so wait for them first.
+      .then(function(d){ return Promise.resolve(window.loadCourseBooks ? window.loadCourseBooks() : null).then(function(){ return d; }); })
       .then(function(d){
         if(!d || !Array.isArray(d.rows) || !d.sessions) throw new Error('shape');
         DATA=d; TOTAL=0; for(var k in d.sessions) TOTAL+=d.sessions[k];
@@ -79,10 +89,14 @@
     if(document.documentElement.getAttribute('data-partials')=='ready') CODE_PROG=map;
     return map;
   }
+  var OWN_GROUP={CFN:1,CDM:1,CHR:1,DNHE:1,SSB:1,CBKG:1};
   function progOf(course){
     var u=String(course).toUpperCase().replace(/^\d+\s+/,'');
     var m=u.match(/^([A-Z]+)-?0*(\d+)/);
     var map=codeProg();
+    var own=(u.match(/^[A-Z]+/)||[''])[0];
+    // Papers of these codes stay in their own group, even where the programme guides list them under another programme.
+    if(OWN_GROUP[own]) return 'C:'+own;
     var base=(u.match(/^[A-Z]+-?\d+/)||[''])[0];
     if(map.exact[base]) return map.exact[base];
     if(m && map.canon[m[1]+'-'+m[2]]) return map.canon[m[1]+'-'+m[2]];
@@ -98,11 +112,12 @@
   // Names for course-code groups whose subject is confirmed in the programme guides.
   var CODE_LABEL={BBYCT:'Botany (BBYCT)', BCHCT:'Chemistry (BCHCT)', BCHS:'Chemistry skills (BCHS)', BECC:'Economics (BECC)', BECE:'Economics electives (BECE)', BECM:'Economics minor (BECM)', BLIE:'Library and Information Science (BLIE)', AEC:'Ability enhancement courses (AEC)'};
   function groupTitle(key){
-    if(key.indexOf('C:')===0){ var pr=key.slice(2); return CODE_LABEL[pr] || pr || 'Other papers'; }
+    if(key.indexOf('C:')===0){ var pr=key.slice(2); if(EXTRA_NAMES[pr]) return EXTRA_NAMES[pr]+' ('+pr+')'; return CODE_LABEL[pr] || (typeof PROG_NAMES!=='undefined' && PROG_NAMES[pr] ? PROG_NAMES[pr]+' ('+pr+')' : pr) || 'Other papers'; }
+    if(EXTRA_NAMES[key]) return EXTRA_NAMES[key]+' ('+key+')';
     return key;
   }
   function progLabel(pg){
-    return (typeof PROG_NAMES!=='undefined' && PROG_NAMES[pg]) || pg;
+    return (typeof PROG_NAMES!=='undefined' && PROG_NAMES[pg]) || EXTRA_NAMES[pg] || pg;
   }
   var LEVEL_EN=["Bachelor's Programmes","Master's Programmes","PG Diploma Programmes","PG Certificate Programmes","Diploma Programmes","Certificate Programmes"];
   var OTHER_EN="Other programmes";
@@ -113,7 +128,13 @@
     return out;
   }
   // Programmes whose published name is missing or does not state the level, where the level is known from IGNOU's own listing.
-  var LEVEL_BY_CODE={BBA:0, BLIE:0};
+  var LEVEL_BY_CODE={BBA:0, BLIE:0,
+    // Found on IGNOU's pages or in third-party listings (names below), moved out of Other programmes.
+    BAL:5, CVG:5, BCOS:5, CBCS:0, MAJY:1, MDJ:1, MJY:1, MJM:1, MHA:1, MDE:1, MWG:1};
+  // Names for the codes above, as found (certification courses from third-party listings).
+  var EXTRA_NAMES={BAL:'Basics of Arabic (certification course)', CVG:'Certificate in Vedic Ganit', BCOS:'E-Commerce (certification course)',
+    MAJY:'MA Jyotish', MDJ:'MA Development Journalism', MJY:'MA Jyotish', MJM:'MA Journalism and Mass Communication', MHA:'Master in Hospital Administration',
+    MDE:'MA Distance Education', MWG:'MA Women and Gender Studies'};
   // The level is read from the programme's name, as published. Otherwise the known code list applies. Anything else goes under Other programmes.
   function levelByName(name){
     if(/PG Diploma|Post[- ]?Graduate Diploma|Postgraduate Diploma/i.test(name)) return 2;
@@ -161,9 +182,16 @@
     if(name){ var l=levelByName(name); if(l>=0) return l; }
     var root=base.split('-')[0];
     if(LEVEL_BY_CODE.hasOwnProperty(root)) return LEVEL_BY_CODE[root];
+    // Otherwise the programme code's first letters decide: PG = PG Diploma, B = Bachelor's, M = Master's, D = Diploma, C = Certificate.
+    if(/^PG/.test(root)) return 2;
+    if(/^B/.test(root)) return 0;
+    if(/^M/.test(root)) return 1;
+    if(/^D/.test(root)) return 4;
+    if(/^C/.test(root)) return 5;
     return 6;
   }
   function renderPyq(){
+    pyqLists=[];
     if(!DATA) return;
     var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     // rows are [session, course, path]; the PDF lives at ignou.ac.in + path
@@ -230,17 +258,20 @@
         var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
         html+='<details class="pyq-grp"'+open+'><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
         byProg[grp].sort(function(a,b){ return collate.compare(a,b); }).forEach(function(c){
-          html+='<details class="pyq-course"><summary>'+esc(c)+'</summary><ul class="res">';
+          // The paper links are built when the paper is opened (see fillPaper), so the page has far fewer nodes.
+          var lst='';
           groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
-            html+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+            lst+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
           });
-          html+='</ul></details>';
+          pyqLists.push(lst);
+          html+='<details class="pyq-course" data-k="'+(pyqLists.length-1)+'"><summary>'+esc(c)+'</summary><ul class="res"></ul></details>';
         });
         html+='</details>';
       });
       html+='</details>';
     });
     pres.innerHTML=html;
+    pres.querySelectorAll('details.pyq-course[open]').forEach(fillPaper);
   }
   function pyqCsvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
   pcsv.addEventListener('click', function(){
@@ -281,6 +312,7 @@
   var tab=document.querySelector('.tab[data-tab="pyq"]');
   if(tab) tab.addEventListener('click', load);
   window.addEventListener('hashchange', function(){ if(location.hash==='#pyq') load(); });
-  pq.addEventListener('input', function(){ load().then(function(d){ if(d) renderPyq(); }); });
+  var pqTimer;
+  pq.addEventListener('input', function(){ clearTimeout(pqTimer); pqTimer=setTimeout(function(){ load().then(function(d){ if(d) renderPyq(); }); }, 90); });
   window.partialsReady.then(function(){ if(location.hash==='#pyq') load(); });
 })();

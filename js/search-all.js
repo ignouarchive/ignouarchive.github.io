@@ -23,7 +23,11 @@
 
   function loadCourses(){
     if (courses) return courses;
-    if (!document.querySelector('#res li')) return [];
+    if (!document.querySelector('#res li')) {
+      // Course rows load on first use (js/search-tabs.js); search again once they are in.
+      if (window.loadCourseBooks) window.loadCourseBooks();
+      return [];
+    }
     courses = [].slice.call(document.querySelectorAll('#res li')).map(function(li){
       var b = li.querySelector('b'), s = li.querySelector('span'), a = li.querySelector('a');
       var code = b ? b.textContent.trim() : '';
@@ -133,8 +137,8 @@
     timer = setTimeout(render, 150);
   });
 
+  document.addEventListener('courseslisted', function(){ if (box.value.trim()) render(); });
   window.partialsReady.then(function(){
-    loadCourses();
     if (box.value.trim()) render();
   });
 })();
