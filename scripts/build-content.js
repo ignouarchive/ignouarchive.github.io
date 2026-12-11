@@ -70,7 +70,8 @@ function renderHelpdesk(data) {
 }
 
 function renderCourse(r) {
-  const attrs = [];
+  // Rows start hidden: js/search-tabs.js shows the matches once a search runs.
+  const attrs = ['hidden'];
   if (r.progs) attrs.push(`data-progs="${attr(r.progs)}"`);
   if (r.alias) attrs.push(`data-alias="${attr(r.alias)}"`);
   const open = attrs.length ? `<li ${attrs.join(' ')}>` : '<li>';
@@ -81,7 +82,7 @@ function renderCourse(r) {
 }
 
 function renderCourses(rows) {
-  return '<ul class="res" id="res">\n' + rows.map(renderCourse).join('\n') + '\n</ul>';
+  return '<ul class="res" id="res" hidden>\n' + rows.map(renderCourse).join('\n') + '\n</ul>';
 }
 
 function replaceBetween(html, startMark, endMark, body) {
