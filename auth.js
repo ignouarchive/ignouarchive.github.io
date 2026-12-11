@@ -15,6 +15,7 @@
   var EN = {
     signIn: 'Sign in', signOut: 'Sign out', account: 'Account',
     errState: 'The sign-in link expired. Please try again.',
+    signOutAsk: 'Sign out of IGNOU Archive on this device?',
     cancel: 'Cancel', deleteData: 'Delete my data', deleteYes: 'Delete',
     deleteAsk: 'This permanently deletes your saved student details and saved courses from our server, and signs you out on this device. It cannot be undone.',
     deleteType: 'Type DELETEMYDATA to confirm',
@@ -98,7 +99,10 @@
     togglePanel(panel.hidden);
   });
   document.addEventListener('click', function(e){
-    if (!panel.hidden && !anchor.contains(e.target)) togglePanel(false);
+    // Use the path from the start of the click: a button that redraws itself (Add enrollment number) is already detached by now.
+    var path = e.composedPath ? e.composedPath() : [];
+    var inside = path.length ? path.indexOf(anchor) !== -1 : anchor.contains(e.target);
+    if (!panel.hidden && !inside) togglePanel(false);
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !panel.hidden) { togglePanel(false); profile.focus(); }
@@ -651,7 +655,8 @@
     panel.appendChild(delBox);
 
     var out = button(tr('signOut'), false);
-        out.addEventListener('click', function(){
+    out.addEventListener('click', function(){
+      if (!window.confirm(tr('signOutAsk'))) return;
       store.del(TOKEN_KEY);
       store.del(USER_KEY);
       showSignedOut();
