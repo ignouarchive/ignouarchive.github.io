@@ -7,7 +7,7 @@
   if (!box || !out || !cnt) return;
 
   var LIMIT = 10;
-  var courses = null, assigns = null, papers = null;
+  var courses = null, assigns = null, papers = null, contacts = null;
   var loading = {};
 
   function norm(s){ return String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); }
@@ -64,6 +64,36 @@
     }).then(function(list){ papers = list; return list; });
   }
 
+  // Contacts: Regional Centres (by name and state) and the Bhubaneswar study centres.
+  function contactRow(c){
+    var first = (c.phones && c.phones[0]) || null;
+    var href = first ? 'tel:' + first.replace(/[^0-9+]/g, '') : (c.email ? 'mailto:' + c.email : '#contacts');
+    return { url: href, label: c.label, sub: c.sub, text: c.text };
+  }
+  function loadContacts(){
+    if (!loading.contacts) {
+      loading.contacts = Promise.all([
+        fetch('data/regional-centres.json').then(function(r){ if (!r.ok) throw new Error('rc'); return r.json(); }),
+        fetch('data/study-centres.json').then(function(r){ if (!r.ok) throw new Error('sc'); return r.json(); })
+      ]).then(function(v){
+        var list = [];
+        (v[0].states || []).forEach(function(st){
+          (st.centres || []).forEach(function(c){
+            var phones = (c.phones || []).map(function(p){ return p.display; });
+            list.push(contactRow({ label: 'Regional Centre ' + c.name, sub: st.name + (phones.length ? ' · ' + phones[0] : ''), phones: (c.phones || []).map(function(p){ return p.display; }), email: c.email, text: c.name + ' ' + st.name }));
+          });
+        });
+        var sc = v[1];
+        (sc.centres || []).forEach(function(c){
+          list.push(contactRow({ label: c.name, sub: 'Study Centre ' + c.code + ' · ' + sc.regional_centre + ' RC', phones: c.phones || [], email: c.email, text: c.name + ' ' + c.code + ' ' + (c.contact || '') }));
+        });
+        contacts = list;
+        return list;
+      }).catch(function(){ contacts = []; return contacts; });
+    }
+    return loading.contacts;
+  }
+
   function el(tag, cls, text){
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -103,6 +133,8 @@
     var aReady = assigns !== null, pReady = papers !== null;
     var aList = aReady ? assigns.filter(function(a){ return match(a.text); }) : [];
     var pList = pReady ? papers.filter(function(p){ return match(p.text); }) : [];
+    var kReady = contacts !== null;
+    var kList = kReady ? contacts.filter(function(k){ return match(k.text); }) : [];
 
     out.textContent = '';
     out.appendChild(group('Course books', cList.slice(0, LIMIT), cList.length, function(c){
@@ -123,12 +155,21 @@
       out.appendChild(el('p', 'muted', 'Loading question papers…'));
     }
 
-    var shown = cList.length + aList.length + pList.length;
+    if (kReady) {
+      out.appendChild(group('Contacts', kList.slice(0, LIMIT), kList.length, function(k){
+        return linkRow(k, k.label, k.sub);
+      }));
+    } else {
+      out.appendChild(el('p', 'muted', 'Loading contacts…'));
+    }
+
+    var shown = cList.length + aList.length + pList.length + kList.length;
     cnt.hidden = false;
     cnt.textContent = shown ? shown + ' results' : 'No results';
 
     if (!aReady) loadAssigns().then(function(){ if (my === seq) render(); });
     if (!pReady) loadPapers().then(function(){ if (my === seq) render(); });
+    if (!kReady) loadContacts().then(function(){ if (my === seq) render(); });
   }
 
   var timer = null;
