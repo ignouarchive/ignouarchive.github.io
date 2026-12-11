@@ -1,0 +1,103 @@
+{
+ "notices": [
+  {
+   "category": "Grievance meeting",
+   "rc": "Bhubaneswar",
+   "date": "2026-12-13",
+   "title": "Online Grievance Redressal Meeting",
+   "text": "Sunday, 13 December 2026. Students are requested to join on the link of their study centre only.",
+   "sessions": [
+    {
+     "time": "10:00 AM",
+     "centre": "2109",
+     "name": "Govt College, Phulbani",
+     "link": "https://meet.google.com/hdq-zwim-smy"
+    },
+    {
+     "time": "11:00 AM",
+     "centre": "21209",
+     "name": "Khaira",
+     "link": "https://meet.google.com/mgn-chqz-fdp"
+    },
+    {
+     "time": "11:00 AM",
+     "centre": "2138",
+     "name": "Jajpur",
+     "link": "https://meet.google.com/kwh-bebr-kaa"
+    },
+    {
+     "time": "11:30 AM",
+     "centre": "2112",
+     "name": "Keonjhar",
+     "link": "https://meet.google.com/orp-dimc-fxw"
+    },
+    {
+     "time": "11:30 AM",
+     "centre": "21198",
+     "name": "Nayagarh",
+     "link": "https://meet.google.com/tjq-bowr-cvm"
+    },
+    {
+     "time": "11:30 AM",
+     "centre": "2118",
+     "name": "Bhadrak College",
+     "link": "https://meet.google.com/gcz-emmb-byx"
+    },
+    {
+     "time": "3:00 PM",
+     "centre": "2111",
+     "name": "BJB College",
+     "link": "https://meet.google.com/omi-pzco-fvn"
+    },
+    {
+     "time": "3:00 PM",
+     "centre": "21242P",
+     "name": "GTTC Phulbani",
+     "link": "https://meet.google.com/pxi-ddbu-ayi"
+    },
+    {
+     "time": "4:00 PM",
+     "centre": "2100",
+     "name": "RC BBSR",
+     "link": "https://meet.google.com/gsn-hswk-xuj"
+    },
+    {
+     "time": "5:00 PM",
+     "centre": "2149P",
+     "name": "DPIASE, Konishi",
+     "link": "https://meet.google.com/rav-bcbg-doo"
+    },
+    {
+     "time": "7:00 PM",
+     "centre": "2160P",
+     "name": "Nalini Devi CTE",
+     "link": "https://meet.google.com/ykt-dgyo-zeq"
+    }
+   ]
+  },
+  {
+   "category": "Online session",
+   "rc": "Bhubaneswar",
+   "date": "2026-12-13",
+   "title": "Online session for BLIS students: BLII 230 (Internship/Alternate Report)",
+   "text": "13/12/2026 at 11 AM.",
+   "link": "https://meet.google.com/xbo-myzt-wsn",
+   "linkLabel": "Join online session",
+   "programmes": [
+    "BLIS"
+   ]
+  },
+  {
+   "category": "Online session",
+   "rc": "Bhubaneswar",
+   "date": "2026-12-13",
+   "title": "Online session for MA EDU students: MESP 001 (Project Synopsis Preparation)",
+   "text": "13/12/2026 at 11 AM.",
+   "link": "https://meet.google.com/cah-svrq-bro",
+   "linkLabel": "Join online session",
+   "programmes": [
+    "MAEDU"
+   ]
+  }
+ ]
+}

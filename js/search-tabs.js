@@ -52,7 +52,7 @@ function codePrefix(prefix){
   return out;
 }
 // Each tab has its own path (#links, #courses, #contacts), so it can be linked and the back button works.
-const TABS=['links','courses','contacts','assignments','pyq'];
+const TABS=['links','courses','contacts','assignments','pyq','notices'];
 function tabFromHash(){ const h=location.hash.slice(1); return TABS.includes(h)?h:'links'; }
 function showTab(name, mode){
   if(name==='courses') loadCourseBooks();

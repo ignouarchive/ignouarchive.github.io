@@ -1,0 +1,118 @@
+// Notices tab: notices from data/notices.json, grouped by category, newest first.
+// Filters: Regional Centre select, Study Centre select and Programme select.
+// Fields: category, rc (optional), date (YYYY-MM-DD), title, text, sessions (optional: time, centre code, name, link),
+// programmes (optional: programme codes such as BLIS), link and linkLabel (optional, https only).
+// A notice with no sessions or programmes applies to every choice.
+(function(){
+  // The Notices section is a partial (partials/notices.html), so wait until it is in the page.
+  window.partialsReady.then(function(){
+    var list = document.getElementById('noticesList');
+    var empty = document.getElementById('noticesEmpty');
+    var selRc = document.getElementById('noticeRc');
+    var selCentre = document.getElementById('noticeCentre');
+    var selProg = document.getElementById('noticeProgramme');
+    if (!list || !empty || !selCentre || !selProg || !selRc) return;
+
+    var all = [];
+
+    function el(tag, cls, text){
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function safe(url){ return /^https:\/\//.test(url || ''); }
+    function link(url, label){
+      var a = el('a', '', label);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      return a;
+    }
+
+    function rcOk(n){
+      var v = selRc.value;
+      if (!n.rc) return true;
+      return v === 'both' ? (n.rc === 'Bhubaneswar' || n.rc === 'Rairangpur') : n.rc === v;
+    }
+    function centreOk(n, cv){
+      if (!cv || !(n.sessions && n.sessions.length)) return true;
+      return n.sessions.some(function(s){ return s.centre === cv; });
+    }
+    function progOk(n, pr){
+      if (!pr || !(n.programmes && n.programmes.length)) return true;
+      return n.programmes.indexOf(pr) !== -1;
+    }
+
+    function sessionRow(s){
+      var li = el('li', 'notice-session');
+      li.appendChild(el('span', 'notice-time', s.time || ''));
+      li.appendChild(el('span', '', (s.name || '') + (s.centre ? ' (' + s.centre + ')' : '')));
+      if (safe(s.link)) li.appendChild(link(s.link, 'Join'));
+      return li;
+    }
+
+    function noticeCard(n, cv){
+      var li = el('li', 'notice');
+      var meta = [n.date, n.rc ? 'RC ' + n.rc : ''].filter(Boolean).join(' · ');
+      if (meta) li.appendChild(el('time', 'notice-date', meta));
+      li.appendChild(el('b', 'notice-title', n.title || ''));
+      if (n.text) li.appendChild(el('p', 'notice-text', n.text));
+      if (n.sessions && n.sessions.length) {
+        var ul = el('ul', 'notice-sessions');
+        n.sessions.filter(function(s){ return !cv || s.centre === cv; }).forEach(function(s){ ul.appendChild(sessionRow(s)); });
+        li.appendChild(ul);
+      }
+      if (safe(n.link)) li.appendChild(link(n.link, n.linkLabel || 'Open link'));
+      return li;
+    }
+
+    function render(){
+      var cv = selCentre.value, pr = selProg.value;
+      var items = all.filter(function(n){ return rcOk(n) && centreOk(n, cv) && progOk(n, pr); });
+      list.textContent = '';
+      var groups = [], byCat = {};
+      items.forEach(function(n){
+        var c = n.category || 'Other';
+        if (!byCat[c]) { byCat[c] = []; groups.push(c); }
+        byCat[c].push(n);
+      });
+      groups.forEach(function(c){
+        list.appendChild(el('h3', 'notice-group', c));
+        var ul = el('ul', 'notices');
+        byCat[c].forEach(function(n){ ul.appendChild(noticeCard(n, cv)); });
+        list.appendChild(ul);
+      });
+      empty.hidden = items.length > 0;
+    }
+
+    function fillSelects(studyList){
+      // Study centres: every centre in the study-centre list, plus any centre named only in a notice.
+      var names = {};
+      all.forEach(function(n){ (n.sessions || []).forEach(function(s){ if (s.centre && !names[s.centre]) names[s.centre] = s.name || s.centre; }); });
+      (studyList || []).forEach(function(c){ if (!names[c.code]) names[c.code] = c.name; });
+      Object.keys(names).sort(function(a, b){ return names[a].localeCompare(names[b]); }).forEach(function(code){
+        var o = el('option', '', names[code] + ' (' + code + ')');
+        o.value = code;
+        selCentre.appendChild(o);
+      });
+      var progs = {};
+      all.forEach(function(n){ (n.programmes || []).forEach(function(p){ progs[p] = true; }); });
+      Object.keys(progs).sort().forEach(function(p){
+        var o = el('option', '', p); o.value = p; selProg.appendChild(o);
+      });
+    }
+
+    selRc.addEventListener('change', render);
+    selCentre.addEventListener('change', render);
+    selProg.addEventListener('change', render);
+
+    window.noticesReady = Promise.all([
+      fetch('data/notices.json').then(function(r){ if (!r.ok) throw new Error('notices'); return r.json(); }),
+      fetch('data/study-centres.json').then(function(r){ return r.ok ? r.json() : { centres: [] }; }).catch(function(){ return { centres: [] }; })
+    ]).then(function(v){
+      all = (v[0].notices || []).slice().sort(function(a, b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+      fillSelects(v[1].centres || []);
+      render();
+    }).catch(function(){ all = []; render(); });
+
+  });
+})();
