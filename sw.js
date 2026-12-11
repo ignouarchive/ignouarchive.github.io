@@ -7,7 +7,7 @@ const CACHE = 'ignou-archive-v3';
 const PRECACHE = [
   './',
   'index.html',
-  'styles.css?v=1',
+  'styles.css?v=2',
   'auth.js?v=separate1',
   'js/analytics.js',
   'js/assignments.js',
@@ -27,6 +27,8 @@ const PRECACHE = [
   'data/rc-cities.json',
   'data/regional-centres.json',
   'data/rc-places.json',
+  'data/study-centres.json',
+  'js/study-centres.js',
   'js/centre-finder.js',
   'icon.svg',
   'manifest.webmanifest',

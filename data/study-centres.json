@@ -1,0 +1,781 @@
+{
+ "source": "https://www.ignou.ac.in/ (Bhubaneswar Regional Centre, Study Centres list, 8 pages)",
+ "regional_centre": "Bhubaneswar",
+ "jurisdiction": "State of Orissa (District: Angul, Bhadrak, Baragarh, Balasore, Cuttack, Deogarh, Dhenkanal, Ganjam, Gajapati, Jharsuguda, Jajpur, Gagatsinghpur, Khordha, Keonjhar, Kandhamal, Kendrapara, Mayurbhanj, Nayagarh, Puri, Sambalpur, Sundergarh)",
+ "centres": [
+  {
+   "code": "2153D",
+   "name": "Centre-RA SAHAYA",
+   "contact": "Mr Dillip Kumar Nanda IGNOU Special Study Centre-RA SAHAYA, BHUBANESHWAR",
+   "phones": [
+    "06753-265191(O)"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , DNHE , CFN , CNCC , B.Com , PGDBP , CFS , CWDL"
+  },
+  {
+   "code": "21102P",
+   "name": "Study Centre College",
+   "contact": "Dr Sanjaya Kumar Dash IGNOU Prog. Study Centre, Study CentreCollege BHUBANESHWAR",
+   "phones": [
+    "0674-2562360"
+   ],
+   "email": null,
+   "programmes": "DVAPFV"
+  },
+  {
+   "code": "21135P",
+   "name": "Aditya Care Hospital",
+   "contact": "Dr Mahendra Prasad Tripathy Programme Incharge,IGNOU Programme Study Centre,Aditya Care Hospital,Plot No.-329/1929(P),Chandrasekharpur (Near Damana Square), Bhubaneswar",
+   "phones": [],
+   "email": null,
+   "programmes": "PGDCC"
+  },
+  {
+   "code": "2197P",
+   "name": "Anandpur Anchalika Training College",
+   "contact": "Dr Adikanda Behera IGNOU Programme Study Centre, Anandpur Anchalika Training College , KEONJHAR BHUBANESHWAR",
+   "phones": [
+    "06731-240438"
+   ],
+   "email": null,
+   "programmes": "BEd"
+  },
+  {
+   "code": "2180D",
+   "name": "Anchalika Mahavidyalaya",
+   "contact": "Sh Santosh Kumar Pradhan IGNOU Special Study Centre, Anchalika Mahavidyalaya, BHUBANESHWAR",
+   "phones": [
+    "06847-263544"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , CLP"
+  },
+  {
+   "code": "21153P",
+   "name": "AT- Chhatratora",
+   "contact": "Sh Sangram Keshari Bal Programme Incharge, IGNOU PSCTYAGA, AT- Chhatratora, P.O.-Mahanga, Dist.-Cuttack, Bhubaneswar",
+   "phones": [],
+   "email": null,
+   "programmes": "FCED , B.Ed (SE)"
+  },
+  {
+   "code": "21133",
+   "name": "B.B. Mahavidyalaya Harichandanpur",
+   "contact": "Dr Basanta Kumar Mohapatra Coordinator,IGNOU Study Centre,B. B. Mahavidyalaya Harichandanpur,Dist.-Keonjhar, BHUBANESHWAR",
+   "phones": [],
+   "email": null,
+   "programmes": "MAH , MSO , BA , BPP , PGDRD , MARD , B.Com"
+  },
+  {
+   "code": "2111",
+   "name": "B.J.B. Autonomous College",
+   "contact": "Dr. Hrushikesh Mohanty IGNOU Study Centre, B.J.B. Autonomous College BHUBANESHWAR",
+   "phones": [
+    "0674-2430148(O)"
+   ],
+   "email": "sc2111@hotmail.com",
+   "programmes": "MEG , MHD , PGDDE , PGDHE , CIG , MEC , MAH , MPS , MPA , MSO , MTM , DCE , BA , BPP , PGDDM , PGJMC , PGDRPP , CDM , CHR , BSW , DECE , DNHE , CFN , CNCC , CAFE , CRD , PGDRD , MARD , MSW , B.Com , BSc , DWED , BTS , BEd , CCP , DTS , CTS , PGDT , CWDL , CWED , CTE"
+  },
+  {
+   "code": "21106B",
+   "name": "Baba Bhairabananda Mahavidyalaya",
+   "contact": "Dr B. K. Mishra Coordinator,IGNOU Study Centre, Baba Bhairabananda Mahavidyalaya,Chandikhole, Jajpur, BHUBANESHWAR",
+   "phones": [
+    "06725-220288"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , CFN , B.Com"
+  },
+  {
+   "code": "21111B",
+   "name": "Bamra Trust Fund College",
+   "contact": "Dr Binod Bihari Naik Coordinator,IGNOU Study Centre,Bamra Trust Fund College,AT/PO. Bamra,Dist. Sambalpur, Bhubaneswar",
+   "phones": [],
+   "email": null,
+   "programmes": "DAFE , CIG , MEC , MAH , MPS , BA , BPP , CAFE , CRD , PGDRD , B.Com , CTS , CLP"
+  },
+  {
+   "code": "21107B",
+   "name": "Barsahi P. S. College",
+   "contact": "Dr Pravakar Sahu Coordinator,IGNOU Study Centre,Barsahi P. S. College,AT/PO. BarsahiDist. Mayurbhanj, BHUBANESHWAR",
+   "phones": [],
+   "email": null,
+   "programmes": "BA , BPP , B.Com"
+  },
+  {
+   "code": "21189",
+   "name": "Belpahar College",
+   "contact": "Belpahar, Dist: Jharsuguda ; ODISHA - 768217",
+   "phones": [],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "21108B",
+   "name": "Bonaigarh College",
+   "contact": "Dr Madan Mohan Mahanta Coordinator,IGNOU Study Centre,Bonaigarh College,AT/PO. BonaigarhDist. Sundargarh, BHUBANESHWAR",
+   "phones": [],
+   "email": null,
+   "programmes": "BA , BPP , CRD , CLP"
+  },
+  {
+   "code": "2191",
+   "name": "BOSE (Engineering School)",
+   "contact": "Dr. Manoranjan Samal IGNOU Programme Study Centre, BOSE (Engineering School) CUTTACK",
+   "phones": [
+    "0671-2424092"
+   ],
+   "email": "bisnusahoo@gmail.com",
+   "programmes": "MEG , MHD , BTCM"
+  },
+  {
+   "code": "2100",
+   "name": "C-1 Institutional Area",
+   "contact": "Dr S. K. Tripathy IGNOU Regional Centre,C-1 Institutional Area, BHUBANESHWAR , 2301250, 2301352",
+   "phones": [
+    "0674-2301348"
+   ],
+   "email": "rcbhubaneswar@ignou.ac.in",
+   "programmes": "PGDLAN , BCA , CLP"
+  },
+  {
+   "code": "21144P(V)",
+   "name": "Central Tool Room & Training Centre",
+   "contact": "Sh Lingam Rajasekhar Programme Incharge,IGNOU Programme Study Centre,Central Tool Room & Training Centre, B-36, Chandaka Industrial Area, Bhubaneswar",
+   "phones": [
+    "0674-2743349"
+   ],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "21128D",
+   "name": "Circle Jail",
+   "contact": "Dr. Gopabandhu Mallick Coordinator, IGNOU Special Study Centre, Circle Jail, Berhampur, Bhubaneswar",
+   "phones": [
+    "0680-2402151"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , PGDRD"
+  },
+  {
+   "code": "21127D",
+   "name": "Circle Jail (21127D)",
+   "contact": "Shri Dharanidhar Das Coordinator,IGNOU Special Study Centre,Circle Jail, Cuttack, At-Choudwar,P.O.-Charbatia, Dist.-Cuttack, Bhubaneswar",
+   "phones": [
+    "0671-2494209"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , CRD , PGDRD , B.Com"
+  },
+  {
+   "code": "2194P",
+   "name": "College of Home Science",
+   "contact": "Dr. Snehalata Nanda IGNOU Programme Study Centre, College of Home Science, BHUBANESHWAR",
+   "phones": [
+    "0674-2402818(O)"
+   ],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "2137P",
+   "name": "College of Nursing, M.K.C.G.Medical College",
+   "contact": "Prof. Rajlakshmi Mishra IGNOU Prog. Study Centre,College of Nursing, M.K.C.G.Medical College , BERHAMPUR /2212492(O)",
+   "phones": [
+    "0680-2204791"
+   ],
+   "email": null,
+   "programmes": "BTCM"
+  },
+  {
+   "code": "2196P",
+   "name": "College of Teacher Education Naya Bazar",
+   "contact": "Dr. Prasanna Kumar Mishra IGNOU Programme Study Centre, College of Teacher Education ROURKELA",
+   "phones": [
+    "06731-240438"
+   ],
+   "email": null,
+   "programmes": "BEd"
+  },
+  {
+   "code": "2162P",
+   "name": "College of Teacher EducationAT",
+   "contact": "Dr Puspalata Sahoo IGNOU Prog. Study Centre, College of Teacher Education BALASORE",
+   "phones": [
+    "06782-269414(O)"
+   ],
+   "email": null,
+   "programmes": "PGDAE , BEd"
+  },
+  {
+   "code": "2160P",
+   "name": "College of Teachers Education",
+   "contact": "Dr. Smita Mishra Nalini Devi Women’s College of,Teachers Education, Unit-III Kharvela Nagar, BHUBANESHWAR",
+   "phones": [
+    "0674-2395331(O)"
+   ],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "2186D",
+   "name": "Council for Integrated Tribal Research and Awareness Programme",
+   "contact": "Dr Minati Kumari Panigrahi IGNOU Special Study Centre(M), Maulana Abdul Kalam Azad Multipurpose AMLAPADA BHUBANESHWAR",
+   "phones": [
+    "06842-254375"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , CFN , CIT , B.Com , CWDL , CLP"
+  },
+  {
+   "code": "2112",
+   "name": "D.D.College",
+   "contact": "Dr Banabehari Mishra IGNOU Study Centre, D.D.College BHUBANESHWAR",
+   "phones": [
+    "06766-258081(O)"
+   ],
+   "email": "sc2114@hotmail.com",
+   "programmes": ""
+  },
+  {
+   "code": "21181D",
+   "name": "D.P. Mishra Institute for Advance Studies in Special Education & Technology (DPMIASSE & T)",
+   "contact": "Sh Cordinator IGNOU Special Study Centre,D.P. Mishra Institute for Advance Studies in Special Education & Technology (DPMIASSE & T), AT-Sreemayee Peetha, Sisu Vihar, Infront of C.H.C., P.O.-Kodala, Dist.",
+   "phones": [
+    "06810-268473"
+   ],
+   "email": "salma.bdvikas@yahoo.com",
+   "programmes": "BEd"
+  },
+  {
+   "code": "21116",
+   "name": "Deogarh College",
+   "contact": "Sh Basanta Kumar Dash Coordinator,IGNOU Study Centre,Deogarh College, At/P.O.-Purunagarh,Dist. Deogarh, Bhubaneswar",
+   "phones": [
+    "06641-226415"
+   ],
+   "email": null,
+   "programmes": "MAH , BA , BPP , BCA , CFN , CRD , PGDRD , MARD , B.Com , BTS , DTS , CTS , CWDL"
+  },
+  {
+   "code": "2147P",
+   "name": "Deptt. Of Geriatric Medicine",
+   "contact": "Prof D. N. Maharana IGNOU Prog. Study Centre, Deptt. Of Geriatric Medicine CUTTACK /2445791",
+   "phones": [
+    "0671-2443367"
+   ],
+   "email": null,
+   "programmes": "PGDGM"
+  },
+  {
+   "code": "2149P",
+   "name": "Dibakar Patnaik Institute of Advanced Studies in Education",
+   "contact": "Dr. Maheswar Panda IGNOU PROG.Study Centre Dibakar Patnaik Institute of Advanced Studies in Education (DPIASE) BEHRAMPUR DISTT GANJAM",
+   "phones": [
+    "0680-2248598(O)"
+   ],
+   "email": null,
+   "programmes": "BEd"
+  },
+  {
+   "code": "21109B",
+   "name": "Dina Krushna College",
+   "contact": "Dr Ramesh Chandra Rout Coordinator,IGNOU Study Centre,Dina Krushna College,AT/PO. Dhansimulia, Jaleswar Dist, Bhubaneswar",
+   "phones": [
+    "06781-222248"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , CFN , CNCC , CRD , MARD , B.Com , DTS , CTE , CLP"
+  },
+  {
+   "code": "21194P",
+   "name": "DIRECTORATE OF WATER MANAGEMENT",
+   "contact": "CHANDRASEKHARPUR, NEAR RAIL VIHAR, BHUBANESWAR, ODISHA- 751016",
+   "phones": [],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "21134D",
+   "name": "District Jail (Zilla Karagar)",
+   "contact": "Sh Cordinator IGNOU Special Study Centre,District Jail (Zilla Karagar), Balasore, Bhubaneswar",
+   "phones": [
+    "06782-262101"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , CRD , PGDRD , B.Com"
+  },
+  {
+   "code": "2106",
+   "name": "F.M.Autonomous College",
+   "contact": "Dr. Umakanta Samal IGNOU Study Centre, F.M.Autonomous College Balasore BALASORE",
+   "phones": [
+    "06782-267681(O)"
+   ],
+   "email": "sc2108@hotmail.com",
+   "programmes": "CIG , MEC , MAH , MPA , BA , BPP , PGDDM , CHR , MCA , BCA , BSW , CFN , CRD , PGDRD , MARD , B.Com , BTS , DTS , CTS"
+  },
+  {
+   "code": "2108",
+   "name": "G. M. College",
+   "contact": "Dr. Kamadeb Sahu IGNOU Study Centre, G. M. College,sambhalpur BHUBANESHWAR",
+   "phones": [
+    "06842-211166(O)"
+   ],
+   "email": null,
+   "programmes": "MEG , MHD , PGDDE , PGDHE , CIG , MEC , MAH , MPS , MPA , MSO , BA , BPP , BLIS , MCA , BCA , BSW , CFN , CRD , MCom , PGDRD , MARD , B.Com , BTS , DTS , CTS"
+  },
+  {
+   "code": "2109",
+   "name": "Govt. College",
+   "contact": "Shri K.H. Badatya IGNOU Study Centre, Govt. College, Phulbani BHUBANESHWAR",
+   "phones": [
+    "0674-2430148(O)"
+   ],
+   "email": "sc2111@hotmail.com",
+   "programmes": "CIG , BA , BPP , CTPM , BCA , CFN , PGDRD , MARD , B.Com , CWDL , CWED"
+  },
+  {
+   "code": "2105",
+   "name": "Govt. College",
+   "contact": "Dr. Chinmaya Kumar Pradhan IGNOU Study Centre, Govt. College ANGUL",
+   "phones": [
+    "06764-232350(O)"
+   ],
+   "email": "sc2105@hotmail.com",
+   "programmes": "PGDHE , BA , BPP , PGJMC , CHR , CFN , CRD , PGDRD , MARD , B.Com"
+  },
+  {
+   "code": "2103",
+   "name": "Govt. College",
+   "contact": "Dr. Arjun Meher IGNOU Study Centre,Govt. College ROURKELA",
+   "phones": [
+    "0661-2664670(O)"
+   ],
+   "email": "sc2103@hotmail.com",
+   "programmes": "MEG , PGDDE , PGDHE , CIG , MEC , MAH , MPS , MPA , MSO , MTM , BA , BPP , BLIS , PGDDM , CDM , MCA , BCA , BSW , DECE , DNHE , CFN , CNCC , CRD , PGDIBO , MCom , PGDRD , MARD , B.Com , BSc , BTS , CFS , DTS , CTS , CWDL , CTE"
+  },
+  {
+   "code": "21131P",
+   "name": "Hi-Tech Medical College & Hospital",
+   "contact": "Sh Cordinator IGNOU Prog. Study Centre,Hi-Tech Medical College & Hospital, Pandara, P.O.-Rasulgarh, Bhubaneswar , 2371407,2371408",
+   "phones": [
+    "0674-2371406"
+   ],
+   "email": null,
+   "programmes": "DNA"
+  },
+  {
+   "code": "2122D",
+   "name": "IIYD,Kalinga",
+   "contact": "Sh P. C. Mishra IGNOU Special Study Centre,IIYD,Kalinga,Khadamal BHUBANESHWAR",
+   "phones": [
+    "06847-263052(O)"
+   ],
+   "email": "iiyd@hotmail.com",
+   "programmes": ""
+  },
+  {
+   "code": "2148P",
+   "name": "Institute of Advanced Studies in Education (DPMIASE)",
+   "contact": "Dr. Nirupama Barpanda IGNOU Prog. Study Centre,Institute of Advanced Studies in Education (DPMIASE), Sambhalpur BHUBANESHWAR",
+   "phones": [
+    "0663-2412590(O)"
+   ],
+   "email": null,
+   "programmes": "BEd"
+  },
+  {
+   "code": "21151D(CNRI)",
+   "name": "Jan Kalyan Organisation for Social Action (JOSA)",
+   "contact": "Sh Basanta Kumar Mohanty Coordinator,IGNOU Special Study Centre,Jan Kalyan Organisation for Social Action(JOSA), AT/PO- Khalagaon,Via-Machhagaon, Balikuda,Dist.-Jagatsinghpur, Bhubaneswar",
+   "phones": [
+    "0672-232301"
+   ],
+   "email": null,
+   "programmes": "BPP , CLP"
+  },
+  {
+   "code": "21100D",
+   "name": "JBS College of Technical Education",
+   "contact": "Mr. Rabindranath Nayak JBS College of Technical Education, ANGUL",
+   "phones": [
+    "06764-293227"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , CFN , CNCC , B.Com , CWDL , CLP"
+  },
+  {
+   "code": "2142P",
+   "name": "Jharsuguda Engineering School",
+   "contact": "Sh Upendra Kumar Mallick IGNOU Programme Study Centre, Jharsuguda Engineering School,Jharsuguda BHUBANESHWAR",
+   "phones": [
+    "06645-274290(O)"
+   ],
+   "email": null,
+   "programmes": "BTCM"
+  },
+  {
+   "code": "2135",
+   "name": "K.S.U.B. College",
+   "contact": "Dr. Nilanchal Muni IGNOU Study Centre, K.S.U.B. College BHANGAGARH",
+   "phones": [
+    "06821-242234(O)"
+   ],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "2195P",
+   "name": "Kabi Samrat Upendra Bhanja College of Teacher Education",
+   "contact": "Dr Bhagirathi Sahu IGNOU Programme Study Centre,Kabi Samrat Upendra Bhanja College of Teacher Education BHANGAGARH",
+   "phones": [
+    "06821-241260"
+   ],
+   "email": null,
+   "programmes": "BEd"
+  },
+  {
+   "code": "2141",
+   "name": "Kendrapara College",
+   "contact": "Dr. Girish Chandra Patra IGNOU Study Centr, Kendrapara College KENDRAPARA",
+   "phones": [
+    "06727-221685(O)"
+   ],
+   "email": "dash_aln@Rediffmail.com",
+   "programmes": ""
+  },
+  {
+   "code": "21120B",
+   "name": "Khaira College",
+   "contact": "Dr. Anadi Charan Rout Coordinator,IGNOU Study CentrE,Khaira College, Khaira,Dist.-Balasore, Bhubaneswar",
+   "phones": [
+    "06788-233242"
+   ],
+   "email": null,
+   "programmes": "CIG , BA , BPP , CLP"
+  },
+  {
+   "code": "2104",
+   "name": "Khallikote College",
+   "contact": "Dr. Prasant Kumar Satapathy IGNOU Study Centre,Khallikote College BEHRAMPUR DISTT GANJAM",
+   "phones": [
+    "0680-2224614(O)"
+   ],
+   "email": "sc_2104@hotmail.com",
+   "programmes": "MEG , CIG , MEC , MAH , MPS , MPA , MSO , DCE , BA , BPP , BLIS , CDM , BCA , BSW , DECE , DNHE , CFN , CNCC , PGDIBO , MCom , PGDRD , MARD , B.Com , BSc , BTS , CFS , DTS , CTS , CWDL"
+  },
+  {
+   "code": "2101",
+   "name": "KIIT",
+   "contact": "Sh J. R. Mohanty Campus-2, Patia, Bhubaneswar BHUBANESHWAR",
+   "phones": [
+    "0674-2725002"
+   ],
+   "email": "sc2101@hotmail.com",
+   "programmes": "MLIS , BLIS , MCA , PGDIBO , MCom , BTCM"
+  },
+  {
+   "code": "2178D",
+   "name": "KPD Women’s College",
+   "contact": "Mrs Purnamasi Devi IGNOU Special Study Centre(W), KPD Women’s College BHUBANESHWAR",
+   "phones": [
+    "06757-220660"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , CFN"
+  },
+  {
+   "code": "21117",
+   "name": "Kuchinda College",
+   "contact": "Sh Khageshwar Dash Coordinator,IGNOU Study Centre,Kuchinda College, P.O.-Kuchinda,Dist. Sambalpur, Bhubaneswar",
+   "phones": [
+    "06642-220030"
+   ],
+   "email": null,
+   "programmes": "MEG , CIG , BA , BPP , CHR , B.Com , CLP"
+  },
+  {
+   "code": "21129P",
+   "name": "L.V. Prasad Eye Institute",
+   "contact": "Dr. Aparna Rao Programme Incharge,IGNOU PSC,L.V. Prasad Eye Institute,Patia, Bhubaneswar ,3207018",
+   "phones": [
+    "0674-39892020"
+   ],
+   "email": null,
+   "programmes": "BSCHOT"
+  },
+  {
+   "code": "2114",
+   "name": "M.P.C.Autonomous College",
+   "contact": "Shri Debasis Mohanty IGNOU Study Centre, M.P.C.Autonomous BARIPADA",
+   "phones": [
+    "06792-252612(O)"
+   ],
+   "email": "sc2114@hotmail.com",
+   "programmes": ""
+  },
+  {
+   "code": "21195D",
+   "name": "MANGALA MAHAVIDYALAYA",
+   "contact": "AT/PO: KAKATPUR DIST: PURI; ODISHA - 752108",
+   "phones": [],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "21130P",
+   "name": "Medical College & Hospital",
+   "contact": "Ms. Anasuya Pattnaik Programme Incharge,IGNOU Prog. Study Centre,Hi-Tech Medical College & Hospital,Pandara P.O.-Rasulgarh, Bhubaneswar , 2371407,2371408",
+   "phones": [
+    "0674-2371406"
+   ],
+   "email": null,
+   "programmes": "BScN(PB)"
+  },
+  {
+   "code": "2138",
+   "name": "N. C. College",
+   "contact": "Dr D.N. Lenka IGNOU Study Centre,N. C. College Jaipur",
+   "phones": [
+    "06728-224701 (O)"
+   ],
+   "email": "ign_2138@yahoo.com",
+   "programmes": ""
+  },
+  {
+   "code": "2164P",
+   "name": "Nabakrushna College of TeacherEducation",
+   "contact": "Dr K. P. Mishra IGNOU Prog. Study Centre Nabakrushna College of ANGUL",
+   "phones": [
+    "06764-233903(O)"
+   ],
+   "email": null,
+   "programmes": "BEd"
+  },
+  {
+   "code": "21154P",
+   "name": "National Institute for the Hearing Handicapped",
+   "contact": "Shri Ajaya Kumar Mahapatra Programme Incharge,IGNOU PSCAli Yavar Jung,National Institute for the Hearing Handicapped, Regional Centre, T.C.T.D., Ogalpada, Hospital Chhak, Janla, Dist.-Khurda, Bhubaneswar",
+   "phones": [
+    "0674-2460641"
+   ],
+   "email": null,
+   "programmes": "B.Ed (SE)"
+  },
+  {
+   "code": "2159P",
+   "name": "Neelachal Institute of Medical",
+   "contact": "Dr. Umesh Chandra Parida GNOU Prog. Study Centre,Neelachal Institute of Medical BHUBANESHWAR -94(O)",
+   "phones": [
+    "0674-2536590"
+   ],
+   "email": null,
+   "programmes": "PGDHHM"
+  },
+  {
+   "code": "21105B",
+   "name": "Olaver College",
+   "contact": "Shri Haladhar Behera IGNOU Study Centre Olaver College, KENDRAPARA",
+   "phones": [
+    "06729-278729"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , B.Com , BEd , CLP"
+  },
+  {
+   "code": "21148P",
+   "name": "Open Learning System",
+   "contact": "Mrs Kasturi Mohapatra Programme Incharge,IGNOU Programme Study Centre,Open Learning System,Plot No.-G-3/A/1, Gadakana Mouza, P.O.-Mancheswar Railway Colony, Near Press Chhak, Bhubaneswar , 2801806",
+   "phones": [
+    "0674-2801626"
+   ],
+   "email": null,
+   "programmes": "CESE(CP)"
+  },
+  {
+   "code": "21190",
+   "name": "P N[AUTO]COLLEGE",
+   "contact": "AT/PO/DIST: KHURDA; ODISHA - 752055",
+   "phones": [],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "21110D",
+   "name": "P.Staff Satseva Sanghaq",
+   "contact": "Dr Krishna Chandra Pattanaik Coordinator,IGNOU Special Study Centre,P.Staff Satseva Sangha,AT/PO Sagargaon,Via- Bolagarh, Dist. Khurda, BHUBANESHWAR",
+   "phones": [],
+   "email": null,
+   "programmes": "BA , BPP , CFN , CRD , B.Com"
+  },
+  {
+   "code": "2134",
+   "name": "Panchayat Junior College",
+   "contact": "Shri Lokanath Behera IGNOU Study Centre ,Panchayat Junior College BARGARH DISTRICT",
+   "phones": [
+    "06646-233847(O)"
+   ],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "21115B",
+   "name": "Paradip College",
+   "contact": "Shri Akshaya Kumar Palai Coordinator,IGNOU Study Centre,Paradip College, Paradip Port,Dist. Jagatsinghpur, Bhubaneswar",
+   "phones": [
+    "06722-222379"
+   ],
+   "email": null,
+   "programmes": "MAH , DCE , BA , BPP , CFN , CRD , MARD , DTS , CWDL"
+  },
+  {
+   "code": "21152P",
+   "name": "PSC Chetna Institute for the Mentally Handicapped",
+   "contact": "Sh Binaya Bhushan Programme Incharge,IGNOU PSC Chetna Institute for the Mentally Handicapped, Teachers Training Centre, A/3, Institutional Area, Near Hotel Swosti Plaza, P.O.-R.R.L. Campus, Bhubaneswar",
+   "phones": [],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "21177P",
+   "name": "Public Health Resource Network",
+   "contact": "Sh S. N. Patnaik Programme Incharge,IGNOU Prog. Study Centre,Public Health Resource Network,Plot No.-253/586, Paika Nagar (West),Baramunda, Bhubaneswar",
+   "phones": [
+    "0674-6531770"
+   ],
+   "email": "phrnorissa@gmail.com",
+   "programmes": "PGDDHM"
+  },
+  {
+   "code": "2150P",
+   "name": "Radhanath Institute of Advanced Studies",
+   "contact": "Dr. Harekrushna Sahoo IGNOU PROG. Study Centre, Radhanath Institute of Advanced Studies BHUBANESHWAR",
+   "phones": [
+    "0671-2368548(O)"
+   ],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "2102",
+   "name": "Ravenshaw University",
+   "contact": "Dr R. K. Parida IGNOU Study Centre,Ravenshaw University, CUTTACK",
+   "phones": [
+    "0671-2622181"
+   ],
+   "email": "sc2102@hotmail.com",
+   "programmes": "MEG , PGDHE , CIG , MEC , MAH , MPS , MPA , MSO , DCE , BA , BPP , BLIS , PGJMC , MCA , BCA , BSW , DECE , DNHE , CFN , CNCC , CAFE , CRD , PGDRD , MARD , B.Com , DWED , BTS , CFS , CCP , DTS , CTE"
+  },
+  {
+   "code": "2119",
+   "name": "S.C.S.Autonomous College",
+   "contact": "Dr. Jagannath Prasad Pattnaik IGNOU Study Centre,Bhadrak College Bhadrak BHUBANESHWAR",
+   "phones": [
+    "06752-227413(O)"
+   ],
+   "email": "sc2119@hotmail.com",
+   "programmes": ""
+  },
+  {
+   "code": "2121",
+   "name": "S.K.C.G. College",
+   "contact": "Dr. Ranjit Kumar Pati IGNOU Study Centre, S.C.S.Autonomous College BHUBANESHWAR /223823(O)",
+   "phones": [
+    "06815-223511"
+   ],
+   "email": "sc_2121@hotmail.com",
+   "programmes": ""
+  },
+  {
+   "code": "21179P",
+   "name": "Sanskar (Indian School of Cultured Philosophy)",
+   "contact": "Sh Niranjan Mohanty Programme Incharge IGNOU Programme Study Centre,Sanskar (Indian School of Cultured Philosophy), Indiragandhi Padia, P.O.-Pallahat, Dist.-Khurda Bhubaneswar",
+   "phones": [
+    "06755-221249"
+   ],
+   "email": null,
+   "programmes": "CPAOS , CPAHM , CVAP , CVAA"
+  },
+  {
+   "code": "2116P",
+   "name": "SCB Medical College",
+   "contact": "Prof Shyama Kanungo IGNOU Prog. Study Centre.,SCB Medical College CUTTACK",
+   "phones": [
+    "06784-240501(O)"
+   ],
+   "email": "sc2118@hotmail.com",
+   "programmes": "PGDMCH"
+  },
+  {
+   "code": "21143P",
+   "name": "Southern Electricity Supply Company of Orissa Ltd",
+   "contact": "Sh Pradeep Kumar Rao Programme Incharge,Southern Electricity Supply Company of Orissa Ltd.,132/33 KV Sub-Station, Ambagada, Berhampur, Dist.-Ganjam, Bhubaneswar",
+   "phones": [
+    "0680-2202348"
+   ],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "21149P",
+   "name": "Sum Nursing College",
+   "contact": "Ms Sasmita Das Programme Incharge,IGNOU Programme Study Centre,Sum Nursing College,Sum Hospital Campus,K-8, Kalinga Nagar,Ghatikia, Bhubaneswar",
+   "phones": [
+    "0674-2384247"
+   ],
+   "email": null,
+   "programmes": "BScN(PB)"
+  },
+  {
+   "code": "2192D",
+   "name": "Talcher College",
+   "contact": "Sh Dillip Kumar Pradhan IGNOU Special Study Centre, Talcher College ANGUL",
+   "phones": [
+    "06760-242632"
+   ],
+   "email": null,
+   "programmes": "BA , BPP , BCA , B.Com , BTS , CLP"
+  },
+  {
+   "code": "21182",
+   "name": "U N [AUTONOMOUS] COLLEGE OF SCIENCE AND TECHNOLOGY",
+   "contact": "AT/PO: ADASPUR; DIST: CYTTACK; ODISHA - 754011",
+   "phones": [],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "2198P",
+   "name": "Utkal Mani Gopabandhu College of Teacher Education",
+   "contact": "Dr S. N. Paikray IGNOU Programme Study Centre, Utkal Mani Gopabandhu College, BARIPADA BHUBANESHWAR",
+   "phones": [
+    "06792-253948"
+   ],
+   "email": null,
+   "programmes": "BEd"
+  },
+  {
+   "code": "2146D",
+   "name": "Viswa Yuva Kendra",
+   "contact": "Sh Manoj Kumar Mohapatra IGNOU Special Study Centre-RA,Kishorganj KISHANGANJ",
+   "phones": [
+    "06763-255020(O)"
+   ],
+   "email": null,
+   "programmes": ""
+  },
+  {
+   "code": "21142P",
+   "name": "Western Electricity Supply Company of Orissa",
+   "contact": "Sh Debanand Samal Programme Incharge,Western Electricity Supply Company of Orissa Ltd.,Burla, Sambalpur, Bhubaneswar",
+   "phones": [
+    "0663-2432115"
+   ],
+   "email": null,
+   "programmes": ""
+  }
+ ]
+}

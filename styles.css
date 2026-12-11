@@ -1094,3 +1094,14 @@ section.panel:has(> .suggest-row){position:relative}
 .search-cat .centre-line{margin:.15rem 0 0;font-size:.92rem;overflow-wrap:anywhere}
 .search-cat .centre-row a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px}
 .search-cat .centre-row .muted{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
+
+/* Study Centre picker (Bhubaneswar card, Contacts tab) */
+.sc{margin:.9rem 0 .4rem}
+.sc label{display:block;font-weight:600;margin-bottom:.4rem}
+.sc select{width:100%;max-width:420px;padding:.6rem .8rem;border:1px solid var(--line);border-bottom:4px solid var(--brass);border-radius:6px;background:var(--card)}
+.sc > .muted{margin:.35rem 0 0;font-size:.88rem;color:var(--muted)}
+.sc-out{margin-top:.6rem;padding-top:.5rem;border-top:1px solid var(--line)}
+.sc-out p{margin:.15rem 0}
+.sc-name{font-weight:600}
+.sc-line{font-size:.92rem;overflow-wrap:anywhere}
+.sc-out a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px}

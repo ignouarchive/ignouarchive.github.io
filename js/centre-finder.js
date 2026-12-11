@@ -6,7 +6,7 @@
   var cnt = document.getElementById('cCount');
   if (!box || !out || !cnt) return;
 
-  var cities = null, states = null, places = null, loading = null;
+  var cities = null, states = null, places = null, studies = null, loading = null;
 
   function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
@@ -15,12 +15,14 @@
       loading = Promise.all([
         fetch('data/rc-cities.json').then(function(r){ if (!r.ok) throw new Error('cities'); return r.json(); }),
         fetch('data/regional-centres.json').then(function(r){ if (!r.ok) throw new Error('centres'); return r.json(); }),
-        fetch('data/rc-places.json').then(function(r){ if (!r.ok) throw new Error('places'); return r.json(); }).catch(function(){ return { states: {} }; })
+        fetch('data/rc-places.json').then(function(r){ if (!r.ok) throw new Error('places'); return r.json(); }).catch(function(){ return { states: {} }; }),
+        fetch('data/study-centres.json').then(function(r){ if (!r.ok) throw new Error('study'); return r.json(); }).catch(function(){ return { centres: [] }; })
       ]).then(function(v){
         cities = v[0].centres || [];
         states = v[1].states || [];
         places = v[2].states || {};
-      }).catch(function(){ cities = []; states = []; places = {}; });
+        studies = { rc: v[3].regional_centre || '', list: v[3].centres || [] };
+      }).catch(function(){ cities = []; states = []; places = {}; studies = { rc: '', list: [] }; });
     }
     return loading;
   }
@@ -98,6 +100,20 @@
     return li;
   }
 
+  // Study centres (Bhubaneswar list): matched by name or by the text of their address line.
+  function studyRow(c, rc){
+    var li = el('li', 'centre-row');
+    var head = el('div', 'centre-head');
+    head.appendChild(el('b', '', c.name));
+    head.appendChild(el('span', 'centre-code', 'Study Centre ' + c.code));
+    li.appendChild(head);
+    li.appendChild(el('p', 'centre-state', 'Regional Centre ' + rc));
+    if (c.contact) li.appendChild(el('p', 'centre-line', c.contact));
+    (c.phones || []).forEach(function(ph){ var tp = el('p', 'centre-line'); var a = el('a', '', ph); a.href = 'tel:' + ph.replace(/[^0-9+]/g, ''); tp.appendChild(a); li.appendChild(tp); });
+    if (c.email) { var mp = el('p', 'centre-line'); var mail = el('a', '', c.email); mail.href = 'mailto:' + c.email; mp.appendChild(mail); li.appendChild(mp); }
+    return li;
+  }
+
   var seq = 0;
   function render(){
     var my = ++seq;
@@ -131,15 +147,23 @@
         });
       });
       placeHits.sort(function(a, b){ return a.pin.localeCompare(b.pin) || a.name.localeCompare(b.name); });
+      var studyHits = digits ? [] : studies.list.filter(function(c){
+        var text = (c.name + ' ' + (c.contact || '')).toLowerCase();
+        var tw = text.split(/[^a-z0-9]+/).filter(Boolean);
+        return words.every(function(w){ var k = norm(w); return tw.some(function(t){ return t.indexOf(k) === 0; }); });
+      });
       var shownPlaces = placeHits.slice(0, 40);
       out.textContent = '';
       var ul = el('ul', 'centre-list');
       hits.forEach(function(c){ ul.appendChild(row(c)); });
       shownPlaces.forEach(function(p){ ul.appendChild(placeRow(p.name, p.pin, p.state)); });
-      if (hits.length || shownPlaces.length) out.appendChild(ul);
+      var shownStudy = studyHits.slice(0, 40);
+      shownStudy.forEach(function(c){ ul.appendChild(studyRow(c, studies.rc)); });
+      if (hits.length || shownPlaces.length || shownStudy.length) out.appendChild(ul);
       else out.appendChild(el('p', 'muted', 'No centre matches that city.'));
       if (placeHits.length > shownPlaces.length) out.appendChild(el('p', 'muted', 'Showing ' + shownPlaces.length + ' of ' + placeHits.length + ' places. Type more of the name to narrow it.'));
-      var total = hits.length + placeHits.length;
+      if (studyHits.length > shownStudy.length) out.appendChild(el('p', 'muted', 'Showing ' + shownStudy.length + ' of ' + studyHits.length + ' study centres. Type more of the name to narrow it.'));
+      var total = hits.length + placeHits.length + studyHits.length;
       cnt.hidden = false;
       cnt.textContent = total ? total + (total === 1 ? ' match' : ' matches') : 'No results';
     });
