@@ -133,12 +133,15 @@
   // Each language other than English is a separate file (js/i18n/<code>.js), loaded the first time it is chosen.
   var LOADED={en:true}, LOADING={}, QL={}, QN={};
   function isLang(l){ return LANGS.some(function(x){ return x[0]===l; }); }
+  // Script files for each language, written out as fixed paths: the script URL never includes the requested code.
+  var LANG_SRC={bn:'js/i18n/bn.js',gu:'js/i18n/gu.js',hi:'js/i18n/hi.js',kn:'js/i18n/kn.js',ml:'js/i18n/ml.js',mr:'js/i18n/mr.js',or:'js/i18n/or.js',pa:'js/i18n/pa.js',ta:'js/i18n/ta.js',te:'js/i18n/te.js',ur:'js/i18n/ur.js'};
   function loadLang(l){
     if(LOADED[l]) return Promise.resolve(true);
     if(!isLang(l)) return Promise.resolve(false);
+    if(!Object.prototype.hasOwnProperty.call(LANG_SRC,l)) return Promise.resolve(false);
     if(!LOADING[l]) LOADING[l]=new Promise(function(resolve){
       var s=document.createElement('script');
-      s.src='js/i18n/'+l+'.js';
+      s.src=LANG_SRC[l];
       s.onload=function(){
         var d=(window.UI_LANG_DATA||{})[l];
         if(d){ T[l]=d.ui; QL[l]=d.quick||{}; QN[l]=d.note||{}; LOADED[l]=true; resolve(true); }
