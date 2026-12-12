@@ -115,6 +115,11 @@
     var c = String(code || '').split(/,\s*/);
     return c.length > 6 ? c.slice(0, 6).join(', ') + ' + ' + (c.length - 6) + ' more' : c.join(', ');
   }
+  // Earliest position of the typed text among a course's rows (a course is one code with several rows).
+  function coursePos(rs, raw){
+    return Math.min.apply(null, rs.map(function(r){ return SearchRank.pos(r.course + ' ' + (r.title || ''), raw); }));
+  }
+
   function renderProgramme(rows){
     var byProg = {}, progOrder = [];
     rows.forEach(function(r){
@@ -129,7 +134,7 @@
     var shown = 0;
     progOrder.forEach(function(p){
       if (shown >= CAP) return;
-      var codes = Object.keys(byProg[p]).sort(function(a, b){ return a.localeCompare(b, 'en', { numeric: true }); });
+      var codes = Object.keys(byProg[p]).sort(function(a, b){ return (coursePos(byProg[p][a], HL) - coursePos(byProg[p][b], HL)) || a.localeCompare(b, 'en', { numeric: true }); });
       var box = elClass('details', 'pgrp');
       if (progOrder.length === 1) box.open = true;
       var h = elClass('summary', '', pshort(p));
@@ -191,7 +196,7 @@
         sub.appendChild(elClass('h3', '', k));
         var ul = elClass('ul', '');
         bySess[k].slice().sort(function(a, b){
-          return a.course.localeCompare(b.course, 'en', { numeric: true });
+          return (SearchRank.pos(a.course + ' ' + (a.title || ''), HL) - SearchRank.pos(b.course + ' ' + (b.title || ''), HL)) || a.course.localeCompare(b.course, 'en', { numeric: true });
         }).forEach(function(r){
           if (shown >= CAP) return;
           shown++;
@@ -226,7 +231,7 @@
       sum.appendChild(elClass('small', '', ccodes(pk) + ' · ' + UI.t('assignmentsN')(byP[pk].length)));
       sub.appendChild(sum);
       var ul = elClass('ul', '');
-      byP[pk].slice().sort(function(a, b){ return a.course.localeCompare(b.course, 'en', { numeric: true }); }).forEach(function(r){
+      byP[pk].slice().sort(function(a, b){ return (SearchRank.pos(a.course + ' ' + (a.title || ''), HL) - SearchRank.pos(b.course + ' ' + (b.title || ''), HL)) || a.course.localeCompare(b.course, 'en', { numeric: true }); }).forEach(function(r){
         var li = elClass('li', '');
         li.appendChild(elClass('span', 'code', r.course || pname(r.programme)));
         if (r.title) li.appendChild(elClass('span', 'ttl', r.title));

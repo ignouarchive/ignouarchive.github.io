@@ -257,7 +257,7 @@
       list.forEach(function(grp){
         var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
         html+='<details class="pyq-grp"'+open+'><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
-        byProg[grp].sort(function(a,b){ return collate.compare(a,b); }).forEach(function(c){
+        byProg[grp].sort(function(a,b){ return (SearchRank.pos(a, phrase) - SearchRank.pos(b, phrase)) || collate.compare(a,b); }).forEach(function(c){
           // The paper links are built when the paper is opened (see fillPaper), so the page has far fewer nodes.
           var lst='';
           groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){

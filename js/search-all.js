@@ -10,15 +10,9 @@
   var courses = null, assigns = null, papers = null, contacts = null, notices = null, links = null, help = null;
   var loading = {};
 
-  function norm(s){ return String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); }
-
-  // Every typed word must appear, either as typed or with punctuation removed (MCS202 finds MCS-202).
+  var norm = SearchRank.norm;
   function matcher(raw){
-    var words = raw.toLowerCase().split(/\s+/).filter(Boolean);
-    return function(text){
-      var t = String(text).toLowerCase(), tn = norm(text);
-      return words.every(function(w){ return t.indexOf(w) !== -1 || tn.indexOf(norm(w)) !== -1; });
-    };
+    return function(text){ return SearchRank.matches(text, raw); };
   }
 
   function loadCourses(){
@@ -174,15 +168,22 @@
     var match = matcher(raw);
 
     var cList = loadCourses().filter(function(c){ return match(c.text); });
+    cList = SearchRank.byPosition(cList, function(x){ return x.text; }, raw);
     var aReady = assigns !== null, pReady = papers !== null;
     var aList = aReady ? assigns.filter(function(a){ return match(a.text); }) : [];
+    aList = SearchRank.byPosition(aList, function(x){ return x.text; }, raw);
     var pList = pReady ? papers.filter(function(p){ return match(p.text); }) : [];
+    pList = SearchRank.byPosition(pList, function(x){ return x.text; }, raw);
     var kReady = contacts !== null;
     var kList = kReady ? contacts.filter(function(k){ return match(k.text); }) : [];
+    kList = SearchRank.byPosition(kList, function(x){ return x.text; }, raw);
     var nReady = notices !== null, lReady = links !== null, hReady = help !== null;
     var nList = nReady ? notices.filter(function(n){ return match(n.text); }) : [];
+    nList = SearchRank.byPosition(nList, function(x){ return x.text; }, raw);
     var lList = lReady ? links.filter(function(l){ return match(l.text); }) : [];
+    lList = SearchRank.byPosition(lList, function(x){ return x.text; }, raw);
     var hList = hReady ? help.filter(function(h){ return match(h.text); }) : [];
+    hList = SearchRank.byPosition(hList, function(x){ return x.text; }, raw);
 
     out.textContent = '';
     out.appendChild(group('Course books', cList.slice(0, LIMIT), cList.length, function(c){

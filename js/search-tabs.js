@@ -197,6 +197,12 @@ function runSearch(){
   const raw=q.value.trim(), w=raw.toLowerCase().split(/\s+/).filter(Boolean);
   let linkHits=0, courseHits=0;
   for(const it of linkItems){ const ok=!w.length||w.every(x=>it.s.includes(x)); if(it.li.hidden!==!ok) it.li.hidden=!ok; if(ok) linkHits++; }
+  // Links: the earlier the typed text appears in a link, the higher it sits within its group (original order breaks ties).
+  const linkByParent=new Map();
+  for(const it of linkItems){ const p=it.li.parentNode; if(!linkByParent.has(p)) linkByParent.set(p,[]); linkByParent.get(p).push(it); }
+  for(const [p,list] of linkByParent){
+    list.map((it,i)=>({it, p:raw?SearchRank.pos(it.s,raw):0, i})).sort((a,b)=>(a.p-b.p)||(a.i-b.i)).forEach(x=>p.appendChild(x.it.li));
+  }
   cats.forEach(c=>{c.hidden=!c.querySelector('li:not([hidden])'); c.open=true;});
   const nraw=norm(raw);
   const codeQuery=/^[a-z]+\d/.test(nraw);
@@ -220,8 +226,14 @@ function runSearch(){
   };
   const byParent=new Map();
   for(const it of courseItems){ const p=it.li.parentNode; if(!byParent.has(p)) byParent.set(p,[]); byParent.get(p).push(it); }
+  // Within a group, the earlier the typed text appears, the higher (search "b": B… before …B).
+  const posOf=it=>{
+    let best=Math.min(SearchRank.pos(it.label,raw), SearchRank.pos(it.title,raw));
+    for(const c of it.codes){ const i=SearchRank.pos(c,nraw); if(i<best) best=i; }
+    return best;
+  };
   for(const [p,list] of byParent){
-    list.map(it=>({it, r:rankOf(it)})).sort((a,b)=>a.r-b.r||a.it.idx-b.it.idx).forEach(x=>p.appendChild(x.it.li));
+    list.map(it=>({it, r:rankOf(it), p:posOf(it)})).sort((a,b)=>a.r-b.r||a.p-b.p||a.it.idx-b.it.idx).forEach(x=>p.appendChild(x.it.li));
   }
   res.hidden=!courseHits;
   renderGroups(nraw, raw);

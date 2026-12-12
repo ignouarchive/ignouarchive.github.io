@@ -14,6 +14,7 @@ const PRECACHE = [
   'js/feedback.js',
   'js/partials.js',
   'js/pyq.js?v=collapse2',
+  'js/search-rank.js',
   'js/search-all.js',
   'js/search-tabs.js',
   'js/service-worker.js',

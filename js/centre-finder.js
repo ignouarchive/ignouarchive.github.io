@@ -146,12 +146,15 @@
           if (!seen[key]) { seen[key] = true; placeHits.push({ name: name, pin: pin, state: st }); }
         });
       });
-      placeHits.sort(function(a, b){ return a.pin.localeCompare(b.pin) || a.name.localeCompare(b.name); });
+      // Earlier matches first, then by PIN and name.
+      placeHits.sort(function(a, b){ return (SearchRank.pos(a.name, raw) - SearchRank.pos(b.name, raw)) || a.pin.localeCompare(b.pin) || a.name.localeCompare(b.name); });
       var studyHits = digits ? [] : studies.list.filter(function(c){
         var text = (c.name + ' ' + (c.contact || '')).toLowerCase();
         var tw = text.split(/[^a-z0-9]+/).filter(Boolean);
         return words.every(function(w){ var k = norm(w); return tw.some(function(t){ return t.indexOf(k) === 0; }); });
       });
+      hits = SearchRank.byPosition(hits, function(c){ return c.city; }, raw);
+      studyHits = SearchRank.byPosition(studyHits, function(c){ return c.name + ' ' + (c.contact || ''); }, raw);
       var shownPlaces = placeHits.slice(0, 40);
       out.textContent = '';
       var ul = el('ul', 'centre-list');
