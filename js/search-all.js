@@ -7,7 +7,6 @@
   var cnt = document.getElementById('sCount');
   if (!box || !out || !cnt) return;
 
-  var LIMIT = 10;
   var courses = null, assigns = null, papers = null, contacts = null, notices = null, links = null, help = null;
   var loading = {};
 
@@ -151,15 +150,38 @@
     return n;
   }
 
-  function group(title, hits, total, render){
+  // A section shows its first 5 rows; a button shows the rest.
+  var ROWS = 5;
+  function group(title, list, render){
     var wrap = el('div', 'sgrp');
-    wrap.appendChild(el('h4', '', title + ' (' + total + ')'));
-    if (!total) { wrap.appendChild(el('p', 'muted', 'No matches.')); return wrap; }
+    wrap.appendChild(el('h4', '', title + ' (' + list.length + ')'));
+    if (!list.length) { wrap.appendChild(el('p', 'muted', 'No matches.')); return wrap; }
     var ul = el('ul', 'res');
-    hits.forEach(function(h){ ul.appendChild(render(h)); });
+    function fill(n){ ul.textContent = ''; list.slice(0, n).forEach(function(h){ ul.appendChild(render(h)); }); }
+    fill(ROWS);
     wrap.appendChild(ul);
-    if (total > hits.length) wrap.appendChild(el('p', 'muted', 'Showing the first ' + hits.length + '. Narrow your search to see the rest.'));
+    if (list.length > ROWS) {
+      var more = el('button', 'sgrp-more', 'Show all ' + list.length);
+      more.type = 'button';
+      more.addEventListener('click', function(){ fill(list.length); more.remove(); });
+      wrap.appendChild(more);
+    }
     return wrap;
+  }
+
+  // One row per key, keeping the first (the most relevant).
+  function uniqBy(list, keyf){
+    var seen = {};
+    return list.filter(function(x){ var k = keyf(x); if (seen[k]) return false; seen[k] = true; return true; });
+  }
+  // Question papers: one row per course code, with how many sessions have a paper.
+  function byCode(list){
+    var m = {}, out = [];
+    list.forEach(function(p){
+      if (!m[p.code]) { m[p.code] = { code: p.code, url: p.url, sessions: [] }; out.push(m[p.code]); }
+      m[p.code].sessions.push(p.session);
+    });
+    return out;
   }
 
   function linkRow(h, main, sub){
@@ -181,12 +203,12 @@
 
     var cAll = loadCourses(), cUnit = cAll.filter(function(c){ return c.units && window.SearchRank ? SearchRank.unitMatch(c.units, raw) : false; });
     var cList = cUnit.length ? cUnit : cAll.filter(function(c){ return match(c.text); });
-    cList = SearchRank.byPosition(cList, function(x){ return x.text; }, raw);
+    cList = uniqBy(SearchRank.byPosition(cList, function(x){ return x.text; }, raw), function(c){ return c.code; });
     var aReady = assigns !== null, pReady = papers !== null;
     var aList = aReady ? assigns.filter(function(a){ return match(a.text); }) : [];
-    aList = SearchRank.byPosition(aList, function(x){ return x.text; }, raw);
+    aList = uniqBy(SearchRank.byPosition(aList, function(x){ return x.text; }, raw), function(a){ return a.code + "|" + a.prog; });
     var pList = pReady ? papers.filter(function(p){ return match(paperText(p)); }) : [];
-    pList = SearchRank.byPosition(pList, function(x){ return x.text; }, raw);
+    pList = byCode(SearchRank.byPosition(pList, function(x){ return x.text; }, raw));
     var kReady = contacts !== null;
     var kList = kReady ? contacts.filter(function(k){ return match(k.text); }) : [];
     kList = SearchRank.byPosition(kList, function(x){ return x.text; }, raw);
@@ -199,26 +221,26 @@
     hList = SearchRank.byPosition(hList, function(x){ return x.text; }, raw);
 
     out.textContent = '';
-    out.appendChild(group('Course books', cList.slice(0, LIMIT), cList.length, function(c){
+    out.appendChild(group('Course books', cList, function(c){
       return linkRow(c, c.code, c.title);
     }));
     if (aReady) {
-      out.appendChild(group('Assignments', aList.slice(0, LIMIT), aList.length, function(a){
+      out.appendChild(group('Assignments', aList, function(a){
         return linkRow(a, a.code + (a.prog ? ' · ' + a.prog : ''), a.title);
       }));
     } else {
       out.appendChild(el('p', 'muted', 'Loading assignments…'));
     }
     if (pReady) {
-      out.appendChild(group('Question papers', pList.slice(0, LIMIT), pList.length, function(p){
-        return linkRow(p, p.code, p.session);
+      out.appendChild(group('Question papers', pList, function(p){
+        return linkRow(p, p.code, p.sessions.length + (p.sessions.length > 1 ? " sessions" : " session"));
       }));
     } else {
       out.appendChild(el('p', 'muted', 'Loading question papers…'));
     }
 
     if (kReady) {
-      out.appendChild(group('Contacts', kList.slice(0, LIMIT), kList.length, function(k){
+      out.appendChild(group('Contacts', kList, function(k){
         return linkRow(k, k.label, k.sub);
       }));
     } else {
@@ -226,7 +248,7 @@
     }
 
     if (nReady) {
-      out.appendChild(group(tr('secNotices', 'Notices'), nList.slice(0, LIMIT), nList.length, function(n){
+      out.appendChild(group(tr('secNotices', 'Notices'), nList, function(n){
         return linkRow(n, n.label, n.sub);
       }));
     } else {
@@ -234,7 +256,7 @@
     }
 
     if (lReady) {
-      out.appendChild(group(tr('secLinks', 'Quick links'), lList.slice(0, LIMIT), lList.length, function(l){
+      out.appendChild(group(tr('secLinks', 'Quick links'), lList, function(l){
         return linkRow(l, l.label, l.sub);
       }));
     } else {
@@ -242,7 +264,7 @@
     }
 
     if (hReady) {
-      out.appendChild(group(tr('secHelp', 'Helpdesk'), hList.slice(0, LIMIT), hList.length, function(h){
+      out.appendChild(group(tr('secHelp', 'Helpdesk'), hList, function(h){
         return linkRow(h, h.label, h.sub);
       }));
     } else {

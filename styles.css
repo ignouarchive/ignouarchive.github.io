@@ -1205,3 +1205,23 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
 @media (min-width:641px){ .top .title-row{flex:0 1 auto} }
 /* Clear filters sits in the filter row: same height and inset as the selects beside it. */
 .controls .clear-filters,#assignments .controls .clear-filters,#pyq .controls .clear-filters{padding:.45rem 1rem;font:500 .95rem/1.4 Figtree,system-ui,sans-serif;height:auto;align-self:flex-end;margin:0}
+/* Search all: calmer rows. Only the code is underlined on hover; the subtitle is quieter. */
+.sgrp .res a{text-decoration:none}
+.sgrp .res a b{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.sgrp .res a:hover b,.sgrp .res a:focus-visible b{text-decoration-color:currentColor}
+.sgrp .res a span{opacity:.75;margin-left:.5rem}
+.sgrp-more{margin:.5rem 0 1rem;background:none;border:1px solid var(--line-strong,currentColor);border-radius:999px;padding:.4rem .9rem;font:500 .85rem/1 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
+body .sgrp .res li a,body .sgrp .res li a span{text-decoration:none!important}
+body .sgrp .res li a:hover b,body .sgrp .res li a:focus-visible b{text-decoration:underline!important}
+/* Search all: one type scale, three levels. Section label > result (bold) > detail (muted, smaller). Figtree throughout. */
+body .sgrp{margin-top:1.2rem}
+body .sgrp h4{font:600 .78rem/1.2 Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 .25rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+body .sgrp .res{display:block;margin:0;padding:0;border:0;list-style:none}
+body .sgrp .res li{margin:0;padding:0;border:0;border-bottom:1px solid var(--line)}
+body .sgrp .res li a{display:block;padding:.6rem .2rem;border:0;background:none;text-decoration:none!important;color:var(--ink);font:400 1rem/1.35 Figtree,system-ui,sans-serif}
+body .sgrp .res li a:hover,body .sgrp .res li a:focus-visible{background:var(--m3-state-hover,var(--card))}
+body .sgrp .res li a b{display:block;font:600 .95rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);letter-spacing:0}
+body .sgrp .res li a span{display:block;margin:.15rem 0 0;font:400 .85rem/1.35 Figtree,system-ui,sans-serif;color:var(--muted);opacity:1}
+body .sgrp .res li a:hover b,body .sgrp .res li a:focus-visible b{text-decoration:underline!important;text-underline-offset:3px}
+body .sgrp p.muted{font:400 .85rem/1.4 Figtree,system-ui,sans-serif;margin:.4rem 0 0}
+body .sgrp-more{font:500 .85rem/1 Figtree,system-ui,sans-serif;margin:.6rem 0 1rem}
