@@ -7,7 +7,7 @@
   if (!box || !out || !cnt) return;
 
   var LIMIT = 10;
-  var courses = null, assigns = null, papers = null, contacts = null;
+  var courses = null, assigns = null, papers = null, contacts = null, notices = null, links = null, help = null;
   var loading = {};
 
   function norm(s){ return String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); }
@@ -94,6 +94,50 @@
     return loading.contacts;
   }
 
+  // Notices: one row per notice; the text covers category, centre, title, body, session names and programmes.
+  function loadNotices(){
+    return loadJson('notices', 'data/notices.json', function(d){
+      return (d.notices || []).map(function(n){
+        var sessions = (n.sessions || []).map(function(s){ return [s.time, s.centre, s.name].join(' '); });
+        var progs = (n.programmes || []).join(' ');
+        var label = n.title || n.category || 'Notice';
+        return {
+          url: /^https:\/\//.test(n.link || '') ? n.link : '#notices',
+          label: label,
+          sub: [n.date, n.rc, n.category].filter(Boolean).join(' · '),
+          text: [n.category, n.rc, n.title, n.text, n.date, progs].concat(sessions).join(' ')
+        };
+      });
+    }).then(function(list){ notices = list; return list; });
+  }
+
+  // Quick links: every link in the Links tab, with its category as the subtitle.
+  function loadLinks(){
+    return loadJson('links', 'data/quick-links.json', function(d){
+      var list = [];
+      (d.categories || []).forEach(function(cat){
+        (cat.items || []).forEach(function(it){
+          list.push({ url: it.url || '#links', label: it.label || '', sub: cat.heading || '', text: (it.label || '') + ' ' + (cat.heading || '') });
+        });
+      });
+      return list;
+    }).then(function(list){ links = list; return list; });
+  }
+
+  // Helpdesk: one row per office (label), opening its first number or address.
+  function loadHelp(){
+    return loadJson('help', 'data/helpdesk.json', function(d){
+      return (d.rows || []).map(function(r){
+        var texts = [];
+        var first = null;
+        (r.groups || []).forEach(function(g){
+          g.forEach(function(x){ texts.push(x.text); if (!first) first = x.href; });
+        });
+        return { url: first || '#helpdesk', label: r.label || '', sub: texts.join(' · '), text: (r.label || '') + ' ' + texts.join(' ') };
+      });
+    }).then(function(list){ help = list; return list; });
+  }
+
   function el(tag, cls, text){
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -135,6 +179,10 @@
     var pList = pReady ? papers.filter(function(p){ return match(p.text); }) : [];
     var kReady = contacts !== null;
     var kList = kReady ? contacts.filter(function(k){ return match(k.text); }) : [];
+    var nReady = notices !== null, lReady = links !== null, hReady = help !== null;
+    var nList = nReady ? notices.filter(function(n){ return match(n.text); }) : [];
+    var lList = lReady ? links.filter(function(l){ return match(l.text); }) : [];
+    var hList = hReady ? help.filter(function(h){ return match(h.text); }) : [];
 
     out.textContent = '';
     out.appendChild(group('Course books', cList.slice(0, LIMIT), cList.length, function(c){
@@ -163,13 +211,40 @@
       out.appendChild(el('p', 'muted', 'Loading contacts…'));
     }
 
-    var shown = cList.length + aList.length + pList.length + kList.length;
+    if (nReady) {
+      out.appendChild(group('Notices', nList.slice(0, LIMIT), nList.length, function(n){
+        return linkRow(n, n.label, n.sub);
+      }));
+    } else {
+      out.appendChild(el('p', 'muted', 'Loading notices…'));
+    }
+
+    if (lReady) {
+      out.appendChild(group('Quick links', lList.slice(0, LIMIT), lList.length, function(l){
+        return linkRow(l, l.label, l.sub);
+      }));
+    } else {
+      out.appendChild(el('p', 'muted', 'Loading quick links…'));
+    }
+
+    if (hReady) {
+      out.appendChild(group('Helpdesk', hList.slice(0, LIMIT), hList.length, function(h){
+        return linkRow(h, h.label, h.sub);
+      }));
+    } else {
+      out.appendChild(el('p', 'muted', 'Loading helpdesk…'));
+    }
+
+    var shown = cList.length + aList.length + pList.length + kList.length + nList.length + lList.length + hList.length;
     cnt.hidden = false;
     cnt.textContent = shown ? shown + ' results' : 'No results';
 
     if (!aReady) loadAssigns().then(function(){ if (my === seq) render(); });
     if (!pReady) loadPapers().then(function(){ if (my === seq) render(); });
     if (!kReady) loadContacts().then(function(){ if (my === seq) render(); });
+    if (!nReady) loadNotices().then(function(){ if (my === seq) render(); });
+    if (!lReady) loadLinks().then(function(){ if (my === seq) render(); });
+    if (!hReady) loadHelp().then(function(){ if (my === seq) render(); });
   }
 
   var timer = null;
