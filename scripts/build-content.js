@@ -46,7 +46,7 @@ function renderCentre(c) {
   // Official IGNOU page for the centre (http, from the IGNOU regional centres list), shown when known.
   if (c.website) {
     const shown = c.website.replace(/^https?:\/\//, '').replace(/\/$/, '');
-    dl += `<dt>Website</dt><dd><a href="${attr(c.website)}" target="_blank" rel="noopener">${esc(shown)}</a></dd>`;
+    dl += `<dt data-i18n="websiteLabel">Website</dt><dd><a href="${attr(c.website)}" target="_blank" rel="noopener">${esc(shown)}</a></dd>`;
   }
   return `        <details class="rc"${open}>${head}<dl>${dl}</dl></details>`;
 }

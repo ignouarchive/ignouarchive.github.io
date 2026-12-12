@@ -1,6 +1,7 @@
 // Search all: one box across course books, assignments and question papers.
 // Course books come from the list already on the page; assignments and papers load on first use.
 (function(){
+  function tr(key, fallback){ return (window.UI && UI.t(key)) || fallback; }
   var box = document.getElementById('sq');
   var out = document.getElementById('sres');
   var cnt = document.getElementById('sCount');
@@ -209,31 +210,31 @@
         return linkRow(k, k.label, k.sub);
       }));
     } else {
-      out.appendChild(el('p', 'muted', 'Loading contacts…'));
+      out.appendChild(el('p', 'muted', tr('loadingContacts', 'Loading contacts…')));
     }
 
     if (nReady) {
-      out.appendChild(group('Notices', nList.slice(0, LIMIT), nList.length, function(n){
+      out.appendChild(group(tr('secNotices', 'Notices'), nList.slice(0, LIMIT), nList.length, function(n){
         return linkRow(n, n.label, n.sub);
       }));
     } else {
-      out.appendChild(el('p', 'muted', 'Loading notices…'));
+      out.appendChild(el('p', 'muted', tr('loadingNotices', 'Loading notices…')));
     }
 
     if (lReady) {
-      out.appendChild(group('Quick links', lList.slice(0, LIMIT), lList.length, function(l){
+      out.appendChild(group(tr('secLinks', 'Quick links'), lList.slice(0, LIMIT), lList.length, function(l){
         return linkRow(l, l.label, l.sub);
       }));
     } else {
-      out.appendChild(el('p', 'muted', 'Loading quick links…'));
+      out.appendChild(el('p', 'muted', tr('loadingLinks', 'Loading quick links…')));
     }
 
     if (hReady) {
-      out.appendChild(group('Helpdesk', hList.slice(0, LIMIT), hList.length, function(h){
+      out.appendChild(group(tr('secHelp', 'Helpdesk'), hList.slice(0, LIMIT), hList.length, function(h){
         return linkRow(h, h.label, h.sub);
       }));
     } else {
-      out.appendChild(el('p', 'muted', 'Loading helpdesk…'));
+      out.appendChild(el('p', 'muted', tr('loadingHelp', 'Loading helpdesk…')));
     }
 
     var shown = cList.length + aList.length + pList.length + kList.length + nList.length + lList.length + hList.length;

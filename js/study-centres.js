@@ -1,6 +1,7 @@
 // Study Centre picker under the Bhubaneswar Regional Centre card (Contacts tab).
 // Data: data/study-centres.json (IGNOU's Learner Support Centres list for Bhubaneswar, as on 13.11.2026).
 (function(){
+  function tr(key, fallback){ return (window.UI && UI.t(key)) || fallback; }
   function el(tag, cls, text){
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -33,7 +34,7 @@
     var id = 'sc-' + data.regional_centre.toLowerCase();
 
     var pinBox = el('div', 'pin-lookup');
-    var pinLabel = el('label', '', 'Find a study centre by pincode');
+    var pinLabel = el('label', '', tr('pinLabel', 'Find a study centre by pincode'));
     pinLabel.htmlFor = 'pin-' + id;
     var pin = el('input');
     pin.id = 'pin-' + id;
@@ -83,10 +84,10 @@
       if (v.length !== 6) return;
       loadPins().then(function(pd){
         pinOut.textContent = '';
-        if (!pd) { pinOut.appendChild(el('p', 'sc-line muted', 'The pincode list could not be loaded.')); return; }
+        if (!pd) { pinOut.appendChild(el('p', 'sc-line muted', tr('pinNotLoaded', 'The pincode list could not be loaded.'))); return; }
         if (v !== pin.value) return;
         var po = pd[v];
-        if (!po) { pinOut.appendChild(el('p', 'sc-line muted', 'This pincode is not in the Odisha post office list.')); return; }
+        if (!po) { pinOut.appendChild(el('p', 'sc-line muted', tr('pinNotFound', 'This pincode is not in the Odisha post office list.'))); return; }
         pinOut.appendChild(el('p', 'sc-line muted', po.o.join(', ') + ' (' + po.d + ' division, ' + po.r + ' region)'));
         var hits = data.centres.filter(function(c){ return pinOf(c) === v; });
         if (!hits.length) {
@@ -96,7 +97,7 @@
         hits.forEach(function(c){
           var row = el('p', 'sc-line');
           row.appendChild(el('b', '', c.name + ' (' + c.code + ') '));
-          var btn = el('button', 'linkish', 'Show details');
+          var btn = el('button', 'linkish', tr('showDetails', 'Show details'));
           btn.type = 'button';
           btn.addEventListener('click', function(){ showCentre(c.code); });
           row.appendChild(btn);
@@ -111,7 +112,7 @@
       if (!c) return;
       out.appendChild(el('b', 'sc-name', c.name));
       out.appendChild(el('p', 'centre-code', 'Code ' + c.code));
-      if (c.status && c.status !== 'Active') out.appendChild(el('p', 'sc-line sc-status', 'Status: ' + c.status));
+      if (c.status && c.status !== 'Active') out.appendChild(el('p', 'sc-line sc-status', tr('statusLabel', 'Status') + ': ' + c.status));
       if (c.contact) out.appendChild(el('p', 'sc-line', c.contact));
       (c.phones || []).forEach(function(ph){
         var p = el('p', 'sc-line');

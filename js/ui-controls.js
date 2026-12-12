@@ -125,7 +125,23 @@
       "fbFail": "Feedback could not be sent. Please try again.",
       "fbOff": "Feedback is not set up on this site yet.",
       "fbNeedMsg": "Write your feedback first.",
-      "fbName": "Your name (optional)"
+      "fbName": "Your name (optional)",
+      "websiteLabel": "Website",
+      "statusLabel": "Status",
+      "showDetails": "Show details",
+      "dueJuneLabel": "Due for June Term-End",
+      "dueDecLabel": "Due for Dec Term-End",
+      "updatedLabel": "Updated",
+      "secNotices": "Notices",
+      "secLinks": "Quick links",
+      "secHelp": "Helpdesk",
+      "loadingContacts": "Loading contacts…",
+      "loadingNotices": "Loading notices…",
+      "loadingLinks": "Loading quick links…",
+      "loadingHelp": "Loading helpdesk…",
+      "pinLabel": "Find a study centre by pincode",
+      "pinNotLoaded": "The pincode list could not be loaded.",
+      "pinNotFound": "This pincode is not in the Odisha post office list."
     }};
   var store={get:function(k){try{return localStorage.getItem(k)}catch{return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch{/* storage unavailable */}}};
   function lang(){return document.documentElement.lang||'en';}

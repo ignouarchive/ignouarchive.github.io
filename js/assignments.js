@@ -60,12 +60,13 @@
     return a;
   }
   // Due dates and last-updated date, shown only where the data has them
+  function tr(key, fallback){ return (window.UI && UI.t(key)) || fallback; }
   function datesText(r){
     var parts = [];
-    if (r.dueJune) parts.push("Due for June Term-End: " + r.dueJune);
-    if (r.dueDec) parts.push("Due for Dec Term-End: " + r.dueDec);
-    if (r.dueDecPage) parts.push("Due for Dec Term-End: " + r.dueDecPage);
-    if (r.updated) parts.push("Updated: " + r.updated);
+    if (r.dueJune) parts.push(tr('dueJuneLabel', 'Due for June Term-End') + ': ' + r.dueJune);
+    if (r.dueDec) parts.push(tr('dueDecLabel', 'Due for Dec Term-End') + ': ' + r.dueDec);
+    if (r.dueDecPage) parts.push(tr('dueDecLabel', 'Due for Dec Term-End') + ': ' + r.dueDecPage);
+    if (r.updated) parts.push(tr('updatedLabel', 'Updated') + ': ' + r.updated);
     return parts.join(" · ");
   }
   function addDates(li, r){
