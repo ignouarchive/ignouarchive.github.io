@@ -62,8 +62,9 @@
   // Due dates and last-updated date, shown only where the data has them
   function datesText(r){
     var parts = [];
-    if (r.dueJune) parts.push("Due June: " + r.dueJune);
-    if (r.dueDec) parts.push("Due Dec: " + r.dueDec);
+    if (r.dueJune) parts.push("Due for June Term-End: " + r.dueJune);
+    if (r.dueDec) parts.push("Due for Dec Term-End: " + r.dueDec);
+    if (r.dueDecPage) parts.push("Due for Dec Term-End: " + r.dueDecPage);
     if (r.updated) parts.push("Updated: " + r.updated);
     return parts.join(" · ");
   }
