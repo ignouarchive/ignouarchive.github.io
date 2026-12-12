@@ -16,7 +16,8 @@
               "display": "03192-230111",
               "tel": "03192230111"
             }
-          ]
+          ],
+          "website": "http://rcportblair.ignou.ac.in/"
         }
       ]
     },
@@ -35,7 +36,8 @@
               "display": "0866-2565959",
               "tel": "08662565959"
             }
-          ]
+          ],
+          "website": "http://rcvijayawada.ignou.ac.in/"
         },
         {
           "name": "Visakhapatnam",
@@ -49,7 +51,8 @@
               "display": "0891-2511300",
               "tel": "08912511300"
             }
-          ]
+          ],
+          "website": "http://rcvishakhapatnam.ignou.ac.in/"
         }
       ]
     },
@@ -73,7 +76,8 @@
               "display": "0360-2247538",
               "tel": "03602247538"
             }
-          ]
+          ],
+          "website": "http://rcitanagar.ignou.ac.in/"
         }
       ]
     },
@@ -96,7 +100,8 @@
               "display": "0361-2343783",
               "tel": "03612343783"
             }
-          ]
+          ],
+          "website": "http://rcguwahati.ignou.ac.in/"
         },
         {
           "name": "Jorhat",
@@ -110,7 +115,8 @@
               "display": "0376-2301114",
               "tel": "03762301114"
             }
-          ]
+          ],
+          "website": "http://rcjorhat.ignou.ac.in/"
         }
       ]
     },
@@ -137,7 +143,8 @@
               "display": "0641-2905029",
               "tel": "06412905029"
             }
-          ]
+          ],
+          "website": "http://rcbhagalpur.ignou.ac.in/"
         },
         {
           "name": "Darbhanga",
@@ -147,7 +154,8 @@
               "display": "06272-251833",
               "tel": "06272251833"
             }
-          ]
+          ],
+          "website": "http://rcdarbhanga.ignou.ac.in/"
         },
         {
           "name": "Patna",
@@ -161,7 +169,8 @@
               "display": "0612-2219539",
               "tel": "06122219539"
             }
-          ]
+          ],
+          "website": "http://rcpatna.ignou.ac.in/"
         },
         {
           "name": "Saharsa",
@@ -179,7 +188,8 @@
               "display": "06478-219014",
               "tel": "06478219014"
             }
-          ]
+          ],
+          "website": "http://rcsaharsa.ignou.ac.in/"
         }
       ]
     },
@@ -207,7 +217,8 @@
               "display": "0172-2590278",
               "tel": "01722590278"
             }
-          ]
+          ],
+          "website": "http://rcchandigarh.ignou.ac.in/"
         }
       ]
     },
@@ -235,7 +246,8 @@
               "display": "0771-5056508",
               "tel": "07715056508"
             }
-          ]
+          ],
+          "website": "http://rcraipur.ignou.ac.in/"
         }
       ]
     },
@@ -262,7 +274,8 @@
               "display": "011-26990091",
               "tel": "01126990091"
             }
-          ]
+          ],
+          "website": "http://rcdelhi1.ignou.ac.in/"
         },
         {
           "name": "Delhi 2",
@@ -280,7 +293,8 @@
               "display": "011-23392377",
               "tel": "01123392377"
             }
-          ]
+          ],
+          "website": "http://rcdelhi2.ignou.ac.in/"
         },
         {
           "name": "Delhi 3",
@@ -302,7 +316,8 @@
               "display": "011-25088964",
               "tel": "01125088964"
             }
-          ]
+          ],
+          "website": "http://rcdelhi3.ignou.ac.in/"
         }
       ]
     },
@@ -322,7 +337,8 @@
               "display": "0832-2462315",
               "tel": "08322462315"
             }
-          ]
+          ],
+          "website": "http://rcpanaji.ignou.ac.in/"
         }
       ]
     },
@@ -345,7 +361,8 @@
               "display": "02717-241580",
               "tel": "02717241580"
             }
-          ]
+          ],
+          "website": "http://rcahmedabad.ignou.ac.in/"
         },
         {
           "name": "Rajkot",
@@ -355,7 +372,8 @@
               "display": "0281-2572988",
               "tel": "02812572988"
             }
-          ]
+          ],
+          "website": "http://rcrajkot.ignou.ac.in/"
         }
       ]
     },
@@ -375,7 +393,8 @@
               "display": "0184-2260075",
               "tel": "01842260075"
             }
-          ]
+          ],
+          "website": "http://rckarnal.ignou.ac.in/"
         }
       ]
     },
@@ -395,7 +414,8 @@
               "display": "0177-2624613",
               "tel": "01772624613"
             }
-          ]
+          ],
+          "website": "http://rcshimla.ignou.ac.in/"
         }
       ]
     },
@@ -418,7 +438,8 @@
               "display": "0191-2579572",
               "tel": "01912579572"
             }
-          ]
+          ],
+          "website": "http://rcjammu.ignou.ac.in/"
         },
         {
           "name": "Srinagar",
@@ -436,7 +457,8 @@
               "display": "0194-2311258",
               "tel": "01942311258"
             }
-          ]
+          ],
+          "website": "http://rcsrinagar.ignou.ac.in/"
         }
       ]
     },
@@ -455,7 +477,8 @@
               "display": "8986613424",
               "tel": "8986613424"
             }
-          ]
+          ],
+          "website": "http://rcdeoghar.ignou.ac.in/"
         },
         {
           "name": "Ranchi",
@@ -473,7 +496,8 @@
               "display": "0651-2244677",
               "tel": "06512244677"
             }
-          ]
+          ],
+          "website": "http://rcranchi.ignou.ac.in/"
         }
       ]
     },
@@ -496,7 +520,8 @@
               "display": "080-26657376",
               "tel": "08026657376"
             }
-          ]
+          ],
+          "website": "http://rcbangalore.ignou.ac.in/"
         },
         {
           "name": "Bijapur",
@@ -510,7 +535,8 @@
               "display": "08352-258417",
               "tel": "08352258417"
             }
-          ]
+          ],
+          "website": "http://rcbijapur.ignou.ac.in/"
         }
       ]
     },
@@ -529,7 +555,8 @@
               "display": "0484-2348189",
               "tel": "04842348189"
             }
-          ]
+          ],
+          "website": "http://rccochin.ignou.ac.in/"
         },
         {
           "name": "Trivandrum",
@@ -551,7 +578,8 @@
               "display": "0471-2344115",
               "tel": "04712344115"
             }
-          ]
+          ],
+          "website": "http://rctrivandrum.ignou.ac.in/"
         },
         {
           "name": "Vatakara",
@@ -565,7 +593,8 @@
               "display": "0496-2516055",
               "tel": "04962516055"
             }
-          ]
+          ],
+          "website": "http://rcvatakara.ignou.ac.in/"
         }
       ]
     },
@@ -588,7 +617,8 @@
               "display": "0755-2578452",
               "tel": "07552578452"
             }
-          ]
+          ],
+          "website": "http://rcbhopal.ignou.ac.in/"
         },
         {
           "name": "Jabalpur",
@@ -602,7 +632,8 @@
               "display": "0761-2609896",
               "tel": "07612609896"
             }
-          ]
+          ],
+          "website": "http://rcjabalpur.ignou.ac.in/"
         }
       ]
     },
@@ -629,7 +660,8 @@
               "display": "022-25635540",
               "tel": "02225635540"
             }
-          ]
+          ],
+          "website": "http://rcmumbai.ignou.ac.in/"
         },
         {
           "name": "Nagpur",
@@ -647,7 +679,8 @@
               "display": "0712-2537999",
               "tel": "07122537999"
             }
-          ]
+          ],
+          "website": "http://rcnagpur.ignou.ac.in/"
         },
         {
           "name": "Pune",
@@ -669,7 +702,8 @@
               "display": "020-25651321",
               "tel": "02025651321"
             }
-          ]
+          ],
+          "website": "http://rcpune.ignou.ac.in/"
         }
       ]
     },
@@ -689,7 +723,8 @@
               "display": "0385-2421190",
               "tel": "03852421190"
             }
-          ]
+          ],
+          "website": "http://rcimphal.ignou.ac.in/"
         }
       ]
     },
@@ -721,7 +756,8 @@
               "display": "0364-2521271",
               "tel": "03642521271"
             }
-          ]
+          ],
+          "website": "http://rcshillong.ignou.ac.in/"
         }
       ]
     },
@@ -749,7 +785,8 @@
               "display": "0389-2311692",
               "tel": "03892311692"
             }
-          ]
+          ],
+          "website": "http://rcaizawl.ignou.ac.in/"
         }
       ]
     },
@@ -769,7 +806,8 @@
               "display": "0370-2260366",
               "tel": "03702260366"
             }
-          ]
+          ],
+          "website": "http://rckohima.ignou.ac.in/"
         }
       ]
     },
@@ -796,7 +834,8 @@
               "display": "0674-2301250",
               "tel": "06742301250"
             }
-          ]
+          ],
+          "website": "http://rcbhubaneshwar.ignou.ac.in/"
         },
         {
           "name": "Koraput",
@@ -814,11 +853,13 @@
               "display": "9439331223",
               "tel": "9439331223"
             }
-          ]
+          ],
+          "website": "http://rckoraput.ignou.ac.in/"
         },
         {
           "name": "Rairangpur",
-          "note": "This newer centre in Mayurbhanj district has no email or phone number listed here yet. Check <a href=\"https://www.ignou.ac.in/\" target=\"_blank\" rel=\"noopener\">ignou.ac.in</a> for its contact details."
+          "note": "This newer centre in Mayurbhanj district has no email or phone number listed here yet. Check <a href=\"https://www.ignou.ac.in/\" target=\"_blank\" rel=\"noopener\">ignou.ac.in</a> for its contact details.",
+          "website": "http://rcbhubaneshwar.ignou.ac.in/"
         }
       ]
     },
@@ -838,7 +879,8 @@
               "display": "01628-237361",
               "tel": "01628237361"
             }
-          ]
+          ],
+          "website": "http://rckhanna.ignou.ac.in/"
         }
       ]
     },
@@ -873,7 +915,8 @@
               "display": "0141-2785750",
               "tel": "01412785750"
             }
-          ]
+          ],
+          "website": "http://rcjaipur.ignou.ac.in/"
         },
         {
           "name": "Jodhpur",
@@ -890,7 +933,8 @@
               "display": "0291-2753989",
               "tel": "02912753989"
             }
-          ]
+          ],
+          "website": "http://rcjodhpur.ignou.ac.in/"
         }
       ]
     },
@@ -910,7 +954,8 @@
               "display": "03592-270923",
               "tel": "03592270923"
             }
-          ]
+          ],
+          "website": "http://rcgangtok.ignou.ac.in/"
         }
       ]
     },
@@ -937,7 +982,8 @@
               "display": "044-24312979",
               "tel": "04424312979"
             }
-          ]
+          ],
+          "website": "http://rcchennai.ignou.ac.in/"
         },
         {
           "name": "Madurai",
@@ -955,7 +1001,8 @@
               "display": "0452-2380387",
               "tel": "04522380387"
             }
-          ]
+          ],
+          "website": "http://rcmadurai.ignou.ac.in/"
         }
       ]
     },
@@ -975,7 +1022,8 @@
               "display": "040-23117553",
               "tel": "04023117553"
             }
-          ]
+          ],
+          "website": "http://rchyderabad.ignou.ac.in/"
         }
       ]
     },
@@ -995,7 +1043,8 @@
               "display": "0381-2519391",
               "tel": "03812519391"
             }
-          ]
+          ],
+          "website": "http://rcagartala.ignou.ac.in/"
         }
       ]
     },
@@ -1014,7 +1063,8 @@
               "display": "0571-2701365",
               "tel": "05712701365"
             }
-          ]
+          ],
+          "website": "http://rcaligarh.ignou.ac.in/"
         },
         {
           "name": "Lucknow",
@@ -1032,7 +1082,8 @@
               "display": "0522-2745114",
               "tel": "05222745114"
             }
-          ]
+          ],
+          "website": "http://rclucknow.ignou.ac.in/"
         },
         {
           "name": "Noida",
@@ -1046,7 +1097,8 @@
               "display": "0120-2405014",
               "tel": "01202405014"
             }
-          ]
+          ],
+          "website": "http://rcnoida.ignou.ac.in/"
         },
         {
           "name": "Varanasi",
@@ -1064,7 +1116,8 @@
               "display": "0542-2368622",
               "tel": "05422368622"
             }
-          ]
+          ],
+          "website": "http://rcvaranasi.ignou.ac.in/"
         }
       ]
     },
@@ -1084,7 +1137,8 @@
               "display": "0135-2789205",
               "tel": "01352789205"
             }
-          ]
+          ],
+          "website": "http://rcdehradun.ignou.ac.in/"
         }
       ]
     },
@@ -1103,7 +1157,8 @@
               "display": "033-23592719",
               "tel": "03323592719"
             }
-          ]
+          ],
+          "website": "http://rckolkatta.ignou.ac.in/"
         },
         {
           "name": "Raghunathganj",
@@ -1117,7 +1172,8 @@
               "display": "03483-271666",
               "tel": "03483271666"
             }
-          ]
+          ],
+          "website": "http://rcraghunathgunj.ignou.ac.in/"
         },
         {
           "name": "Siliguri",
@@ -1127,7 +1183,8 @@
               "display": "0353-2526818",
               "tel": "03532526818"
             }
-          ]
+          ],
+          "website": "http://rcsiliguri.ignou.ac.in/"
         }
       ]
     }

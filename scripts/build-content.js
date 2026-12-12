@@ -43,6 +43,11 @@ function renderCentre(c) {
   if (c.phones && c.phones.length) {
     dl += '<dt>Phone</dt>' + c.phones.map((p) => `<dd><a href="tel:${attr(p.tel)}">${esc(p.display)}</a></dd>`).join('');
   }
+  // Official IGNOU page for the centre (http, from the IGNOU regional centres list), shown when known.
+  if (c.website) {
+    const shown = c.website.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    dl += `<dt>Website</dt><dd><a href="${attr(c.website)}" target="_blank" rel="noopener">${esc(shown)}</a></dd>`;
+  }
   return `        <details class="rc"${open}>${head}<dl>${dl}</dl></details>`;
 }
 
