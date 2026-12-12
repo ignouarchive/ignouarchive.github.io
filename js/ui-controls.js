@@ -141,7 +141,8 @@
       "loadingHelp": "Loading helpdesk…",
       "pinLabel": "Find a study centre by pincode",
       "pinNotLoaded": "The pincode list could not be loaded.",
-      "pinNotFound": "This pincode is not in the Odisha post office list."
+      "pinNotFound": "This pincode is not in the Odisha post office list.",
+      "clearFilters": "Clear filters"
     }};
   var store={get:function(k){try{return localStorage.getItem(k)}catch{return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch{/* storage unavailable */}}};
   function lang(){return document.documentElement.lang||'en';}

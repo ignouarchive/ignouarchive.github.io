@@ -122,6 +122,7 @@ window.UI_LANG_DATA["hi"]={
     "fbOff": "इस साइट पर फ़ीडबैक अभी सेट नहीं है।",
     "fbNeedMsg": "पहले अपना फ़ीडबैक लिखें।",
     "fbName": "आपका नाम (वैकल्पिक)",
+    "clearFilters": "फ़िल्टर साफ़ करें",
     "websiteLabel": "वेबसाइट",
     "statusLabel": "स्थिति",
     "showDetails": "विवरण दिखाएँ",

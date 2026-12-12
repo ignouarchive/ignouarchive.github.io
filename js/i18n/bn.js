@@ -122,6 +122,7 @@ window.UI_LANG_DATA["bn"]={
     "fbOff": "এই সাইটে মতামত এখনও সেট করা হয়নি।",
     "fbNeedMsg": "প্রথমে আপনার মতামত লিখুন।",
     "fbName": "আপনার নাম (ঐচ্ছিক)",
+    "clearFilters": "ফিল্টার মুছুন",
     "websiteLabel": "ওয়েবসাইট",
     "statusLabel": "অবস্থা",
     "showDetails": "বিস্তারিত দেখান",

@@ -123,6 +123,7 @@
     selRc.addEventListener('change', onChange);
     selCentre.addEventListener('change', onChange);
     selProg.addEventListener('change', onChange);
+    document.getElementById('noticeClear').addEventListener('click', function(){ selRc.value='both'; selCentre.value=''; selProg.value=''; onChange(); });
 
     window.noticesReady = Promise.all([
       fetch('data/notices.json').then(function(r){ if (!r.ok) throw new Error('notices'); return r.json(); }),

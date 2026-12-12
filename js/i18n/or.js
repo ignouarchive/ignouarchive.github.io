@@ -122,6 +122,7 @@ window.UI_LANG_DATA["or"]={
     "fbOff": "ଏହି ସାଇଟରେ ମତାମତ ଏପର୍ଯ୍ୟନ୍ତ ସେଟ୍ ହୋଇନାହିଁ।",
     "fbNeedMsg": "ପ୍ରଥମେ ଆପଣଙ୍କ ମତାମତ ଲେଖନ୍ତୁ।",
     "fbName": "ଆପଣଙ୍କ ନାମ (ଐଚ୍ଛିକ)",
+    "clearFilters": "ଫିଲ୍ଟର ସଫା କରନ୍ତୁ",
     "websiteLabel": "ୱେବସାଇଟ୍",
     "statusLabel": "ସ୍ଥିତି",
     "showDetails": "ବିବରଣୀ ଦେଖାନ୍ତୁ",

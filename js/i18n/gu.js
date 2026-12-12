@@ -122,6 +122,7 @@ window.UI_LANG_DATA["gu"]={
     "fbOff": "આ સાઇટ પર પ્રતિસાદ હજુ સેટ થયો નથી.",
     "fbNeedMsg": "પહેલા તમારો પ્રતિસાદ લખો.",
     "fbName": "તમારું નામ (વૈકલ્પિક)",
+    "clearFilters": "ફિલ્ટર સાફ કરો",
     "websiteLabel": "વેબસાઇટ",
     "statusLabel": "સ્થિતિ",
     "showDetails": "વિગતો બતાવો",

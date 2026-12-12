@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Regenerates two editable sections of index.html from JSON files:
-//   data/quick-links.json      -> partials/quick-links.html (loaded into index.html at run time)
-//   data/regional-centres.json -> partials/centres.html (loaded into index.html at run time)
-//   data/helpdesk.json         -> partials/helpdesk.html (All India helpdesk list, loaded at run time)
+//   data/quick-links.json      -> partials/quick-links.html (written into index.html's slot)
+//   data/regional-centres.json -> partials/centres.html (written into index.html's slot)
+//   data/helpdesk.json         -> partials/helpdesk.html (All India helpdesk list, written into index.html's slot)
+//   partials/social.html, partials/notices.html are hand-written; they are also written into index.html's slots.
 //   courses.json               -> data/course-books.html (Course books rows, fetched on first use by js/search-tabs.js)
 // Usage: node scripts/build-content.js          (write)
 //        node scripts/build-content.js --check  (exit 1 if index.html is out of date)
@@ -109,6 +110,20 @@ const courseFragmentPath = path.join(root, 'data', 'course-books.html');
 const courseFragment = renderCourseFragment(courseRows);
 const courseFragmentOld = fs.existsSync(courseFragmentPath) ? fs.readFileSync(courseFragmentPath, 'utf8') : '';
 let next = html;
+// Every partial is written into its slot in index.html, so the page's first HTML already holds the content
+// (search engines read it without running scripts). The slot's data-include is removed; js/partials.js then has nothing to fetch.
+const slots = {
+  'quick-links': partials['partials/quick-links.html'],
+  'social': fs.readFileSync(path.join(root, 'partials', 'social.html'), 'utf8'),
+  'centres': partials['partials/centres.html'],
+  'helpdesk': partials['partials/helpdesk.html'],
+  'notices-tab': fs.readFileSync(path.join(root, 'partials', 'notices.html'), 'utf8'),
+};
+for (const [id, body] of Object.entries(slots)) {
+  const re = new RegExp('<div id="' + id + '"(?: data-include="[^"]*")?>(?:<!--partial:' + id + '-->[\\s\\S]*?<!--/partial:' + id + '-->)?</div>');
+  if (!re.test(next)) throw new Error('slot ' + id + ' not found in index.html');
+  next = next.replace(re, () => '<div id="' + id + '"><!--partial:' + id + '-->\n' + body + '<!--/partial:' + id + '--></div>');
+}
 
 let partialsOut = true;
 for (const [rel, body] of Object.entries(partials)) {

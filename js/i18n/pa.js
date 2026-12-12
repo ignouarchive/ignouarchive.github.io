@@ -77,6 +77,7 @@ window.UI_LANG_DATA["pa"]={
     "fbHead": "ਫ਼ੀਡਬੈਕ ਭੇਜੋ",
     "fbMsg": "ਤੁਹਾਡਾ ਫ਼ੀਡਬੈਕ",
     "fbName": "ਤੁਹਾਡਾ ਨਾਮ (ਵਿਕਲਪਿਕ)",
+    "clearFilters": "ਫ਼ਿਲਟਰ ਸਾਫ਼ ਕਰੋ",
     "websiteLabel": "ਵੈੱਬਸਾਈਟ",
     "statusLabel": "ਸਥਿਤੀ",
     "showDetails": "ਵੇਰਵੇ ਦਿਖਾਓ",

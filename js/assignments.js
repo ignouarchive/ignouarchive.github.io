@@ -406,6 +406,7 @@
   prog.addEventListener('change', renderAssignments);
   sel.addEventListener('change', renderAssignments);
   med.addEventListener('change', renderAssignments);
+  document.getElementById('aclear').addEventListener('click', function(){ q.value=''; prog.value=''; sel.value=''; med.value=''; renderAssignments(); renderProgPages(); });
   vCourse.addEventListener('click', function(){ setView('course'); });
   vSession.addEventListener('click', function(){ setView('session'); });
 

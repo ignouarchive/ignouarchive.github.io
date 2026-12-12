@@ -122,6 +122,7 @@ window.UI_LANG_DATA["ur"]={
     "fbOff": "اس سائٹ پر فیڈبیک ابھی ترتیب نہیں دیا گیا۔",
     "fbNeedMsg": "پہلے اپنا فیڈبیک لکھیں۔",
     "fbName": "آپ کا نام (اختیاری)",
+    "clearFilters": "فلٹر صاف کریں",
     "websiteLabel": "ویب سائٹ",
     "statusLabel": "حیثیت",
     "showDetails": "تفصیلات دکھائیں",

@@ -1139,7 +1139,6 @@ section.panel:has(> .suggest-row){position:relative}
 
 /* Share this page: header icon and toast */
 .top{position:relative}
-.hdr-tools .share-icon{position:absolute;top:.5rem;right:max(16px, env(safe-area-inset-right, 0px));width:2.25rem;height:2.25rem;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;z-index:2}
 .share-toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);max-width:calc(100% - 2rem);padding:.6rem 1rem;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:.9rem;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 
 
@@ -1189,9 +1188,18 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
 #assignments .course > h3{display:block;margin:0 0 4px}
 #assignments .course > h3 .ttl{display:block;font:400 .9rem/1.25 Figtree,system-ui,sans-serif;color:var(--muted);margin-top:4px}
 
-/* Phone: the share button sits clear above the header tools row, so it never touches the account badge below it. */
-@media (max-width:480px){ .hdr-tools .share-icon{top:0;width:2rem;height:2rem} }
-/* Wider screens: the share button takes its place in the tools row instead of floating over it. */
-@media (min-width:481px){ .hdr-tools .share-icon{position:static;top:auto;right:auto;margin-left:0} }
 /* Small phones: tighter header tools so the account badge stays inside the side gutter. */
 @media (max-width:400px){ .hdr-tools{gap:.25rem} .hdr-tools .ctl select, body.signed-in .hdr-tools .ctl select{width:4.6rem} }
+.clear-filters{align-self:center;border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.6rem 1rem;background:transparent;color:inherit;border:1px solid var(--line-strong);cursor:pointer;white-space:nowrap}
+.clear-filters:hover{background:var(--fill,var(--green));color:var(--on-fill,var(--on-green))}
+.clear-filters:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* Share button: on the title row, centred on the heading and the same size as the header controls (profile badge). */
+.top .title-row{display:flex;align-items:center;gap:.5rem;min-width:0}
+.top .title-row .site-title{min-width:0}
+.title-row .share-icon{--hdr-h:2.5rem;flex:0 0 var(--hdr-h);width:var(--hdr-h);height:var(--hdr-h);min-width:var(--hdr-h);display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0 0 0 auto;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.title-row .share-icon svg{width:18px;height:18px}
+@media (min-width:401px) and (max-width:640px){ .title-row .share-icon{--hdr-h:2.1rem} }
+@media (max-width:400px){ .title-row .share-icon{--hdr-h:1.9rem} .title-row .share-icon svg{width:16px;height:16px} }
+@media (min-width:641px){ .title-row .share-icon{border:0;background:transparent} }
+.top .title-row{flex:1 1 100%}
+@media (min-width:641px){ .top .title-row{flex:0 1 auto} }

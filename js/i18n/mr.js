@@ -122,6 +122,7 @@ window.UI_LANG_DATA["mr"]={
     "fbOff": "या साइटवर फीडबॅक अद्याप सेट केलेला नाही.",
     "fbNeedMsg": "आधी तुमचा फीडबॅक लिहा.",
     "fbName": "तुमचे नाव (ऐच्छिक)",
+    "clearFilters": "फिल्टर साफ करा",
     "websiteLabel": "वेबसाइट",
     "statusLabel": "स्थिती",
     "showDetails": "तपशील दाखवा",
