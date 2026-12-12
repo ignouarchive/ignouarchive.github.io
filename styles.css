@@ -1190,7 +1190,7 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
 
 /* Small phones: tighter header tools so the account badge stays inside the side gutter. */
 @media (max-width:400px){ .hdr-tools{gap:.25rem} .hdr-tools .ctl select, body.signed-in .hdr-tools .ctl select{width:4.6rem} }
-.clear-filters{align-self:center;border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.6rem 1rem;background:transparent;color:inherit;border:1px solid var(--line-strong);cursor:pointer;white-space:nowrap}
+.clear-filters{align-self:flex-end;box-sizing:border-box;margin:0;border-radius:var(--m3-shape-s,6px);font:500 .95rem/1.4 Figtree,system-ui,sans-serif;padding:.45rem 1rem;background:var(--well,transparent);color:inherit;border:1px solid var(--line,currentColor);cursor:pointer;white-space:nowrap;width:auto;min-width:max-content}
 .clear-filters:hover{background:var(--fill,var(--green));color:var(--on-fill,var(--on-green))}
 .clear-filters:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 /* Share button: on the title row, centred on the heading and the same size as the header controls (profile badge). */
@@ -1203,3 +1203,5 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
 @media (min-width:641px){ .title-row .share-icon{border:0;background:transparent} }
 .top .title-row{flex:1 1 100%}
 @media (min-width:641px){ .top .title-row{flex:0 1 auto} }
+/* Clear filters sits in the filter row: same height and inset as the selects beside it. */
+.controls .clear-filters,#assignments .controls .clear-filters,#pyq .controls .clear-filters{padding:.45rem 1rem;font:500 .95rem/1.4 Figtree,system-ui,sans-serif;height:auto;align-self:flex-end;margin:0}
