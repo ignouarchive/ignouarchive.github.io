@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-12",
  "master": [
   {
    "programme": "MAEGOY",
@@ -10,7 +10,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "Contemporary Indian Literature in English Translation"
+   "title": "Contemporary Indian Literature in English Translation",
+   "updated": "30-11-2026"
   },
   {
    "programme": "MAEGOY",
@@ -21,7 +22,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "British Poetry"
+   "title": "British Poetry",
+   "updated": "30-11-2026"
   },
   {
    "programme": "MAEGOY",
@@ -32,7 +34,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "American Novel"
+   "title": "American Novel",
+   "updated": "30-11-2026"
   },
   {
    "programme": "MAEGOY",
@@ -43,7 +46,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": ""
+   "title": "",
+   "updated": "30-11-2026"
   },
   {
    "programme": "MAEGOY",
@@ -54,7 +58,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": ""
+   "title": "",
+   "updated": "30-11-2026"
   },
   {
    "programme": "MAEGOY",
@@ -65,7 +70,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "Comparative Literature: Theory and Practice"
+   "title": "Comparative Literature: Theory and Practice",
+   "updated": "30-11-2026"
   },
   {
    "programme": "MAEGOY",
@@ -76,7 +82,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "Indian English Literature"
+   "title": "Indian English Literature",
+   "updated": "30-11-2026"
   },
   {
    "programme": "BAG",
@@ -88,7 +95,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "School Psychology",
-   "titleSource": "third-party"
+   "titleSource": "third-party",
+   "updated": "27-11-2026"
   },
   {
    "programme": "BAG",
@@ -100,7 +108,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "School Psychology",
-   "titleSource": "third-party"
+   "titleSource": "third-party",
+   "updated": "27-11-2026"
   },
   {
    "programme": "BAG",
@@ -112,7 +121,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Managing Stress",
-   "titleSource": "third-party"
+   "titleSource": "third-party",
+   "updated": "27-11-2026"
   },
   {
    "programme": "BAG",
@@ -124,7 +134,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Managing Stress",
-   "titleSource": "third-party"
+   "titleSource": "third-party",
+   "updated": "27-11-2026"
   },
   {
    "programme": "MAEGOY",
@@ -135,7 +146,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "English Studies in India"
+   "title": "English Studies in India",
+   "updated": "26-11-2026"
   },
   {
    "programme": "MAEGOY",
@@ -146,7 +158,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "Writings from Margins"
+   "title": "Writings from Margins",
+   "updated": "26-11-2026"
   },
   {
    "programme": "MAEGOY",
@@ -157,7 +170,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": ""
+   "title": "",
+   "updated": "26-11-2026"
   },
   {
    "programme": "MSCHSC",
@@ -169,7 +183,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Programme Planning and Evaluation Theory",
-   "titleSource": "prospectus"
+   "titleSource": "prospectus",
+   "updated": "25-11-2026"
   },
   {
    "programme": "MSCHSC",
@@ -181,7 +196,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Fundamentals of Development and Extension Theory",
-   "titleSource": "prospectus"
+   "titleSource": "prospectus",
+   "updated": "25-11-2026"
   },
   {
    "programme": "MSCHSC",
@@ -193,7 +209,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Community Organisation and Community Development Theory",
-   "titleSource": "prospectus"
+   "titleSource": "prospectus",
+   "updated": "25-11-2026"
   },
   {
    "programme": "MSCHSC",
@@ -205,7 +222,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Participatory Community Development Theory",
-   "titleSource": "prospectus"
+   "titleSource": "prospectus",
+   "updated": "25-11-2026"
   },
   {
    "programme": "MSCHSC",
@@ -216,7 +234,8 @@
    "maxMarks": "100",
    "dueJune": "31-05-2027",
    "dueDec": "30-09-2027",
-   "title": ""
+   "title": "",
+   "updated": "25-11-2026"
   },
   {
    "programme": "MSCHSC",
@@ -228,7 +247,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Management of Maternal and Child Health Theory",
-   "titleSource": "prospectus"
+   "titleSource": "prospectus",
+   "updated": "25-11-2026"
   },
   {
    "programme": "MSCHSC",
@@ -240,7 +260,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Social and Behaviour Change Theory",
-   "titleSource": "prospectus"
+   "titleSource": "prospectus",
+   "updated": "25-11-2026"
   },
   {
    "programme": "MSCHSC",
@@ -251,7 +272,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": ""
+   "title": "",
+   "updated": "25-11-2026"
   },
   {
    "programme": "MSCHSC",
@@ -262,7 +284,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": ""
+   "title": "",
+   "updated": "25-11-2026"
   },
   {
    "programme": "BAFSO",
@@ -273,7 +296,8 @@
    "maxMarks": "100",
    "dueJune": "30-04-2027",
    "dueDec": "31-10-2027",
-   "title": ""
+   "title": "",
+   "updated": "25-11-2026"
   },
   {
    "programme": "BAFSO",
@@ -284,7 +308,8 @@
    "maxMarks": "100",
    "dueJune": "30-04-2027",
    "dueDec": "31-10-2027",
-   "title": ""
+   "title": "",
+   "updated": "25-11-2026"
   },
   {
    "programme": "BAFSO",
@@ -295,7 +320,8 @@
    "maxMarks": "100",
    "dueJune": "30-04-2027",
    "dueDec": "31-10-2027",
-   "title": ""
+   "title": "",
+   "updated": "25-11-2026"
   },
   {
    "programme": "BAFSO",
@@ -306,7 +332,8 @@
    "maxMarks": "100",
    "dueJune": "30-04-2027",
    "dueDec": "31-10-2027",
-   "title": ""
+   "title": "",
+   "updated": "25-11-2026"
   },
   {
    "programme": "BAMSME",
@@ -317,7 +344,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": ""
+   "title": "",
+   "updated": "16-11-2026"
   },
   {
    "programme": "MAEC",
@@ -329,7 +357,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Microeconomic Analysis",
-   "titleSource": "third-party"
+   "titleSource": "third-party",
+   "updated": "16-11-2026"
   },
   {
    "programme": "MAEC",
@@ -341,7 +370,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Microeconomic Analysis",
-   "titleSource": "third-party"
+   "titleSource": "third-party",
+   "updated": "16-11-2026"
   },
   {
    "programme": "MAEC",
@@ -353,7 +383,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Quantitative Methods",
-   "titleSource": "third-party"
+   "titleSource": "third-party",
+   "updated": "16-11-2026"
   },
   {
    "programme": "MAEC",
@@ -365,7 +396,8 @@
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
    "title": "Quantitative Methods",
-   "titleSource": "third-party"
+   "titleSource": "third-party",
+   "updated": "16-11-2026"
   },
   {
    "programme": "BAECH",
@@ -376,7 +408,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "Introductory Microeconomics"
+   "title": "Introductory Microeconomics",
+   "updated": "16-11-2026"
   },
   {
    "programme": "BAECH",
@@ -387,7 +420,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "Introductory Microeconomics"
+   "title": "Introductory Microeconomics",
+   "updated": "16-11-2026"
   },
   {
    "programme": "BAFEC",
@@ -398,7 +432,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "Introductory Microeconomics"
+   "title": "Introductory Microeconomics",
+   "updated": "16-11-2026"
   },
   {
    "programme": "BAFEC",
@@ -409,7 +444,8 @@
    "maxMarks": "100",
    "dueJune": "31-03-2027",
    "dueDec": "30-09-2027",
-   "title": "Introductory Microeconomics"
+   "title": "Introductory Microeconomics",
+   "updated": "16-11-2026"
   },
   {
    "programme": "MAEC",
@@ -46559,59 +46595,64 @@
    "title": "Reconstruction, Rehabilitation and Recovery Theory"
   },
   {
-   "programme": "MEG",
+   "programme": "MAEGOY",
    "course": "MEG-11",
    "medium": "English",
    "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MEG-11-MAEGOY-2026.pdf",
    "sessions": "July 2026, January 2027",
-   "maxMarks": "",
-   "dueJune": "",
-   "dueDec": "",
-   "title": "American Novel"
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "American Novel",
+   "updated": "30-11-2026"
   },
   {
-   "programme": "MEG",
+   "programme": "MAEGOY",
    "course": "MEG-15",
-   "medium": "",
+   "medium": "English",
    "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MEG-15-MAEGOY-2026.pdf",
    "sessions": "July 2026, January 2027",
-   "maxMarks": "",
-   "dueJune": "",
-   "dueDec": "",
-   "title": "Comparative Literature: Theory and Practice"
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "Comparative Literature: Theory and Practice",
+   "updated": "30-11-2026"
   },
   {
-   "programme": "MEG",
+   "programme": "MAEGOY",
    "course": "MEG-07",
    "medium": "English",
    "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MEG-07-MAEGOY-2026.pdf",
    "sessions": "July 2026, January 2027",
-   "maxMarks": "",
-   "dueJune": "",
-   "dueDec": "",
-   "title": "Indian English Literature"
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "Indian English Literature",
+   "updated": "30-11-2026"
   },
   {
-   "programme": "MEG",
+   "programme": "MAEGOY",
    "course": "MEG-10",
    "medium": "English",
    "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MEG-10-MAEGOY-2026.pdf",
    "sessions": "July 2026, January 2027",
-   "maxMarks": "",
-   "dueJune": "",
-   "dueDec": "",
-   "title": "English Studies in India"
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "English Studies in India",
+   "updated": "26-11-2026"
   },
   {
-   "programme": "MEG",
+   "programme": "MAEGOY",
    "course": "MEG-13",
    "medium": "English",
    "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MEG-13-MAEGOY-2026.pdf",
    "sessions": "July 2026, January 2027",
-   "maxMarks": "",
-   "dueJune": "",
-   "dueDec": "",
-   "title": "Writings from Margins"
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "Writings from Margins",
+   "updated": "26-11-2026"
   },
   {
    "programme": "BAFEC",
@@ -85156,6 +85197,786 @@
    "dueJune": "",
    "dueDec": "",
    "title": ""
+  },
+  {
+   "programme": "MAVS",
+   "course": "MVS-001",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MAVS-MVS-001-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MAVS",
+   "course": "MVS-002",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MAVS-MVS-002-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MAVS",
+   "course": "MVS-003",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MAVS-MVS-003-26-27.pd",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MAVS",
+   "course": "MVS-004",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MAVS-MVS-004-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MAEGOY",
+   "course": "MEG-03",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MEG-03-MAEGOY-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "British Novel",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MAEGOY",
+   "course": "MEG-09",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MEG-09-MAEGOY-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "Australian Literature",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MAEGOY",
+   "course": "MEG-19",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MEG-19-MAEGOY-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "Australian Novel",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MPS, MAPSOY",
+   "course": "MPSE-007",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOSS/assignments/MAPSOY-MPSE-007-E.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MPS, MAPSOY",
+   "course": "MPSE-007",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOSS/assignments/MAPSOY-MPSE-007-H.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MPS, MAPSOY",
+   "course": "MPSE-008",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOSS/assignments/MAPSOY-MPSE-008-E",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MPS, MAPSOY",
+   "course": "MPSE-008",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOSS/assignments/MAPSOY-MPSE-008-H",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MSKOL",
+   "course": "MSK-001",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MSK-001-MSKOL-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2026",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MSKOL",
+   "course": "MSK-002",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MSK-002-MSKOL-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2026",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MSKOL",
+   "course": "MSK-003",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MSK-003-MSKOL-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2026",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MSKOL",
+   "course": "MSK-004",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MSK-004-MSKOL-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2026",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MSKOL",
+   "course": "MSK-005",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MSK-005-MSKOL-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2026",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MSKOL",
+   "course": "MSK-006",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MSK-006-MSKOL-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2026",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MSKOL",
+   "course": "MSK-007",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MSK-007-MSKOL-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2026",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MSKOL",
+   "course": "MSK-008",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MSK-008-MSKOL-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2026",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "09-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-001",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-001-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-002",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-002-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-003",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-003-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-004",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-004-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-005",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-005-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-006",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-006-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-007",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-007-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-008",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-008-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-009",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-009-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAHN",
+   "course": "MHN-010",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHN-010-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-002",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MJY-002-MAJY-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-001",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-001-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-002",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-002-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-003",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-003-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-004",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-004-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-005",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MJY-005-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-006",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MJY-006-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-007",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MJY-007-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-008",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MJY-008-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-001",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MJY-001-MAJY-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-003",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MJY-003-MAJY-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAJY",
+   "course": "MJY-004",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/%7FMJY-004-MAJY-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "PGDVS",
+   "course": "MVS-011",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-011-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "PGDVS",
+   "course": "MVS-012",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-012-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "PGDVS",
+   "course": "MVS-013",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-013-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "PGDVS",
+   "course": "MVS-014",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-014-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAVS",
+   "course": "MVS-006",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-006-MAVS-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAVS",
+   "course": "MVS-005",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-005-MAVS-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAVS",
+   "course": "MVS-007",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-007-MAVS-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "MAVS",
+   "course": "MVS-008",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MVS-008-MAVS-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "08-12-2026"
+  },
+  {
+   "programme": "ACPSD",
+   "course": "ACPSD",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOITS/assignments/ACPSD-2027.pdf",
+   "sessions": "January 2027, July 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "31-10-2027",
+   "title": "SLM · full content download",
+   "updated": "04-12-2026"
+  },
+  {
+   "programme": "BSCFMT, BSCM, BAFEDU, BAM(FYUP), BAFUD, BAFEG, BAFPY",
+   "course": "BMPS-183",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOS/assignments/bmps-183-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "04-12-2026"
+  },
+  {
+   "programme": "DPLAD",
+   "course": "BPR001",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOCE/assignments/BPR-001-DPLAD-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "04-12-2026"
+  },
+  {
+   "programme": "DPLAD",
+   "course": "BPR002",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOCE/assignments/BPR-002-DPLAD-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "04-12-2026"
+  },
+  {
+   "programme": "DPLAD",
+   "course": "BPR003",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOCE/assignments/BPR-003-DPLAD-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "04-12-2026"
+  },
+  {
+   "programme": "DPLAD",
+   "course": "BPR005",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOCE/assignments/BPR-005-DPLAD-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "",
+   "updated": "04-12-2026"
+  },
+  {
+   "programme": "MAEGOY",
+   "course": "MEG-16",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MAEGOY-MEG-16-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "Indian Folk Literature",
+   "updated": "02-12-2026"
+  },
+  {
+   "programme": "MAEGOY",
+   "course": "MEG-17",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MAEGOY-MEG-17-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "American Drama",
+   "updated": "02-12-2026"
+  },
+  {
+   "programme": "MAEGOY",
+   "course": "MEG-18",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MAEGOY-MEG-18-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "American Poetry",
+   "updated": "02-12-2026"
+  },
+  {
+   "programme": "MAHV",
+   "course": "MHV-007",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOH/assignments/MHV-007-2026.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "02-12-2026"
+  },
+  {
+   "programme": "MAHIOY",
+   "course": "MHI-109",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOSS/assignments/MAHIOY-MHI-112-E-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "Indian National Movement",
+   "updated": "01-12-2026"
+  },
+  {
+   "programme": "MAHIOY",
+   "course": "MHI-109",
+   "medium": "Hindi",
+   "url": "https://www.ignou.ac.in/viewFile/SOSS/assignments/MAHIOY-MHI-112-H-26-27.pdf",
+   "sessions": "July 2026, January 2027",
+   "maxMarks": "100",
+   "dueJune": "31-03-2027",
+   "dueDec": "30-09-2027",
+   "title": "Indian National Movement",
+   "updated": "01-12-2026"
+  },
+  {
+   "programme": "CCH",
+   "course": "BNS-041",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOHS/assignments/CCH-BNS%20041-2027.pdf",
+   "sessions": "January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "",
+   "title": "",
+   "updated": "01-12-2026"
+  },
+  {
+   "programme": "CCH",
+   "course": "BNS-042",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOHS/assignments/CCH-BNS%20042-2027.pdf",
+   "sessions": "January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "",
+   "title": "",
+   "updated": "01-12-2026"
+  },
+  {
+   "programme": "CMCHN",
+   "course": "BNS-117",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOHS/assignments/BNS-117-26-27.pdf",
+   "sessions": "July 2027, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "Maternal and Child Health Care",
+   "updated": "01-12-2026"
+  },
+  {
+   "programme": "CHBHC",
+   "course": "CNS-HC-001",
+   "medium": "English",
+   "url": "https://www.ignou.ac.in/viewFile/SOHS/assignments/CNS-HC-001-2027-E.pdf",
+   "sessions": "July 2027, January 2027",
+   "maxMarks": "100",
+   "dueJune": "30-04-2027",
+   "dueDec": "31-10-2027",
+   "title": "",
+   "updated": "01-12-2026"
   }
  ],
  "programme": [
@@ -87939,6 +88760,34 @@
   "CBCS": {
    "name": "CBCS (mixed programmes: B.A. and BSCANH CBCS pages)",
    "alias": "CBCS"
+  },
+  "MAHN": {
+   "name": "Master of Arts (Hindu Studies)",
+   "alias": "MA Hindu Studies"
+  },
+  "MAJY": {
+   "name": "Master of Arts (Jyotish)",
+   "alias": "MA Jyotish"
+  },
+  "MAVS": {
+   "name": "Master of Arts (Vedic Studies)",
+   "alias": "MA Vedic Studies"
+  },
+  "MAHIOY": {
+   "name": "Master of Arts (History) (Online)",
+   "alias": "MA History Online"
+  },
+  "PGDVS": {
+   "name": "PG Diploma in Vastu Shastra",
+   "alias": "PG Diploma Vastu Shastra"
+  },
+  "DPLAD": {
+   "name": "Diploma in Panchayat Level Administration and Development",
+   "alias": "Diploma Panchayat Administration"
+  },
+  "CHBHC": {
+   "name": "Certificate in Home Based Health Care",
+   "alias": "Certificate Home Based Health Care"
   }
  }
 }

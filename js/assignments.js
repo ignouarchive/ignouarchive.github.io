@@ -59,6 +59,18 @@
     a.href = url; a.target = '_blank'; a.rel = 'noopener';
     return a;
   }
+  // Due dates and last-updated date, shown only where the data has them
+  function datesText(r){
+    var parts = [];
+    if (r.dueJune) parts.push("Due June: " + r.dueJune);
+    if (r.dueDec) parts.push("Due Dec: " + r.dueDec);
+    if (r.updated) parts.push("Updated: " + r.updated);
+    return parts.join(" · ");
+  }
+  function addDates(li, r){
+    var t = datesText(r);
+    if (t) li.appendChild(elClass("span", "muted", t));
+  }
   // Latest session in a label such as "July 2026,January 2027" => 2027*10+1
   function sessKey(s){
     var best = 0, re = /(january|july)\s*(\d{4})/gi, m;
@@ -136,6 +148,7 @@
           var li = elClass('li', '');
           li.appendChild(elClass('span', 'tag', r.sessions || UI.t('notStated')));
           if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
+          addDates(li, r);
           li.appendChild(link(r.url));
           ul.appendChild(li);
         });
@@ -185,6 +198,7 @@
           li.appendChild(elClass('span', 'code', r.course || pname(r.programme)));
           if (r.title) li.appendChild(elClass('span', 'ttl', r.title));
           if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
+          addDates(li, r);
           li.appendChild(link(r.url));
           ul.appendChild(li);
         });
@@ -216,6 +230,7 @@
         li.appendChild(elClass('span', 'code', r.course || pname(r.programme)));
         if (r.title) li.appendChild(elClass('span', 'ttl', r.title));
         if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
+          addDates(li, r);
         li.appendChild(link(r.url));
         ul.appendChild(li);
       });
