@@ -50,6 +50,14 @@
     }).then(function(list){ assigns = list; return list; });
   }
 
+  // Matching text for a paper, the same as the question papers tab. Programme names need the course list on the page, so
+  // the text is kept only once that list is there.
+  function paperText(p){
+    if(!window.pyqSearchText) return p.text;
+    if(!document.querySelector('#res li[data-progs]')) return p.code;
+    if(p.full === undefined) p.full = window.pyqSearchText(p.code);
+    return p.full;
+  }
   // Question papers: rows are [session, course label, path]; the PDF lives at ignou.ac.in + path.
   function loadPapers(){
     return loadJson('papers', 'pyq.json', function(d){
@@ -173,7 +181,7 @@
     var aReady = assigns !== null, pReady = papers !== null;
     var aList = aReady ? assigns.filter(function(a){ return match(a.text); }) : [];
     aList = SearchRank.byPosition(aList, function(x){ return x.text; }, raw);
-    var pList = pReady ? papers.filter(function(p){ return match(p.text); }) : [];
+    var pList = pReady ? papers.filter(function(p){ return match(paperText(p)); }) : [];
     pList = SearchRank.byPosition(pList, function(x){ return x.text; }, raw);
     var kReady = contacts !== null;
     var kList = kReady ? contacts.filter(function(k){ return match(k.text); }) : [];

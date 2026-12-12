@@ -1188,3 +1188,10 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
 /* Assignments course heading: code and highlight on one line; the title sits beneath on its own line. */
 #assignments .course > h3{display:block;margin:0 0 4px}
 #assignments .course > h3 .ttl{display:block;font:400 .9rem/1.25 Figtree,system-ui,sans-serif;color:var(--muted);margin-top:4px}
+
+/* Phone: the share button sits clear above the header tools row, so it never touches the account badge below it. */
+@media (max-width:480px){ .hdr-tools .share-icon{top:0;width:2rem;height:2rem} }
+/* Wider screens: the share button takes its place in the tools row instead of floating over it. */
+@media (min-width:481px){ .hdr-tools .share-icon{position:static;top:auto;right:auto;margin-left:0} }
+/* Small phones: tighter header tools so the account badge stays inside the side gutter. */
+@media (max-width:400px){ .hdr-tools{gap:.25rem} .hdr-tools .ctl select, body.signed-in .hdr-tools .ctl select{width:4.6rem} }
