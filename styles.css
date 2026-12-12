@@ -1225,3 +1225,51 @@ body .sgrp .res li a span{display:block;margin:.15rem 0 0;font:400 .85rem/1.35 F
 body .sgrp .res li a:hover b,body .sgrp .res li a:focus-visible b{text-decoration:underline!important;text-underline-offset:3px}
 body .sgrp p.muted{font:400 .85rem/1.4 Figtree,system-ui,sans-serif;margin:.4rem 0 0}
 body .sgrp-more{font:500 .85rem/1 Figtree,system-ui,sans-serif;margin:.6rem 0 1rem}
+
+/* ===== Modern refresh (site-wide). Same tokens, palettes and layout; softer shapes, one type scale, calmer rows. ===== */
+:root{--radius-lg:18px;--radius-md:12px;--radius-pill:999px;--ring:0 0 0 2px var(--paper),0 0 0 4px var(--line-strong)}
+body{font-size:16px;line-height:1.5;letter-spacing:0}
+h1,h2{letter-spacing:-.01em}
+main h2{font-size:1.5rem;margin:1.6rem 0 .8rem}
+
+/* search fields: one shape, generous height */
+input[type=search],input[type=text],input[type=email],input[type=tel]{border-radius:var(--radius-md)}
+#aq,#pq,#sq,#nq,#lq{height:52px;border-radius:16px;font-size:1.05rem;padding-inline:1rem}
+#aq:focus,#pq:focus,#sq:focus,input[type=search]:focus{outline:2px solid var(--line-strong);outline-offset:2px}
+
+/* selects and buttons: consistent radius and height */
+select{border-radius:var(--radius-md)}
+.controls select,#assignments .controls select,#pyq .controls select{border-radius:var(--radius-md);min-height:44px}
+button{border-radius:var(--radius-md)}
+
+/* segmented tabs */
+.tabs{gap:.35rem;padding:.25rem;background:var(--well);border-radius:var(--radius-pill);width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{border-radius:var(--radius-pill);background:transparent;padding:.5rem 1rem;font-size:.92rem;color:var(--muted);box-shadow:none}
+.tabs button[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);font-weight:600;box-shadow:none}
+
+/* result lists sit in a quiet card */
+.sgrp .res{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.sgrp .res li{border-bottom:1px solid var(--line)}
+.sgrp .res li:last-child{border-bottom:0}
+.sgrp h4{font-size:.78rem}
+.sgrp-more{border-radius:var(--radius-pill);background:var(--card);border:1px solid var(--line)}
+
+/* links in running text: thinner underline, clearer on hover */
+main a,.panel a,footer a{text-decoration-thickness:1px}
+main a:hover,.panel a:hover,footer a:hover{text-decoration-thickness:2px}
+
+/* focus is always visible */
+:focus-visible{outline:2px solid var(--line-strong);outline-offset:2px}
+
+/* spacing rhythm on small screens */
+@media (max-width:640px){
+  main.wrap{padding-top:.5rem}
+  main h2{font-size:1.35rem}
+  .tabs button{padding:.45rem .85rem;font-size:.88rem}
+}
+/* Main navigation: pill tabs instead of underlined words. */
+.top .tabs2{gap:.3rem;padding:.25rem;background:var(--well);border-radius:var(--radius-pill);width:max-content;max-width:100%}
+.top .tabs2 .tab{border-radius:var(--radius-pill);border:0;border-bottom:0;padding:.45rem .9rem;color:var(--muted)}
+.top .tabs2 .tab:hover{background:transparent;color:var(--ink)}
+.top .tabs2 .tab[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-bottom:0;font-weight:600}
+@media (max-width:640px){.top .tabs2 .tab{padding:.4rem .75rem}}
