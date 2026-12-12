@@ -214,7 +214,7 @@
         h=(r[1]+' '+(pg.indexOf('C:')===0 ? groupTitle(pg) : pg+' '+progLabel(pg))).toLowerCase();
         HAY[r[1]]=h;
       }
-      return w.every(function(x){ return h.indexOf(x)>-1; });
+      return w.every(function(x){ return window.SearchRank ? SearchRank.wordHit(h, x) : h.indexOf(x)>-1; });
     });
     var shown=hits;
     pyqLast=hits; pyqTerms=w;

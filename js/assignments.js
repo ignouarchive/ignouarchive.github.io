@@ -316,9 +316,9 @@
       if (!term) return true;
       if (exact && !codeMatch(r, term)) return false;
       // Match each typed word inside a single word of the row, so "MAHI" no longer matches "MA Hindi" across the space.
-      if (!r._s) r._s = (r.course + ' ' + (r.title || '') + ' ' + r.programme + ' ' + pnames(r.programme) + ' ' + r.sessions).toLowerCase().split(/\s+/).map(norm).filter(Boolean).join(' ');
+      if (!r._s) r._s = (r.course + ' ' + (r.title || '') + ' ' + r.programme + ' ' + pnames(r.programme) + ' ' + r.sessions).toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean).join(' ');
       var qWords = q.value.trim().split(/\s+/).map(norm).filter(Boolean);
-      if (!qWords.every(function(w){ return r._s.indexOf(w) !== -1; })) return false;
+      if (!qWords.every(function(w){ return window.SearchRank ? SearchRank.wordHit(r._s, w) : r._s.indexOf(w) !== -1; })) return false;
       if (!r._ct) r._ct = norm(r.course + ' ' + (r.title || ''));
       if (!r._pn) r._pn = norm(r.programme + ' ' + pnames(r.programme));
       // Priority: programme code (6), course code starts with term (5), course code contains it (4), programme name (3), course title (2), other (1).

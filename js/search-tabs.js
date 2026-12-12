@@ -25,7 +25,7 @@ courseItems=rows.map((li,idx)=>{
   const titleLc=title.trim().toLowerCase();
   // words: every word of the code and title, for word-to-word ranking.
   const words=(label+' '+titleLc).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  return {li, idx, label, title:titleLc, words, code:codes[0], codes, s:li.textContent.toLowerCase(), pc:new Set((li.dataset.progs||'').split(' ').filter(Boolean))};
+  return {li, idx, label, title:titleLc, words, code:codes[0], codes, s:(li.textContent+" "+(li.dataset.progs||"").split(" ").filter(Boolean).map(c=>(window.SearchRank?SearchRank.progText(PROG_NAMES[c]||""):"")).join(" ")).toLowerCase(), pc:new Set((li.dataset.progs||'').split(' ').filter(Boolean))};
 });
 // Course-code index: items sorted by normalised code, so a code query finds its matches by binary search.
 codeSorted=courseItems.flatMap(it=>it.codes.map(c=>({code:c,it}))).sort((a,b)=>a.code<b.code?-1:(a.code>b.code?1:0));
@@ -112,7 +112,7 @@ function renderExt(w, raw, allowTab){
     if(token!==extToken) return;
     const rq=raw.toLowerCase().trim();
     const contig=it=>(rq&&it.s.includes(rq))?1:0;
-    const all=list.filter(it=>w.every(x=>it.s.includes(x))&&!isDupEgk(it)).sort((a,b)=>(contig(b)-contig(a))||egkOrder(a,b));
+    const all=list.filter(it=>w.every(x=>(window.SearchRank?SearchRank.wordHit(it.s,x):it.s.includes(x)))&&!isDupEgk(it)).sort((a,b)=>(contig(b)-contig(a))||egkOrder(a,b));
     const total=all.length, hits=all.slice(0,100);
     ext.textContent='';
     for(const it of hits){
@@ -197,7 +197,7 @@ function runSearch(){
   const allowTab=typed; typed=false;
   const raw=q.value.trim(), w=raw.toLowerCase().split(/\s+/).filter(Boolean);
   let linkHits=0, courseHits=0;
-  for(const it of linkItems){ const ok=!w.length||w.every(x=>it.s.includes(x)); if(it.li.hidden!==!ok) it.li.hidden=!ok; if(ok) linkHits++; }
+  for(const it of linkItems){ const ok=!w.length||w.every(x=>(window.SearchRank?SearchRank.wordHit(it.s,x):it.s.includes(x))); if(it.li.hidden!==!ok) it.li.hidden=!ok; if(ok) linkHits++; }
   // Links: the earlier the typed text appears in a link, the higher it sits within its group (original order breaks ties).
   const linkByParent=new Map();
   for(const it of linkItems){ const p=it.li.parentNode; if(!linkByParent.has(p)) linkByParent.set(p,[]); linkByParent.get(p).push(it); }
@@ -212,7 +212,7 @@ function runSearch(){
   const exactQ=nraw!==''&&courseItems.some(it=>it.codes.includes(nraw)||it.pc.has(raw.toUpperCase()));
   for(const it of courseItems){
     const exactHit=it.codes.includes(nraw)||it.pc.has(raw.toUpperCase());
-    const ok=exactQ?exactHit:(codeQuery?codeHits.has(it):(w.length>0&&(w.every(x=>it.s.includes(x))||(nraw!==''&&it.codes.some(c=>c.includes(nraw)))||it.pc.has(raw.toUpperCase()))));
+    const ok=exactQ?exactHit:(codeQuery?codeHits.has(it):(w.length>0&&(w.every(x=>(window.SearchRank?SearchRank.wordHit(it.s,x):it.s.includes(x)))||(nraw!==''&&it.codes.some(c=>c.includes(nraw)))||it.pc.has(raw.toUpperCase()))));
     if(it.li.hidden!==!ok) it.li.hidden=!ok; if(ok) courseHits++;
   }
   // Order: 0 starts with the typed text (code or title); 1 word-to-word (every typed word starts a word);

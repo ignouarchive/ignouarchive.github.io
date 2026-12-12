@@ -27,7 +27,10 @@
       var b = li.querySelector('b'), s = li.querySelector('span'), a = li.querySelector('a');
       var code = b ? b.textContent.trim() : '';
       var title = s ? s.textContent.trim() : '';
-      return { code: code, title: title, url: a ? a.href : '', text: code + ' ' + title };
+      var progs = (li.dataset.progs || '').split(' ').filter(Boolean).map(function(c){
+        return window.SearchRank && window.PROG_NAMES ? SearchRank.progText(window.PROG_NAMES[c] || '') : '';
+      }).join(' ');
+      return { code: code, title: title, url: a ? a.href : '', text: code + ' ' + title + ' ' + progs };
     });
     return courses;
   }
