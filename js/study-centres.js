@@ -1,5 +1,5 @@
 // Study Centre picker under the Bhubaneswar Regional Centre card (Contacts tab).
-// Data: data/study-centres.json (IGNOU's Bhubaneswar Study Centres list, 80 centres).
+// Data: data/study-centres.json (IGNOU's Learner Support Centres list for Bhubaneswar, as on 13.11.2026).
 (function(){
   function el(tag, cls, text){
     var n = document.createElement(tag);
@@ -8,6 +8,18 @@
     return n;
   }
   function telOf(display){ return String(display).replace(/[^0-9+]/g, ''); }
+
+  // Pincode lookup: data/pincodes-odisha.json (Odisha post offices), loaded on first use.
+  var pinData = null, pinLoading = null;
+  function loadPins(){
+    if (!pinLoading) pinLoading = fetch('data/pincodes-odisha.json')
+      .then(function(r){ if (!r.ok) throw new Error('pincodes'); return r.json(); })
+      .then(function(d){ pinData = d; return d; })
+      .catch(function(){ pinLoading = null; return null; });
+    return pinLoading;
+  }
+  // A centre's pincode is the 7xxxxx number in its address (55 of 66 have one).
+  function pinOf(c){ var m = /\b(7\d{5})\b/.exec(c.contact || ''); return m ? m[1] : null; }
 
   function build(data){
     var card = null;
@@ -19,6 +31,24 @@
 
     var wrap = el('div', 'sc');
     var id = 'sc-' + data.regional_centre.toLowerCase();
+
+    var pinBox = el('div', 'pin-lookup');
+    var pinLabel = el('label', '', 'Find a study centre by pincode');
+    pinLabel.htmlFor = 'pin-' + id;
+    var pin = el('input');
+    pin.id = 'pin-' + id;
+    pin.type = 'text';
+    pin.inputMode = 'numeric';
+    pin.maxLength = 6;
+    pin.autocomplete = 'postal-code';
+    pin.placeholder = 'e.g. 751013';
+    var pinOut = el('div', 'pin-out');
+    pinOut.setAttribute('aria-live', 'polite');
+    pinBox.appendChild(pinLabel);
+    pinBox.appendChild(pin);
+    pinBox.appendChild(pinOut);
+    wrap.appendChild(pinBox);
+
     var label = el('label', '', 'Study Centre');
     label.htmlFor = id;
     var sel = el('select');
@@ -41,12 +71,47 @@
     wrap.appendChild(out);
     card.appendChild(wrap);
 
+    function showCentre(code){
+      sel.value = code;
+      sel.dispatchEvent(new Event('change'));
+      sel.scrollIntoView({ block: 'nearest' });
+    }
+    pin.addEventListener('input', function(){
+      var v = pin.value.replace(/\D/g, '');
+      if (v !== pin.value) pin.value = v;
+      pinOut.textContent = '';
+      if (v.length !== 6) return;
+      loadPins().then(function(pd){
+        pinOut.textContent = '';
+        if (!pd) { pinOut.appendChild(el('p', 'sc-line muted', 'The pincode list could not be loaded.')); return; }
+        if (v !== pin.value) return;
+        var po = pd[v];
+        if (!po) { pinOut.appendChild(el('p', 'sc-line muted', 'This pincode is not in the Odisha post office list.')); return; }
+        pinOut.appendChild(el('p', 'sc-line muted', po.o.join(', ') + ' (' + po.d + ' division, ' + po.r + ' region)'));
+        var hits = data.centres.filter(function(c){ return pinOf(c) === v; });
+        if (!hits.length) {
+          pinOut.appendChild(el('p', 'sc-line', 'No study centre is listed at this pincode. Choose a centre from the list below.'));
+          return;
+        }
+        hits.forEach(function(c){
+          var row = el('p', 'sc-line');
+          row.appendChild(el('b', '', c.name + ' (' + c.code + ') '));
+          var btn = el('button', 'linkish', 'Show details');
+          btn.type = 'button';
+          btn.addEventListener('click', function(){ showCentre(c.code); });
+          row.appendChild(btn);
+          pinOut.appendChild(row);
+        });
+      });
+    });
+
     sel.addEventListener('change', function(){
       out.textContent = '';
       var c = data.centres.filter(function(x){ return x.code === sel.value; })[0];
       if (!c) return;
       out.appendChild(el('b', 'sc-name', c.name));
       out.appendChild(el('p', 'centre-code', 'Code ' + c.code));
+      if (c.status && c.status !== 'Active') out.appendChild(el('p', 'sc-line sc-status', 'Status: ' + c.status));
       if (c.contact) out.appendChild(el('p', 'sc-line', c.contact));
       (c.phones || []).forEach(function(ph){
         var p = el('p', 'sc-line');
