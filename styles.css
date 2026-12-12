@@ -1154,7 +1154,7 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
    Form character: square. Corners are 0; no pills; the brass accent marks focus and hover only.
    Unit: 4px. Paddings and gaps are whole multiples of 4px. */
 .quick .cat h3,.quick h3,.search-cat h3,.saved-sec h3,#pres h3{
-  font:700 1.0625rem/1.25 Figtree,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);
+  font:700 1.0625rem/1.25 Figtree,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--brass);
   display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0;border:0}
 .quick .cat h3 .ci,.saved-sec h3 .ci{color:var(--brass);flex:none;width:1em;height:1em;margin:0 !important}
 /* Quick links: a square grid of tonal blocks, filled in reading order. */
@@ -1173,6 +1173,11 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
 /* Search fields: square, and one size everywhere: 56px tall, 16px text, same side padding. */
 .search input,.search-cat input[type=search],#assignments .controls input[type=search],#pyq .controls input[type=search],#sq,#cq,#q,#aq,#pq{
   border-radius:0 !important;height:56px;min-height:56px;font-size:16px;padding:0 17.6px;box-sizing:border-box}
+/* Same width everywhere: each search box fills its own row, so the selects below wrap under it on desktop. */
+#sq,#cq,#q,#aq,#pq{flex:1 1 100% !important;width:100% !important;max-width:100%}
+#courses .search{display:block;max-width:none;width:100%}
+#q{display:block}
+#assignments .controls input[type=search],#pyq .controls input[type=search]{min-width:0}
 @media (max-width:480px){
   .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;column-gap:12px}
   .quick .cat{padding:12px}
