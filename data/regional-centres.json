@@ -815,6 +815,10 @@
       "name": "Odisha",
       "centres": [
         {
+          "name": "Angul",
+          "website": "http://rcangul.ignou.ac.in/"
+        },
+        {
           "name": "Bhubaneswar",
           "email": "rcbhubaneswar@ignou.ac.in",
           "phones": [

@@ -82,7 +82,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
     courses: document.querySelectorAll('#res li').length,
   }));
   check('quick links: 7 groups, 20 links', counts.groups === 7 && counts.links === 20, JSON.stringify(counts));
-  check('regional centres: 32 states, 57 centres', counts.states === 32 && counts.centres === 57, `${counts.states}/${counts.centres}`);
+  check('regional centres: 32 states, 58 centres', counts.states === 32 && counts.centres === 58, `${counts.states}/${counts.centres}`);
   check('helpdesk: 17 rows', counts.desk === 17, `${counts.desk}`);
   check('course books: all rows rendered', counts.courses === 2297, `${counts.courses}`);
   const signedOut = await page.evaluate(() => ({
