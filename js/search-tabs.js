@@ -25,7 +25,7 @@ courseItems=rows.map((li,idx)=>{
   const titleLc=title.trim().toLowerCase();
   // words: every word of the code and title, for word-to-word ranking.
   const words=(label+' '+titleLc).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  return {li, idx, label, title:titleLc, words, code:codes[0], codes, s:(li.textContent+" "+(li.dataset.progs||"").split(" ").filter(Boolean).map(c=>(window.SearchRank?SearchRank.progText(PROG_NAMES[c]||""):"")).join(" ")).toLowerCase(), pc:new Set((li.dataset.progs||'').split(' ').filter(Boolean))};
+  return {li, idx, label, title:titleLc, words, code:codes[0], codes, s:(li.textContent+" "+(li.dataset.progs||"").split(" ").filter(Boolean).map(c=>(window.SearchRank?SearchRank.progText(PROG_NAMES[c]||""):"")).join(" ")).toLowerCase(), units:[li.textContent.toLowerCase()].concat((li.dataset.progs||"").split(" ").filter(Boolean).map(c=>(window.SearchRank?SearchRank.progText(PROG_NAMES[c]||""):""))), pc:new Set((li.dataset.progs||'').split(' ').filter(Boolean))};
 });
 // Course-code index: items sorted by normalised code, so a code query finds its matches by binary search.
 codeSorted=courseItems.flatMap(it=>it.codes.map(c=>({code:c,it}))).sort((a,b)=>a.code<b.code?-1:(a.code>b.code?1:0));
@@ -210,9 +210,10 @@ function runSearch(){
   const codeHits=codeQuery?codePrefix(nraw):null;
   // A typed course code or programme code matches exactly; other text keeps the word and prefix matching.
   const exactQ=nraw!==''&&courseItems.some(it=>it.codes.includes(nraw)||it.pc.has(raw.toUpperCase()));
+  const uHit=!!window.SearchRank&&courseItems.some(it=>SearchRank.unitMatch(it.units,raw));
   for(const it of courseItems){
     const exactHit=it.codes.includes(nraw)||it.pc.has(raw.toUpperCase());
-    const ok=exactQ?exactHit:(codeQuery?codeHits.has(it):(w.length>0&&(w.every(x=>(window.SearchRank?SearchRank.wordHit(it.s,x):it.s.includes(x)))||(nraw!==''&&it.codes.some(c=>c.includes(nraw)))||it.pc.has(raw.toUpperCase()))));
+    const ok=exactQ?exactHit:(codeQuery?codeHits.has(it):(w.length>0&&((window.SearchRank?(SearchRank.unitMatch(it.units,raw)||(!uHit&&SearchRank.mixedMatch(it.s,raw))):w.every(x=>it.s.includes(x)))||(nraw!==''&&it.codes.some(c=>c.includes(nraw)))||it.pc.has(raw.toUpperCase()))));
     if(it.li.hidden!==!ok) it.li.hidden=!ok; if(ok) courseHits++;
   }
   // Order: 0 starts with the typed text (code or title); 1 word-to-word (every typed word starts a word);

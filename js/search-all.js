@@ -30,7 +30,7 @@
       var progs = (li.dataset.progs || '').split(' ').filter(Boolean).map(function(c){
         return window.SearchRank && window.PROG_NAMES ? SearchRank.progText(window.PROG_NAMES[c] || '') : '';
       }).join(' ');
-      return { code: code, title: title, url: a ? a.href : '', text: code + ' ' + title + ' ' + progs };
+      return { code: code, title: title, url: a ? a.href : '', text: code + ' ' + title + ' ' + progs, units: [code + ' ' + title].concat((li.dataset.progs || '').split(' ').filter(Boolean).map(function(c){ return window.SearchRank && window.PROG_NAMES ? SearchRank.progText(window.PROG_NAMES[c] || '') : ''; })) };
     });
     return courses;
   }
@@ -179,7 +179,8 @@
     if (!raw) { out.textContent = ''; cnt.hidden = true; cnt.textContent = ''; return; }
     var match = matcher(raw);
 
-    var cList = loadCourses().filter(function(c){ return match(c.text); });
+    var cAll = loadCourses(), cUnit = cAll.filter(function(c){ return c.units && window.SearchRank ? SearchRank.unitMatch(c.units, raw) : false; });
+    var cList = cUnit.length ? cUnit : cAll.filter(function(c){ return match(c.text); });
     cList = SearchRank.byPosition(cList, function(x){ return x.text; }, raw);
     var aReady = assigns !== null, pReady = papers !== null;
     var aList = aReady ? assigns.filter(function(a){ return match(a.text); }) : [];

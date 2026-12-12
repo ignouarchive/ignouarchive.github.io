@@ -10,13 +10,16 @@
   function wordHit(text, w){
     var nw = norm(w);
     if (!nw) return true;
+    var codeLike = /\p{L}/u.test(nw) && /\p{N}/u.test(nw);
     var toks = String(text || '').toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
     for (var i = 0; i < toks.length; i++){
       var joined = '';
       for (var j = i; j < toks.length && j < i + 3; j++){
         joined += toks[j];
         if (joined === nw) return true;
-        if (joined.length > nw.length) break;
+        // A typed code (letters then digits, such as mcs2) may stop partway through a code: mcs2 finds mcs202.
+        if (codeLike && joined.indexOf(nw) === 0) return true;
+        if (!codeLike && joined.length > nw.length) break;
       }
     }
     return false;
@@ -57,5 +60,16 @@
     return ab + ' ' + sub + ' ' + name;
   }
 
-  window.SearchRank = { norm: norm, words: words, wordHit: wordHit, progText: progText, matches: matches, pos: pos, byPosition: byPosition };
+  // Every typed word must match inside one unit (a course line, or one programme's name). Words cannot be split across units,
+  // so "MA History" does not match a course titled "History" under a Master of Arts programme.
+  function unitMatch(units, raw){
+    var ws = words(raw);
+    if (!ws.length) return true;
+    return (units || []).some(function(u){ return ws.every(function(w){ return wordHit(u, w); }); });
+  }
+
+  // Mixed match: every typed word matches somewhere in the text (a course title and a programme name together).
+  function mixedMatch(text, raw){ return matches(text, raw); }
+
+  window.SearchRank = { norm: norm, words: words, wordHit: wordHit, unitMatch: unitMatch, mixedMatch: mixedMatch, progText: progText, matches: matches, pos: pos, byPosition: byPosition };
 })();

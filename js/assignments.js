@@ -100,6 +100,15 @@
     });
     return parts.join(' / ');
   }
+  function rowUnits(r){ return [r.course + " " + (r.title || "")].concat(String(r.programme || "").split(/,\s*/).map(function(c){ return PROG[c] ? PROG[c].alias + " " + PROG[c].name : c; })); }
+  var unitCache = { q: null, hit: false };
+  function anyUnitHit(q){
+    if (unitCache.q !== q) {
+      unitCache.q = q;
+      unitCache.hit = data.master.some(function(r){ if (!r._units) r._units = rowUnits(r); return SearchRank.unitMatch(r._units, q); });
+    }
+    return unitCache.hit;
+  }
   function pnames(code){
     return String(code || '').split(/,\s*/).map(function(c){
       return PROG[c] ? PROG[c].alias + ' ' + PROG[c].name : c;
@@ -318,7 +327,7 @@
       // Match each typed word inside a single word of the row, so "MAHI" no longer matches "MA Hindi" across the space.
       if (!r._s) r._s = (r.course + ' ' + (r.title || '') + ' ' + r.programme + ' ' + pnames(r.programme) + ' ' + r.sessions).toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean).join(' ');
       var qWords = q.value.trim().split(/\s+/).map(norm).filter(Boolean);
-      if (!qWords.every(function(w){ return window.SearchRank ? SearchRank.wordHit(r._s, w) : r._s.indexOf(w) !== -1; })) return false;
+      if (window.SearchRank) { if (!r._units) r._units = rowUnits(r); if (!(SearchRank.unitMatch(r._units, q.value) || (!anyUnitHit(q.value) && SearchRank.mixedMatch(r._s, q.value)))) return false; } else if (!qWords.every(function(w){ return r._s.indexOf(w) !== -1; })) return false;
       if (!r._ct) r._ct = norm(r.course + ' ' + (r.title || ''));
       if (!r._pn) r._pn = norm(r.programme + ' ' + pnames(r.programme));
       // Priority: programme code (6), course code starts with term (5), course code contains it (4), programme name (3), course title (2), other (1).
