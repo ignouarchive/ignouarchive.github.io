@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["gu"]={
   ui: {
+    "fbSelectType": "પ્રતિસાદનો પ્રકાર પસંદ કરો",
+    "fbNeedType": "મોકલતા પહેલાં પ્રતિસાદનો પ્રકાર પસંદ કરો.",
+    "fbNeedChange": "મોકલતા પહેલાં શું બદલવું જોઈએ તે લખો.",
+    "savedRemove": "દૂર કરો",
+    "savedHeading": "સાચવેલા અભ્યાસક્રમો",
+    "deleteType": "પુષ્ટિ માટે DELETEMYDATA લખો",
+    "deleteWrong": "બતાવ્યા પ્રમાણે જ DELETEMYDATA લખો.",
+    "signOutAsk": "આ ઉપકરણ પર IGNOU Archive માંથી સાઇન આઉટ કરવું છે?",
     "suggestEdit": "સુધારો સૂચવો",
     "csvOpts": "CSV વિકલ્પો",
     "csvCols": "કૉલમ",

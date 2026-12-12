@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["pa"]={
   ui: {
+    "fbSelectType": "ਫੀਡਬੈਕ ਦੀ ਕਿਸਮ ਚੁਣੋ",
+    "fbNeedType": "ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਫੀਡਬੈਕ ਦੀ ਕਿਸਮ ਚੁਣੋ।",
+    "fbNeedChange": "ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਦੱਸੋ ਕਿ ਕੀ ਬਦਲਣਾ ਚਾਹੀਦਾ ਹੈ।",
+    "savedRemove": "ਹਟਾਓ",
+    "savedHeading": "ਸੰਭਾਲੇ ਕੋਰਸ",
+    "deleteType": "ਪੁਸ਼ਟੀ ਲਈ DELETEMYDATA ਟਾਈਪ ਕਰੋ",
+    "deleteWrong": "ਜਿਵੇਂ ਦਿਖਾਇਆ ਗਿਆ ਹੈ ਬਿਲਕੁਲ ਉਸੇ ਤਰ੍ਹਾਂ DELETEMYDATA ਟਾਈਪ ਕਰੋ।",
+    "signOutAsk": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ IGNOU Archive ਤੋਂ ਸਾਈਨ ਆਉਟ ਕਰਨਾ ਹੈ?",
     "suggestEdit": "ਸੋਧ ਸੁਝਾਓ",
     "skip": "ਲਿੰਕਾਂ ਤੇ ਜਾਓ",
     "navLinks": "ਲਿੰਕ",

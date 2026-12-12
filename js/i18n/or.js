@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["or"]={
   ui: {
+    "fbSelectType": "ମତାମତର ପ୍ରକାର ବାଛନ୍ତୁ",
+    "fbNeedType": "ପଠାଇବା ପୂର୍ବରୁ ମତାମତର ପ୍ରକାର ବାଛନ୍ତୁ।",
+    "fbNeedChange": "ପଠାଇବା ପୂର୍ବରୁ କ'ଣ ବଦଳିବା ଉଚିତ ତାହା ଲେଖନ୍ତୁ।",
+    "savedRemove": "ହଟାନ୍ତୁ",
+    "savedHeading": "ସଞ୍ଚିତ କୋର୍ସ",
+    "deleteType": "ନିଶ୍ଚିତ କରିବାକୁ DELETEMYDATA ଟାଇପ୍ କରନ୍ତୁ",
+    "deleteWrong": "ଦେଖାଯାଇଥିବା ପରି ଠିକ୍ DELETEMYDATA ଟାଇପ୍ କରନ୍ତୁ।",
+    "signOutAsk": "ଏହି ଡିଭାଇସରୁ IGNOU Archive ରୁ ସାଇନ୍ ଆଉଟ୍ କରିବେ?",
     "suggestEdit": "ସଂଶୋଧନ ପ୍ରସ୍ତାବ କରନ୍ତୁ",
     "csvOpts": "CSV ବିକଳ୍ପ",
     "csvCols": "କଲମ୍",

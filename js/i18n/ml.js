@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ml"]={
   ui: {
+    "fbSelectType": "ഫീഡ്‌ബായ്ക്കിന്റെ തരം തിരഞ്ഞെടുക്കുക",
+    "fbNeedType": "അയയ്ക്കുന്നതിന് മുമ്പ് ഫീഡ്‌ബായ്ക്കിന്റെ തരം തിരഞ്ഞെടുക്കുക.",
+    "fbNeedChange": "അയയ്ക്കുന്നതിന് മുമ്പ് എന്ത് മാറ്റണമെന്ന് വിവരിക്കുക.",
+    "savedRemove": "നീക്കം ചെയ്യുക",
+    "savedHeading": "സേവ് ചെയ്ത കോഴ്‌സുകൾ",
+    "deleteType": "സ്ഥിരീകരിക്കാൻ DELETEMYDATA എന്ന് ടൈപ്പ് ചെയ്യുക",
+    "deleteWrong": "കാണിച്ചിരിക്കുന്നതുപോലെ DELETEMYDATA എന്ന് കൃത്യമായി ടൈപ്പ് ചെയ്യുക.",
+    "signOutAsk": "ഈ ഉപകരണത്തിൽ IGNOU Archive-ൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യണോ?",
     "suggestEdit": "തിരുത്തൽ നിർദ്ദേശിക്കുക",
     "csvOpts": "CSV ഓപ്ഷനുകൾ",
     "csvCols": "കോളങ്ങൾ",

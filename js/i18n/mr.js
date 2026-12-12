@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["mr"]={
   ui: {
+    "fbSelectType": "अभिप्रायाचा प्रकार निवडा",
+    "fbNeedType": "पाठवण्यापूर्वी अभिप्रायाचा प्रकार निवडा.",
+    "fbNeedChange": "पाठवण्यापूर्वी काय बदलावे ते लिहा.",
+    "savedRemove": "काढा",
+    "savedHeading": "जतन केलेले अभ्यासक्रम",
+    "deleteType": "पुष्टी करण्यासाठी DELETEMYDATA टाइप करा",
+    "deleteWrong": "दाखवल्याप्रमाणेच DELETEMYDATA टाइप करा.",
+    "signOutAsk": "या डिव्हाइसवरून IGNOU Archive मधून साइन आउट करायचे?",
     "suggestEdit": "सुधारणा सुचवा",
     "csvOpts": "CSV पर्याय",
     "csvCols": "स्तंभ",

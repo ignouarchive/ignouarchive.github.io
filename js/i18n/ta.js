@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ta"]={
   ui: {
+    "fbSelectType": "கருத்து வகையைத் தேர்ந்தெடுக்கவும்",
+    "fbNeedType": "அனுப்புவதற்கு முன் கருத்து வகையைத் தேர்ந்தெடுக்கவும்.",
+    "fbNeedChange": "அனுப்புவதற்கு முன் எது மாற வேண்டும் என்பதை விவரிக்கவும்.",
+    "savedRemove": "நீக்கு",
+    "savedHeading": "சேமித்த பாடநெறிகள்",
+    "deleteType": "உறுதிப்படுத்த DELETEMYDATA என தட்டச்சு செய்யவும்",
+    "deleteWrong": "காட்டப்பட்டபடியே DELETEMYDATA என தட்டச்சு செய்யவும்.",
+    "signOutAsk": "இந்தச் சாதனத்தில் IGNOU Archive-லிருந்து வெளியேற வேண்டுமா?",
     "suggestEdit": "திருத்தம் பரிந்துரைக்கவும்",
     "csvOpts": "CSV விருப்பங்கள்",
     "csvCols": "நெடுவரிசைகள்",

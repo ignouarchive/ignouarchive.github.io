@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["kn"]={
   ui: {
+    "fbSelectType": "ಪ್ರತಿಕ್ರಿಯೆಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "fbNeedType": "ಕಳುಹಿಸುವ ಮೊದಲು ಪ್ರತಿಕ್ರಿಯೆಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "fbNeedChange": "ಕಳುಹಿಸುವ ಮೊದಲು ಏನು ಬದಲಾಗಬೇಕು ಎಂಬುದನ್ನು ವಿವರಿಸಿ.",
+    "savedRemove": "ತೆಗೆದುಹಾಕಿ",
+    "savedHeading": "ಉಳಿಸಿದ ಕೋರ್ಸ್‌ಗಳು",
+    "deleteType": "ದೃಢೀಕರಿಸಲು DELETEMYDATA ಎಂದು ಟೈಪ್ ಮಾಡಿ",
+    "deleteWrong": "ತೋರಿಸಿರುವಂತೆಯೇ DELETEMYDATA ಎಂದು ಟೈಪ್ ಮಾಡಿ.",
+    "signOutAsk": "ಈ ಸಾಧನದಲ್ಲಿ IGNOU Archive ನಿಂದ ಸೈನ್ ಔಟ್ ಮಾಡಬೇಕೇ?",
     "suggestEdit": "ತಿದ್ದುಪಡಿ ಸೂಚಿಸಿ",
     "csvOpts": "CSV ಆಯ್ಕೆಗಳು",
     "csvCols": "ಕಾಲಂಗಳು",
