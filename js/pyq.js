@@ -59,7 +59,7 @@
   }
   pprog.addEventListener('change', function(){ renderPyq(); });
   psess.addEventListener('change', function(){ renderPyq(); });
-  document.getElementById('pclear').addEventListener('click', function(){ pq.value=''; pprog.value=''; psess.value=''; load().then(function(d){ if(d) renderPyq(); }); });
+  document.getElementById('pclear').addEventListener('click', function(){ pq.value=''; pprog.value=''; psess.value=''; [pprog, psess].forEach(function(x){ x.dispatchEvent(new Event('change')); }); load().then(function(d){ if(d) renderPyq(); }); });
   function setNote(){
     if(!DATA) return; // keep the error text until the data is in
     var f=tx('pyqNote');

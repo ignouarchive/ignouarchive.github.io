@@ -1273,3 +1273,179 @@ main a:hover,.panel a:hover,footer a:hover{text-decoration-thickness:2px}
 .top .tabs2 .tab:hover{background:transparent;color:var(--ink)}
 .top .tabs2 .tab[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-bottom:0;font-weight:600}
 @media (max-width:640px){.top .tabs2 .tab{padding:.4rem .75rem}}
+
+/* ===== Header, navigation and filter chips (rebuilt from the approved mockup) ===== */
+header.top{background:transparent;color:var(--ink);padding:0;border:0;position:relative}
+header.top .wrap{padding-top:1.1rem}
+header.top .bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:0;margin:0;border:0;flex-wrap:nowrap}
+header.top .site-title{margin:0;font:inherit;min-width:0}
+header.top .brand{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.6rem;line-height:1.1;font-weight:400;color:var(--ink);text-decoration:none;white-space:nowrap}
+header.top .hdr-tools{display:flex;align-items:center;gap:.5rem;margin:0;flex:none}
+header.top .hdr-tools>*{margin:0}
+header.top .share-icon,header.top .settings>summary{width:40px;height:40px;min-width:40px;border-radius:50%;border:0;background:var(--well);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:none}
+header.top .share-icon svg,header.top .settings>summary svg{width:18px;height:18px}
+header.top .auth-profile{width:40px!important;height:40px!important;min-width:40px;border:0!important;background:var(--fill)!important;color:var(--on-fill)!important;padding:0!important;margin:0!important;border-radius:50%!important}
+header.top .settings{position:relative}
+header.top .settings>summary{list-style:none}
+header.top .settings>summary::-webkit-details-marker{display:none}
+header.top .settings[open]>summary{background:var(--well)}
+header.top .settings-body{position:absolute;right:0;top:calc(100% + .5rem);z-index:60;width:min(17rem,calc(100vw - 2rem));display:flex;flex-direction:column;gap:.6rem;padding:.9rem;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+header.top .settings-body .theme,header.top .settings-body .fb{width:100%;height:2.5rem;margin:0;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0 1rem;font:500 .9rem/1 Figtree,system-ui,sans-serif}
+header.top .settings-body .fb svg{width:20px;height:20px}
+header.top .settings-body .ctl{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;font-size:.85rem}
+header.top .settings-body .ctl label{position:static;width:auto;height:auto;clip:auto;overflow:visible;color:var(--muted)}
+header.top .settings-body .ctl select{width:100%;height:2.5rem;max-width:none;border-radius:12px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:0 .6rem}
+header.top .hdr-auth{height:40px!important;min-height:0!important;padding:0 1rem!important;margin:0;border-radius:999px;border:0;background:var(--well);color:var(--ink);font:600 .9rem/1 Figtree,system-ui,sans-serif;display:inline-flex;align-items:center;white-space:nowrap;cursor:pointer}
+header.top .auth-anchor{display:inline-flex!important;align-items:center;position:relative;flex:none}
+header.top .auth-note{font-size:.85rem;color:var(--muted)}
+
+/* Desktop: segmented navigation under the header */
+header.top nav.tabs2{display:inline-flex;flex-wrap:nowrap;gap:.25rem;margin:1rem 0 0;padding:.25rem;background:var(--well);border:0;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-mask:none;mask:none}
+header.top nav.tabs2::-webkit-scrollbar{display:none}
+header.top nav.tabs2 .tab{flex:none;display:inline-flex;flex-direction:row;align-items:center;gap:0;margin:0;padding:.6rem 1rem;border:0;border-radius:999px;background:transparent;color:var(--muted);font:500 .92rem/1 Figtree,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:none}
+header.top nav.tabs2 .tab:hover{background:transparent;color:var(--ink)}
+header.top nav.tabs2 .tab[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);font-weight:600}
+header.top nav.tabs2 .tab:focus-visible,header.top .settings>summary:focus-visible,header.top .share-icon:focus-visible,header.top .hdr-auth:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+header.top nav.tabs2 .tab::before{display:none}
+
+/* Filter chips (chips.js turns the session and medium selects into these) */
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem 0 .25rem;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:2.25rem;padding:0 .95rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .88rem/1 Figtree,system-ui,sans-serif;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.chip:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* Phone: one header row, and a fixed bottom bar with icons (as in the mockup) */
+@media (max-width:640px){
+  body{padding-bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}
+  header.top .brand{font-size:1.35rem}
+  header.top .bar{gap:.5rem}
+  header.top .hdr-tools{gap:.4rem}
+  header.top .share-icon,header.top .settings>summary{width:38px;height:38px;min-width:38px}
+  header.top .auth-profile{width:38px!important;height:38px!important;min-width:38px}
+  header.top .hdr-auth{width:38px!important;padding:0!important;border-radius:50%!important;font-size:0!important;justify-content:center}
+  header.top .hdr-auth::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z'/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z'/%3E%3C/svg%3E") center/20px no-repeat}
+  header.top nav.tabs2{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;width:auto;max-width:none;margin:0;padding:.35rem max(.5rem,env(safe-area-inset-left,0px)) calc(.35rem + env(safe-area-inset-bottom,0px));background:var(--card);border:0;border-top:1px solid var(--line);border-radius:0;overflow:visible}
+  header.top nav.tabs2 .tab{flex:1 1 0;min-width:0;flex-direction:column;gap:.15rem;padding:.35rem .1rem;border-radius:12px;font-size:.7rem;line-height:1.15;white-space:normal;text-align:center;color:var(--muted);background:transparent}
+  header.top nav.tabs2 .tab::before{content:"";display:block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--ic) center/22px no-repeat;mask:var(--ic) center/22px no-repeat}
+  header.top nav.tabs2 .tab[aria-pressed="true"]{background:transparent;color:var(--ink);font-weight:600}
+  header.top nav.tabs2 .tab[aria-pressed="true"]::before{background:var(--fill)}
+}
+.tabs2 .tab[data-tab="links"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/%3E%3C/svg%3E")}
+.tabs2 .tab[data-tab="courses"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 5h6v14H4zM14 5h6v14h-6z'/%3E%3C/svg%3E")}
+.tabs2 .tab[data-tab="contacts"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
+.tabs2 .tab[data-tab="assignments"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 4h11l3 3v13H5zM9 12h6M9 16h6'/%3E%3C/svg%3E")}
+.tabs2 .tab[data-tab="pyq"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 4h9l3 3v13H6zM9 11h6M9 15h4'/%3E%3C/svg%3E")}
+.tabs2 .tab[data-tab="notices"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0'/%3E%3C/svg%3E")}
+header.top .settings{border:0;padding:0;display:block;width:auto}
+header.top .hdr-tools{width:auto;max-width:none}
+.chips .chip{padding:0 .95rem!important;margin:0}
+
+/* Alignment as in the mockup: brand and buttons share one centre line */
+header.top .bar{align-items:center;min-height:40px}
+header.top .hdr-tools{align-items:center;height:40px}
+header.top .site-title{display:flex;align-items:center;height:40px}
+header.top .brand{line-height:1}
+
+/* Header tools pinned to the top-right edge of the screen; the brand stays on the content edge */
+header.top{position:relative}
+header.top .hdr-tools{position:absolute;top:1.1rem;right:max(16px,env(safe-area-inset-right,0px));margin:0}
+
+/* Suggest-an-edit pencil: same right edge as the header buttons (16px from the screen edge) */
+body{container-type:inline-size}
+.suggest-row{top:.8rem;right:calc(min(540px,50cqw - 1rem) - 50cqw + 22px)}
+
+/* Phones: header buttons sit in the page flow at the right margin (same 16px line as the edit pencil) */
+@media (max-width:640px){
+  header.top .hdr-tools{position:static;margin-left:auto;top:auto;right:auto}
+}
+/* Account button: same size as the Share and Settings buttons (an older flex-basis rule was shrinking it) */
+header.top .auth-profile{flex:0 0 40px!important;aspect-ratio:1/1}
+@media (max-width:640px){ header.top .auth-profile{flex:0 0 38px!important} }
+
+/* Chips with a "More" selector beside them */
+.chips-row{display:flex;align-items:center;gap:.5rem;min-width:0}
+.chips-row .chips{flex:1 1 auto;min-width:0}
+.chips-more{flex:none;height:2.25rem;max-width:11rem;padding:0 .9rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .88rem/1 Figtree,system-ui,sans-serif}
+.chips-more.is-active{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+/* Keep the "More" selector the same height as the chips, and fade chips that scroll off the edge */
+.chips-row .chips-more{height:36px!important;min-height:0!important;max-height:36px;box-sizing:border-box;margin:0;line-height:1;padding-top:0;padding-bottom:0}
+.chips-row .chips{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 1.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 1.25rem),transparent);padding-right:.25rem}
+/* "More" selector sits on its own line under the chips, so the chips get the full width */
+.chips-row{flex-wrap:wrap;gap:.4rem}
+.chips-row .chips{flex:1 1 100%;width:100%}
+.chips-row .chips-more{flex:0 0 auto;width:auto;min-width:9rem;max-width:100%}
+/* Pressed filter chips: dark text on the accent fill, as the palette defines it */
+.chips .chip[aria-pressed="true"]{background:var(--fill)!important;color:var(--on-fill)!important;border-color:var(--fill)!important}
+/* Programme pages: the current section is marked with aria-current (links, not buttons) */
+header.top nav.tabs2 .tab[aria-current="page"]{background:var(--fill);color:var(--on-fill);font-weight:600}
+@media (max-width:640px){ header.top nav.tabs2 .tab[aria-current="page"]{background:transparent;color:var(--ink)} header.top nav.tabs2 .tab[aria-current="page"]::before{background:var(--fill)} }
+
+/* ===== Search tab in Material Design 3 (Links tab, "Search all") =====
+   M3 roles mapped to the palette tokens: surface-container-high = --well, primary = --fill (on: --on-fill),
+   on-surface-variant = --muted, outline = --line, state layer = --m3-state-hover. */
+#links .search-cat{margin:0 0 1.25rem}
+#links .search-cat > h3{display:flex;align-items:center;gap:.5rem;margin:0 0 .75rem;padding:0;border:0;font:500 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:var(--ink)}
+#links .search-cat > h3 .ci{width:20px;height:20px;color:var(--muted)}
+#links .search-cat input[type=search]{display:block;width:100%;height:56px;margin:0;padding:0 1.25rem;border:0;border-radius:28px;background:var(--well);color:var(--ink);font:400 1rem/1.5 Figtree,system-ui,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.18),0 1px 3px 1px rgba(0,0,0,.12)}
+#links .search-cat input[type=search]::placeholder{color:var(--muted);opacity:1}
+#links .search-cat input[type=search]:focus{outline:2px solid var(--fill);outline-offset:2px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#links .search-cat .found{margin:.75rem 0 0;padding:0 1rem;font:500 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted);min-height:0}
+#links .search-cat .sgrp{margin:.5rem 0 0}
+#links .search-cat .sgrp > h4{margin:0;padding:1rem 1rem .25rem;border:0;font:500 .875rem/1.4 Figtree,system-ui,sans-serif;letter-spacing:.01em;color:var(--muted)}
+#links .search-cat ul.res{display:block;margin:0;padding:0;list-style:none;background:none;border:0}
+#links .search-cat ul.res li{border:0;margin:0;padding:0}
+#links .search-cat ul.res a{display:flex;flex-wrap:wrap;align-items:center;gap:.125rem .75rem;min-height:56px;padding:.75rem 1rem;border:0;border-radius:16px;background:none;color:var(--ink);text-decoration:none;font:400 1rem/1.4 Figtree,system-ui,sans-serif}
+#links .search-cat ul.res a:hover,#links .search-cat ul.res a:focus-visible{background:var(--m3-state-hover)}
+#links .search-cat ul.res a:focus-visible{outline:2px solid var(--fill);outline-offset:-2px}
+#links .search-cat ul.res b{font:500 1rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+#links .search-cat ul.res span{font:400 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted)}
+#links .search-cat .sgrp-more{display:inline-flex;align-items:center;height:40px;margin:.25rem 0 0 .5rem;padding:0 .75rem;border:0;border-radius:20px;background:none;color:var(--fill);font:500 .875rem/1 Figtree,system-ui,sans-serif;cursor:pointer}
+#links .search-cat .sgrp-more:hover{background:var(--m3-state-hover)}
+#links .search-cat .sgrp-more:focus-visible{outline:2px solid var(--fill);outline-offset:2px}
+/* Search tab (M3): override the Bauhaus field and heading rules that still apply to these elements */
+#links .search-cat input[type=search]{border:0!important;border-bottom:0!important;border-radius:28px!important;outline-offset:2px}
+#links .search-cat .sgrp > h4{text-transform:none!important;letter-spacing:.01em!important;border-bottom:0!important}
+#links .search-cat .muted{padding:0 1rem;margin:.25rem 0 0}
+
+/* ===== Search fields on every tab, Material Design 3 =====
+   Filled search bar: 56px, fully rounded, surface-container-high (--well), elevation 1, primary focus ring (--fill). */
+input[type=search]{height:56px!important;min-height:56px;border:0!important;border-bottom:0!important;border-radius:28px!important;padding:0 1.25rem!important;background:var(--well)!important;color:var(--ink);font:400 1rem/1.5 Figtree,system-ui,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.18),0 1px 3px 1px rgba(0,0,0,.12);outline:none}
+input[type=search]::placeholder{color:var(--muted);opacity:1}
+input[type=search]:focus,input[type=search]:focus-visible{outline:2px solid var(--fill)!important;outline-offset:2px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+input[type=search]::-webkit-search-cancel-button{cursor:pointer}
+#sq,#q,#cq,#aq,#pq,.controls input[type=search],.search-cat input[type=search]{border-radius:28px!important}
+#assignments #aq,#pyq #pq,#assignments .controls #aq,#pyq .controls #pq{border-radius:28px!important;height:56px!important}
+
+/* Material 3 result rows on Assignments, Course books, Contacts and Question papers (same treatment as Search all). */
+#assignments #ares{display:flex;flex-direction:column;gap:4px}
+#assignments details.pgrp{margin:0;border:0;border-radius:16px;background:var(--well);overflow:hidden}
+#assignments details.pgrp > summary{min-height:56px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:.125rem .5rem;font:500 1rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink);border:0;background:transparent}
+#assignments details.pgrp > summary:hover{background:var(--m3-state-hover)}
+#assignments details.pgrp > summary small{font:400 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted)}
+#res{display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:0}
+#res li{border:0;background:none;margin:0;padding:0}
+#res li a{min-height:56px;padding:.75rem 1rem;border:0;border-radius:16px;background:var(--well);text-decoration:none}
+#res li a:hover,#res li a:focus-visible{background:var(--m3-state-hover)}
+#cres ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+#cres .centre-row{margin:0;padding:12px 16px;border:0;border-radius:16px;background:var(--well)}
+#pres details.pyq-course{margin:0 0 4px;border:0;border-radius:16px;background:var(--well);overflow:hidden}
+#pres details.pyq-course > summary{min-height:56px;padding:12px 16px;display:flex;align-items:center;font:500 1rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink);border:0;background:transparent}
+#pres details.pyq-course > summary:hover{background:var(--m3-state-hover)}
+#pres details.pyq-course > ul.res{display:flex;flex-direction:column;gap:4px;padding:0 8px 8px}
+#pres details.pyq-course > ul.res a{border:0;border-radius:16px;background:var(--card);min-height:56px;padding:.75rem 1rem}
+#pres details.pyq-course > ul.res a:hover{background:var(--m3-state-hover)}
+/* Question papers: top-level programme groups as Material 3 rows (the course rows above are the inner level). */
+#pres details{border:0;border-bottom:0}
+#pres details.pyq-lvl,#pres details.pyq-grp{margin:0 0 4px;border-radius:16px;overflow:hidden}
+#pres details.pyq-lvl{background:var(--well)}
+#pres details.pyq-grp{background:none}
+#pres details.pyq-lvl > summary.pyq-level{min-height:56px;padding:12px 16px;border-radius:16px;font:500 1.05rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink);list-style:none}
+#pres details.pyq-grp > summary.pyq-prog{min-height:56px;padding:12px 16px;border-radius:16px;font:500 1rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink);list-style:none}
+#pres details > summary:hover{background:var(--m3-state-hover)}
+#pres .pyq-level .pyq-n,#pres .pyq-prog .pyq-n{font:400 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted)}
+#pres details.pyq-lvl{background:none;overflow:visible}
+#pres details.pyq-lvl > summary.pyq-level{padding:12px 4px;min-height:0}
+#pres details.pyq-grp{background:var(--well);border-radius:16px;margin:0 0 4px;overflow:hidden}
+#pres details.pyq-grp > summary.pyq-prog{padding:12px 16px;min-height:56px}
+#pres details.pyq-grp details.pyq-course{background:var(--card)}

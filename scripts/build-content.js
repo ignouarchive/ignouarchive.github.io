@@ -32,7 +32,10 @@ function renderQuick(data) {
     ).join('\n');
     return `      <div class="cat"><h3><svg class="ci" style="margin-left:${ml}em;margin-right:calc(.35rem + ${mr}em)" viewBox="0 0 24 24" aria-hidden="true"><path d="${attr(c.icon.path)}"/></svg><span data-i18n="${attr(c.i18n)}">${esc(c.heading)}</span></h3><ul>\n${items}\n      </ul></div>`;
   });
-  return `<div class="quick">\n${cats.join('\n')}\n    </div>`;
+  // Social cards (hand-written in partials/social.html) sit in the same columns, after the other cards.
+  const social = fs.readFileSync(path.join(root, 'partials', 'social.html'), 'utf8')
+    .replace(/^\s*<div class="social">\s*/, '').replace(/\s*<\/div>\s*$/, '');
+  return `<div class="quick">\n${cats.join('\n')}\n${social}\n    </div>`;
 }
 
 function renderCentre(c) {
@@ -114,7 +117,6 @@ let next = html;
 // (search engines read it without running scripts). The slot's data-include is removed; js/partials.js then has nothing to fetch.
 const slots = {
   'quick-links': partials['partials/quick-links.html'],
-  'social': fs.readFileSync(path.join(root, 'partials', 'social.html'), 'utf8'),
   'centres': partials['partials/centres.html'],
   'helpdesk': partials['partials/helpdesk.html'],
   'notices-tab': fs.readFileSync(path.join(root, 'partials', 'notices.html'), 'utf8'),

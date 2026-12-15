@@ -11,6 +11,7 @@ const PRECACHE = [
   'auth.js?v=separate1',
   'js/analytics.js',
   'js/assignments.js',
+  'js/chips.js',
   'js/feedback.js',
   'js/partials.js',
   'js/pyq.js?v=collapse2',

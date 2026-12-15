@@ -81,7 +81,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
     desk: document.querySelectorAll('.desk li').length,
     courses: document.querySelectorAll('#res li').length,
   }));
-  check('quick links: 7 groups, 20 links', counts.groups === 7 && counts.links === 20, JSON.stringify(counts));
+  check('quick links: 9 groups, 24 links (incl. socials)', counts.groups === 9 && counts.links === 24, JSON.stringify(counts));
   check('regional centres: 32 states, 58 centres', counts.states === 32 && counts.centres === 58, `${counts.states}/${counts.centres}`);
   check('helpdesk: 17 rows', counts.desk === 17, `${counts.desk}`);
   check('course books: all rows rendered', counts.courses === 2297, `${counts.courses}`);
@@ -91,6 +91,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
   }));
   check('feedback button visible to all', signedOut.fb);
   check('suggest-an-edit visible when signed out', signedOut.suggest);
+  await page.click('.hdr-tools details.settings > summary');
   await page.click('#feedbackLink');
   await page.waitForTimeout(150);
   const note = await page.evaluate(() => (document.querySelector('.fb-note') || {}).textContent || '');

@@ -46,11 +46,14 @@
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 
+  // The feedback icon may sit inside the Settings group now, so only a direct child is moved and positioned against.
+  var fbDirect = !!feedback && feedback.parentNode === hdr;
+
   // Sign-in button (signed out).
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'auth-btn hdr-auth';
-  hdr.insertBefore(btn, feedback || null);
+  hdr.insertBefore(btn, fbDirect ? feedback : null);
 
   if (failed) {
     var note = document.createElement('span');
@@ -65,9 +68,11 @@
   var anchor = document.createElement('span');
   anchor.className = 'auth-anchor';
   anchor.style.cssText = 'position:relative;display:inline-flex;align-items:center;flex:none';
-  if (feedback) {
+  if (fbDirect) {
     hdr.insertBefore(anchor, feedback);
     anchor.appendChild(feedback);
+  } else {
+    hdr.appendChild(anchor);
   }
 
   // Profile badge and panel (signed in).
@@ -80,7 +85,7 @@
   profile.title = tr('account');
   profile.style.cssText = 'display:none;width:44px;height:44px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;align-items:center;justify-content:center';
   profile.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
-  if (feedback) anchor.insertBefore(profile, feedback); else anchor.appendChild(profile);
+  if (fbDirect) anchor.insertBefore(profile, feedback); else anchor.appendChild(profile);
 
   var panel = document.createElement('div');
   panel.className = 'auth-panel';

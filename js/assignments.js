@@ -89,6 +89,11 @@
       return d !== 0 ? d : a.localeCompare(b, 'en');
     });
   }
+  // Medium match ignores case, so 'HINDI' and 'Hindi' are the same medium.
+  function hasMedium(r, want){
+    var w = String(want).toLowerCase();
+    return (r.medium || '').split(/\s*[/,]\s*/).some(function(v){ return v.toLowerCase() === w; });
+  }
   function fillSelect(node, values){
     values.forEach(function(v){ var o = elClass('option', '', v); o.value = v; node.appendChild(o); });
   }
@@ -258,7 +263,7 @@
     var bySess = {}, order = [];
     // One group per individual session; an assignment appears under each session it is offered in
     data.master.forEach(function(r){
-      if (med.value && (r.medium || '').split(/\s*[/,]\s*/).indexOf(med.value) === -1) return;
+      if (med.value && !hasMedium(r, med.value)) return;
       var ks = (r.sessions || UI.t('notStated')).split(/,\s*/);
       ks.forEach(function(k, i){
         k = k.trim();
@@ -321,7 +326,7 @@
     var rows = pool.filter(function(r){
       if (p && (r.programme || '').split(/,\s*/).indexOf(p) === -1) return false;
       if (s && (r.sessions || '').split(/,\s*/).indexOf(s) === -1) return false;
-      if (m && (r.medium || '').split(/\s*[/,]\s*/).indexOf(m) === -1) return false;
+      if (m && !hasMedium(r, m)) return false;
       if (!term) return true;
       if (exact && !codeMatch(r, term)) return false;
       // Match each typed word inside a single word of the row, so "MAHI" no longer matches "MA Hindi" across the space.
@@ -407,7 +412,13 @@
   fillSelect(sel, sessionsDesc(Object.keys(sessions)));
   var mediums = {};
   data.master.forEach(function(r){ (r.medium || '').split(/\s*[/,]\s*/).forEach(function(v){ if (v) mediums[v] = true; }); });
-  fillSelect(med, Object.keys(mediums).sort());
+  // One option per medium: prefer the mixed-case spelling ('Hindi') over an all-caps one ('HINDI').
+  var canon = {};
+  Object.keys(mediums).forEach(function(v){
+    var k = v.toLowerCase(), cur = canon[k];
+    if (!cur || (cur === cur.toUpperCase() && v !== v.toUpperCase())) canon[k] = v;
+  });
+  fillSelect(med, Object.keys(canon).map(function(k){ return canon[k]; }).sort());
 
   var qTimer = 0;
   q.addEventListener('input', function(){ clearTimeout(qTimer); qTimer = setTimeout(function(){ renderAssignments(); renderProgPages(); }, 80); });
@@ -415,7 +426,7 @@
   prog.addEventListener('change', renderAssignments);
   sel.addEventListener('change', renderAssignments);
   med.addEventListener('change', renderAssignments);
-  document.getElementById('aclear').addEventListener('click', function(){ q.value=''; prog.value=''; sel.value=''; med.value=''; renderAssignments(); renderProgPages(); });
+  document.getElementById('aclear').addEventListener('click', function(){ q.value=''; prog.value=''; sel.value=''; med.value=''; [prog, sel, med].forEach(function(x){ x.dispatchEvent(new Event('change')); }); renderAssignments(); renderProgPages(); });
   vCourse.addEventListener('click', function(){ setView('course'); });
   vSession.addEventListener('click', function(){ setView('session'); });
 
