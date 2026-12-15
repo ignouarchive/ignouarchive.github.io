@@ -1455,3 +1455,10 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
 }
 /* Signed out, the account slot is empty but still took ~34px at the right edge, pushing the header buttons in from the gutter. Hide the empty slot until signed in. */
 body:not(.signed-in) header.top .auth-anchor{display:none!important}
+/* Question papers: restore the divider line between programme groups (removed by the card styling above). */
+#pres details.pyq-lvl{border-bottom:1px solid var(--line);padding-bottom:.25rem;margin-bottom:.25rem}
+#pres details.pyq-lvl{border-radius:0;overflow:visible}
+/* Assignments: flat programme rows with divider lines between them (as before the card styling). */
+#assignments #ares{gap:0}
+#assignments details.pgrp{background:none;border-radius:0;overflow:visible;border-bottom:1px solid var(--line)}
+#assignments details.pgrp > summary{border-radius:0}
