@@ -56,6 +56,8 @@ window.UI_LANG_DATA["kn"]={
     "moreEgk": function(n,shown){return "eGyanKosh ನಲ್ಲಿ ಇನ್ನೂ "+n+""+(n>shown?" (ಮೊದಲ "+shown+" ತೋರಿಸಲಾಗಿದೆ)":'');},
     "allProgs": "ಎಲ್ಲ ಕಾರ್ಯಕ್ರಮಗಳು",
     "allSess": "ಎಲ್ಲ ಸೆಷನ್‌ಗಳು",
+    "chipMoreSess": "ಇನ್ನಷ್ಟು ಸೆಷನ್‌ಗಳು",
+    "chipMoreMed": "ಇನ್ನಷ್ಟು ಮಾಧ್ಯಮಗಳು",
     "allMeds": "ಎಲ್ಲ ಮಾಧ್ಯಮಗಳು",
     "byProg": "ಕಾರ್ಯಕ್ರಮದ ಪ್ರಕಾರ",
     "bySess": "ಸೆಷನ್ ಪ್ರಕಾರ",

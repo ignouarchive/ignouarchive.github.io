@@ -87,7 +87,7 @@
         <button type="button" class="tab" data-tab="contacts" aria-pressed="false" data-i18n="navContacts">Contacts</button>
         <button type="button" class="tab" data-tab="assignments" aria-pressed="false" data-i18n="navAssign">Assignments</button>
         <button type="button" class="tab" data-tab="pyq" aria-pressed="false" data-i18n="navPyq">Question papers</button>
-        <button type="button" class="tab" data-tab="notices" aria-pressed="false">Notices</button>
+        <button type="button" class="tab" data-tab="notices" aria-pressed="false" data-i18n="secNotices">Notices</button>
       </nav>
   </div>
 </header>
@@ -390,8 +390,8 @@
     <div class="controls" role="search">
       <input id="aq" type="search" data-i18n-ph="asPh" placeholder="Course code or title, e.g. MCS-202" aria-label="Search by course code, programme or session" autocomplete="off">
       <select id="aprog" aria-label="Filter by programme"><option value="" data-i18n="allProgs">All programmes</option></select>
-      <select id="asess" data-chips data-chips-min-year="2022" data-chips-more="More sessions" aria-label="Filter by session"><option value="" data-i18n="allSess">All sessions</option></select>
-      <select id="amed" data-chips data-chips-keep="English,Hindi" data-chips-more="More mediums" aria-label="Filter by medium"><option value="" data-i18n="allMeds">All mediums</option></select>
+      <select id="asess" data-chips data-chips-min-year="2022" data-chips-more="chipMoreSess" aria-label="Filter by session"><option value="" data-i18n="allSess">All sessions</option></select>
+      <select id="amed" data-chips data-chips-keep="English,Hindi" data-chips-more="chipMoreMed" aria-label="Filter by medium"><option value="" data-i18n="allMeds">All mediums</option></select>
       <button type="button" id="aclear" class="clear-filters" data-i18n="clearFilters">Clear filters</button>
     </div>
     <div class="controls">

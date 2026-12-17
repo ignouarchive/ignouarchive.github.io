@@ -56,6 +56,8 @@ window.UI_LANG_DATA["or"]={
     "moreEgk": function(n,shown){return 'eGyanKosh ରେ ଆହୁରି '+n+' ଟି'+(n>shown?' (ପ୍ରଥମ '+shown+' ଦେଖାଯାଉଛି)':'');},
     "allProgs": "ସମସ୍ତ ପ୍ରୋଗ୍ରାମ",
     "allSess": "ସମସ୍ତ ସେସନ୍",
+    "chipMoreSess": "ଆହୁରି ସେସନ୍",
+    "chipMoreMed": "ଆହୁରି ମାଧ୍ୟମ",
     "allMeds": "ସମସ୍ତ ମାଧ୍ୟମ",
     "byProg": "ପ୍ରୋଗ୍ରାମ ଅନୁସାରେ",
     "bySess": "ସେସନ୍ ଅନୁସାରେ",

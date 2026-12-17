@@ -56,6 +56,8 @@ window.UI_LANG_DATA["gu"]={
     "moreEgk": function(n,shown){return "eGyanKosh પર "+n+" વધુ"+(n>shown?" (પ્રથમ "+shown+" બતાવ્યાં)":'');},
     "allProgs": "બધા પ્રોગ્રામ",
     "allSess": "બધા સત્ર",
+    "chipMoreSess": "વધુ સત્ર",
+    "chipMoreMed": "વધુ માધ્યમ",
     "allMeds": "બધા માધ્યમ",
     "byProg": "પ્રોગ્રામ પ્રમાણે",
     "bySess": "સત્ર પ્રમાણે",

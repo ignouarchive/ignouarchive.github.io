@@ -36,6 +36,8 @@ window.UI_LANG_DATA["pa"]={
     "moreEgk": function(n,shown){return n+' ਹੋਰ eGyanKosh ਉੱਤੇ'+(n>shown?' (ਪਹਿਲੇ '+shown+' ਦਿਖਾਏ ਗਏ)':'');},
     "allProgs": "ਸਾਰੇ ਪ੍ਰੋਗਰਾਮ",
     "allSess": "ਸਾਰੇ ਸੈਸ਼ਨ",
+    "chipMoreSess": "ਹੋਰ ਸੈਸ਼ਨ",
+    "chipMoreMed": "ਹੋਰ ਮਾਧਿਅਮ",
     "allMeds": "ਸਾਰੇ ਮਾਧਿਅਮ",
     "byProg": "ਪ੍ਰੋਗਰਾਮ ਅਨੁਸਾਰ",
     "bySess": "ਸੈਸ਼ਨ ਅਨੁਸਾਰ",

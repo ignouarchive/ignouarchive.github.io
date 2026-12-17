@@ -56,6 +56,8 @@ window.UI_LANG_DATA["te"]={
     "moreEgk": function(n,shown){return "eGyanKosh లో మరో "+n+""+(n>shown?" (మొదటి "+shown+" చూపిస్తోంది)":'');},
     "allProgs": "అన్ని ప్రోగ్రామ్‌లు",
     "allSess": "అన్ని సెషన్‌లు",
+    "chipMoreSess": "మరిన్ని సెషన్‌లు",
+    "chipMoreMed": "మరిన్ని మాధ్యమాలు",
     "allMeds": "అన్ని మాధ్యమాలు",
     "byProg": "ప్రోగ్రామ్ వారీగా",
     "bySess": "సెషన్ వారీగా",

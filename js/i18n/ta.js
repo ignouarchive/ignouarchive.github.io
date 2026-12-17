@@ -56,6 +56,8 @@ window.UI_LANG_DATA["ta"]={
     "moreEgk": function(n,shown){return "eGyanKosh இல் மேலும் "+n+""+(n>shown?" (முதல் "+shown+" காட்டப்படுகின்றன)":'');},
     "allProgs": "எல்லா நிரல்களும்",
     "allSess": "எல்லா அமர்வுகளும்",
+    "chipMoreSess": "மேலும் அமர்வுகள்",
+    "chipMoreMed": "மேலும் ஊடகங்கள்",
     "allMeds": "எல்லா ஊடகங்களும்",
     "byProg": "நிரல் வாரியாக",
     "bySess": "அமர்வு வாரியாக",

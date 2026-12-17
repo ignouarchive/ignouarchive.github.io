@@ -31,11 +31,13 @@
     row.appendChild(wrap);
 
     var more = null;
-    var moreLabel = sel.getAttribute('data-chips-more');
-    if (moreLabel !== null) {
+    var moreKey = sel.getAttribute('data-chips-more');
+    // The label is a translation key (e.g. chipMoreSess) and is read from the page's language at paint time.
+    function moreLabel(){ return (window.UI && window.UI.t && window.UI.t(moreKey)) || moreKey; }
+    if (moreKey !== null) {
       more = document.createElement('select');
       more.className = 'chips-more';
-      more.setAttribute('aria-label', moreLabel);
+      more.setAttribute('aria-label', moreLabel());
       row.appendChild(more);
       more.addEventListener('change', function(){
         sel.value = more.value;
@@ -65,7 +67,8 @@
         more.textContent = '';
         var ph = document.createElement('option');
         ph.value = '';
-        ph.textContent = moreLabel;
+        ph.textContent = moreLabel();
+        more.setAttribute('aria-label', moreLabel());
         more.appendChild(ph);
         rest.forEach(function(o){
           var x = document.createElement('option');
@@ -78,7 +81,8 @@
         more.classList.toggle('is-active', inRest);
       }
     }
-    new MutationObserver(paint).observe(sel, { childList: true });
+    new MutationObserver(paint).observe(sel, { childList: true, subtree: true, characterData: true });
+    document.addEventListener("uilang", paint);
     sel.addEventListener('change', paint);
     paint();
   }

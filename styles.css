@@ -1317,7 +1317,7 @@ header.top nav.tabs2 .tab::before{display:none}
 
 /* Phone: one header row, and a fixed bottom bar with icons (as in the mockup) */
 @media (max-width:640px){
-  body{padding-bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
   header.top .brand{font-size:1.35rem}
   header.top .bar{gap:.5rem}
   header.top .hdr-tools{gap:.4rem}
@@ -1462,3 +1462,16 @@ body:not(.signed-in) header.top .auth-anchor{display:none!important}
 #assignments #ares{gap:0}
 #assignments details.pgrp{background:none;border-radius:0;overflow:visible;border-bottom:1px solid var(--line)}
 #assignments details.pgrp > summary{border-radius:0}
+/* Phone: a compact settings card anchored to the right gutter, so it stays on screen in right-to-left languages (Urdu) and at narrow widths. */
+@media (max-width:640px){
+  header.top .settings-body{position:fixed;top:4.5rem;left:auto;right:max(16px,env(safe-area-inset-right,0px));width:min(15rem,calc(100vw - 32px));max-width:none;padding:.6rem;gap:.4rem}
+  header.top .settings-body .theme,header.top .settings-body .fb{height:2.25rem;font-size:.85rem}
+  header.top .settings-body .ctl{gap:.2rem;font-size:.8rem}
+  header.top .settings-body .ctl select{height:2.25rem}
+}
+/* Phone bottom bar: the tabs scroll sideways instead of squeezing, so every label stays on one line and no word breaks. */
+@media (max-width:640px){
+  header.top nav.tabs2{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  header.top nav.tabs2::-webkit-scrollbar{display:none}
+  header.top nav.tabs2 .tab{flex:0 0 auto;min-width:4.9rem;padding:.35rem .55rem;font-size:.7rem;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;scroll-snap-align:center}
+}

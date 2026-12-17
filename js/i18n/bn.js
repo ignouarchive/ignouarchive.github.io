@@ -56,6 +56,8 @@ window.UI_LANG_DATA["bn"]={
     "moreEgk": function(n,shown){return "eGyanKosh-এ আরও "+n+" টি"+(n>shown?" (প্রথম "+shown+" টি দেখানো হচ্ছে)":'');},
     "allProgs": "সব প্রোগ্রাম",
     "allSess": "সব সেশন",
+    "chipMoreSess": "আরও সেশন",
+    "chipMoreMed": "আরও মাধ্যম",
     "allMeds": "সব মাধ্যম",
     "byProg": "প্রোগ্রাম অনুযায়ী",
     "bySess": "সেশন অনুযায়ী",

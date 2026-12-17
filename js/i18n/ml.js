@@ -56,6 +56,8 @@ window.UI_LANG_DATA["ml"]={
     "moreEgk": function(n,shown){return "eGyanKosh-ൽ "+n+" എണ്ണം കൂടി"+(n>shown?" (ആദ്യത്തെ "+shown+" കാണിക്കുന്നു)":'');},
     "allProgs": "എല്ലാ പ്രോഗ്രാമുകളും",
     "allSess": "എല്ലാ സെഷനുകളും",
+    "chipMoreSess": "കൂടുതൽ സെഷനുകൾ",
+    "chipMoreMed": "കൂടുതൽ മീഡിയങ്ങൾ",
     "allMeds": "എല്ലാ മീഡിയങ്ങളും",
     "byProg": "പ്രോഗ്രാം അനുസരിച്ച്",
     "bySess": "സെഷൻ അനുസരിച്ച്",

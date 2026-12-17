@@ -60,6 +60,8 @@
       "moreEgk": function(n,shown){return n+' more on eGyanKosh'+(n>shown?' (first '+shown+' shown)':'');},
       "allProgs": "All programmes",
       "allSess": "All sessions",
+      "chipMoreSess": "More sessions",
+      "chipMoreMed": "More mediums",
       "allMeds": "All mediums",
       "byProg": "By programme",
       "bySess": "By session",
