@@ -58,6 +58,7 @@ function page(code) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3747800160628948">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
