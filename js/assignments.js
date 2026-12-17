@@ -381,7 +381,7 @@
       sum.appendChild(elClass('small', '', UI.t('pagesN')(groups[g].length)));
       box.appendChild(sum);
       var ul = elClass('ul', '');
-      groups[g].forEach(function(p){
+      groups[g].slice().sort(function(a, b){ return a.label.localeCompare(b.label, 'en', { numeric: true }); }).forEach(function(p){
         var li = elClass('li', '');
         li.appendChild(elClass('span', '', p.label));
         li.appendChild(link(p.url));

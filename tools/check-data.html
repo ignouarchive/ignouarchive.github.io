@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Data checks</title>
+<style>
+  :root { color-scheme: light; --bg: #faf9f6; --fg: #1d1d1b; --muted: #5d5b55; --card: #ffffff; --line: #d9d6cc;
+    --bad: #a1271b; --bad-bg: #fbeae7; --warn: #7a5a00; --warn-bg: #fdf4d9; --ok: #1f6b3a; --ok-bg: #e5f3ea; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #161513; --fg: #ecebe6; --muted: #aaa79d; --card: #1f1e1b; --line: #3a3832;
+      --bad: #ff9d8f; --bad-bg: #3a1d19; --warn: #f0cf6a; --warn-bg: #3a3218; --ok: #9fdcb3; --ok-bg: #173223; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #161513; --fg: #ecebe6; --muted: #aaa79d; --card: #1f1e1b; --line: #3a3832;
+    --bad: #ff9d8f; --bad-bg: #3a1d19; --warn: #f0cf6a; --warn-bg: #3a3218; --ok: #9fdcb3; --ok-bg: #173223; color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 1.5rem max(16px, env(safe-area-inset-right, 0px)) 3rem max(16px, env(safe-area-inset-left, 0px)); }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  p.lede { color: var(--muted); margin: 0 0 1rem; }
+  button { font: inherit; padding: .45rem .9rem; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; min-height: 2.5rem; }
+  button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+  .summary { margin: 1rem 0; padding: .75rem 1rem; border-radius: 8px; font-weight: 600; }
+  .summary.ok { background: var(--ok-bg); color: var(--ok); }
+  .summary.fail { background: var(--bad-bg); color: var(--bad); }
+  h2 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
+  ul.list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  ul.list li { padding: .6rem .85rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  ul.list li:first-child { border-top: 0; }
+  .err { color: var(--bad); }
+  .warn { color: var(--warn); }
+  .empty { color: var(--muted); padding: .6rem .85rem; }
+  .note { color: var(--muted); font-size: .9rem; margin-top: 1.5rem; }
+  .status { min-height: 1.5rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Data checks</h1>
+  <p class="lede">Checks the site's data files and the local links in the home page. Errors would publish a broken page or link. Warnings are counts for a person to review.</p>
+  <button type="button" id="run">Run checks</button>
+  <p class="status" id="status" role="status" aria-live="polite">The checks read about 4 MB of data, so they run only when you press the button.</p>
+  <div id="result"></div>
+  <p class="note">The same checks run in the build tools (scripts/kotlin). Nothing here changes any file.</p>
+</main>
+<script src="check-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var rootUrl = new URL('../', location.href);
+  var indexUrl = new URL('index.html', rootUrl);
+  var reader = {
+    indexFile: 'index.html',
+    text: function (rel) {
+      // Files are read relative to the site root, as the build reads them.
+      return fetch(new URL(rel, rootUrl), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .catch(function () { return null; });
+    },
+    exists: function (rel) {
+      return fetch(new URL(rel, rootUrl), { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) { return r.ok; })
+        .catch(function () { return false; });
+    }
+  };
+
+  function list(items, cls) {
+    if (!items.length) {
+      var none = document.createElement('div');
+      none.className = 'empty';
+      none.textContent = 'None';
+      return none;
+    }
+    var ul = document.createElement('ul');
+    ul.className = 'list';
+    items.forEach(function (t) {
+      var li = document.createElement('li');
+      li.className = cls;
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function show(r) {
+    var result = document.getElementById('result');
+    result.textContent = '';
+    var box = document.createElement('div');
+    box.className = 'summary ' + (r.ok ? 'ok' : 'fail');
+    box.textContent = r.ok
+      ? 'Data checks passed: ' + r.errors.length + ' errors, ' + r.warnings.length + ' warning groups.'
+      : 'Data checks failed: ' + r.errors.length + ' errors, ' + r.warnings.length + ' warning groups.';
+    result.appendChild(box);
+    var eh = document.createElement('h2'); eh.textContent = 'Errors (' + r.errors.length + ')';
+    result.appendChild(eh);
+    result.appendChild(list(r.errors, 'err'));
+    var wh = document.createElement('h2'); wh.textContent = 'Warnings (' + r.warnings.length + ')';
+    result.appendChild(wh);
+    result.appendChild(list(r.warnings, 'warn'));
+  }
+
+  function run() {
+    document.getElementById('status').textContent = 'Checking…';
+    return window.CheckData.checkRepo(reader, false).then(function (r) {
+      document.getElementById('status').textContent = 'Checked ' + new Date().toLocaleTimeString() + '.';
+      show(r);
+    }, function (e) {
+      document.getElementById('status').textContent = 'The checks could not run: ' + e.message;
+    });
+  }
+
+  document.getElementById('run').addEventListener('click', function () {
+    this.disabled = true;
+    run().then(function () { document.getElementById('run').disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
