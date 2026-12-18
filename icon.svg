@@ -1,1 +1,5 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='#153f35'/><path d='M7 9h18M7 16h18M7 23h11' stroke='#e3b657' stroke-width='3'/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IA monogram">
+  <rect width="64" height="64" rx="14" fill="#153f35"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#e3b657" stroke-width="1.5" opacity=".55"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Figtree, system-ui, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5" fill="#e3b657">IA</text>
+</svg>
