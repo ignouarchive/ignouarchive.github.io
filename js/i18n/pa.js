@@ -1,6 +1,7 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["pa"]={
   ui: {
+    "contactUs": "ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
     "searchAll": "ਸਭ ਲੱਭੋ",
     "findCentreCity": "ਸ਼ਹਿਰ ਅਨੁਸਾਰ ਕੇਂਦਰ ਲੱਭੋ",
     "fineprint": "archive.letsprepare.in ਇੱਕ ਗੈਰ-ਸਰਕਾਰੀ ਵਿਦਿਆਰਥੀ ਗਾਈਡ ਹੈ। ਇਹ IGNOU ਵੱਲੋਂ ਚਲਾਈ ਜਾਂ ਸੰਬੰਧਿਤ ਨਹੀਂ ਹੈ। ਤਾਰੀਖਾਂ, ਫੀਸਾਂ ਅਤੇ ਨਿਯਮ ignou.ac.in 'ਤੇ ਜਾਂਚੋ।",

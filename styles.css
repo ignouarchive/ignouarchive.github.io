@@ -1145,6 +1145,8 @@ section.panel:has(> .suggest-row){position:relative}
 /* Study-centre pincode lookup (Contacts tab) */
 .pin-lookup{margin:.25rem 0 .75rem}
 .pin-lookup input{display:block;box-sizing:border-box;width:100%;max-width:10rem;height:3.2rem;margin:.2rem 0 .3rem;padding:0 1.1rem;border:0;border-radius:var(--m3-shape-xl);background:var(--well);color:var(--ink);font:inherit;box-shadow:none}
+.contact-us .contact-cat li a{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.5rem;min-height:36px;overflow-wrap:anywhere;text-align:start}
+.contact-us .contact-cat li svg{display:inline-block;width:1.1rem;height:1.1rem;flex:none;margin:0}
 .pin-lookup input::placeholder{color:color-mix(in srgb,var(--ink) 60%,transparent);opacity:1}
 .pin-lookup input:focus{outline:2px solid var(--brass-soft);outline-offset:1px}
 button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}

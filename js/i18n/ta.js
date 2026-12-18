@@ -1,6 +1,7 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ta"]={
   ui: {
+    "contactUs": "எங்களைத் தொடர்பு கொள்ளுங்கள்",
     "searchAll": "அனைத்தையும் தேடு",
     "findCentreCity": "நகரின் அடிப்படையில் மையத்தைக் கண்டறி",
     "fineprint": "archive.letsprepare.in என்பது அதிகாரப்பூர்வமற்ற மாணவர் வழிகாட்டி. இது IGNOU-ஆல் நடத்தப்படுவதோ அதனுடன் இணைக்கப்பட்டதோ அல்ல. தேதிகள், கட்டணம் மற்றும் விதிகளை ignou.ac.in-இல் உறுதிப்படுத்துங்கள்.",

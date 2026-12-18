@@ -1,6 +1,7 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["or"]={
   ui: {
+    "contactUs": "ଆମ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ",
     "searchAll": "ସମସ୍ତ ଖୋଜନ୍ତୁ",
     "findCentreCity": "ସହର ଅନୁସାରେ କେନ୍ଦ୍ର ଖୋଜନ୍ତୁ",
     "fineprint": "archive.letsprepare.in ଏକ ଅନଧିକୃତ ଛାତ୍ର ମାର୍ଗଦର୍ଶିକା। ଏହା IGNOU ଦ୍ୱାରା ପରିଚାଳିତ ବା ସଂଯୁକ୍ତ ନୁହେଁ। ତାରିଖ, ଫି ଓ ନିୟମ ignou.ac.in ରେ ନିଶ୍ଚିତ କରନ୍ତୁ।",

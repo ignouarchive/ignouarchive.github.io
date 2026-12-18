@@ -1,6 +1,7 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ur"]={
   ui: {
+    "contactUs": "ہم سے رابطہ کریں",
     "searchAll": "سب تلاش کریں",
     "findCentreCity": "شہر کے لحاظ سے مرکز تلاش کریں",
     "fineprint": "archive.letsprepare.in ایک غیر سرکاری طالبعلم رہنما ہے۔ یہ IGNOU کے زیرِ انتظام یا اس سے منسلک نہیں ہے۔ تاریخیں، فیس اور قواعد ignou.ac.in پر تصدیق کریں۔",

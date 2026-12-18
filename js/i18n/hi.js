@@ -1,6 +1,7 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["hi"]={
   ui: {
+    "contactUs": "संपर्क करें",
     "searchAll": "सब खोजें",
     "findCentreCity": "शहर के अनुसार केंद्र खोजें",
     "fineprint": "archive.letsprepare.in एक अनौपचारिक छात्र मार्गदर्शिका है। यह IGNOU द्वारा संचालित या संबद्ध नहीं है। तिथियाँ, शुल्क और नियम ignou.ac.in पर जाँचें।",

@@ -3,7 +3,7 @@
 //   data/quick-links.json      -> partials/quick-links.html (written into index.html's slot)
 //   data/regional-centres.json -> partials/centres.html (written into index.html's slot)
 //   data/helpdesk.json         -> partials/helpdesk.html (All India helpdesk list, written into index.html's slot)
-//   partials/social.html, partials/notices.html are hand-written; they are also written into index.html's slots.
+//   partials/contact.html, partials/notices.html are hand-written; they are also written into index.html's slots.
 //   courses.json               -> data/course-books.html (Course books rows, fetched on first use by js/search-tabs.js)
 // Usage: node scripts/build-content.js          (write)
 //        node scripts/build-content.js --check  (exit 1 if index.html is out of date)
@@ -32,10 +32,7 @@ function renderQuick(data) {
     ).join('\n');
     return `      <div class="cat"><h3><svg class="ci" style="margin-left:${ml}em;margin-right:calc(.35rem + ${mr}em)" viewBox="0 0 24 24" aria-hidden="true"><path d="${attr(c.icon.path)}"/></svg><span data-i18n="${attr(c.i18n)}">${esc(c.heading)}</span></h3><ul>\n${items}\n      </ul></div>`;
   });
-  // Social cards (hand-written in partials/social.html) sit in the same columns, after the other cards.
-  const social = fs.readFileSync(path.join(root, 'partials', 'social.html'), 'utf8')
-    .replace(/^\s*<div class="social">\s*/, '').replace(/\s*<\/div>\s*$/, '');
-  return `<div class="quick">\n${cats.join('\n')}\n${social}\n    </div>`;
+  return `<div class="quick">\n${cats.join('\n')}\n    </div>`;
 }
 
 function renderCentre(c) {
@@ -120,6 +117,7 @@ const slots = {
   'centres': partials['partials/centres.html'],
   'helpdesk': partials['partials/helpdesk.html'],
   'notices-tab': fs.readFileSync(path.join(root, 'partials', 'notices.html'), 'utf8'),
+  'contact-us': fs.readFileSync(path.join(root, 'partials', 'contact.html'), 'utf8'),
 };
 for (const [id, body] of Object.entries(slots)) {
   const re = new RegExp('<div id="' + id + '"(?: data-include="[^"]*")?>(?:<!--partial:' + id + '-->[\\s\\S]*?<!--/partial:' + id + '-->)?</div>');

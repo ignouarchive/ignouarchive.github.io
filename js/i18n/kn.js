@@ -1,6 +1,7 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["kn"]={
   ui: {
+    "contactUs": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
     "searchAll": "ಎಲ್ಲವನ್ನೂ ಹುಡುಕಿ",
     "findCentreCity": "ನಗರದ ಮೂಲಕ ಕೇಂದ್ರ ಹುಡುಕಿ",
     "fineprint": "archive.letsprepare.in ಇದು ಅಧಿಕೃತವಲ್ಲದ ವಿದ್ಯಾರ್ಥಿ ಮಾರ್ಗದರ್ಶಿ. ಇದು IGNOU ನಡೆಸುವುದಿಲ್ಲ ಅಥವಾ ಅದಕ್ಕೆ ಸಂಯೋಜಿತವಲ್ಲ. ದಿನಾಂಕ, ಶುಲ್ಕ ಮತ್ತು ನಿಯಮಗಳನ್ನು ignou.ac.in ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.",

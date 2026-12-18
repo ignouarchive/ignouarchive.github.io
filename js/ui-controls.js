@@ -150,6 +150,7 @@
       "themeClassicLight": "Classic light",
       "themeClassicDark": "Classic dark",
       "themeAmoled": "AMOLED black",
+      "contactUs": "Contact us",
       "clearFilters": "Clear filters"
     }};
   var store={get:function(k){try{return localStorage.getItem(k)}catch{return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch{/* storage unavailable */}}};
