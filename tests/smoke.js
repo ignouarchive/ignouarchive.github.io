@@ -81,7 +81,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
     desk: document.querySelectorAll('.desk li').length,
     courses: document.querySelectorAll('#res li').length,
   }));
-  check('quick links: 10 groups, 26 links (incl. Contact us and communities)', counts.groups === 10 && counts.links === 26, JSON.stringify(counts));
+  check('quick links: 10 groups, 27 links (incl. Contact us and communities)', counts.groups === 10 && counts.links === 27, JSON.stringify(counts));
   check('regional centres: 32 states, 58 centres', counts.states === 32 && counts.centres === 58, `${counts.states}/${counts.centres}`);
   check('helpdesk: 17 rows', counts.desk === 17, `${counts.desk}`);
   check('course books: all rows rendered', counts.courses === 2297, `${counts.courses}`);
