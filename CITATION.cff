@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+version: "1.0.181"
+message: "If you use this site or its code, please cite it as below."
+title: "IGNOU Archive"
+type: software
+abstract: "A free, unofficial student guide for learners of IGNOU, with assignments, previous year question papers, course books, Regional Centre contacts and notices, in 12 languages."
+authors:
+  - name: "IGNOU Archive"
+    website: "https://archive.letsprepare.in"
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/ignouarchive/ignouarchive.github.io"
+url: "https://archive.letsprepare.in"
+keywords:
+  - IGNOU
+  - open university
+  - student guide
+  - assignments
+  - question papers
