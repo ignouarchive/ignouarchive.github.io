@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["kn"]={
   ui: {
+    "catPrevPapers": "ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು",
+    "periodBefore": "2024ಕ್ಕೆ ಮೊದಲು",
+    "periodAfter": "2024ರ ನಂತರ",
     "contactUs": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
     "searchAll": "ಎಲ್ಲವನ್ನೂ ಹುಡುಕಿ",
     "findCentreCity": "ನಗರದ ಮೂಲಕ ಕೇಂದ್ರ ಹುಡುಕಿ",

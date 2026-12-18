@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ur"]={
   ui: {
+    "catPrevPapers": "گزشتہ سالوں کے سوالی پرچے",
+    "periodBefore": "2024 سے پہلے",
+    "periodAfter": "2024 کے بعد",
     "contactUs": "ہم سے رابطہ کریں",
     "searchAll": "سب تلاش کریں",
     "findCentreCity": "شہر کے لحاظ سے مرکز تلاش کریں",

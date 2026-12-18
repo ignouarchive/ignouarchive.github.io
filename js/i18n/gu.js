@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["gu"]={
   ui: {
+    "catPrevPapers": "ગત વર્ષના પ્રશ્નપત્રો",
+    "periodBefore": "2024 પહેલાં",
+    "periodAfter": "2024 પછી",
     "contactUs": "અમારો સંપર્ક કરો",
     "searchAll": "બધું શોધો",
     "findCentreCity": "શહેર પ્રમાણે કેન્દ્ર શોધો",

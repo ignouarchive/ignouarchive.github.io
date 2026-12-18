@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ta"]={
   ui: {
+    "catPrevPapers": "முந்தைய ஆண்டு வினாத்தாள்கள்",
+    "periodBefore": "2024-க்கு முன்",
+    "periodAfter": "2024-க்குப் பிறகு",
     "contactUs": "எங்களைத் தொடர்பு கொள்ளுங்கள்",
     "searchAll": "அனைத்தையும் தேடு",
     "findCentreCity": "நகரின் அடிப்படையில் மையத்தைக் கண்டறி",

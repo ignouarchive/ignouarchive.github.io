@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["te"]={
   ui: {
+    "catPrevPapers": "గత సంవత్సరాల ప్రశ్నపత్రాలు",
+    "periodBefore": "2024 కి ముందు",
+    "periodAfter": "2024 తర్వాత",
     "contactUs": "మమ్మల్ని సంప్రదించండి",
     "searchAll": "అన్నీ వెతకండి",
     "findCentreCity": "నగరం ప్రకారం కేంద్రాన్ని వెతకండి",

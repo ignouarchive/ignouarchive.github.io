@@ -28,7 +28,7 @@ function renderQuick(data) {
     const ml = c.icon.marginLeft;
     const mr = Math.abs(ml);
     const items = c.items.map((it) =>
-      `        <li><a ${ext(it.url)}>${esc(it.label)}</a>${it.note ? `<small>${esc(it.note)}</small>` : ''}</li>`
+      `        <li><a ${ext(it.url)}${it.i18n ? ` data-i18n="${attr(it.i18n)}"` : ''}>${esc(it.label)}</a>${it.note ? `<small>${esc(it.note)}</small>` : ''}</li>`
     ).join('\n');
     return `      <div class="cat"><h3><svg class="ci" style="margin-left:${ml}em;margin-right:calc(.35rem + ${mr}em)" viewBox="0 0 24 24" aria-hidden="true"><path d="${attr(c.icon.path)}"/></svg><span data-i18n="${attr(c.i18n)}">${esc(c.heading)}</span></h3><ul>\n${items}\n      </ul></div>`;
   });

@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["mr"]={
   ui: {
+    "catPrevPapers": "मागील वर्षांची प्रश्नपत्रिका",
+    "periodBefore": "2024 पूर्वी",
+    "periodAfter": "2024 नंतर",
     "contactUs": "संपर्क साधा",
     "searchAll": "सर्व शोधा",
     "findCentreCity": "शहरानुसार केंद्र शोधा",

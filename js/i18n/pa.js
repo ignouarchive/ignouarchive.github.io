@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["pa"]={
   ui: {
+    "catPrevPapers": "ਪਿਛਲੇ ਸਾਲਾਂ ਦੇ ਪੇਪਰ",
+    "periodBefore": "2024 ਤੋਂ ਪਹਿਲਾਂ",
+    "periodAfter": "2024 ਤੋਂ ਬਾਅਦ",
     "contactUs": "ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
     "searchAll": "ਸਭ ਲੱਭੋ",
     "findCentreCity": "ਸ਼ਹਿਰ ਅਨੁਸਾਰ ਕੇਂਦਰ ਲੱਭੋ",

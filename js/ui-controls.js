@@ -151,6 +151,9 @@
       "themeClassicDark": "Classic dark",
       "themeAmoled": "AMOLED black",
       "contactUs": "Contact us",
+      "catPrevPapers": "Previous year papers",
+      "periodBefore": "Before 2024",
+      "periodAfter": "After 2024",
       "clearFilters": "Clear filters"
     }};
   var store={get:function(k){try{return localStorage.getItem(k)}catch{return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch{/* storage unavailable */}}};
@@ -198,6 +201,7 @@
   }
   function applyQuick(l){
     document.querySelectorAll('.cat a').forEach(function(a){
+      if(a.dataset.i18n) return; // translated by its own key above
       var tn=a.firstChild, sm=a.parentElement.querySelector(':scope > small');
       if(!a.dataset.en){
         a.dataset.en=(tn&&tn.nodeType===3?tn.textContent:'').trim();

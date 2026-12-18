@@ -19,6 +19,10 @@
         {
           "label": "Prospectus",
           "url": "https://www.ignou.ac.in/pages/54"
+        },
+        {
+          "label": "Student Grievances (iGRAM)",
+          "url": "https://igram.ignou.ac.in/"
         }
       ]
     },
@@ -124,12 +128,32 @@
           "url": "https://www.ignou.ac.in/pages/60"
         },
         {
-          "label": "Previous question papers",
-          "url": "https://webservices.ignou.ac.in/Pre-Question/"
+          "label": "Exam portal",
+          "url": "https://exam.ignou.ac.in/"
         },
         {
           "label": "Degree services",
           "url": "https://onlineservices.ignou.ac.in/idms/"
+        }
+      ]
+    },
+    {
+      "heading": "Previous year papers",
+      "i18n": "catPrevPapers",
+      "icon": {
+        "path": "M7 3h7l4 4v14H7zM10 12h6M10 16h6",
+        "marginLeft": -0.15
+      },
+      "items": [
+        {
+          "label": "Before 2024",
+          "i18n": "periodBefore",
+          "url": "https://webservices.ignou.ac.in/Pre-Question/"
+        },
+        {
+          "label": "After 2024",
+          "i18n": "periodAfter",
+          "url": "https://www.ignou.ac.in/pages/221"
         }
       ]
     },

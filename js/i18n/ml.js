@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ml"]={
   ui: {
+    "catPrevPapers": "മുൻവർഷ ചോദ്യപേപ്പറുകൾ",
+    "periodBefore": "2024-ന് മുമ്പ്",
+    "periodAfter": "2024-ന് ശേഷം",
     "contactUs": "ഞങ്ങളെ ബന്ധപ്പെടുക",
     "searchAll": "എല്ലാം തിരയുക",
     "findCentreCity": "നഗരം അനുസരിച്ച് കേന്ദ്രം തിരയുക",

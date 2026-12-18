@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["bn"]={
   ui: {
+    "catPrevPapers": "আগের বছরের প্রশ্নপত্র",
+    "periodBefore": "২০২৪-এর আগে",
+    "periodAfter": "২০২৪-এর পরে",
     "contactUs": "যোগাযোগ করুন",
     "searchAll": "সব খুঁজুন",
     "findCentreCity": "শহর অনুযায়ী কেন্দ্র খুঁজুন",
