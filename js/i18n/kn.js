@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["kn"]={
   ui: {
+    "searchAll": "ಎಲ್ಲವನ್ನೂ ಹುಡುಕಿ",
+    "findCentreCity": "ನಗರದ ಮೂಲಕ ಕೇಂದ್ರ ಹುಡುಕಿ",
+    "fineprint": "archive.letsprepare.in ಇದು ಅಧಿಕೃತವಲ್ಲದ ವಿದ್ಯಾರ್ಥಿ ಮಾರ್ಗದರ್ಶಿ. ಇದು IGNOU ನಡೆಸುವುದಿಲ್ಲ ಅಥವಾ ಅದಕ್ಕೆ ಸಂಯೋಜಿತವಲ್ಲ. ದಿನಾಂಕ, ಶುಲ್ಕ ಮತ್ತು ನಿಯಮಗಳನ್ನು ignou.ac.in ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.",
+    "privacyLink": "ಗೌಪ್ಯತೆ",
+    "fineProgramme": "IGNOU Archive ಅಧಿಕೃತವಲ್ಲದ ವಿದ್ಯಾರ್ಥಿ ಮಾರ್ಗದರ್ಶಿ. ಅಧಿಕೃತ ಪಟ್ಟಿಗಾಗಿ IGNOU ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಿ.",
+    "themeClassicLight": "ಕ್ಲಾಸಿಕ್ ತಿಳಿ",
+    "themeClassicDark": "ಕ್ಲಾಸಿಕ್ ಗಾಢ",
+    "themeAmoled": "AMOLED ಕಪ್ಪು",
     "fbSelectType": "ಪ್ರತಿಕ್ರಿಯೆಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
     "fbNeedType": "ಕಳುಹಿಸುವ ಮೊದಲು ಪ್ರತಿಕ್ರಿಯೆಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
     "fbNeedChange": "ಕಳುಹಿಸುವ ಮೊದಲು ಏನು ಬದಲಾಗಬೇಕು ಎಂಬುದನ್ನು ವಿವರಿಸಿ.",
@@ -25,7 +33,6 @@ window.UI_LANG_DATA["kn"]={
     "helpdesk": "ಅಖಿಲ ಭಾರತ ಹೆಲ್ಪ್‌ಡೆಸ್ಕ್ ಸಂಖ್ಯೆಗಳು",
     "pyqErr": "ಪ್ರಶ್ನೆ ಪತ್ರಿಕೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "pyqNote": function(n){return "IGNOU ನ ಸೆಷನ್ ಪಟ್ಟಿಗಳ ಪ್ರಶ್ನೆ ಪತ್ರಿಕೆಗಳು: ಒಟ್ಟು "+n+" .";},
-    "pyqShowing": function(c,t){return "{t} ರಲ್ಲಿ {c} ತೋರಿಸಲಾಗಿದೆ. ಪಟ್ಟಿ ಕಿರಿದಾಗಿಸಲು ಕೋರ್ಸ್ ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ.".replace("{c}",c).replace("{t}",t);},
     "skip": "ಲಿಂಕ್‌ಗಳಿಗೆ ಹೋಗಿ",
     "navLinks": "ಲಿಂಕ್‌ಗಳು",
     "navBooks": "ಕೋರ್ಸ್ ಪುಸ್ತಕಗಳು",

@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["bn"]={
   ui: {
+    "searchAll": "সব খুঁজুন",
+    "findCentreCity": "শহর অনুযায়ী কেন্দ্র খুঁজুন",
+    "fineprint": "archive.letsprepare.in একটি অনানুষ্ঠানিক ছাত্র নির্দেশিকা। এটি IGNOU দ্বারা পরিচালিত বা সংযুক্ত নয়। তারিখ, ফি ও নিয়ম ignou.ac.in-এ যাচাই করুন।",
+    "privacyLink": "গোপনীয়তা",
+    "fineProgramme": "IGNOU Archive একটি অনানুষ্ঠানিক ছাত্র নির্দেশিকা। সরকারি তালিকার জন্য IGNOU-এর অফিসিয়াল ওয়েবসাইট দেখুন।",
+    "themeClassicLight": "ক্লাসিক হালকা",
+    "themeClassicDark": "ক্লাসিক গাঢ়",
+    "themeAmoled": "AMOLED কালো",
     "fbSelectType": "মতামতের ধরন নির্বাচন করুন",
     "fbNeedType": "পাঠানোর আগে মতামতের ধরন নির্বাচন করুন।",
     "fbNeedChange": "পাঠানোর আগে কী পরিবর্তন দরকার তা লিখুন।",
@@ -25,7 +33,6 @@ window.UI_LANG_DATA["bn"]={
     "helpdesk": "সারা ভারতের হেল্পডেস্ক নম্বর",
     "pyqErr": "প্রশ্নপত্র লোড করা যায়নি। পরে আবার চেষ্টা করুন।",
     "pyqNote": function(n){return "IGNOU-এর সেশন তালিকার প্রশ্নপত্র: মোট "+n+" টি।";},
-    "pyqShowing": function(c,t){return "মোট {t}টির মধ্যে {c}টি দেখানো হচ্ছে। তালিকা সীমিত করতে কোর্স কোড লিখুন।".replace("{c}",c).replace("{t}",t);},
     "skip": "লিংকে যান",
     "navLinks": "লিংক",
     "navBooks": "কোর্সের বই",

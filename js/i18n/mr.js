@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["mr"]={
   ui: {
+    "searchAll": "सर्व शोधा",
+    "findCentreCity": "शहरानुसार केंद्र शोधा",
+    "fineprint": "archive.letsprepare.in ही अनधिकृत विद्यार्थी मार्गदर्शिका आहे. ती IGNOU द्वारे चालवली जात नाही किंवा तिचा संबंध नाही. तारखा, शुल्क आणि नियम ignou.ac.in वर तपासा.",
+    "privacyLink": "गोपनीयता",
+    "fineProgramme": "IGNOU Archive ही अनधिकृत विद्यार्थी मार्गदर्शिका आहे. अधिकृत यादीसाठी IGNOU ची अधिकृत वेबसाइट तपासा.",
+    "themeClassicLight": "क्लासिक फिकट",
+    "themeClassicDark": "क्लासिक गडद",
+    "themeAmoled": "AMOLED काळा",
     "fbSelectType": "अभिप्रायाचा प्रकार निवडा",
     "fbNeedType": "पाठवण्यापूर्वी अभिप्रायाचा प्रकार निवडा.",
     "fbNeedChange": "पाठवण्यापूर्वी काय बदलावे ते लिहा.",
@@ -25,7 +33,6 @@ window.UI_LANG_DATA["mr"]={
     "helpdesk": "अखिल भारतीय हेल्पडेस्क क्रमांक",
     "pyqErr": "प्रश्नपत्रिका लोड होऊ शकल्या नाहीत. नंतर पुन्हा प्रयत्न करा.",
     "pyqNote": function(n){return "IGNOU च्या सत्र यादीतील प्रश्नपत्रिका: एकूण "+n+".";},
-    "pyqShowing": function(c,t){return "एकूण {t} पैकी {c} दाखवले. यादी मर्यादित करण्यासाठी कोर्स कोड टाइप करा.".replace("{c}",c).replace("{t}",t);},
     "skip": "दुव्यांवर जा",
     "navLinks": "दुवे",
     "navBooks": "अभ्यासक्रमाची पुस्तके",

@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ur"]={
   ui: {
+    "searchAll": "سب تلاش کریں",
+    "findCentreCity": "شہر کے لحاظ سے مرکز تلاش کریں",
+    "fineprint": "archive.letsprepare.in ایک غیر سرکاری طالبعلم رہنما ہے۔ یہ IGNOU کے زیرِ انتظام یا اس سے منسلک نہیں ہے۔ تاریخیں، فیس اور قواعد ignou.ac.in پر تصدیق کریں۔",
+    "privacyLink": "رازداری",
+    "fineProgramme": "IGNOU Archive ایک غیر سرکاری طالبعلم رہنما ہے۔ مستند فہرست کے لیے IGNOU کی سرکاری ویب سائٹ دیکھیں۔",
+    "themeClassicLight": "کلاسک ہلکا",
+    "themeClassicDark": "کلاسک گہرا",
+    "themeAmoled": "AMOLED سیاہ",
     "fbSelectType": "فیڈبیک کی قسم منتخب کریں",
     "fbNeedType": "بھیجنے سے پہلے فیڈبیک کی قسم منتخب کریں۔",
     "fbNeedChange": "بھیجنے سے پہلے بتائیں کہ کیا تبدیل ہونا چاہیے۔",
@@ -25,7 +33,6 @@ window.UI_LANG_DATA["ur"]={
     "helpdesk": "آل انڈیا ہیلپ ڈیسک نمبرز",
     "pyqErr": "سوالنامے لوڈ نہیں ہو سکے۔ بعد میں دوبارہ کوشش کریں۔",
     "pyqNote": function(n){return "IGNOU کی سیشن فہرستوں کے سوالنامے: کل "+n+" ۔";},
-    "pyqShowing": function(c,t){return "کل {t} میں سے {c} دکھائے گئے۔ فہرست محدود کرنے کے لیے کورس کوڈ لکھیں۔".replace("{c}",c).replace("{t}",t);},
     "skip": "لنکس پر جائیں",
     "navLinks": "لنکس",
     "navBooks": "کورس کتابیں",

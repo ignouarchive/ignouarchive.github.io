@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["or"]={
   ui: {
+    "searchAll": "ସମସ୍ତ ଖୋଜନ୍ତୁ",
+    "findCentreCity": "ସହର ଅନୁସାରେ କେନ୍ଦ୍ର ଖୋଜନ୍ତୁ",
+    "fineprint": "archive.letsprepare.in ଏକ ଅନଧିକୃତ ଛାତ୍ର ମାର୍ଗଦର୍ଶିକା। ଏହା IGNOU ଦ୍ୱାରା ପରିଚାଳିତ ବା ସଂଯୁକ୍ତ ନୁହେଁ। ତାରିଖ, ଫି ଓ ନିୟମ ignou.ac.in ରେ ନିଶ୍ଚିତ କରନ୍ତୁ।",
+    "privacyLink": "ଗୋପନୀୟତା",
+    "fineProgramme": "IGNOU Archive ଏକ ଅନଧିକୃତ ଛାତ୍ର ମାର୍ଗଦର୍ଶିକା। ଅଧିକୃତ ତାଲିକା ପାଇଁ IGNOUର ଅଫିସିଆଲ ୱେବସାଇଟ୍ ଦେଖନ୍ତୁ।",
+    "themeClassicLight": "କ୍ଲାସିକ୍ ହାଲୁକା",
+    "themeClassicDark": "କ୍ଲାସିକ୍ ଗାଢ଼",
+    "themeAmoled": "AMOLED କଳା",
     "fbSelectType": "ମତାମତର ପ୍ରକାର ବାଛନ୍ତୁ",
     "fbNeedType": "ପଠାଇବା ପୂର୍ବରୁ ମତାମତର ପ୍ରକାର ବାଛନ୍ତୁ।",
     "fbNeedChange": "ପଠାଇବା ପୂର୍ବରୁ କ'ଣ ବଦଳିବା ଉଚିତ ତାହା ଲେଖନ୍ତୁ।",
@@ -25,7 +33,6 @@ window.UI_LANG_DATA["or"]={
     "helpdesk": "ସମଗ୍ର ଭାରତ ହେଲ୍ପଡେସ୍କ ନମ୍ବର",
     "pyqErr": "ପ୍ରଶ୍ନପତ୍ର ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
     "pyqNote": function(n){return "IGNOU ର ସେସନ ତାଲିକାରୁ ପ୍ରଶ୍ନପତ୍ର: ମୋଟ "+n+" ।";},
-    "pyqShowing": function(c,t){return "ମୋଟ {t} ମଧ୍ୟରୁ {c} ଦେଖାଯାଉଛି। ତାଲିକା ସୀମିତ କରିବାକୁ କୋର୍ସ କୋଡ୍ ଲେଖନ୍ତୁ।".replace("{c}",c).replace("{t}",t);},
     "skip": "ଲିଙ୍କ୍‌କୁ ଯାଆନ୍ତୁ",
     "navLinks": "ଲିଙ୍କ୍",
     "navBooks": "କୋର୍ସ ବହି",

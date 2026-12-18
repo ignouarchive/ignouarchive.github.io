@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["gu"]={
   ui: {
+    "searchAll": "બધું શોધો",
+    "findCentreCity": "શહેર પ્રમાણે કેન્દ્ર શોધો",
+    "fineprint": "archive.letsprepare.in એ બિનસત્તાવાર વિદ્યાર્થી માર્ગદર્શિકા છે. તે IGNOU દ્વારા ચલાવાતી કે સંલગ્ન નથી. તારીખો, ફી અને નિયમો ignou.ac.in પર ચકાસો.",
+    "privacyLink": "ગોપનીયતા",
+    "fineProgramme": "IGNOU Archive એ બિનસત્તાવાર વિદ્યાર્થી માર્ગદર્શિકા છે. અધિકૃત યાદી માટે IGNOUની સત્તાવાર વેબસાઇટ તપાસો.",
+    "themeClassicLight": "ક્લાસિક આછો",
+    "themeClassicDark": "ક્લાસિક ઘેરો",
+    "themeAmoled": "AMOLED કાળો",
     "fbSelectType": "પ્રતિસાદનો પ્રકાર પસંદ કરો",
     "fbNeedType": "મોકલતા પહેલાં પ્રતિસાદનો પ્રકાર પસંદ કરો.",
     "fbNeedChange": "મોકલતા પહેલાં શું બદલવું જોઈએ તે લખો.",
@@ -25,7 +33,6 @@ window.UI_LANG_DATA["gu"]={
     "helpdesk": "અખિલ ભારતીય હેલ્પડેસ્ક નંબર",
     "pyqErr": "પ્રશ્નપત્રો લોડ થઈ શક્યા નહીં. પછી ફરી પ્રયાસ કરો.",
     "pyqNote": function(n){return "IGNOU ની સત્ર યાદીઓના પ્રશ્નપત્રો: કુલ "+n+".";},
-    "pyqShowing": function(c,t){return "કુલ {t} માંથી {c} બતાવ્યા. યાદી મર્યાદિત કરવા કોર્સ કોડ લખો.".replace("{c}",c).replace("{t}",t);},
     "skip": "લિંક્સ પર જાઓ",
     "navLinks": "લિંક્સ",
     "navBooks": "કોર્સ પુસ્તકો",

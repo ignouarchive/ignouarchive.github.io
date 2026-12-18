@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["hi"]={
   ui: {
+    "searchAll": "सब खोजें",
+    "findCentreCity": "शहर के अनुसार केंद्र खोजें",
+    "fineprint": "archive.letsprepare.in एक अनौपचारिक छात्र मार्गदर्शिका है। यह IGNOU द्वारा संचालित या संबद्ध नहीं है। तिथियाँ, शुल्क और नियम ignou.ac.in पर जाँचें।",
+    "privacyLink": "गोपनीयता",
+    "fineProgramme": "IGNOU Archive एक अनौपचारिक छात्र मार्गदर्शिका है। आधिकारिक सूची के लिए IGNOU की आधिकारिक वेबसाइट देखें।",
+    "themeClassicLight": "क्लासिक हल्का",
+    "themeClassicDark": "क्लासिक गहरा",
+    "themeAmoled": "AMOLED काला",
     "fbSelectType": "प्रतिक्रिया का प्रकार चुनें",
     "fbNeedType": "भेजने से पहले प्रतिक्रिया का प्रकार चुनें।",
     "fbNeedChange": "भेजने से पहले बताएँ कि क्या बदलना चाहिए।",
@@ -25,7 +33,6 @@ window.UI_LANG_DATA["hi"]={
     "helpdesk": "अखिल भारतीय हेल्पडेस्क नंबर",
     "pyqErr": "प्रश्न-पत्र लोड नहीं हो सके। बाद में फिर कोशिश करें।",
     "pyqNote": function(n){return "IGNOU की सत्र सूचियों के प्रश्न-पत्र: कुल "+n+" ।";},
-    "pyqShowing": function(c,t){return "कुल {t} में से {c} प्रश्न-पत्र दिखाए गए। सूची सीमित करने के लिए कोर्स कोड लिखें।".replace("{c}",c).replace("{t}",t);},
     "skip": "लिंक पर जाएँ",
     "navLinks": "लिंक",
     "navBooks": "पाठ्यपुस्तकें",

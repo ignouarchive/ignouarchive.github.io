@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["pa"]={
   ui: {
+    "searchAll": "ਸਭ ਲੱਭੋ",
+    "findCentreCity": "ਸ਼ਹਿਰ ਅਨੁਸਾਰ ਕੇਂਦਰ ਲੱਭੋ",
+    "fineprint": "archive.letsprepare.in ਇੱਕ ਗੈਰ-ਸਰਕਾਰੀ ਵਿਦਿਆਰਥੀ ਗਾਈਡ ਹੈ। ਇਹ IGNOU ਵੱਲੋਂ ਚਲਾਈ ਜਾਂ ਸੰਬੰਧਿਤ ਨਹੀਂ ਹੈ। ਤਾਰੀਖਾਂ, ਫੀਸਾਂ ਅਤੇ ਨਿਯਮ ignou.ac.in 'ਤੇ ਜਾਂਚੋ।",
+    "privacyLink": "ਗੋਪਨੀਯਤਾ",
+    "fineProgramme": "IGNOU Archive ਇੱਕ ਗੈਰ-ਸਰਕਾਰੀ ਵਿਦਿਆਰਥੀ ਗਾਈਡ ਹੈ। ਪ੍ਰਮਾਣਿਕ ਸੂਚੀ ਲਈ IGNOU ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ਦੇਖੋ।",
+    "themeClassicLight": "ਕਲਾਸਿਕ ਹਲਕਾ",
+    "themeClassicDark": "ਕਲਾਸਿਕ ਗੂੜ੍ਹਾ",
+    "themeAmoled": "AMOLED ਕਾਲਾ",
     "fbSelectType": "ਫੀਡਬੈਕ ਦੀ ਕਿਸਮ ਚੁਣੋ",
     "fbNeedType": "ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਫੀਡਬੈਕ ਦੀ ਕਿਸਮ ਚੁਣੋ।",
     "fbNeedChange": "ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਦੱਸੋ ਕਿ ਕੀ ਬਦਲਣਾ ਚਾਹੀਦਾ ਹੈ।",
@@ -73,7 +81,6 @@ window.UI_LANG_DATA["pa"]={
     "themeDark": "ਡਾਰਕ",
     "themeDone": "ਹੋ ਗਿਆ",
     "pyqNote": function(n){return "ਸੈਸ਼ਨ ਸੂਚੀਆਂ ਦੇ ਪੇਪਰ: ਕੁੱਲ "+n+"।";},
-    "pyqShowing": function(c,t){return "{t} ਵਿੱਚੋਂ {c} ਪੇਪਰ ਵਿਖਾਏ ਜਾ ਰਹੇ ਹਨ। ਸੂਚੀ ਛੋਟੀ ਕਰਨ ਲਈ ਕੋਰਸ ਕੋਡ ਲਿਖੋ।".replace("{c}",c).replace("{t}",t);},
     "feedbackTitle": "ਫ਼ੀਡਬੈਕ ਭੇਜੋ",
     "feedbackAria": "ਫ਼ੀਡਬੈਕ ਭੇਜੋ",
     "fbHead": "ਫ਼ੀਡਬੈਕ ਭੇਜੋ",

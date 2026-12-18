@@ -9,7 +9,6 @@
     document.documentElement.setAttribute('data-mode', FIXED[normPal(sp)]||'dark');
     if(sl){document.documentElement.lang=sl;document.documentElement.dir=(sl==='ur')?'rtl':'ltr';}
   }catch{ document.documentElement.setAttribute('data-palette','dark'); document.documentElement.setAttribute('data-mode','dark'); }
-  var PALETTES=[['light','Classic light'],['dark','Classic dark'],['amoled','AMOLED black'],['latte','Catppuccin Latte'],['mocha','Catppuccin Mocha'],['tokyo','Tokyo Night'],['nord','Nord'],['gruvbox','Gruvbox'],['rose','Rosé Pine'],['solar','Solarized Light'],['sakura','Sakura'],['ocean','Ocean'],['lavender','Lavender'],['sandstone','Sandstone'],['forest','Forest']];
   var THEMES=[["light", "Classic light", "#163B32", "#F4F5F0", "#634613", "#735217"], ["dark", "Classic dark", "#111916", "#E9EFEA", "#DFB358", "#ACBDB5"], ["amoled", "AMOLED black", "#07080A", "#F2F2F4", "#E2B75B", "#A5A8B0"], ["latte", "Catppuccin Latte", "#2E344D", "#EFF1F5", "#0840AF", "#094CD0"], ["mocha", "Catppuccin Mocha", "#1E1E2E", "#E1E7F8", "#DDBEFF", "#C2C9E2"], ["tokyo", "Tokyo Night", "#1A1B26", "#DBE1F9", "#A8C5FC", "#BCC3DF"], ["nord", "Nord", "#2E3440", "#FFFFFF", "#D6EEF4", "#E6EAEF"], ["gruvbox", "Gruvbox", "#282828", "#F2E8CE", "#FAC341", "#D3CAB8"], ["rose", "Ros\u00e9 Pine", "#191724", "#E0DEF4", "#EBBCBA", "#B2AFC9"], ["solar", "Solarized Light", "#073642", "#FDF6E3", "#5F4800", "#705400"], ["sakura", "Sakura", "#5C243C", "#FFF7F9", "#8A264F", "#9D2C5B"], ["ocean", "Ocean", "#0B1B29", "#E0F2FE", "#61D6CB", "#A4C9DC"], ["lavender", "Lavender", "#171324", "#E3E5EF", "#D2C2FF", "#B9B6CD"], ["sandstone", "Sandstone", "#4F3824", "#F5EFE6", "#643E15", "#7C4D1A"], ["forest", "Forest", "#0F1E18", "#DCEEE6", "#8BCFAD", "#ABC8BC"], ["greenapple", "Green Apple", "#111A13", "#E3E5EF", "#A5E6B2", "#B3C2B6"], ["midnight", "Midnight Dusk", "#181216", "#E3E5EF", "#FFACC7", "#C1B2BA"], ["strawberry", "Strawberry Daiquiri", "#241718", "#E3E5EF", "#FFB5BD", "#CEBCBD"], ["tako", "Tako", "#1C1B24", "#E3E5EF", "#FFD18C", "#C4C2D2"], ["teal", "Teal & Turquoise", "#131C1C", "#E3E5EF", "#84F5E6", "#B3C6C6"], ["tidal", "Tidal Wave", "#0B1D33", "#E3E5EF", "#85D0F5", "#B7C9DD"], ["yinyang", "Yin & Yang", "#141414", "#F2F2F2", "#F5F5F5", "#B8B8B8"], ["yotsuba", "Yotsuba", "#1E1714", "#F2ECE9", "#FFC0A6", "#C8B8B1"], ["mono", "Monochrome", "#0A0A0A", "#F5F5F5", "#FFFFFF", "#B0B0B0"]];
   var LANGS=[['bn','বাংলা'],['en','English'],['gu','ગુજરાતી'],['hi','हिन्दी'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['mr','मराठी'],['or','ଓଡ଼ିଆ'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['ur','اردو']];
   var T={en: {
@@ -28,7 +27,6 @@
       "helpdesk": "All India helpdesk numbers",
       "pyqErr": "Question papers could not be loaded. Try again later.",
       "pyqNote": function(n){return "Papers from IGNOU’s session lists: "+n+" in all.";},
-      "pyqShowing": function(c,t){return "Showing {c} of {t} papers. Type a course code to narrow the list.".replace("{c}",c).replace("{t}",t);},
       "skip": "Skip to links",
       "navLinks": "Links",
       "navBooks": "Course books",
@@ -144,6 +142,14 @@
       "pinLabel": "Find a study centre by pincode",
       "pinNotLoaded": "The pincode list could not be loaded.",
       "pinNotFound": "This pincode is not in the Odisha post office list.",
+      "searchAll": "Search all",
+      "findCentreCity": "Find a centre by city",
+      "fineprint": "archive.letsprepare.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in.",
+      "privacyLink": "Privacy",
+      "fineProgramme": "IGNOU Archive is an unofficial student guide. Check the official IGNOU website for the authoritative list.",
+      "themeClassicLight": "Classic light",
+      "themeClassicDark": "Classic dark",
+      "themeAmoled": "AMOLED black",
       "clearFilters": "Clear filters"
     }};
   var store={get:function(k){try{return localStorage.getItem(k)}catch{return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch{/* storage unavailable */}}};
@@ -154,13 +160,15 @@
   function isLang(l){ return LANGS.some(function(x){ return x[0]===l; }); }
   // Script files for each language, written out as fixed paths: the script URL never includes the requested code.
   var LANG_SRC={bn:'js/i18n/bn.js',gu:'js/i18n/gu.js',hi:'js/i18n/hi.js',kn:'js/i18n/kn.js',ml:'js/i18n/ml.js',mr:'js/i18n/mr.js',or:'js/i18n/or.js',pa:'js/i18n/pa.js',ta:'js/i18n/ta.js',te:'js/i18n/te.js',ur:'js/i18n/ur.js'};
+  // The site root, found from this script's own URL: programme pages sit one folder down, so a plain relative path would miss.
+  var SCRIPT_ROOT=(function(){ var me=document.currentScript||document.querySelector('script[src$="ui-controls.js"]'); return me&&me.src?new URL('../',me.src).href:''; })();
   function loadLang(l){
     if(LOADED[l]) return Promise.resolve(true);
     if(!isLang(l)) return Promise.resolve(false);
     if(!Object.prototype.hasOwnProperty.call(LANG_SRC,l)) return Promise.resolve(false);
     if(!LOADING[l]) LOADING[l]=new Promise(function(resolve){
       var s=document.createElement('script');
-      s.src=LANG_SRC[l];
+      s.src=SCRIPT_ROOT?new URL(LANG_SRC[l],SCRIPT_ROOT).href:LANG_SRC[l];
       s.onload=function(){
         var d=(window.UI_LANG_DATA||{})[l];
         if(d){ T[l]=d.ui; QL[l]=d.quick||{}; QN[l]=d.note||{}; LOADED[l]=true; resolve(true); }
@@ -183,6 +191,7 @@
     document.querySelectorAll('[data-i18n-title]').forEach(function(el){var v=t(el.dataset.i18nTitle); if(typeof v==='string') el.title=v;});
     document.querySelectorAll('[data-i18n-aria]').forEach(function(el){var v=t(el.dataset.i18nAria); if(typeof v==='string') el.setAttribute('aria-label',v);});
     applyQuick(l);
+    refreshThemeNames();
     var s=document.getElementById('lang'); if(s) s.value=l;
     document.dispatchEvent(new CustomEvent('uilang',{detail:l}));
   }
@@ -199,10 +208,19 @@
       if(sm){ var nt=a.dataset.enNote; sm.textContent=(QN[l]&&QN[l][nt])||nt; }
     });
   }
+  var THEME_KEY={light:'themeClassicLight',dark:'themeClassicDark',amoled:'themeAmoled'};
+  function themeName(th){ var k=THEME_KEY[th[0]]; return (k&&t(k))||th[1]; }
+  function refreshThemeNames(){
+    document.querySelectorAll('#themeGrid .tcard').forEach(function(b){
+      var th=THEMES.filter(function(x){return x[0]===b.dataset.palette;})[0]; if(!th) return;
+      b.title=themeName(th); var nm=b.querySelector('.tname'); if(nm) nm.textContent=themeName(th);
+    });
+    var cur=document.documentElement.getAttribute('data-palette'); if(cur) updateThemeBtn(cur);
+  }
   function updateThemeBtn(p){
     var b=document.getElementById('themeBtn'); if(!b) return;
     var th=THEMES.filter(function(x){ return x[0]===p; })[0];
-    var name=th?th[1]:p;
+    var name=th?themeName(th):p;
     b.textContent=name;
     b.setAttribute('aria-label', (t('theme')||'Theme')+': '+name);
   }
@@ -222,11 +240,11 @@
     var grid=document.getElementById('themeGrid'); if(!grid) return;
     THEMES.forEach(function(th){
       var b=document.createElement('button'); b.type='button'; b.className='tcard'; b.dataset.palette=th[0];
-      b.title=th[1];
+      b.title=themeName(th);
       var sw=document.createElement('span'); sw.className='tsw';
       sw.style.setProperty('--sw-dk',th[2]); sw.style.setProperty('--sw-lt',th[3]);
       sw.style.setProperty('--sw-acc',th[4]); sw.style.setProperty('--sw-acc2',th[5]);
-      var nm=document.createElement('span'); nm.className='tname'; nm.textContent=th[1];
+      var nm=document.createElement('span'); nm.className='tname'; nm.textContent=themeName(th);
       b.append(sw,nm);
       b.addEventListener('click',function(){
         applyPalette(th[0]); store.set('palette',th[0]);

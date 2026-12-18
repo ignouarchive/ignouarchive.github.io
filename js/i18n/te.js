@@ -1,6 +1,14 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["te"]={
   ui: {
+    "searchAll": "అన్నీ వెతకండి",
+    "findCentreCity": "నగరం ప్రకారం కేంద్రాన్ని వెతకండి",
+    "fineprint": "archive.letsprepare.in ఇది అధికారికం కాని విద్యార్థి మార్గదర్శి. ఇది IGNOU ద్వారా నడపబడదు లేదా దానితో అనుబంధించబడలేదు. తేదీలు, ఫీజులు, నియమాలను ignou.ac.in లో నిర్ధారించుకోండి.",
+    "privacyLink": "గోప్యత",
+    "fineProgramme": "IGNOU Archive ఇది అధికారికం కాని విద్యార్థి మార్గదర్శి. అధికారిక జాబితా కోసం IGNOU అధికారిక వెబ్‌సైట్‌ను చూడండి.",
+    "themeClassicLight": "క్లాసిక్ లైట్",
+    "themeClassicDark": "క్లాసిక్ డార్క్",
+    "themeAmoled": "AMOLED నలుపు",
     "fbSelectType": "అభిప్రాయ రకాన్ని ఎంచుకోండి",
     "fbNeedType": "పంపే ముందు అభిప్రాయ రకాన్ని ఎంచుకోండి.",
     "fbNeedChange": "పంపే ముందు ఏమి మారాలో వివరించండి.",
@@ -25,7 +33,6 @@ window.UI_LANG_DATA["te"]={
     "helpdesk": "అఖిల భారత హెల్ప్‌డెస్క్ నంబర్లు",
     "pyqErr": "ప్రశ్నపత్రాలను లోడ్ చేయలేకపోయాం. తర్వాత మళ్లీ ప్రయత్నించండి.",
     "pyqNote": function(n){return "IGNOU సెషన్ జాబితాల ప్రశ్నపత్రాలు: మొత్తం "+n+" .";},
-    "pyqShowing": function(c,t){return "మొత్తం {t} లో {c} చూపిస్తోంది. జాబితాను తగ్గించడానికి కోర్సు కోడ్ టైప్ చేయండి.".replace("{c}",c).replace("{t}",t);},
     "skip": "లింకులకు వెళ్లండి",
     "navLinks": "లింకులు",
     "navBooks": "కోర్సు పుస్తకాలు",
