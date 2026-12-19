@@ -73,6 +73,20 @@ function showTab(name, mode){
   }
 }
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+// Tabs are buttons that name the panel they show; Left/Right, Home and End move between them (WAI-ARIA tab keys).
+const tabBtns=[...document.querySelectorAll('.tab[data-tab]')];
+tabBtns.forEach(b=>{
+  b.setAttribute('aria-controls', b.dataset.tab);
+  b.addEventListener('keydown',e=>{
+    const i=tabBtns.indexOf(b); let n=null;
+    if(e.key==='ArrowRight') n=(i+1)%tabBtns.length;
+    else if(e.key==='ArrowLeft') n=(i-1+tabBtns.length)%tabBtns.length;
+    else if(e.key==='Home') n=0;
+    else if(e.key==='End') n=tabBtns.length-1;
+    if(n===null) return;
+    e.preventDefault(); tabBtns[n].focus(); tabBtns[n].click();
+  });
+});
 window.addEventListener('popstate',()=>showTab(tabFromHash(), true));
 showTab(tabFromHash(), true);
 // eGyanKosh index: loaded once, on the first search of three or more characters.
