@@ -1,0 +1,48 @@
+name: Crawler and SEO check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crawler-seo:
+    name: Check crawler directives
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify robots and indexing settings
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if ! grep -Eq '^[[:space:]]*Allow:[[:space:]]*/?[[:space:]]*$' robots.txt; then
+            echo "::error::robots.txt does not allow crawlers at /"
+            exit 1
+          fi
+
+          if grep -RniE 'User-agent:[[:space:]]*\*|Disallow:[[:space:]]*/' robots.txt >/dev/null; then
+            if grep -Eq 'Disallow:[[:space:]]*/[[:space:]]*$' robots.txt; then
+              echo "::error::robots.txt blocks all crawlers"
+              exit 1
+            fi
+          fi
+
+          while IFS= read -r file; do
+            if grep -qiE '<meta[^>]+name=["'\"']robots["'\"'][^>]+content=["'\"'][^"'\"']*(noindex|nofollow)' "$file"; then
+              echo "::error::$file contains a noindex or nofollow directive"
+              exit 1
+            fi
+          done < <(find . -type f -name '*.html' -not -path './.git/*')
+
+          test -s sitemap.xml
+          grep -q '<urlset' sitemap.xml
+          echo "Crawler and SEO checks passed."
