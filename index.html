@@ -65,6 +65,36 @@
 
 </head>
 <body>
+<style>
+/* Intro: the IA monogram assembles itself, then lifts away. Decorative; pointer-events off, hidden after playing. */
+.ia-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--paper,#fff);pointer-events:none;animation:ia-away .4s cubic-bezier(.2,.7,.2,1) 1.45s forwards}
+.ia-intro svg{width:clamp(120px,36vw,168px);height:auto;overflow:visible;animation:ia-lift .4s cubic-bezier(.2,.7,.2,1) 1.45s forwards}
+.ia-intro .ia-tile{transform-box:fill-box;transform-origin:center;animation:ia-tile .4s cubic-bezier(.2,.8,.2,1) both}
+.ia-intro .ia-frame{fill:none;stroke:#e3b657;stroke-width:1.5;opacity:.55;stroke-dasharray:100;stroke-dashoffset:100;animation:ia-frame .6s .25s cubic-bezier(.4,0,.2,1) forwards}
+.ia-intro .ia-bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:ia-bar .5s .45s cubic-bezier(.2,1.3,.4,1) forwards}
+.ia-intro .ia-a{transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:translateY(-14px) scale(.9);animation:ia-a .55s .75s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes ia-away{to{opacity:0;visibility:hidden}}
+@keyframes ia-lift{to{transform:scale(1.08)}}
+@keyframes ia-tile{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes ia-frame{to{stroke-dashoffset:0}}
+@keyframes ia-bar{to{transform:scaleY(1)}}
+@keyframes ia-a{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .ia-intro{animation-duration:.01s;animation-delay:0s}
+  .ia-intro svg{animation:none}
+  .ia-intro *{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}
+}
+</style>
+<div class="ia-intro" aria-hidden="true">
+  <svg viewBox="0 0 64 64" focusable="false">
+    <rect class="ia-tile" width="64" height="64" rx="14" fill="#153f35"/>
+    <rect class="ia-frame" x="4" y="4" width="56" height="56" rx="11" pathLength="100"/>
+    <g fill="#e3b657" fill-rule="evenodd">
+      <rect class="ia-bar" x="18.5" y="23.4" width="5.2" height="19.6"/>
+      <path class="ia-a" d="M25 43 L32.2 23.4 L37.8 23.4 L45 43 L40.4 43 L38.9 38.8 L31.1 38.8 L29.6 43 Z M33.4 34.8 L36.6 34.8 L35 28.6 Z"/>
+    </g>
+  </svg>
+</div>
 <a class="skip" href="#links" data-i18n="skip">Skip to links</a>
 <header class="top">
   <div class="wrap">
