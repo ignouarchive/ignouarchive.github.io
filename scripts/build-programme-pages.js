@@ -64,6 +64,7 @@ function page(code) {
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${SITE}/programmes/${slug(code)}.html">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IGNOU Archive">
 <meta property="og:title" content="${esc(title)}">

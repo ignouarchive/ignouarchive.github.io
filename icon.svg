@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IA monogram">
   <rect width="64" height="64" rx="14" fill="#153f35"/>
   <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#e3b657" stroke-width="1.5" opacity=".55"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Figtree, system-ui, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5" fill="#e3b657">IA</text>
+  <g fill="#e3b657" fill-rule="evenodd">
+    <rect x="18.5" y="23.4" width="5.2" height="19.6"/>
+    <path d="M25 43 L32.2 23.4 L37.8 23.4 L45 43 L40.4 43 L38.9 38.8 L31.1 38.8 L29.6 43 Z M33.4 34.8 L36.6 34.8 L35 28.6 Z"/>
+  </g>
 </svg>
