@@ -88,3 +88,11 @@ Please do not add personal contact details, paid copies of study material or uno
 ## Deployment
 
 Pushes to `main` publish the site through GitHub Pages. Changes usually appear within a few minutes.
+
+## Licence
+
+Copyright (C) 2026 IGNOU Archive
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; see the [LICENSE](LICENSE) file for details.
+
+This licence applies to all of the code and content in this repository, including work committed before this licence was adopted. Copies of earlier versions that were distributed under the MIT licence remain available under the MIT terms to those who received them. Git history has not been rewritten.
