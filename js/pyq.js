@@ -310,7 +310,11 @@
       var max=strip.scrollWidth-strip.clientWidth;
       strip.classList.toggle('fade-start', strip.scrollLeft>2);
       strip.classList.toggle('fade-end', max>2 && strip.scrollLeft<max-2);
-      var hdr=document.querySelector('header.top'); if(hdr) hdr.classList.toggle('more-tabs', max>2 && strip.scrollLeft<max-2);
+      var hdr=document.querySelector('header.top');
+      if(hdr){
+        hdr.classList.toggle('more-tabs', max>2 && strip.scrollLeft<max-2);
+        hdr.classList.toggle('more-tabs-start', strip.scrollLeft>2);
+      }
     }
     strip.addEventListener('scroll', updateFade, {passive:true});
     window.addEventListener('resize', updateFade);

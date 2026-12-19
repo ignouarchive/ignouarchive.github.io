@@ -239,6 +239,11 @@
     if(m!=='light'&&m!=='dark') m='system';
     document.querySelectorAll('#themeGrid .tcard').forEach(function(b){ b.hidden = (m!=='system' && FIXED[b.dataset.palette]!==m); });
     document.querySelectorAll('[data-mode-set]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.modeSet===m)); });
+    // Light or Dark switches the page to a palette of that mode when the current one is of the other kind, so the page and the picker agree.
+    if(m!=='system'){
+      var cur=document.documentElement.getAttribute('data-palette');
+      if(FIXED[cur]!==m){ var pick=THEMES.find(function(th){ return FIXED[th[0]]===m; }); if(pick){ applyPalette(pick[0]); store.set('palette',pick[0]); } }
+    }
     store.set('mode',m);
   }
   function buildThemes(){
