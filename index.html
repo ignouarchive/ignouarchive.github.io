@@ -77,7 +77,7 @@
           <div class="settings-body">
             <button type="button" class="theme" id="themeBtn" aria-haspopup="dialog" aria-controls="themeSheet">Theme</button>
             <span class="ctl"><label for="lang" data-i18n="language">Language</label><select id="lang"></select></span>
-            <button type="button" id="feedbackLink" class="fb" aria-haspopup="dialog" title="Send feedback" data-i18n-aria="feedbackAria" data-i18n-title="feedbackTitle"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2Zm0 14H5.17L4 17.17V4h16v12Zm-9-2h2v2h-2Zm0-8h2v6h-2Z"/></svg></button>
+                        <button type="button" id="feedbackLink" class="fb" aria-haspopup="dialog" title="Send feedback" data-i18n-aria="feedbackAria" data-i18n-title="feedbackTitle"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2Zm0 14H5.17L4 17.17V4h16v12Zm-9-2h2v2h-2Zm0-8h2v6h-2Z"/></svg></button>
           </div>
         </details>
       </div>
@@ -101,6 +101,12 @@
       <p class="found" id="sCount" role="status" hidden></p>
       <div id="sres"></div>
     </div>
+    <nav class="start" aria-label="Go to a section">
+      <button type="button" class="start-card" data-go="assignments"><span data-i18n="navAssign">Assignments</span></button>
+      <button type="button" class="start-card" data-go="courses"><span data-i18n="navBooks">Course books</span></button>
+      <button type="button" class="start-card" data-go="pyq"><span data-i18n="navPyq">Question papers</span></button>
+      <button type="button" class="start-card" data-go="contacts"><span data-i18n="navContacts">Contacts</span></button>
+    </nav>
     <div id="quick-links"><!--partial:quick-links-->
 <div class="quick">
       <div class="cat"><h3><svg class="ci" style="margin-left:-0.175em;margin-right:calc(.35rem + 0.175em)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg><span data-i18n="catStudent">Student services</span></h3><ul>

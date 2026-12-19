@@ -73,6 +73,8 @@ function showTab(name, mode){
   }
 }
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+// Start cards under the search open their section.
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
 // Tabs are buttons that name the panel they show; Left/Right, Home and End move between them (WAI-ARIA tab keys).
 const tabBtns=[...document.querySelectorAll('.tab[data-tab]')];
 tabBtns.forEach(b=>{

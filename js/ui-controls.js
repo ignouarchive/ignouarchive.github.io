@@ -269,7 +269,12 @@
     var tb=document.getElementById('themeBtn'), sheet=document.getElementById('themeSheet'), done=document.getElementById('themeDone');
     if(tb&&sheet&&sheet.showModal){
       tb.addEventListener('click',function(){ sheet.showModal(); var cur=document.querySelector('#themeGrid .tcard[aria-pressed="true"]'); if(cur) cur.focus(); });
-      if(done) done.addEventListener('click',function(){ sheet.close(); tb.focus(); });
+      // Done closes the palette window and the settings panel it was opened from; focus returns to the settings summary.
+      if(done) done.addEventListener('click',function(){
+        sheet.close();
+        var st=tb.closest('details.settings');
+        if(st){ st.open=false; var sm=st.querySelector('summary'); if(sm) sm.focus(); } else tb.focus();
+      });
       sheet.addEventListener('click',function(e){ if(e.target===sheet) sheet.close(); });
     }
     document.querySelectorAll('[data-mode-set]').forEach(function(b){ b.addEventListener('click',function(){ applyMode(b.dataset.modeSet,true); }); });
@@ -285,3 +290,4 @@
     });
   });
 })();
+

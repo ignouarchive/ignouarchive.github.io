@@ -4,6 +4,7 @@
 // Source: assignments-data.json (rows with a multi-code programme value appear on each of its codes' pages).
 // Usage: node scripts/build-programme-pages.js
 'use strict';
+const DL=`<svg class="dl" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`;
 const fs = require('fs');
 const path = require('path');
 
@@ -44,7 +45,9 @@ function page(code) {
   const name = (data.programmes[code] && data.programmes[code].name) || code;
   const title = `${name} (${code}) assignments | IGNOU Archive`;
   const desc = `IGNOU ${name} (${code}) assignments: ${rows.length} courses with the official assignment PDF links, session, maximum marks and due dates.`;
-  const trs = rows.map((r) => `        <tr>
+  const courseIds = new Map(); rows.forEach((r) => { if (!courseIds.has(r.course)) courseIds.set(r.course, `c${courseIds.size + 1}`); });
+  const seenCourse = new Set();
+  const trs = rows.map((r) => `        <tr${seenCourse.has(r.course) ? '' : (seenCourse.add(r.course), ` id="${courseIds.get(r.course)}"`)}>
           <td><b>${esc(r.course)}</b></td>
           <td>${esc(r.title)}</td>
           <td>${esc(r.medium)}</td>
@@ -52,7 +55,7 @@ function page(code) {
           <td>${esc(r.maxMarks)}</td>
           <td>${esc(r.dueJune)}</td>
           <td>${dueText(r)}</td>
-          <td>${r.url ? `<a href="${esc(r.url)}" rel="noopener">PDF</a>` : ''}</td>
+          <td>${r.url ? `<a href="${esc(r.url)}" rel="noopener">PDF ${DL}</a>` : ''}</td>
         </tr>`).join('\n');
   return `<!doctype html>
 <html lang="en">
@@ -96,6 +99,7 @@ function page(code) {
   <p><a href="../#assignments">Back to all assignments</a></p>
   <h2>${esc(name)} <small>(${esc(code)})</small></h2>
   <p>${rows.length} ${rows.length === 1 ? 'course' : 'courses'} listed. Due dates are for the June and December term-end examinations.${lastmod ? ` Updated ${esc(data.updated)}.` : ''}</p>
+  ${courseIds.size > 1 ? `<nav class="jump" aria-label="Courses on this page"><ul>${[...courseIds].map(([c, id]) => `<li><a href="#${id}"><b>${esc(c)}</b></a></li>`).join('')}</ul></nav>` : ''}
   <div class="table-wrap">
   <table>
     <thead>

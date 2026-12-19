@@ -1485,10 +1485,12 @@ header.top{border-bottom:1px solid var(--header-border)}
 @media (max-width:640px){
   header.top{padding-bottom:.75rem}
 }
-/* Phone bottom bar: no transparent fade. The bar stays solid, so page content never shows through its edges. */
+/* Phone bottom bar: the right edge turns solid where more tabs are hidden, with a chevron on it. No transparent fade, so the bar never shows the page through its edge. */
 @media (max-width:640px){
-  header.top nav.tabs2.fade-start,header.top nav.tabs2.fade-end,header.top nav.tabs2.fade-start.fade-end{-webkit-mask-image:none!important;mask-image:none!important}
   header.top nav.tabs2{background:var(--card)!important}
+  header.top nav.tabs2.fade-start,header.top nav.tabs2.fade-end,header.top nav.tabs2.fade-start.fade-end{-webkit-mask-image:none!important;mask-image:none!important}
+  header.top.more-tabs::after{content:"";position:fixed;right:max(0px,env(safe-area-inset-right,0px));bottom:0;width:3.4rem;height:calc(3.8rem + env(safe-area-inset-bottom,0px));box-sizing:border-box;border-top:1px solid var(--line);background:linear-gradient(to right,transparent,var(--card) 42%);pointer-events:none;z-index:41}
+  header.top.more-tabs::before{content:"";position:fixed;right:max(.6rem,env(safe-area-inset-right,0px));bottom:1.45rem;width:20px;height:20px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;pointer-events:none;z-index:42}
 }
 
 
@@ -1522,3 +1524,25 @@ header.top{border-bottom:1px solid var(--header-border)}
 /* Header tabs: the selected tab's edge and the keyboard focus ring use the header's text colour (about 11:1 on the header), because the selected fill is too close to the header to meet WCAG 1.4.11 in the pale and mid palettes. */
 header.top nav.tabs2 .tab[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--on-green)}
 header.top .tab:focus-visible{outline:3px solid var(--on-green);outline-offset:2px}
+
+/* Phones: quick links read as one column. */
+@media (max-width:520px){
+  .quick{columns:auto;column-count:1}
+}
+
+/* Programme PDF links: a download icon shows that the file downloads rather than opens in the page. */
+.prog td a .dl{display:inline-block;vertical-align:-2px;margin-inline-start:.2rem}
+/* Programme pages: a jump list of the courses on the page, above the table. */
+.prog .jump ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.4rem 0 1rem}
+.prog .jump a{display:inline-block;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:.85rem;min-height:2.2rem;line-height:1.5;box-sizing:border-box}
+.prog .jump a:hover{background:var(--m3-state-hover,var(--card))}
+.prog .jump a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.prog tr[id]{scroll-margin-top:5rem}
+
+/* Start cards: four large entry points under the search. */
+.start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:0 0 1rem}
+.start-card{font:inherit;font-weight:600;font-size:1rem;text-align:start;min-height:3.5rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:var(--radius-md,12px);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 3px var(--brass);overflow-wrap:anywhere}
+.start-card:hover{background:var(--m3-state-hover,var(--card))}
+.start-card:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (min-width:640px){.start{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
