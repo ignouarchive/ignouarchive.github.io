@@ -12,6 +12,15 @@
   var THEMES=[["light", "Classic light", "#163B32", "#F4F5F0", "#634613", "#735217"], ["dark", "Classic dark", "#111916", "#E9EFEA", "#DFB358", "#ACBDB5"], ["amoled", "AMOLED black", "#07080A", "#F2F2F4", "#E2B75B", "#A5A8B0"], ["latte", "Catppuccin Latte", "#2E344D", "#EFF1F5", "#0840AF", "#094CD0"], ["mocha", "Catppuccin Mocha", "#1E1E2E", "#E1E7F8", "#DDBEFF", "#C2C9E2"], ["tokyo", "Tokyo Night", "#1A1B26", "#DBE1F9", "#A8C5FC", "#BCC3DF"], ["nord", "Nord", "#2E3440", "#FFFFFF", "#D6EEF4", "#E6EAEF"], ["gruvbox", "Gruvbox", "#282828", "#F2E8CE", "#FAC341", "#D3CAB8"], ["rose", "Ros\u00e9 Pine", "#191724", "#E0DEF4", "#EBBCBA", "#B2AFC9"], ["solar", "Solarized Light", "#073642", "#FDF6E3", "#5F4800", "#705400"], ["sakura", "Sakura", "#5C243C", "#FFF7F9", "#8A264F", "#9D2C5B"], ["ocean", "Ocean", "#0B1B29", "#E0F2FE", "#61D6CB", "#A4C9DC"], ["lavender", "Lavender", "#171324", "#E3E5EF", "#D2C2FF", "#B9B6CD"], ["sandstone", "Sandstone", "#4F3824", "#F5EFE6", "#643E15", "#7C4D1A"], ["forest", "Forest", "#0F1E18", "#DCEEE6", "#8BCFAD", "#ABC8BC"], ["greenapple", "Green Apple", "#111A13", "#E3E5EF", "#A5E6B2", "#B3C2B6"], ["midnight", "Midnight Dusk", "#181216", "#E3E5EF", "#FFACC7", "#C1B2BA"], ["strawberry", "Strawberry Daiquiri", "#241718", "#E3E5EF", "#FFB5BD", "#CEBCBD"], ["tako", "Tako", "#1C1B24", "#E3E5EF", "#FFD18C", "#C4C2D2"], ["teal", "Teal & Turquoise", "#131C1C", "#E3E5EF", "#84F5E6", "#B3C6C6"], ["tidal", "Tidal Wave", "#0B1D33", "#E3E5EF", "#85D0F5", "#B7C9DD"], ["yinyang", "Yin & Yang", "#141414", "#F2F2F2", "#F5F5F5", "#B8B8B8"], ["yotsuba", "Yotsuba", "#1E1714", "#F2ECE9", "#FFC0A6", "#C8B8B1"], ["mono", "Monochrome", "#0A0A0A", "#F5F5F5", "#FFFFFF", "#B0B0B0"]];
   var LANGS=[['bn','বাংলা'],['en','English'],['gu','ગુજરાતી'],['hi','हिन्दी'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['mr','मराठी'],['or','ଓଡ଼ିଆ'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['ur','اردو']];
   var T={en: {
+      "shareTitle": "Share this page",
+      "settingsLabel": "Settings",
+      "navMain": "Main",
+      "cityAria": "Find a regional centre by city",
+      "cityPh": "City, e.g. Pune",
+      "groupAria": "Group results",
+      "pqAria": "Search question papers by course code",
+      "pqPh": "Course code, e.g. MLI-01",
+      "jumpAria": "Courses on this page",
       "csvOpts": "CSV options",
       "csvCols": "Columns",
       "csvRows": "Rows",
@@ -22,7 +31,6 @@
       "dlCsv": "Download .csv",
       "navPyq": "Question papers",
       "pyqH": "Previous Year Question Papers",
-      "pyqCsv": "Download list (CSV)",
       "selState": "Select state",
       "helpdesk": "All India helpdesk numbers",
       "pyqErr": "Question papers could not be loaded. Try again later.",
@@ -53,7 +61,6 @@
       "coursesFound": function(n){return n+(n===1?' item':' items')+' found';},
       "noCourse": "No course matches.",
       "empty": "Nothing matches. Try a shorter word or a course code.",
-      "searchEg": "Search eGyanKosh",
       "asPh": "Course code or title, e.g. MCS-202",
       "moreEgk": function(n,shown){return n+' more on eGyanKosh'+(n>shown?' (first '+shown+' shown)':'');},
       "allProgs": "All programmes",
@@ -125,7 +132,6 @@
       "fbFail": "Feedback could not be sent. Please try again.",
       "fbOff": "Feedback is not set up on this site yet.",
       "fbNeedMsg": "Write your feedback first.",
-      "fbName": "Your name (optional)",
       "websiteLabel": "Website",
       "statusLabel": "Status",
       "showDetails": "Show details",
@@ -147,9 +153,6 @@
       "fineprint": "archive.letsprepare.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in.",
       "privacyLink": "Privacy",
       "fineProgramme": "IGNOU Archive is an unofficial student guide. Check the official IGNOU website for the authoritative list.",
-      "themeClassicLight": "Classic light",
-      "themeClassicDark": "Classic dark",
-      "themeAmoled": "AMOLED black",
       "contactUs": "Contact us",
       "catPrevPapers": "Previous year papers",
       "periodBefore": "Before 2024",
@@ -213,8 +216,7 @@
       if(sm){ var nt=a.dataset.enNote; sm.textContent=(QN[l]&&QN[l][nt])||nt; }
     });
   }
-  var THEME_KEY={light:'themeClassicLight',dark:'themeClassicDark',amoled:'themeAmoled'};
-  function themeName(th){ var k=THEME_KEY[th[0]]; return (k&&t(k))||th[1]; }
+  function themeName(th){ return th[1]; }
   function refreshThemeNames(){
     document.querySelectorAll('#themeGrid .tcard').forEach(function(b){
       var th=THEMES.filter(function(x){return x[0]===b.dataset.palette;})[0]; if(!th) return;

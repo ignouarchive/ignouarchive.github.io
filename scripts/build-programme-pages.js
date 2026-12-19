@@ -85,7 +85,7 @@ function page(code) {
     <div class="bar">
       <h1 class="site-title"><a class="brand" href="../">IGNOU Archive</a></h1>
     </div>
-    <nav aria-label="Main" class="tabs2">
+    <nav aria-label="Main" data-i18n-aria="navMain" class="tabs2">
       <a class="tab" data-tab="links" href="../#links">Links</a>
       <a class="tab" data-tab="courses" href="../#courses">Course books</a>
       <a class="tab" data-tab="contacts" href="../#contacts">Contacts</a>
@@ -99,7 +99,7 @@ function page(code) {
   <p><a href="../#assignments">Back to all assignments</a></p>
   <h2>${esc(name)} <small>(${esc(code)})</small></h2>
   <p>${rows.length} ${rows.length === 1 ? 'course' : 'courses'} listed. Due dates are for the June and December term-end examinations.${lastmod ? ` Updated ${esc(data.updated)}.` : ''}</p>
-  ${courseIds.size > 1 ? `<nav class="jump" aria-label="Courses on this page"><ul>${[...courseIds].map(([c, id]) => `<li><a href="#${id}"><b>${esc(c)}</b></a></li>`).join('')}</ul></nav>` : ''}
+  ${courseIds.size > 1 ? `<nav class="jump" aria-label="Courses on this page" data-i18n-aria="jumpAria"><ul>${[...courseIds].map(([c, id]) => `<li><a href="#${id}"><b>${esc(c)}</b></a></li>`).join('')}</ul></nav>` : ''}
   <div class="table-wrap">
   <table>
     <thead>
