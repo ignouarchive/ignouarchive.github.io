@@ -1,15 +1,21 @@
-// Intro loader: lift the monogram away once the page has loaded.
-// Falls back to a hard stop after 8 s so a stalled load never leaves the overlay in place.
+// Loading veil. Shows the monogram only if the page is still loading after SHOW_AFTER ms,
+// and lifts it away once the load event fires. A fast load never shows it.
+// Hard stop after STOP_AFTER ms so a stalled load never leaves the overlay in place.
 (function () {
   var el = document.querySelector('.ia-intro');
   if (!el) return;
-  var done = false;
+  var SHOW_AFTER = 300, STOP_AFTER = 8000;
+  var done = false, showTimer = null;
   function finish() {
     if (done) return;
     done = true;
-    el.classList.add('is-done');
+    clearTimeout(showTimer);
+    if (el.classList.contains('is-on')) el.classList.add('is-done');
   }
-  if (document.readyState === 'complete') finish();
-  else window.addEventListener('load', finish);
-  setTimeout(finish, 8000);
+  if (document.readyState === 'complete') return finish();
+  showTimer = setTimeout(function () {
+    if (!done) el.classList.add('is-on');
+  }, SHOW_AFTER);
+  window.addEventListener('load', finish);
+  setTimeout(finish, STOP_AFTER);
 })();

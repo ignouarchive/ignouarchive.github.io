@@ -67,9 +67,10 @@
 </head>
 <body>
 <style>
-/* Loading veil: the page stays visible underneath while it loads. The monogram's frame draws and erases in a loop
+/* Loading veil: shown only if the page is still loading after 300 ms (js/intro.js); a fast load never shows it. The page stays visible underneath. The monogram's frame draws and erases in a loop
    and the I and A bob in turn. Lifts on window load (js/intro.js). Decorative; pointer-events off. */
-.ia-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:color-mix(in srgb,var(--paper,#fff) 80%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;animation:ia-in .4s ease both}
+.ia-intro{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:color-mix(in srgb,var(--paper,#fff) 80%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;animation:ia-in .4s ease both}
+.ia-intro.is-on{display:grid}
 .ia-intro svg{width:clamp(96px,30vw,136px);height:auto;overflow:visible;filter:drop-shadow(0 12px 28px color-mix(in srgb,#153f35 35%,transparent))}
 .ia-intro .ia-tile{transform-box:fill-box;transform-origin:center;animation:ia-tile .6s cubic-bezier(.2,.8,.2,1) both}
 .ia-intro .ia-frame{fill:none;stroke:#e3b657;stroke-width:1.5;opacity:.8;stroke-dasharray:100;stroke-dashoffset:100;animation:ia-trace 2.4s cubic-bezier(.6,0,.3,1) .6s infinite}
