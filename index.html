@@ -49,6 +49,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=2">
+<script defer src="js/intro.js"></script>
 <script defer src="js/ui-controls.js"></script>
 
 
@@ -66,25 +67,30 @@
 </head>
 <body>
 <style>
-/* Intro: the IA monogram assembles itself, then lifts away. Decorative; pointer-events off, hidden after playing. */
-.ia-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--paper,#fff);pointer-events:none;animation:ia-away .4s cubic-bezier(.2,.7,.2,1) 1.45s forwards}
-.ia-intro svg{width:clamp(120px,36vw,168px);height:auto;overflow:visible;animation:ia-lift .4s cubic-bezier(.2,.7,.2,1) 1.45s forwards}
-.ia-intro .ia-tile{transform-box:fill-box;transform-origin:center;animation:ia-tile .4s cubic-bezier(.2,.8,.2,1) both}
-.ia-intro .ia-frame{fill:none;stroke:#e3b657;stroke-width:1.5;opacity:.55;stroke-dasharray:100;stroke-dashoffset:100;animation:ia-frame .6s .25s cubic-bezier(.4,0,.2,1) forwards}
-.ia-intro .ia-bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:ia-bar .5s .45s cubic-bezier(.2,1.3,.4,1) forwards}
-.ia-intro .ia-a{transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:translateY(-14px) scale(.9);animation:ia-a .55s .75s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes ia-away{to{opacity:0;visibility:hidden}}
-@keyframes ia-lift{to{transform:scale(1.08)}}
-@keyframes ia-tile{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-@keyframes ia-frame{to{stroke-dashoffset:0}}
-@keyframes ia-bar{to{transform:scaleY(1)}}
-@keyframes ia-a{to{opacity:1;transform:none}}
+/* Loading veil: the page stays visible underneath while it loads. The monogram's frame draws and erases in a loop
+   and the I and A bob in turn. Lifts on window load (js/intro.js). Decorative; pointer-events off. */
+.ia-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:color-mix(in srgb,var(--paper,#fff) 80%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;animation:ia-in .4s ease both}
+.ia-intro svg{width:clamp(96px,30vw,136px);height:auto;overflow:visible;filter:drop-shadow(0 12px 28px color-mix(in srgb,#153f35 35%,transparent))}
+.ia-intro .ia-tile{transform-box:fill-box;transform-origin:center;animation:ia-tile .6s cubic-bezier(.2,.8,.2,1) both}
+.ia-intro .ia-frame{fill:none;stroke:#e3b657;stroke-width:1.5;opacity:.8;stroke-dasharray:100;stroke-dashoffset:100;animation:ia-trace 2.4s cubic-bezier(.6,0,.3,1) .6s infinite}
+.ia-intro .ia-bar{transform-box:fill-box;animation:ia-bob 1.2s ease-in-out .9s infinite}
+.ia-intro .ia-a{transform-box:fill-box;animation:ia-bob 1.2s ease-in-out 1.05s infinite}
+.ia-intro.is-done{animation:ia-out .45s ease forwards}
+.ia-intro.is-done svg{animation:ia-lift .45s ease forwards}
+@keyframes ia-in{from{opacity:0}to{opacity:1}}
+@keyframes ia-out{to{opacity:0;visibility:hidden}}
+@keyframes ia-lift{to{transform:translateY(-10px) scale(.92)}}
+@keyframes ia-tile{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ia-trace{0%{stroke-dashoffset:100}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes ia-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){
-  .ia-intro{animation-duration:.01s;animation-delay:0s}
-  .ia-intro svg{animation:none}
-  .ia-intro *{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}
+  .ia-intro.is-done{animation-duration:.01s}
+  .ia-intro.is-done svg{animation:none}
+  .ia-intro *{animation:none!important}
+  .ia-intro .ia-frame{stroke-dashoffset:0}
 }
 </style>
+<noscript><style>.ia-intro{display:none}</style></noscript>
 <div class="ia-intro" aria-hidden="true">
   <svg viewBox="0 0 64 64" focusable="false">
     <rect class="ia-tile" width="64" height="64" rx="14" fill="#153f35"/>
