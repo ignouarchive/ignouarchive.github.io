@@ -36,9 +36,18 @@ jobs:
             fi
           fi
 
+          # Pages hidden on purpose are listed in .github/crawler-allow.txt (one path per line, # starts a comment).
+          allow=".github/crawler-allow.txt"
+          allowed() {
+            [ -f "$allow" ] && sed -e 's/[[:space:]]*#.*$//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' "$allow" | grep -qxF "$1"
+          }
+
           while IFS= read -r file; do
+            if allowed "$file"; then
+              continue
+            fi
             if grep -qiE '<meta[^>]+name=["'\"']robots["'\"'][^>]+content=["'\"'][^"'\"']*(noindex|nofollow)' "$file"; then
-              echo "::error::$file contains a noindex or nofollow directive"
+              echo "::error::$file contains a noindex or nofollow directive (add it to $allow if this is intended)"
               exit 1
             fi
           done < <(find . -type f -name '*.html' -not -path './.git/*')

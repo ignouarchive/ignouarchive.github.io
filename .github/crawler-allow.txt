@@ -1,0 +1,2 @@
+# Pages that are hidden from search engines on purpose (noindex, nofollow).
+./tools/check-data.html
