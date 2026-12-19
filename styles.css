@@ -1555,11 +1555,6 @@ header.top .tab:focus-visible{outline:3px solid var(--on-green);outline-offset:2
 .prog tr[id]{scroll-margin-top:5rem}
 
 /* Start cards: four large entry points under the search. */
-.start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:0 0 1rem}
-.start-card{font:inherit;font-weight:600;font-size:1rem;text-align:start;min-height:3.5rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:var(--radius-md,12px);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 3px var(--brass);overflow-wrap:anywhere}
-.start-card:hover{background:var(--m3-state-hover,var(--card))}
-.start-card:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-@media (min-width:640px){.start{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 
 
@@ -1605,8 +1600,11 @@ header.top .tab:focus-visible{outline:3px solid var(--on-green);outline-offset:2
 .notice-cat{display:block;font-size:.8rem;font-weight:600;color:var(--muted)}
 .notice-date{display:block;font-size:.8rem;color:var(--muted)}
 
-/* Entry cards: subtle 3D tilt that follows the pointer (js/tilt.js). Off for touch and reduced motion. */
-.start{perspective:800px}
-.start-card{transform-style:preserve-3d;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,background .2s ease,box-shadow .25s ease}
-.start-card:hover{box-shadow:0 10px 22px -12px color-mix(in srgb,var(--ink) 45%,transparent)}
-@media (prefers-reduced-motion:reduce){.start-card{transform:none;transition:background .2s ease}}
+
+
+/* Phones: the bottom bar scrolls sideways. Labels stay on one line at their natural width, so no language wraps or shrinks. */
+@media (max-width:640px){
+  header.top nav.tabs2{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;justify-content:flex-start}
+  header.top nav.tabs2::-webkit-scrollbar{display:none}
+  header.top nav.tabs2 .tab[data-tab]{flex:0 0 auto !important;min-width:4.6rem;white-space:nowrap !important;scroll-snap-align:start}
+}
