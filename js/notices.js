@@ -1,4 +1,4 @@
-// Notices tab: notices from data/notices.json, grouped by category, newest first.
+// Notices tab: notices from data/notices.json, laid out as a date timeline, newest first.
 // Filters: Regional Centre select, Study Centre select and Programme select.
 // Fields: category, rc (optional), date (YYYY-MM-DD), title, text, sessions (optional: time, centre code, name, link),
 // programmes (optional: programme codes such as BLIS), link and linkLabel (optional, https only).
@@ -42,6 +42,12 @@
       return n.programmes.indexOf(pr) !== -1;
     }
 
+    function dayLabel(d){
+      var dt = new Date(d + 'T00:00:00');
+      if (isNaN(dt)) return d;
+      return dt.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
     function sessionRow(s){
       var li = el('li', 'notice-session');
       li.appendChild(el('span', 'notice-time', s.time || ''));
@@ -52,8 +58,9 @@
 
     function noticeCard(n, cv){
       var li = el('li', 'notice');
-      var meta = [n.date, n.rc ? 'RC ' + n.rc : ''].filter(Boolean).join(' · ');
-      if (meta) li.appendChild(el('time', 'notice-date', meta));
+      if (n.category) li.appendChild(el('span', 'notice-cat', n.category));
+      var meta = n.rc ? 'RC ' + n.rc : '';
+      if (meta) li.appendChild(el('span', 'notice-date', meta));
       li.appendChild(el('b', 'notice-title', n.title || ''));
       if (n.text) li.appendChild(el('p', 'notice-text', n.text));
       if (n.sessions && n.sessions.length) {
@@ -69,18 +76,23 @@
       var cv = selCentre.value, pr = selProg.value;
       var items = all.filter(function(n){ return rcOk(n) && centreOk(n, cv) && progOk(n, pr); });
       list.textContent = '';
-      var groups = [], byCat = {};
+      // One timeline step per date, newest first (all is already sorted by date, descending).
+      var days = [], byDay = {};
       items.forEach(function(n){
-        var c = n.category || 'Other';
-        if (!byCat[c]) { byCat[c] = []; groups.push(c); }
-        byCat[c].push(n);
+        var k = n.date || '';
+        if (!byDay[k]) { byDay[k] = []; days.push(k); }
+        byDay[k].push(n);
       });
-      groups.forEach(function(c){
-        list.appendChild(el('h3', 'notice-group', c));
+      var ol = el('ol', 'timeline');
+      days.forEach(function(k, i){
+        var li = el('li', i === 0 ? 'tl-day tl-new' : 'tl-day');
+        li.appendChild(el('h3', 'tl-date', k ? dayLabel(k) : 'Undated'));
         var ul = el('ul', 'notices');
-        byCat[c].forEach(function(n){ ul.appendChild(noticeCard(n, cv)); });
-        list.appendChild(ul);
+        byDay[k].forEach(function(n){ ul.appendChild(noticeCard(n, cv)); });
+        li.appendChild(ul);
+        ol.appendChild(li);
       });
+      if (days.length) list.appendChild(ol);
       empty.hidden = items.length > 0;
     }
 
@@ -123,6 +135,7 @@
     selRc.addEventListener('change', onChange);
     selCentre.addEventListener('change', onChange);
     selProg.addEventListener('change', onChange);
+    document.getElementById('noticeClear').addEventListener('click', function(){ selRc.value='both'; selCentre.value=''; selProg.value=''; onChange(); });
     document.getElementById('noticeClear').addEventListener('click', function(){ selRc.value='both'; selCentre.value=''; selProg.value=''; onChange(); });
 
     window.noticesReady = Promise.all([

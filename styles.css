@@ -1589,3 +1589,24 @@ header.top .tab:focus-visible{outline:3px solid var(--on-green);outline-offset:2
 :root[data-mode="light"] .search input{background:color-mix(in srgb, var(--fill) 12%, var(--paper))}
 :root[data-mode="light"] .tabs button{background:color-mix(in srgb, var(--fill) 11%, var(--paper))}
 :root[data-mode="light"] .tabs button[aria-pressed="true"]{background:var(--fill);color:var(--on-fill)}
+
+/* Quick links: the underline thickens on hover and focus, with a short transition (after css-link-effects; subtle line hover). */
+.quick .cat a{transition:text-decoration-thickness .2s ease}
+@media (prefers-reduced-motion:reduce){.quick .cat a{transition:none}}
+
+/* Notices as a date timeline: a rail with a square marker per date; the newest date carries the accent. */
+.timeline{list-style:none;margin:1rem 0 0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
+.tl-day{position:relative;padding-bottom:1.4rem}
+.tl-day::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.3rem;width:12px;height:12px;box-sizing:border-box;background:var(--paper);border:2px solid var(--muted);border-radius:0}
+.tl-new::before{background:var(--brass);border-color:var(--brass)}
+.tl-date{font:700 1.05rem/1.3 Figtree,system-ui,sans-serif;color:var(--brass);margin:0 0 .4rem}
+.tl-day .notices{margin:0;padding:0}
+.tl-day .notice{border-bottom:0;padding:.6rem 0 .8rem;background:var(--card);padding-inline:.9rem;margin-bottom:.5rem}
+.notice-cat{display:block;font-size:.8rem;font-weight:600;color:var(--muted)}
+.notice-date{display:block;font-size:.8rem;color:var(--muted)}
+
+/* Entry cards: subtle 3D tilt that follows the pointer (js/tilt.js). Off for touch and reduced motion. */
+.start{perspective:800px}
+.start-card{transform-style:preserve-3d;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,background .2s ease,box-shadow .25s ease}
+.start-card:hover{box-shadow:0 10px 22px -12px color-mix(in srgb,var(--ink) 45%,transparent)}
+@media (prefers-reduced-motion:reduce){.start-card{transform:none;transition:background .2s ease}}
