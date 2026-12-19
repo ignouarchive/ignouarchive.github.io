@@ -2,6 +2,7 @@ window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ml"]={
   ui: {
     "shareTitle": "ഈ പേജ് പങ്കിടുക",
+    "shareItem": "ഈ ഇനത്തിന്റെ ലിങ്ക് പകർത്തുക",
     "settingsLabel": "ക്രമീകരണങ്ങൾ",
     "navMain": "പ്രധാനം",
     "cityAria": "നഗരം അനുസരിച്ച് പ്രാദേശിക കേന്ദ്രം കണ്ടെത്തുക",

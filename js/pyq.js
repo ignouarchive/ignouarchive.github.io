@@ -2,6 +2,7 @@
 (function(){
   var DATA=null, LOADING=null;
   var pq=document.getElementById('pq'), pres=document.getElementById('pres');
+  var sharedAddress=new URLSearchParams(location.search);
   // Paper links per programme group, built on first open.
   var pyqLists=[];
   function fillPaper(d){
@@ -23,6 +24,22 @@
     pnote.textContent=tx('pyqErr')||'Question papers could not be loaded. Try again later.';
     return null;
   }
+  // A shared paper link (?pq=<course>&paper=<session>#pyq) searches for the course and highlights that paper.
+  function openSharedPaper(){
+    var addr=sharedAddress; sharedAddress=null; // applies once, so a later visit keeps the reader's own search
+    if(!addr || location.hash!=='#pyq') return;
+    var sq=addr.get('pq'), sess=addr.get('paper'), full=addr.get('course')||sq;
+    if(!sq) return;
+    pq.value=sq; renderPyq();
+    if(!sess) return;
+    var hit=null;
+    pres.querySelectorAll('details.pyq-course').forEach(function(d){
+      if(hit || d.getAttribute('data-course')!==full) return;
+      d.open=true; fillPaper(d);
+      d.querySelectorAll('li[data-paper]').forEach(function(li){ if(!hit && li.getAttribute('data-paper')===sess) hit=li; });
+    });
+    if(hit){ hit.scrollIntoView({block:'center'}); if(window.ItemShare) ItemShare.flash(hit); }
+  }
   function load(){
     if(!LOADING) LOADING=fetch('pyq.json')
       .then(function(r){ if(!r.ok) throw new Error('status '+r.status); return r.json(); })
@@ -34,6 +51,7 @@
         setNote();
         fillFilters();
         renderPyq();
+        openSharedPaper();
         return d;
       })
       .catch(fail);
@@ -267,10 +285,10 @@
           // The paper links are built when the paper is opened (see fillPaper), so the page has far fewer nodes.
           var lst='';
           groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
-            lst+='<li><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+            lst+='<li data-paper="'+esc(r[0])+'"><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
           });
           pyqLists.push(lst);
-          html+='<details class="pyq-course" data-k="'+(pyqLists.length-1)+'"><summary>'+esc(c)+'</summary><ul class="res"></ul></details>';
+          html+='<details class="pyq-course" data-course="'+esc(c)+'" data-k="'+(pyqLists.length-1)+'"><summary>'+esc(c)+'</summary><ul class="res"></ul></details>';
         });
         html+='</details>';
       });

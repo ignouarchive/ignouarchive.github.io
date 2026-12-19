@@ -2,6 +2,7 @@ window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["bn"]={
   ui: {
     "shareTitle": "এই পাতাটি শেয়ার করুন",
+    "shareItem": "এই আইটেমের লিংক কপি করুন",
     "settingsLabel": "সেটিংস",
     "navMain": "মূল",
     "cityAria": "শহর অনুসারে আঞ্চলিক কেন্দ্র খুঁজুন",

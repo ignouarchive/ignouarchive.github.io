@@ -2,6 +2,7 @@ window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["gu"]={
   ui: {
     "shareTitle": "આ પૃષ્ઠ શેર કરો",
+    "shareItem": "આ આઇટમની લિંક કૉપિ કરો",
     "settingsLabel": "સેટિંગ્સ",
     "navMain": "મુખ્ય",
     "cityAria": "શહેર પ્રમાણે પ્રાદેશિક કેન્દ્ર શોધો",

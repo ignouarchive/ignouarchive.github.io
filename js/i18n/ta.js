@@ -2,6 +2,7 @@ window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ta"]={
   ui: {
     "shareTitle": "இந்தப் பக்கத்தைப் பகிரவும்",
+    "shareItem": "இந்த உருப்படியின் இணைப்பை நகலெடுக்கவும்",
     "settingsLabel": "அமைப்புகள்",
     "navMain": "முதன்மை",
     "cityAria": "நகரத்தின்படி மண்டல மையத்தைத் தேடுங்கள்",

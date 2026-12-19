@@ -2,6 +2,7 @@ window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["or"]={
   ui: {
     "shareTitle": "ଏହି ପୃଷ୍ଠା ସେୟାର କରନ୍ତୁ",
+    "shareItem": "ଏହି ଆଇଟମ୍‌ର ଲିଙ୍କ୍ କପି କରନ୍ତୁ",
     "settingsLabel": "ସେଟିଂସ",
     "navMain": "ମୂଖ୍ୟ",
     "cityAria": "ସହର ଅନୁସାରେ ଆଞ୍ଚଳିକ କେନ୍ଦ୍ର ଖୋଜନ୍ତୁ",

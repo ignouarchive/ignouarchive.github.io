@@ -2,6 +2,7 @@ window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["kn"]={
   ui: {
     "shareTitle": "ಈ ಪುಟವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
+    "shareItem": "ಈ ಐಟಂನ ಲಿಂಕ್ ನಕಲಿಸಿ",
     "settingsLabel": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
     "navMain": "ಮುಖ್ಯ",
     "cityAria": "ನಗರದ ಮೂಲಕ ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರವನ್ನು ಹುಡುಕಿ",

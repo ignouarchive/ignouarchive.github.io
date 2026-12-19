@@ -13,6 +13,7 @@
   var LANGS=[['bn','বাংলা'],['en','English'],['gu','ગુજરાતી'],['hi','हिन्दी'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['mr','मराठी'],['or','ଓଡ଼ିଆ'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['ur','اردو']];
   var T={en: {
       "shareTitle": "Share this page",
+      "shareItem": "Copy link to this item",
       "settingsLabel": "Settings",
       "navMain": "Main",
       "cityAria": "Find a regional centre by city",

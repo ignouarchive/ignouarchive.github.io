@@ -1617,3 +1617,16 @@ header.top .tab:focus-visible{outline:3px solid var(--on-green);outline-offset:2
 
 /* The bottom tab strip scrolls freely: no snap points, so the browser does not move it on its own. Edge cues appear only when tabs are actually hidden past an edge. */
 header.top nav.tabs2{scroll-snap-type:none}
+
+/* Copy-link button in the top-right corner of each item (js/item-share.js), and the highlight a shared link opens with. */
+.has-share{position:relative}
+.item-share{position:absolute;top:.3rem;right:.3rem;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;opacity:.7;cursor:pointer}
+.item-share:hover,.item-share:focus-visible{opacity:1;border-color:currentColor}
+.item-share:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#noticesList li.has-share,#pres li.has-share,#ares li.has-share,#courses li.has-share,.rc-card.has-share{padding-inline-end:2.75rem}
+.rc-card.has-share > details > summary{padding-inline-end:2.75rem}
+/* List rows: the button is centred on the row, and the row's divider runs under the button column. */
+#noticesList li.has-share > .item-share,#pres li.has-share > .item-share,#ares li.has-share > .item-share,#courses li.has-share > .item-share{top:50%;transform:translateY(-50%)}
+#pres li[data-paper].has-share{border-bottom:1px solid var(--line)}
+#pres li[data-paper].has-share > a{border-bottom-color:transparent}
+.item-flash{outline:2px solid currentColor;outline-offset:3px;border-radius:6px;transition:outline-color .6s}

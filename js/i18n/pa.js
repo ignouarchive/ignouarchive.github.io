@@ -2,6 +2,7 @@ window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["pa"]={
   ui: {
     "shareTitle": "ਇਹ ਪੰਨਾ ਸਾਂਝਾ ਕਰੋ",
+    "shareItem": "ਇਸ ਆਈਟਮ ਦਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ",
     "settingsLabel": "ਸੈਟਿੰਗਾਂ",
     "navMain": "ਮੁੱਖ",
     "cityAria": "ਸ਼ਹਿਰ ਅਨੁਸਾਰ ਖੇਤਰੀ ਕੇਂਦਰ ਲੱਭੋ",

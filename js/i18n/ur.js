@@ -2,6 +2,7 @@ window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ur"]={
   ui: {
     "shareTitle": "یہ صفحہ شیئر کریں",
+    "shareItem": "اس آئٹم کا لنک کاپی کریں",
     "settingsLabel": "ترتیبات",
     "navMain": "مرکزی",
     "cityAria": "شہر کے لحاظ سے علاقائی مرکز تلاش کریں",

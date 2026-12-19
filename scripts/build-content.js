@@ -38,7 +38,9 @@ function renderQuick(data) {
 function renderCentre(c) {
   const head = `<summary>Regional Centre ${esc(c.name)}</summary>`;
   const open = c.open ? ' open' : '';
-  if (c.note) return `        <details class="rc"${open}>${head}<p>${c.note}</p></details>`;
+  // Each centre links to the Notices tab, filtered to that centre (the Notices filter reads ?nrc=).
+  const notices = `<p class="rc-notices"><a href="?nrc=${encodeURIComponent(c.name)}#notices" data-i18n="secNotices">Notices</a></p>`;
+  if (c.note) return `        <div class="rc-card"><details class="rc" data-rc="${attr(c.name)}"${open}>${head}<p>${c.note}</p>${notices}</details></div>`;
   let dl = '';
   if (c.email) dl += `<dt>Email</dt><dd><a href="mailto:${attr(c.email)}">${esc(c.email)}</a></dd>`;
   if (c.phones && c.phones.length) {
@@ -49,7 +51,7 @@ function renderCentre(c) {
     const shown = c.website.replace(/^https?:\/\//, '').replace(/\/$/, '');
     dl += `<dt data-i18n="websiteLabel">Website</dt><dd><a href="${attr(c.website)}" target="_blank" rel="noopener">${esc(shown)}</a></dd>`;
   }
-  return `        <details class="rc"${open}>${head}<dl>${dl}</dl></details>`;
+  return `        <div class="rc-card"><details class="rc" data-rc="${attr(c.name)}"${open}>${head}<dl>${dl}</dl>${notices}</details></div>`;
 }
 
 function renderCentres(data) {

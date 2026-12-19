@@ -1,0 +1,141 @@
+// Share links for single items: each notice, Regional Centre, course book, question paper and assignment gets a
+// copy-link button. The links open the item: a notice or centre is highlighted; a course code opens its search;
+// a question paper opens its course and is highlighted (see pyq.js and notices.js for the opening code).
+(function(){
+  var ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  var status = document.getElementById('shareStatus');
+  var timer = null;
+
+  function say(msg){
+    if (!status) return;
+    clearTimeout(timer);
+    status.textContent = msg || '';
+    status.hidden = !msg;
+    if (msg) timer = setTimeout(function(){ status.hidden = true; }, 2200);
+  }
+
+  function fallbackCopy(text){
+    var t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    t.remove();
+    return ok;
+  }
+
+  function copy(url){
+    var done = 'Link copied.', failed = 'Could not copy. Copy the address from the address bar.';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ say(done); }, function(){ say(fallbackCopy(url) ? done : failed); });
+      return;
+    }
+    say(fallbackCopy(url) ? done : failed);
+  }
+
+  function label(){
+    return (window.UI && UI.t) ? UI.t('shareItem') : 'Copy link to this item';
+  }
+
+  function button(url){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'item-share';
+    b.innerHTML = ICON;
+    var text = label();
+    b.title = text;
+    b.setAttribute('aria-label', text);
+    b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); copy(url); });
+    return b;
+  }
+
+  function attach(host, url){
+    if (!host || host.querySelector(':scope > .item-share')) return;
+    host.classList.add('has-share');
+    host.appendChild(button(url));
+  }
+
+  // Link to the archive page with its parameters and tab, e.g. index.html?item=n-2026-12-20-...#notices.
+  function link(params, hash){
+    var parts = [];
+    Object.keys(params).forEach(function(k){
+      if (params[k]) parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    });
+    return location.origin + location.pathname + (parts.length ? '?' + parts.join('&') : '') + '#' + hash;
+  }
+
+  function slug(s){
+    return String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+
+  // Keeps the buttons on items that are added later (notices, question papers, assignments, course books).
+  function watch(rootSel, itemSel, makeUrl){
+    var root = document.querySelector(rootSel);
+    if (!root) return;
+    function scan(){
+      root.querySelectorAll(itemSel).forEach(function(el){
+        var url = makeUrl(el);
+        if (url) attach(el, url);
+      });
+    }
+    scan();
+    new MutationObserver(scan).observe(root, { childList: true, subtree: true });
+  }
+
+  function flash(el){
+    if (!el) return;
+    el.classList.add('item-flash');
+    setTimeout(function(){ el.classList.remove('item-flash'); }, 2500);
+  }
+
+  // Regional Centres (static list in the Contacts tab). The id is the state and centre name.
+  function centreId(d){
+    var st = d.closest('[data-state]');
+    return slug((st ? st.getAttribute('data-state') : '') + ' ' + d.getAttribute('data-rc'));
+  }
+  function addCentreButtons(){
+    document.querySelectorAll('details.rc[data-rc]').forEach(function(d){
+      var card = d.closest('.rc-card');
+      if (card) attach(card, link({ item: centreId(d) }, 'contacts'));
+    });
+  }
+  function openSharedCentre(){
+    var id = new URLSearchParams(location.search).get('item');
+    if (!id || location.hash !== '#contacts') return;
+    var hit = null;
+    document.querySelectorAll('details.rc[data-rc]').forEach(function(d){
+      if (!hit && centreId(d) === id) hit = d;
+    });
+    if (!hit) return;
+    hit.open = true;
+    hit.scrollIntoView({ block: 'center' });
+    flash(hit);
+  }
+
+  addCentreButtons();
+
+  watch('#noticesList', 'li.notice', function(li){
+    return li.getAttribute('data-item') ? link({ item: li.getAttribute('data-item') }, 'notices') : null;
+  });
+  watch('#pres', 'li[data-paper]', function(li){
+    var d = li.closest('details.pyq-course');
+    var course = d ? d.getAttribute('data-course') : '';
+    if (!course) return null;
+    // The search box matches the code part (e.g. BLIE-227); the full course text identifies the group.
+    var term = (course.match(/[A-Za-z]+-?\d+/) || [course])[0];
+    return link({ pq: term, course: course, paper: li.getAttribute('data-paper') }, 'pyq');
+  });
+  watch('#ares', 'li', function(li){
+    var course = li.getAttribute('data-course');
+    return course ? link({ aq: course }, 'assignments') : null;
+  });
+  watch('#courses', 'li', function(li){
+    if (li.closest('#savedList')) return null;
+    var code = li.querySelector(':scope > a > b');
+    return code && code.textContent.trim() ? link({ q: code.textContent.trim() }, 'courses') : null;
+  });
+
+  window.addEventListener('load', openSharedCentre);
+
+  window.ItemShare = { flash: flash, slug: slug };
+})();

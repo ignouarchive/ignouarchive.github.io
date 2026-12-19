@@ -2,6 +2,7 @@ window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["te"]={
   ui: {
     "shareTitle": "ఈ పేజీని షేర్ చేయండి",
+    "shareItem": "ఈ అంశం లింక్‌ను కాపీ చేయండి",
     "settingsLabel": "సెట్టింగ్‌లు",
     "navMain": "ప్రధానం",
     "cityAria": "నగరం ప్రకారం ప్రాంతీయ కేంద్రాన్ని వెతకండి",

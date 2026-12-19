@@ -166,7 +166,7 @@
         byProg[p][c].slice().sort(function(a, b){ return sessKey(b.sessions) - sessKey(a.sessions); }).forEach(function(r){
           if (shown >= CAP) return;
           shown++;
-          var li = elClass('li', '');
+          var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
           li.appendChild(elClass('span', 'tag', r.sessions || UI.t('notStated')));
           if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
           addDates(li, r);
@@ -215,7 +215,7 @@
         }).forEach(function(r){
           if (shown >= CAP) return;
           shown++;
-          var li = elClass('li', '');
+          var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
           li.appendChild(elClass('span', 'code', r.course || pname(r.programme)));
           if (r.title) li.appendChild(elClass('span', 'ttl', r.title));
           if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
@@ -247,7 +247,7 @@
       sub.appendChild(sum);
       var ul = elClass('ul', '');
       byP[pk].slice().sort(function(a, b){ return (SearchRank.pos(a.course + ' ' + (a.title || ''), HL) - SearchRank.pos(b.course + ' ' + (b.title || ''), HL)) || a.course.localeCompare(b.course, 'en', { numeric: true }); }).forEach(function(r){
-        var li = elClass('li', '');
+        var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
         li.appendChild(elClass('span', 'code', r.course || pname(r.programme)));
         if (r.title) li.appendChild(elClass('span', 'ttl', r.title));
         if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
@@ -382,7 +382,7 @@
       box.appendChild(sum);
       var ul = elClass('ul', '');
       groups[g].slice().sort(function(a, b){ return a.label.localeCompare(b.label, 'en', { numeric: true }); }).forEach(function(p){
-        var li = elClass('li', '');
+        var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
         li.appendChild(elClass('span', '', p.label));
         li.appendChild(link(p.url));
         ul.appendChild(li);
@@ -430,9 +430,13 @@
   vCourse.addEventListener('click', function(){ setView('course'); });
   vSession.addEventListener('click', function(){ setView('session'); });
 
+  // A shared link (?aq=<course>#assignments) fills the search before the first render.
+  if (sharedQuery && q) q.value = sharedQuery;
   renderAssignments();
   renderProgPages();
   }
+  // A shared link (?aq=<course>#assignments) opens that course's search.
+  var sharedQuery = new URLSearchParams(location.search).get('aq');
   var READY = null;
   window.ensureAssignments = function(){
     if (!READY) {

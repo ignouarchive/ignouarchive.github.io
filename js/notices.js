@@ -58,6 +58,7 @@
 
     function noticeCard(n, cv){
       var li = el('li', 'notice');
+      if (n._id) li.setAttribute('data-item', n._id);
       if (n.category) li.appendChild(el('span', 'notice-cat', n.category));
       var meta = n.rc ? 'RC ' + n.rc : '';
       if (meta) li.appendChild(el('span', 'notice-date', meta));
@@ -97,6 +98,12 @@
     }
 
     function fillSelects(studyList){
+      // Regional Centres: every centre in the master list (partials/centres), after the "both" option.
+      var rcNames = [];
+      document.querySelectorAll('details.rc[data-rc]').forEach(function(d){ rcNames.push(d.getAttribute('data-rc')); });
+      rcNames.sort(function(a, b){ return a.localeCompare(b); }).forEach(function(name){
+        var o = el('option', '', name); o.value = name; selRc.appendChild(o);
+      });
       // Study centres: every centre in the study-centre list, plus any centre named only in a notice.
       var names = {};
       all.forEach(function(n){ (n.sessions || []).forEach(function(s){ if (s.centre && !names[s.centre]) names[s.centre] = s.name || s.centre; }); });
@@ -136,16 +143,28 @@
     selCentre.addEventListener('change', onChange);
     selProg.addEventListener('change', onChange);
     document.getElementById('noticeClear').addEventListener('click', function(){ selRc.value='both'; selCentre.value=''; selProg.value=''; onChange(); });
-    document.getElementById('noticeClear').addEventListener('click', function(){ selRc.value='both'; selCentre.value=''; selProg.value=''; onChange(); });
 
     window.noticesReady = Promise.all([
       fetch('data/notices.json').then(function(r){ if (!r.ok) throw new Error('notices'); return r.json(); }),
       fetch('data/study-centres.json').then(function(r){ return r.ok ? r.json() : { centres: [] }; }).catch(function(){ return { centres: [] }; })
     ]).then(function(v){
       all = (v[0].notices || []).slice().sort(function(a, b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+      // Each notice has a stable id from its date and title, so a shared link can find it.
+      var seenId = {};
+      all.forEach(function(n){
+        var base = 'n-' + (window.ItemShare ? ItemShare.slug((n.date || '') + ' ' + (n.title || '')) : String((n.date || '') + ' ' + (n.title || '')).toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+        seenId[base] = (seenId[base] || 0) + 1;
+        n._id = seenId[base] > 1 ? base + '-' + seenId[base] : base;
+      });
       fillSelects(v[1].centres || []);
-      readFilters();
+      // A shared notice link (?item=) clears the filters, then highlights that notice.
+      var itemId = new URLSearchParams(location.search).get('item');
+      if (itemId) { selRc.value = 'both'; selCentre.value = ''; selProg.value = ''; } else { readFilters(); }
       render();
+      if (itemId) {
+        var hit = [].find.call(list.querySelectorAll('li.notice'), function(li){ return li.getAttribute('data-item') === itemId; });
+        if (hit) { hit.scrollIntoView({ block: 'center' }); if (window.ItemShare) ItemShare.flash(hit); }
+      }
     }).catch(function(){ all = []; render(); });
 
   });
