@@ -1,121 +1,205 @@
 {
- "notices": [
-  {
-   "category": "Grievance meeting",
-   "rc": "Bhubaneswar",
-   "date": "2026-12-13",
-   "title": "Online Grievance Redressal Meeting",
-   "text": "Sunday, 13 December 2026. Students are requested to join on the link of their study centre only.",
-   "sessions": [
+  "notices": [
     {
-     "time": "10:00 AM",
-     "centre": "2109",
-     "name": "Govt College, Phulbani",
-     "link": "https://meet.google.com/hdq-zwim-smy"
+      "category": "Grievance meeting",
+      "rc": "Bhubaneswar",
+      "date": "2026-12-20",
+      "title": "Online Grievance Redressal Meeting",
+      "text": "Sunday, 20 December 2026. Students are requested to join on the link of their study centre only.",
+      "sessions": [
+        {
+          "time": "10:00 AM",
+          "centre": "2162",
+          "name": "CTE Baleswar (P)",
+          "link": "https://meet.google.com/vwh-tyrk-pzn"
+        },
+        {
+          "time": "11:00 AM",
+          "centre": "21207",
+          "name": "D. K. College, Jaleswar, Balasore",
+          "link": "https://calendar.app.google/m5VnjBZ5wgRWcfZ66"
+        },
+        {
+          "time": "11:30 AM",
+          "centre": "21198",
+          "link": "https://meet.google.com/ptp-dhsb-osw"
+        },
+        {
+          "time": "12:00 PM",
+          "centre": "2119",
+          "name": "SCS College, Puri",
+          "link": "https://meet.google.com/gpd-gtqp-vnj"
+        },
+        {
+          "time": "03:00 PM",
+          "centre": "2135",
+          "name": "KSUB Bhanjangar",
+          "link": "https://meet.google.com/rpt-swoa-bvm"
+        },
+        {
+          "time": "03:00 PM",
+          "centre": "2111",
+          "name": "BJ B College, Bhubaneswar",
+          "link": "https://meet.google.com/syf-zkpm-qqr"
+        },
+        {
+          "time": "04:00 PM",
+          "centre": "2100",
+          "link": "https://meet.google.com/gsn-hswk-xuj"
+        },
+        {
+          "time": "04:00 PM",
+          "centre": "2149",
+          "link": "https://meet.google.com/cho-hjts-jqi"
+        },
+        {
+          "time": "05:00 PM",
+          "centre": "2112",
+          "name": "D.D. College, Keonjhar",
+          "link": "https://meet.google.com/nfs-mzir-ijm"
+        }
+      ]
     },
     {
-     "time": "11:00 AM",
-     "centre": "21209",
-     "name": "Khaira",
-     "link": "https://meet.google.com/mgn-chqz-fdp"
+      "category": "Online session",
+      "rc": "Bhubaneswar",
+      "date": "2026-12-20",
+      "title": "Orientation session for BLIS students: BLII 230",
+      "text": "Sunday, 20 December 2026, 11:30 AM to 01:30 PM.",
+      "link": "https://meet.google.com/yhp-xtde-xsn",
+      "linkLabel": "Join online session",
+      "programmes": [
+        "BLIS"
+      ]
     },
     {
-     "time": "11:00 AM",
-     "centre": "2138",
-     "name": "Jajpur",
-     "link": "https://meet.google.com/kwh-bebr-kaa"
+      "category": "Online session",
+      "rc": "Bhubaneswar",
+      "date": "2026-12-20",
+      "title": "Orientation session for MA EDU students: MESP 001",
+      "text": "Sunday, 20 December 2026, 11:30 AM to 01:30 PM.",
+      "link": "https://meet.google.com/gzg-ecyy-wwt",
+      "linkLabel": "Join online session",
+      "programmes": [
+        "MAEDU"
+      ]
     },
     {
-     "time": "11:00 AM",
-     "centre": "21207",
-     "name": "DK College, Jaleswar",
-     "link": "https://meet.google.com/pyg-xuqm-xcm"
+      "category": "Grievance meeting",
+      "rc": "Bhubaneswar",
+      "date": "2026-12-13",
+      "title": "Online Grievance Redressal Meeting",
+      "text": "Sunday, 13 December 2026. Students are requested to join on the link of their study centre only.",
+      "sessions": [
+        {
+          "time": "10:00 AM",
+          "centre": "2109",
+          "name": "Govt College, Phulbani",
+          "link": "https://meet.google.com/hdq-zwim-smy"
+        },
+        {
+          "time": "11:00 AM",
+          "centre": "21209",
+          "name": "Khaira",
+          "link": "https://meet.google.com/mgn-chqz-fdp"
+        },
+        {
+          "time": "11:00 AM",
+          "centre": "2138",
+          "name": "Jajpur",
+          "link": "https://meet.google.com/kwh-bebr-kaa"
+        },
+        {
+          "time": "11:00 AM",
+          "centre": "21207",
+          "name": "DK College, Jaleswar",
+          "link": "https://meet.google.com/pyg-xuqm-xcm"
+        },
+        {
+          "time": "11:30 AM",
+          "centre": "2112",
+          "name": "Keonjhar",
+          "link": "https://meet.google.com/orp-dimc-fxw"
+        },
+        {
+          "time": "11:30 AM",
+          "centre": "21198",
+          "name": "Nayagarh",
+          "link": "https://meet.google.com/tjq-bowr-cvm"
+        },
+        {
+          "time": "11:30 AM",
+          "centre": "2118",
+          "name": "Bhadrak College",
+          "link": "https://meet.google.com/gcz-emmb-byx"
+        },
+        {
+          "time": "03:00 PM",
+          "centre": "2111",
+          "name": "BJB College",
+          "link": "https://meet.google.com/omi-pzco-fvn"
+        },
+        {
+          "time": "03:00 PM",
+          "centre": "21242P",
+          "name": "GTTC Phulbani",
+          "link": "https://meet.google.com/pxi-ddbu-ayi"
+        },
+        {
+          "time": "04:00 PM",
+          "centre": "2100",
+          "name": "RC BBSR",
+          "link": "https://meet.google.com/gsn-hswk-xuj"
+        },
+        {
+          "time": "04:30 PM",
+          "centre": "2135",
+          "name": "Bhanjangar",
+          "link": "https://meet.google.com/isc-vuqb-fsp"
+        },
+        {
+          "time": "05:00 PM",
+          "centre": "2149P",
+          "name": "DPIASE, Konishi",
+          "link": "https://meet.google.com/rav-bcbg-doo"
+        },
+        {
+          "time": "07:00 PM",
+          "centre": "2160P",
+          "name": "Nalini Devi CTE",
+          "link": "https://meet.google.com/ykt-dgyo-zeq"
+        },
+        {
+          "time": "07:50 PM",
+          "centre": "2150P",
+          "name": "RNT Cuttack",
+          "link": "https://meet.google.com/hqp-gdgy-ozf"
+        }
+      ]
     },
     {
-     "time": "11:30 AM",
-     "centre": "2112",
-     "name": "Keonjhar",
-     "link": "https://meet.google.com/orp-dimc-fxw"
+      "category": "Online session",
+      "rc": "Bhubaneswar",
+      "date": "2026-12-13",
+      "title": "Online session for BLIS students: BLII 230 (Internship/Alternate Report)",
+      "text": "13/12/2026 at 11 AM.",
+      "link": "https://meet.google.com/xbo-myzt-wsn",
+      "linkLabel": "Join online session",
+      "programmes": [
+        "BLIS"
+      ]
     },
     {
-     "time": "11:30 AM",
-     "centre": "21198",
-     "name": "Nayagarh",
-     "link": "https://meet.google.com/tjq-bowr-cvm"
-    },
-    {
-     "time": "11:30 AM",
-     "centre": "2118",
-     "name": "Bhadrak College",
-     "link": "https://meet.google.com/gcz-emmb-byx"
-    },
-    {
-     "time": "03:00 PM",
-     "centre": "2111",
-     "name": "BJB College",
-     "link": "https://meet.google.com/omi-pzco-fvn"
-    },
-    {
-     "time": "03:00 PM",
-     "centre": "21242P",
-     "name": "GTTC Phulbani",
-     "link": "https://meet.google.com/pxi-ddbu-ayi"
-    },
-    {
-     "time": "04:00 PM",
-     "centre": "2100",
-     "name": "RC BBSR",
-     "link": "https://meet.google.com/gsn-hswk-xuj"
-    },
-    {
-     "time": "04:30 PM",
-     "centre": "2135",
-     "name": "Bhanjangar",
-     "link": "https://meet.google.com/isc-vuqb-fsp"
-    },
-    {
-     "time": "05:00 PM",
-     "centre": "2149P",
-     "name": "DPIASE, Konishi",
-     "link": "https://meet.google.com/rav-bcbg-doo"
-    },
-    {
-     "time": "07:00 PM",
-     "centre": "2160P",
-     "name": "Nalini Devi CTE",
-     "link": "https://meet.google.com/ykt-dgyo-zeq"
-    },
-    {
-     "time": "07:50 PM",
-     "centre": "2150P",
-     "name": "RNT Cuttack",
-     "link": "https://meet.google.com/hqp-gdgy-ozf"
+      "category": "Online session",
+      "rc": "Bhubaneswar",
+      "date": "2026-12-13",
+      "title": "Online session for MA EDU students: MESP 001 (Project Synopsis Preparation)",
+      "text": "13/12/2026 at 11 AM.",
+      "link": "https://meet.google.com/cah-svrq-bro",
+      "linkLabel": "Join online session",
+      "programmes": [
+        "MAEDU"
+      ]
     }
-   ]
-  },
-  {
-   "category": "Online session",
-   "rc": "Bhubaneswar",
-   "date": "2026-12-13",
-   "title": "Online session for BLIS students: BLII 230 (Internship/Alternate Report)",
-   "text": "13/12/2026 at 11 AM.",
-   "link": "https://meet.google.com/xbo-myzt-wsn",
-   "linkLabel": "Join online session",
-   "programmes": [
-    "BLIS"
-   ]
-  },
-  {
-   "category": "Online session",
-   "rc": "Bhubaneswar",
-   "date": "2026-12-13",
-   "title": "Online session for MA EDU students: MESP 001 (Project Synopsis Preparation)",
-   "text": "13/12/2026 at 11 AM.",
-   "link": "https://meet.google.com/cah-svrq-bro",
-   "linkLabel": "Join online session",
-   "programmes": [
-    "MAEDU"
-   ]
-  }
- ]
+  ]
 }
