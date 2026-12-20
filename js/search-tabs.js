@@ -143,7 +143,6 @@ function renderExt(w, raw, allowTab){
 }
 function renderGroups(nraw, raw){
   const box=$('#grp'), hits=[];
-  const qcsv=document.getElementById('qcsv');
   if(nraw.length>=2){
     const byName=new Map();
     for(const [code,name] of Object.entries(PROG_NAMES)){
@@ -179,36 +178,7 @@ function renderGroups(nraw, raw){
   const remaining=courseItems.filter(it=>!it.li.hidden&&!placed.has(it.li)).length;
   res.hidden=remaining===0;
   box.hidden=!hits.length;
-  if(qcsv){ qcsv.hidden = !raw.trim() || (box.hidden && res.hidden); var qo=document.getElementById('qopts'); if(qo) qo.hidden = qcsv.hidden; }
 }
-function courseCsvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
-function saveCourseCsv(name, lines){ var blob = new Blob([lines.join('\r\n') + '\r\n'], {type:'text/csv;charset=utf-8'}); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000); }
-document.getElementById('qcsv').addEventListener('click', function(){
-  var cols = [].slice.call(document.querySelectorAll('#qopts input[name=qcol]:checked')).map(function(i){ return i.value; });
-  if (!cols.length) return;
-  var which = document.getElementById('qrows').value;
-  var rows = [];
-  var seen = new Set();
-  if (which !== 'egk') {
-    [].slice.call(document.querySelectorAll('#res li:not(.ingrp), #grp .grp-list li')).forEach(function(li){
-      if (li.hidden) return;
-      var a = li.querySelector('a'); var href = a ? a.getAttribute('href') : '';
-      var key = href || li.textContent; if (seen.has(key)) return; seen.add(key);
-      var b = li.querySelector('b'), sp = li.querySelector('span'), sub = li.querySelector('em.sub');
-      rows.push({source:'IGNOU Archive', code:b ? b.textContent.trim() : '', title:sp ? sp.textContent.trim() : '', programmes:li.getAttribute('data-progs') || '', programme_name:sub ? sub.textContent.trim() : '', url:href});
-    });
-  }
-  var ext = document.getElementById('ext');
-  if (which !== 'course' && ext && !ext.hidden) [].slice.call(ext.querySelectorAll('a')).forEach(function(a){
-    var href = a.getAttribute('href') || ''; if (seen.has(href)) return; seen.add(href);
-    rows.push({source:'eGyanKosh', code:'', title:a.textContent.trim(), programmes:'', programme_name:'', url:href});
-  });
-  if (!rows.length) return;
-  var lines = [cols.join(',')];
-  rows.forEach(function(r){ lines.push(cols.map(function(c){ return courseCsvCell(r[c]); }).join(',')); });
-  var t = document.getElementById('q').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  saveCourseCsv('ignou-course-search' + (t ? '-' + t : '') + '.csv', lines);
-});
 function runSearch(){
   const allowTab=typed; typed=false;
   const raw=q.value.trim(), w=raw.toLowerCase().split(/\s+/).filter(Boolean);
@@ -367,15 +337,5 @@ renderRecent();
   runSearch();
 })();
 
-// "/" moves the cursor to the search box, unless the user is already typing somewhere.
-document.addEventListener('keydown',function(e){
-  if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey) return;
-  const t=e.target;
-  if(t && t.closest && t.closest('input,textarea,select,[contenteditable="true"]')) return;
-  e.preventDefault();
-  if(!q.offsetParent) showTab('courses');
-  q.focus();
-  q.select();
-});
 showState();
 });

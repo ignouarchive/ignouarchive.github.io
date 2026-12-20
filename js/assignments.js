@@ -10,25 +10,6 @@
   var med = document.getElementById('amed');
   var results = document.getElementById('ares');
   var count = document.getElementById('acount');
-  var acsv = document.getElementById('acsv');
-  var lastRows = null;
-  function assignCsvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
-  function saveAssignCsv(name, lines){ var blob = new Blob([lines.join('\r\n') + '\r\n'], {type:'text/csv;charset=utf-8'}); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000); }
-  var aopts = document.getElementById('aopts');
-  var ACOL = {programme:'programme', course:'course', title:'title', medium:'medium', sessions:'sessions', max_marks:'maxMarks', due_june:'dueJune', due_dec:'dueDec', pdf_url:'url'};
-  acsv.addEventListener('click', function(){
-    if (!lastRows || !lastRows.length) return;
-    var cols = [].slice.call(aopts.querySelectorAll('input[name=acol]:checked')).map(function(i){ return i.value; });
-    if (!cols.length) return;
-    var term = norm(q.value);
-    var rows = lastRows;
-    if (document.getElementById('arows').value === 'code' && term) rows = rows.filter(function(r){ return (r._hit || 0) >= 4; });
-    if (!rows.length) return;
-    var lines = [cols.join(',')];
-    rows.forEach(function(r){ lines.push(cols.map(function(c){ return assignCsvCell(r[ACOL[c]]); }).join(',')); });
-    var t = term.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    saveAssignCsv('ignou-assignments' + (t ? '-' + t : '') + '.csv', lines);
-  });
   var progBox = document.getElementById('aprogbox');
   var vCourse = document.getElementById('av-course');
   var vSession = document.getElementById('av-session');
@@ -308,8 +289,6 @@
   }
   function renderAssignments(){
     results.textContent = '';
-    acsv.hidden = true; lastRows = null;
-    var ao = document.getElementById('aopts'); if (ao) ao.hidden = true;
     var term = norm(q.value);
     var p = prog.value, s = sel.value, m = med.value;
     if (!term && !p && !s && !m){
@@ -349,8 +328,6 @@
       count.textContent = UI.t('assignmentsN')(0);
       return;
     }
-    lastRows = rows; acsv.hidden = false;
-    var ao2 = document.getElementById('aopts'); if (ao2) ao2.hidden = false;
     var info = view === 'course' ? renderProgramme(rows) : renderSession(rows);
     var txt = UI.t('assignmentsN')(info.total);
     if (info.shown < info.total) txt += UI.t('showing')(info.shown);

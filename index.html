@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-3747800160628948">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://ignou-archive-signin.ignouarchive.workers.dev https://api.web3forms.com https://cloudflareinsights.com https://*.hcaptcha.com; frame-src https://*.hcaptcha.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://ignou-archive-signin.ignouarchive.workers.dev https://ignou-archive-notify.ignouarchive.workers.dev https://api.web3forms.com https://cloudflareinsights.com https://*.hcaptcha.com; frame-src https://*.hcaptcha.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IGNOU Archive: Question Papers, Assignments, Course Books</title>
 <meta name="description" content="Previous year question papers, assignments, course books and Regional Centre contacts for IGNOU students, with links to official IGNOU pages.">
@@ -51,6 +51,9 @@
 <link rel="stylesheet" href="styles.css?v=2">
 <script defer src="js/intro.js"></script>
 <script defer src="js/ui-controls.js"></script>
+<script defer src="js/recent-docs.js"></script>
+<script defer src="js/shortcuts.js"></script>
+<script defer src="js/notice-alerts.js"></script>
 <script defer src="js/tilt.js"></script>
 
 
@@ -457,15 +460,10 @@
         <button type="button" id="av-course" aria-pressed="true" data-i18n="byProg">By programme</button>
         <button type="button" id="av-session" aria-pressed="false" data-i18n="bySess">By session</button>
       </div>
+      <button type="button" id="aprint" class="clear-filters">Print list</button>
     </div>
-    <div class="csv-bar">
+    <div class="result-bar">
     <p class="count" id="acount" aria-live="polite"></p>
-    <button type="button" id="acsv" class="csv-btn" data-i18n="dlCsv" hidden>Download .csv</button>
-    <details class="csv-opts" id="aopts" hidden>
-      <summary data-i18n="csvOpts">CSV options</summary>
-      <fieldset><legend data-i18n="csvCols">Columns</legend><label><input type="checkbox" name="acol" value="programme" checked> programme</label><label><input type="checkbox" name="acol" value="course" checked> course</label><label><input type="checkbox" name="acol" value="title" checked> title</label><label><input type="checkbox" name="acol" value="medium" checked> medium</label><label><input type="checkbox" name="acol" value="sessions" checked> sessions</label><label><input type="checkbox" name="acol" value="max_marks" checked> max_marks</label><label><input type="checkbox" name="acol" value="due_june" checked> due_june</label><label><input type="checkbox" name="acol" value="due_dec" checked> due_dec</label><label><input type="checkbox" name="acol" value="pdf_url" checked> pdf_url</label></fieldset>
-      <label><span data-i18n="csvRows">Rows</span> <select id="arows"><option value="all" data-i18n="csvAll">All matching results</option><option value="code" data-i18n="csvCodeOnly">Only code matches</option></select></label>
-    </details>
     </div>
     <div id="ares"></div>
     <section class="progs" aria-labelledby="aprogs-h">
@@ -483,14 +481,8 @@
       <select id="psess" data-chips aria-label="Filter by session"><option value="" data-i18n="allSess">All sessions</option></select>
       <button type="button" id="pclear" class="clear-filters" data-i18n="clearFilters">Clear filters</button>
     </div>
-    <div class="csv-bar">
+    <div class="result-bar">
     <p class="count" id="pcount" aria-live="polite"></p>
-    <button type="button" id="pcsv" class="csv-btn" data-i18n="dlCsv" hidden>Download .csv</button>
-    <details class="csv-opts" id="popts" hidden>
-      <summary data-i18n="csvOpts">CSV options</summary>
-      <fieldset><legend data-i18n="csvCols">Columns</legend><label><input type="checkbox" name="pcol" value="session" checked> session</label><label><input type="checkbox" name="pcol" value="course" checked> course</label><label><input type="checkbox" name="pcol" value="programme" checked> programme</label><label><input type="checkbox" name="pcol" value="pdf_url" checked> pdf_url</label></fieldset>
-      <label><span data-i18n="csvRows">Rows</span> <select id="prows"><option value="all" data-i18n="csvAll">All matching results</option><option value="code" data-i18n="csvCodeOnly">Only code matches</option></select></label>
-    </details>
     </div>
     <p class="fine" id="pnote"></p>
     <div id="pres"></div>
@@ -529,14 +521,8 @@
       <h3>Saved courses</h3>
       <ul id="savedList"></ul>
     </section>
-    <div class="csv-bar">
+    <div class="result-bar">
     <p class="found" id="found" role="status"></p>
-    <button type="button" id="qcsv" class="csv-btn" data-i18n="dlCsv" hidden>Download .csv</button>
-    <details class="csv-opts" id="qopts" hidden>
-      <summary data-i18n="csvOpts">CSV options</summary>
-      <fieldset><legend data-i18n="csvCols">Columns</legend><label><input type="checkbox" name="qcol" value="source" checked> source</label><label><input type="checkbox" name="qcol" value="code" checked> code</label><label><input type="checkbox" name="qcol" value="title" checked> title</label><label><input type="checkbox" name="qcol" value="programmes" checked> programmes</label><label><input type="checkbox" name="qcol" value="programme_name" checked> programme_name</label><label><input type="checkbox" name="qcol" value="url" checked> url</label></fieldset>
-      <label><span data-i18n="csvRows">Rows</span> <select id="qrows"><option value="all" data-i18n="csvAll">All matching results</option><option value="course" data-i18n="csvCourseRows">Course rows only</option><option value="egk" data-i18n="csvEgk">eGyanKosh results only</option></select></label>
-    </details>
     </div>
 <section id="recent" class="recent" hidden></section>
     <div class="grp" id="grp" hidden></div>

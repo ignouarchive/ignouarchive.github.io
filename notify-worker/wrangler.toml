@@ -1,0 +1,25 @@
+name = "ignou-archive-notify"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Public configuration. Secrets are NOT stored here; see README.md.
+[vars]
+# Pages allowed to call /subscribe (comma-separated, no trailing slash).
+SITE_ORIGINS = "https://ignouarchive.github.io,https://archive.letsprepare.in"
+# Where this Worker is served (used in confirmation and unsubscribe links).
+PUBLIC_URL = "https://ignou-archive-notify.ignouarchive.workers.dev"
+# The notices file the Worker checks.
+NOTICES_URL = "https://archive.letsprepare.in/data/notices.json"
+# Sender address for alert emails. The domain must be verified in Resend.
+MAIL_FROM = "IGNOU Archive <alerts@archive.letsprepare.in>"
+# Telegram bot username, without the @.
+TELEGRAM_BOT_USERNAME = "REPLACE_WITH_BOT_USERNAME"
+
+# Subscriptions, pending confirmations and the list of notices already sent (KV namespace "ignou-archive-notify").
+[[kv_namespaces]]
+binding = "SUBS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Check for new notices every six hours.
+[triggers]
+crons = ["0 */6 * * *"]

@@ -15,7 +15,7 @@
   function tx(k){ try { var v=window.UI && window.UI.t(k); return v; } catch(e){ return null; } }
   var pcount=document.getElementById('pcount'), pnote=document.getElementById('pnote');
   var pprog=document.getElementById('pprog'), psess=document.getElementById('psess');
-  var pcsv=document.getElementById('pcsv'), popts=document.getElementById('popts'), pyqLast=null, pyqTerms=[];
+  var pyqLast=null, pyqTerms=[];
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function label(s){ return s.replace(/^([A-Za-z]+)(\d{4})$/, '$1 $2'); }
@@ -236,7 +236,6 @@
     });
     var shown=hits;
     pyqLast=hits; pyqTerms=w;
-    pcsv.hidden=!(w.length||pp||ps)||!hits.length; popts.hidden=pcsv.hidden;
     pcount.textContent = hits.length+(hits.length===1?' paper':' papers');
     // Group by programme (as on the Course books tab); under each programme, one heading per course with a link per session.
     var order=Object.keys(DATA.sessions);
@@ -297,26 +296,6 @@
     pres.innerHTML=html;
     pres.querySelectorAll('details.pyq-course[open]').forEach(fillPaper);
   }
-  function pyqCsvCell(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
-  pcsv.addEventListener('click', function(){
-    var cols = [].slice.call(popts.querySelectorAll('input[name=pcol]:checked')).map(function(i){ return i.value; });
-    if (!cols.length || !pyqLast || !pyqLast.length) return;
-    var rows = pyqLast;
-    if (document.getElementById('prows').value === 'code' && pyqTerms.length) rows = rows.filter(function(r){ var c = r[1].toLowerCase(); return pyqTerms.every(function(x){ return c.indexOf(x) > -1; }); });
-    if (!rows.length) return;
-    var vals = {
-      session: function(r){ return label(r[0]); },
-      course: function(r){ return r[1]; },
-      programme: function(r){ return groupTitle(groupKey(r[1])); },
-      pdf_url: function(r){ return 'https://www.ignou.ac.in' + r[2]; }
-    };
-    var lines = [cols.join(',')];
-    rows.forEach(function(r){ lines.push(cols.map(function(c){ return pyqCsvCell(vals[c](r)); }).join(',')); });
-    var t = pyqTerms.join(' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    var blob = new Blob([lines.join('\r\n') + '\r\n'], {type:'text/csv;charset=utf-8'});
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ignou-question-papers' + (t ? '-' + t : '') + '.csv';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
-  });
   // Keep the chosen tab visible in the sideways-scrolling tab bar.
   document.querySelectorAll('.tabs2 .tab').forEach(function(t){
     t.addEventListener('click', function(){ t.scrollIntoView({block:'nearest', inline:'nearest'}); });

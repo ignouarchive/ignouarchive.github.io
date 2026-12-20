@@ -789,22 +789,14 @@ body.signed-in .hdr-tools .ctl select{width:8rem}
 .hdr-tools .hdr-auth{height:var(--hdr-h);min-height:0;padding:0 1rem;font:500 .9rem/1 Figtree,system-ui,sans-serif;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
 @media (max-width:400px){.hdr-tools{--hdr-h:2.25rem;gap:.35rem}.hdr-tools .theme,.hdr-tools .hdr-auth{padding:0 .6rem;font-size:.8rem}.hdr-tools .ctl{font-size:.8rem}.hdr-tools .ctl select{width:5.1rem;padding:0 .15rem}.hdr-tools .theme,.hdr-tools .hdr-auth{padding:0 .5rem}}.tabs2 a.tab{display:inline-block;text-decoration:none}@media (max-width:480px){.top .tabs2{gap:0}.top .tabs2 .tab,.top .tabs2 a.tab{font-size:.9rem;padding:.5rem .45rem}}@media (max-width:400px){.top .tabs2 .tab,.top .tabs2 a.tab{font-size:.85rem;padding:.45rem .3rem}}@media (max-width:340px){.top .tabs2{display:grid;grid-template-columns:1fr 1fr;justify-items:start;row-gap:.1rem}}@media (max-width:520px){.hdr-tools{width:100%;margin-left:0}}
 #assignments *{box-sizing:border-box;margin:0;padding:0}
-#assignments .csv-bar{margin:.9rem 0 1rem}
+#assignments .result-bar{margin:.9rem 0 1rem}
 #assignments h1,#assignments h2,#assignments h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.2;text-wrap:balance}
 #assignments h2{font-size:1.4rem}
 #assignments h3{font-family:Figtree,system-ui,sans-serif;font-size:1rem;font-weight:600}
-#assignments input,#assignments select,#assignments button:not(.csv-btn),#assignments summary{font:inherit;color:inherit}
+#assignments input,#assignments select,#assignments button,#assignments summary{font:inherit;color:inherit}
 #assignments button{cursor:pointer}
 #assignments summary{cursor:pointer}
-#assignments .csv-opts summary{color:var(--muted);padding:.3rem 0}
-/* Assignments CSV bar: same look as Course books (the section reset would otherwise flatten it) */
-#assignments .csv-bar .csv-btn{margin:0;display:inline-block;padding:.7rem 1.1rem;border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:1px solid var(--line-strong);cursor:pointer}
-#assignments .csv-bar .csv-opts{margin:0;padding:0;border:0;font:500 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
-#assignments .csv-bar .csv-opts[open]{flex-basis:100%;order:10;border-top:1px solid var(--line);padding-top:.8rem}
-#assignments .csv-bar .csv-opts fieldset{border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin:.5rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .8rem}
-#assignments .csv-bar .csv-opts legend{padding:0 .3rem;color:var(--muted)}
-#assignments .csv-bar .csv-opts fieldset label{display:flex;gap:.4rem;align-items:center;min-width:0;overflow-wrap:anywhere}
-#assignments .csv-bar .csv-opts > label{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+/* Assignments result bar: same look as Course books (the section reset would otherwise flatten it) */
 #assignments .controls input[type=search]{flex:1 1 260px;min-width:0}
 #assignments .controls select{max-width:100%}
 #assignments .seg button{border:0;font-weight:500}
@@ -952,9 +944,8 @@ main.wrap{flex:1 0 auto}
 footer.fineprint{margin-top:1rem}
 /* Panel headings: same spacing on every search tab */
 #courses > h2,#pyq > h2{margin:0 0 .9rem}
-/* Spacing around the Download .csv button and its options (both search tabs) */
-/* One row for the result count, Download button and CSV options (every search tab) */
-.csv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.9rem 0 1rem}
+/* One row for the result count (every search tab) */
+.result-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.9rem 0 1rem}
 #pyq .pyq-grp{margin:.5rem 0}
 #pyq .pyq-prog{font-size:1rem;font-weight:500;cursor:pointer;padding:.45rem 0 .45rem .6rem}
 #pyq .pyq-lvl{margin:.6rem 0}
@@ -963,22 +954,10 @@ footer.fineprint{margin-top:1rem}
 #pyq .pyq-course{margin:.1rem 0 .1rem .9rem}
 #pyq .pyq-course>summary{cursor:pointer;font-size:.95rem;font-weight:500;padding:.3rem 0 .3rem 1.2rem}
 #pyq .pyq-n{font-size:.875rem;color:var(--muted);font-family:Figtree,system-ui,sans-serif}
-.csv-bar > p{margin:0}
-.csv-bar .csv-btn{margin:0}
-.csv-bar .csv-opts{margin:0;padding:0;border:0}
-.csv-bar .csv-opts[open]{flex-basis:100%;order:10;border-top:1px solid var(--line);padding-top:.8rem}
+.result-bar > p{margin:0}
 /* Course books: no empty bar (and no gap) until there is a count, message or Download button */
-#courses .csv-bar:not(:has(#qcsv:not([hidden]))):not(:has(#found:not(:empty))){display:none}
+#courses .result-bar:not(:has(#found:not(:empty))){display:none}
 #courses #found:empty{min-height:0;margin:0}
-/* CSV download buttons on the search tabs */
-.csv-btn{display:inline-block;margin:.6rem 0 .2rem;border-radius:999px;font:500 .875rem/1 Figtree,system-ui,sans-serif;padding:.7rem 1.1rem;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:1px solid var(--line-strong);cursor:pointer}
-/* CSV options panel under the Download .csv buttons */
-.csv-opts{margin:.4rem 0 .6rem;font:500 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
-.csv-opts summary{cursor:pointer;color:var(--muted);padding:.3rem 0}
-.csv-opts fieldset{border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin:.5rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .8rem}
-.csv-opts legend{padding:0 .3rem;color:var(--muted)}
-.csv-opts fieldset label{display:flex;gap:.4rem;align-items:center;min-width:0;overflow-wrap:anywhere}
-.csv-opts > label{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 /* Footer: info icon before the disclaimer */
 footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertical-align:-.15rem;margin-right:.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 /* Assignments: space between the panel heading and its search box */
@@ -1513,6 +1492,39 @@ header.top .edge{display:none}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .quick,.contact-us{perspective:900px}
   .quick .cat,.contact-us .cat{transform-style:preserve-3d;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease}
+}
+
+/* Notice alerts panel (js/notice-alerts.js) */
+.alerts{margin:.4rem 0 1rem}
+.alerts > summary{cursor:pointer;color:var(--muted);padding:.3rem 0;font-weight:500}
+.alerts form{display:grid;gap:.6rem;padding:.4rem 0 .2rem}
+.alerts fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.alerts legend{padding:0;color:var(--muted);margin-bottom:.3rem}
+.alerts label{display:inline-flex;gap:.3rem;align-items:center}
+.alerts .alerts-email{display:grid;gap:.3rem;max-width:22rem}
+.alerts input[type=email]{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0;width:100%}
+.alerts-scope,.alerts-status{margin:0;color:var(--muted)}
+.alerts-status a{color:var(--ink)}
+.alerts button:disabled{opacity:.6}
+
+/* Keyboard shortcut help (js/shortcuts.js) */
+#kbHelp{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:min(28rem,calc(100vw - 2rem));padding:1.2rem 1.3rem}
+#kbHelp::backdrop{background:color-mix(in srgb,var(--ink) 35%,transparent)}
+#kbHelp h2{font-size:1.1rem;margin:0 0 .8rem}
+#kbHelp dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem .9rem;margin:0 0 1rem;align-items:center}
+#kbHelp dt kbd{font:600 .8rem/1 ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.2rem .45rem;white-space:nowrap}
+#kbHelp dd{margin:0;color:var(--muted)}
+
+/* Print the Assignments list only: the current filtered list, no navigation or controls. */
+@media print{
+  body *{visibility:hidden}
+  #assignments,#assignments *{visibility:visible}
+  #assignments{position:absolute;left:0;top:0;width:100%;margin:0;padding:0;background:#fff;color:#000;animation:none!important}
+  #assignments .controls,#assignments .recent,#assignments .recent-docs,#assignments button,#assignments .suggest-row,#assignments .progs,#assignments > p{display:none!important}
+  #assignments,#assignments *{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;opacity:1!important;-webkit-text-fill-color:#000!important}
+  #assignments a{text-decoration:none}
+  #assignments li,#assignments .grp,#assignments details{border-color:#bbb!important}
+  #assignments a::after{content:" (" attr(href) ")";font-size:.8em;overflow-wrap:anywhere}
 }
 
 /* Motion, after Material 3 Expressive: spring physics (spatial springs overshoot a little, effects never do), state layers and press morphs. Off for people who set reduced motion. */
