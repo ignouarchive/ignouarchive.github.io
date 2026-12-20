@@ -15,6 +15,8 @@
 
     var all = [];
 
+    var centreNames = {};
+
     function el(tag, cls, text){
       var n = document.createElement(tag);
       if (cls) n.className = cls;
@@ -51,7 +53,10 @@
     function sessionRow(s){
       var li = el('li', 'notice-session');
       li.appendChild(el('span', 'notice-time', s.time || ''));
-      li.appendChild(el('span', '', (s.name || '') + (s.centre ? ' (' + s.centre + ')' : '')));
+      // Name from the notice, else the study-centre list, else the code alone; the code sits beside it in muted text.
+      var what = el('span', 'notice-centre', s.name || centreNames[s.centre] || (s.centre ? 'Study centre' : ''));
+      if (s.centre) what.appendChild(el('span', 'notice-code', s.centre));
+      li.appendChild(what);
       if (safe(s.link)) li.appendChild(link(s.link, 'Join'));
       return li;
     }
@@ -68,6 +73,10 @@
         var ul = el('ul', 'notice-sessions');
         n.sessions.filter(function(s){ return !cv || s.centre === cv; }).forEach(function(s){ ul.appendChild(sessionRow(s)); });
         li.appendChild(ul);
+        var info = el('p', 'notice-info');
+        info.appendChild(el('span', 'notice-info-icon', 'i'));
+        info.appendChild(document.createTextNode(' Students are requested to join on the link of their study centre only.'));
+        li.appendChild(info);
       }
       if (safe(n.link)) li.appendChild(link(n.link, n.linkLabel || 'Open link'));
       return li;
@@ -108,6 +117,7 @@
       var names = {};
       all.forEach(function(n){ (n.sessions || []).forEach(function(s){ if (s.centre && !names[s.centre]) names[s.centre] = s.name || s.centre; }); });
       (studyList || []).forEach(function(c){ if (!names[c.code]) names[c.code] = c.name; });
+      (studyList || []).forEach(function(c){ centreNames[c.code] = c.name; });
       Object.keys(names).sort(function(a, b){ return names[a].localeCompare(names[b]); }).forEach(function(code){
         var o = el('option', '', names[code] + ' (' + code + ')');
         o.value = code;

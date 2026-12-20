@@ -1,7 +1,7 @@
 {
   "name": "IGNOU Archive",
   "short_name": "IGNOU Archive",
-  "description": "Links to official IGNOU pages, course books and Regional Centre contacts for learners.",
+  "description": "Previous year question papers, assignments, course books, notices and Regional Centre contacts for IGNOU students, with links to official IGNOU pages.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
