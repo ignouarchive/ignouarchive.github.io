@@ -21,9 +21,9 @@
 :root[data-palette="light"] {
   --fill: #735217;
   --on-fill: #FFFFFE;
-  --paper: #F4F5F0;
-  --card: #FFFFFF;
-  --well: #E5EAE4;
+  --paper: #E6EEE8;
+  --card: #F4F8F5;
+  --well: #D6E2DA;
   --ink: #17231F;
   --muted: #3F4F48;
   --green: #163B32;
@@ -662,7 +662,7 @@ section{padding:clamp(3rem,7vw,5rem) 0 0;scroll-margin-top:1rem}
 .state.rc-only .rc-card:not(.rc-focus){display:none}
 .desk-wrap{position:relative;max-width:960px}
 .desk-wrap > details.desk-sec > summary{padding-inline-end:2.75rem}
-.desk-wrap > .item-share{top:1rem}
+.desk-wrap > .item-share{top:.3rem}
 #noticesList.notice-only li.notice:not(.notice-focus){display:none}
 #noticesList.notice-only li.tl-day:not(:has(.notice-focus)){display:none}
 .notice-all{display:block;margin:0 0 .75rem;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;cursor:pointer}
@@ -845,7 +845,7 @@ body.signed-in .hdr-tools .ctl select{width:8rem}
 #assignments .hint{color:var(--muted);padding:.4rem 0}
 #assignments .fine{border-top:1px solid var(--line);color:var(--muted);margin-top:.8rem;padding-top:.4rem;font-size:.8rem}
 #assignments .progs{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.4rem}
-#assignments .progs > h2{margin-bottom:.35rem;font-size:1.1rem}
+#assignments .progs > h2{margin-bottom:.9rem;font-size:1.1rem}
 #assignments .ttl{font-weight:400;color:var(--muted);font-size:.82rem}
 #assignments a{text-decoration:underline}
 #assignments a{color:var(--ink);text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -1324,6 +1324,18 @@ header.top .settings[open]>summary{background:var(--well)}
 header.top .settings-body{position:absolute;right:0;top:calc(100% + .5rem);z-index:60;width:min(17rem,calc(100vw - 2rem));display:flex;flex-direction:column;gap:.6rem;padding:.9rem;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.18)}
 header.top .settings-body .theme,header.top .settings-body .fb{width:100%;height:2.5rem;margin:0;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0 1rem;font:500 .9rem/1 Figtree,system-ui,sans-serif}
 header.top .settings-body .fb svg{width:20px;height:20px}
+/* Contact us inside the settings panel, above the feedback button. */
+header.top .settings-body .settings-contact{display:flex;flex-direction:column;gap:.25rem;padding-top:.6rem;border-top:1px solid var(--line)}
+header.top .settings-body .settings-contact h3{display:flex;align-items:center;gap:.45rem;margin:0;font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+header.top .settings-body .settings-contact ul{list-style:none;margin:0;padding:0}
+header.top .settings-body .settings-contact li a{display:flex;align-items:center;gap:.5rem;min-height:32px;font-size:.9rem;color:var(--ink);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-decoration-thickness:1px;text-underline-offset:3px}
+header.top .settings-body .settings-contact li svg{width:1.1rem;height:1.1rem;flex:none;margin:0}
+/* Contact us inside the settings panel, under the feedback button. */
+header.top .settings-body .settings-contact{display:flex;flex-direction:column;gap:.25rem;padding-top:.6rem;border-top:1px solid var(--line);order:3}
+header.top .settings-body .contact-block h3{display:flex;align-items:center;gap:.45rem;margin:0 0 .2rem;font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--brass)}
+header.top .settings-body .contact-block ul{list-style:none;margin:0;padding:0}
+header.top .settings-body .contact-block li a{display:flex;align-items:center;gap:.5rem;min-height:34px;font-size:.9rem;color:var(--ink);overflow-wrap:anywhere}
+header.top .settings-body .contact-block li svg{width:1.1rem;height:1.1rem;flex:none;margin:0;padding:0}
 header.top .settings-body .ctl{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;font-size:.85rem}
 header.top .settings-body .ctl label{position:static;width:auto;height:auto;clip:auto;overflow:visible;color:var(--muted)}
 header.top .settings-body .ctl select{width:100%;height:2.5rem;max-width:none;border-radius:12px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:0 .6rem}
@@ -1695,7 +1707,7 @@ header.top nav.tabs2{scroll-snap-type:none}
 /* Regional Centre cards: the share button sits inside the border, top-right. */
 .state .rc > summary.has-share{position:relative;padding-inline-end:2.75rem}
 /* List rows: the button is centred on the row, and the row's divider runs under the button column. */
-#pres li.has-share > .item-share,#courses li.has-share > .item-share{top:50%;transform:translateY(-50%)}
+
 #pres li[data-paper].has-share{border-bottom:1px solid var(--line)}
 #pres li[data-paper].has-share > a{border-bottom-color:transparent}
 .item-flash{outline:2px solid currentColor;outline-offset:3px;border-radius:6px;transition:outline-color .6s}
