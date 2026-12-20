@@ -11,8 +11,11 @@
     var nw = norm(w);
     if (!nw) return true;
     var codeLike = /\p{L}/u.test(nw) && /\p{N}/u.test(nw);
+    var digitsOnly = /^\p{N}+$/u.test(nw) && nw.length >= 3;
     var toks = String(text || '').toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
     for (var i = 0; i < toks.length; i++){
+      // A typed number finds a study centre code with a letter suffix: 2197 finds 2197P (but not 21970 or 2197X2).
+      if (digitsOnly && /^\d+\p{L}$/u.test(toks[i]) && toks[i].indexOf(nw) === 0) return true;
       var joined = '';
       for (var j = i; j < toks.length && j < i + 3; j++){
         joined += toks[j];

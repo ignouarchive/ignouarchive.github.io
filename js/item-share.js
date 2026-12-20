@@ -95,8 +95,9 @@
   }
   function addCentreButtons(){
     document.querySelectorAll('details.rc[data-rc]').forEach(function(d){
-      var card = d.closest('.rc-card');
-      if (card) attach(card, link({ item: centreId(d) }, 'contacts'));
+      // The button sits in the card's summary row, so it shows while the card is closed too.
+      var sum = d.querySelector(':scope > summary');
+      if (sum) attach(sum, link({ item: centreId(d) }, 'contacts'));
     });
   }
   function openSharedCentre(){
@@ -107,6 +108,32 @@
       if (!hit && centreId(d) === id) hit = d;
     });
     if (!hit) return;
+    // Show the centre's state, then only this card; "Show all" brings the state's cards back.
+    var state = hit.closest('.state');
+    var card = hit.closest('.rc-card');
+    var sel = document.getElementById('state');
+    if (state && sel && state.dataset.state) {
+      sel.value = state.dataset.state;
+      sel.dispatchEvent(new Event('change'));
+    }
+    if (state && card) {
+      hit.open = true;
+      state.classList.add('rc-only');
+      card.classList.add('rc-focus');
+      if (!state.querySelector('.rc-all')) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rc-all';
+        btn.textContent = 'Show all regional centres in this state';
+        btn.addEventListener('click', function(){
+          state.classList.remove('rc-only');
+          card.classList.remove('rc-focus');
+          btn.remove();
+          history.replaceState(null, '', location.pathname + '#contacts');
+        });
+        state.insertBefore(btn, state.firstChild);
+      }
+    }
     hit.open = true;
     hit.scrollIntoView({ block: 'center' });
     flash(hit);
@@ -135,7 +162,60 @@
     return code && code.textContent.trim() ? link({ q: code.textContent.trim() }, 'courses') : null;
   });
 
+  watch('#helpdesk', 'li', function(li){
+    var s = li.querySelector(':scope > strong');
+    return s && s.textContent.trim() ? link({ item: 'desk-' + slug(s.textContent) }, 'contacts') : null;
+  });
+  // The whole helpdesk list also has its own share button on its heading (a link with no item shows the full list).
+  (function(){
+    var hd = document.getElementById('helpdesk');
+    var det = hd && hd.closest('details');
+    var sum = det && det.querySelector(':scope > summary');
+    if (!sum) return;
+    det.classList.add('desk-sec');
+    // A wrapper keeps the button at the card's top-right: inside <details> it sits below the summary, and inside
+    // the summary the language switch (which rewrites the summary's text) would remove it.
+    var wrap = document.createElement('div');
+    wrap.className = 'desk-wrap';
+    det.parentNode.insertBefore(wrap, det);
+    wrap.appendChild(det);
+    attach(wrap, link({}, 'contacts'));
+  })();
+
+  // A shared helpdesk link opens only that one entry; "Show all" brings the full list back.
+  function openSharedHelpdesk(){
+    var id = new URLSearchParams(location.search).get('item');
+    if (!id || id.indexOf('desk-') !== 0 || location.hash !== '#contacts') return;
+    var hit = null;
+    document.querySelectorAll('#helpdesk ul.desk > li').forEach(function(li){
+      var s = li.querySelector(':scope > strong');
+      if (!hit && s && 'desk-' + slug(s.textContent) === id) hit = li;
+    });
+    if (!hit) return;
+    var ul = hit.parentElement;
+    var det = ul.closest('details');
+    if (det) det.open = true;
+    ul.classList.add('desk-only');
+    ul.querySelectorAll(':scope > li').forEach(function(li){ li.classList.toggle('desk-focus', li === hit); });
+    if (!ul.parentElement.querySelector('.desk-all')){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'desk-all';
+      btn.textContent = 'Show all helpdesk numbers';
+      btn.addEventListener('click', function(){
+        ul.classList.remove('desk-only');
+        ul.querySelectorAll(':scope > li').forEach(function(li){ li.classList.remove('desk-focus'); });
+        btn.remove();
+        history.replaceState(null, '', location.pathname + '#contacts');
+      });
+      ul.parentElement.insertBefore(btn, ul);
+    }
+    hit.scrollIntoView({ block: 'center' });
+    flash(hit);
+  }
+
   window.addEventListener('load', openSharedCentre);
+  window.addEventListener('load', openSharedHelpdesk);
 
   window.ItemShare = { flash: flash, slug: slug };
 })();

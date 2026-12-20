@@ -82,6 +82,8 @@
       return li;
     }
 
+    // A shared notice link shows only that notice until "Show all notices" (or a filter change) clears it.
+    var focusId = null;
     function render(){
       var cv = selCentre.value, pr = selProg.value;
       var items = all.filter(function(n){ return rcOk(n) && centreOk(n, cv) && progOk(n, pr); });
@@ -98,11 +100,26 @@
         var li = el('li', i === 0 ? 'tl-day tl-new' : 'tl-day');
         li.appendChild(el('h3', 'tl-date', k ? dayLabel(k) : 'Undated'));
         var ul = el('ul', 'notices');
-        byDay[k].forEach(function(n){ ul.appendChild(noticeCard(n, cv)); });
+        byDay[k].forEach(function(n){
+          var card = noticeCard(n, cv);
+          if (focusId && n._id === focusId) card.classList.add('notice-focus');
+          ul.appendChild(card);
+        });
         li.appendChild(ul);
         ol.appendChild(li);
       });
       if (days.length) list.appendChild(ol);
+      list.classList.toggle('notice-only', !!focusId);
+      if (focusId) {
+        var all_btn = el('button', 'notice-all', 'Show all notices');
+        all_btn.type = 'button';
+        all_btn.addEventListener('click', function(){
+          focusId = null;
+          try { history.replaceState(history.state, '', location.pathname + location.search.replace(/[?&]item=[^&]*/, '').replace(/^&/, '?') + '#notices'); } catch (e) { /* address bar unavailable */ }
+          render();
+        });
+        list.insertBefore(all_btn, list.firstChild);
+      }
       empty.hidden = items.length > 0;
     }
 
@@ -148,7 +165,7 @@
       var qs = p.toString();
       try { history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) { /* address bar unavailable */ }
     }
-    function onChange(){ writeFilters(); render(); }
+    function onChange(){ focusId = null; writeFilters(); render(); }
     selRc.addEventListener('change', onChange);
     selCentre.addEventListener('change', onChange);
     selProg.addEventListener('change', onChange);
@@ -170,6 +187,7 @@
       // A shared notice link (?item=) clears the filters, then highlights that notice.
       var itemId = new URLSearchParams(location.search).get('item');
       if (itemId) { selRc.value = 'both'; selCentre.value = ''; selProg.value = ''; } else { readFilters(); }
+      if (itemId && all.some(function(n){ return n._id === itemId; })) focusId = itemId;
       render();
       if (itemId) {
         var hit = [].find.call(list.querySelectorAll('li.notice'), function(li){ return li.getAttribute('data-item') === itemId; });

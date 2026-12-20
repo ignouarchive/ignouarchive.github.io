@@ -580,8 +580,8 @@ main a,.panel a,.search a,.cat a,footer a{text-decoration:underline;text-underli
 .top nav a{text-decoration:none}
 /* rework: one accent role (links, icons, focus), tighter type scale, quiet structure */
 :focus-visible{border-radius:2px}
-main a,.panel a,.search a,.cat a,footer a,.found,.res a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:1.5px;text-underline-offset:3px}
-main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:2.5px}
+main a,.panel a,.search a,.cat a,footer a,.found,.res a{color:var(--ink);text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-decoration-thickness:1px;text-underline-offset:3px}
+main a:hover,.panel a:hover,.cat a:hover,.res a:hover{text-decoration-thickness:1.5px}
 .cat h3{display:flex;align-items:center;font-weight:600}
 .cat h3 .ci{color:var(--brass)}
 .cat a{line-height:1.3}
@@ -656,6 +656,18 @@ section{padding:clamp(3rem,7vw,5rem) 0 0;scroll-margin-top:1rem}
 .desk{list-style:none;margin-top:1rem;border-top:1px solid var(--line)}
 .desk li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.25rem 1.5rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
 .desk span a{display:block;overflow-wrap:anywhere}
+/* Helpdesk entries: share button top-right; a shared link shows only its entry. */
+#helpdesk .desk li.has-share{position:relative;padding-inline-end:2.75rem}
+#helpdesk .desk.desk-only > li:not(.desk-focus){display:none}
+.state.rc-only .rc-card:not(.rc-focus){display:none}
+.desk-wrap{position:relative;max-width:960px}
+.desk-wrap > details.desk-sec > summary{padding-inline-end:2.75rem}
+.desk-wrap > .item-share{top:1rem}
+#noticesList.notice-only li.notice:not(.notice-focus){display:none}
+#noticesList.notice-only li.tl-day:not(:has(.notice-focus)){display:none}
+.notice-all{display:block;margin:0 0 .75rem;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;cursor:pointer}
+.rc-all{display:block;margin:0 0 .75rem;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;cursor:pointer}
+#helpdesk .desk-all{margin:.75rem 0 0;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;cursor:pointer}
 
 
 .result{background:var(--green);color:var(--on-green);border-radius:6px;padding:2rem;align-self:start}
@@ -836,7 +848,7 @@ body.signed-in .hdr-tools .ctl select{width:8rem}
 #assignments .progs > h2{margin-bottom:.35rem;font-size:1.1rem}
 #assignments .ttl{font-weight:400;color:var(--muted);font-size:.82rem}
 #assignments a{text-decoration:underline}
-#assignments a{color:var(--ink);text-decoration-color:var(--brass);text-decoration-thickness:1.5px;text-underline-offset:3px}
+#assignments a{color:var(--ink);text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-decoration-thickness:1px;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){#assignments *{animation:none!important;transition:none!important}}
 /* theme tokens: header tone, wells, accent tints (refined palettes) */
 #assignments .controls input[type=search],#assignments .controls select{background:var(--well)}
@@ -864,6 +876,35 @@ body.signed-in .hdr-tools .ctl select{width:8rem}
 #assignments .course li:hover a{background:var(--m3-state-hover);border-radius:var(--m3-shape-s)}
 #assignments .tag{border:1px solid var(--line);color:var(--muted);white-space:nowrap;font-size:.72rem;padding:0 .45rem;border-radius:999px;font:500 .75rem/1.4 Figtree,system-ui,sans-serif}
 #assignments .dl{font:500 .95rem/1.4 Figtree,system-ui,sans-serif}
+/* Assignment rows: session and medium on one line, each date on its own line, Open last. */
+#assignments .dates{flex:1 1 100%;display:grid;gap:.1rem;color:var(--muted);font-size:.84rem;line-height:1.4}
+#assignments .dates span{display:block;overflow-wrap:anywhere}
+#assignments .pgrp li{flex-wrap:wrap;justify-content:flex-start;align-items:baseline;row-gap:.3rem;padding:.5rem .7rem}
+#assignments .pgrp li .dl{margin-inline-start:0;margin-top:.2rem}
+#assignments a.row-link{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-decoration-thickness:1px;text-underline-offset:3px}
+#assignments a.row-link.tag{text-decoration:none;color:var(--ink);border-color:var(--ink)}
+#assignments a.row-link:hover{text-decoration-color:var(--ink)}
+/* Assignments, programme groups: same three steps as the question papers tab.
+   programme = card with a chevron summary; course = tinted block with a brass edge; rows = plain. */
+#assignments #ares details.pgrp, #assignments #aprogbox details.pgrp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 .6rem}
+#assignments #ares details.pgrp > summary, #assignments #aprogbox details.pgrp > summary{list-style:none;position:relative;font:600 1rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink);padding:14px 48px 12px 16px;min-height:56px;border-bottom:1px solid var(--line);border-radius:0}
+#assignments #ares details.pgrp > summary::-webkit-details-marker, #assignments #aprogbox details.pgrp > summary::-webkit-details-marker{display:none}
+#assignments #ares details.pgrp > summary::after, #assignments #aprogbox details.pgrp > summary::after{content:"";position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--muted);position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;transition:transform .2s;pointer-events:none}
+#assignments #ares details.pgrp[open] > summary::after, #assignments #aprogbox details.pgrp[open] > summary::after{transform:rotate(90deg)}
+#assignments #ares details.pgrp > summary small, #assignments #aprogbox details.pgrp > summary small{font:400 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted)}
+#assignments #ares details.pgrp .course, #assignments #aprogbox details.pgrp .course{background:color-mix(in srgb, var(--ink) 7%, var(--card));border:0;border-left:3px solid var(--brass);border-radius:12px;margin:8px;padding:.35rem .7rem .3rem}
+#assignments #ares details.pgrp .course h3, #assignments #aprogbox details.pgrp .course h3{font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink);text-transform:none;letter-spacing:0}
+/* Courses in an assignments programme match the question papers tab: one tinted block per course, a rule under its heading, dividers between papers. */
+#assignments #ares details.pgrp .course, #assignments #aprogbox details.pgrp .course{margin:8px 0 8px 16px;padding:0;border-radius:12px;overflow:hidden}
+#assignments #ares details.pgrp .course h3, #assignments #aprogbox details.pgrp .course h3{padding:.75rem 1rem .6rem;border-bottom:1px solid var(--line);margin:0}
+#assignments #ares details.pgrp .course li, #assignments #aprogbox details.pgrp .course li{position:relative;margin:0;padding:.65rem 2.8rem .65rem 1rem;border-top:1px solid var(--line);border-radius:0;background:none}
+#assignments #ares details.pgrp .course li:first-of-type, #assignments #aprogbox details.pgrp .course li:first-of-type{border-top:0}
+/* Programme pages use the question papers' level hierarchy: bold heading with a brass rule, chevron, count underneath. */
+#assignments #aprogbox details.pgrp{background:none;border:0;border-radius:0;overflow:visible;margin:0 0 .25rem;padding-bottom:.25rem}
+#assignments #aprogbox details.pgrp > summary{display:block;position:relative;padding:14px 48px 10px 12px;min-height:0;border-radius:16px;font:700 1.15rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);border-left:4px solid var(--brass);border-bottom:0;cursor:pointer;list-style:none}
+#assignments #aprogbox details.pgrp > summary small{display:block;margin-top:.2rem;font:400 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted)}
+#assignments #aprogbox details.pgrp > summary::after{content:"";position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--muted);position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;transition:transform .2s;pointer-events:none}
+#assignments #aprogbox details.pgrp[open] > summary::after{transform:rotate(90deg)}
 #assignments h1,#assignments h2{font-family:"Libre Caslon Text",Georgia,serif}
 #assignments :focus-visible{border-radius:2px;outline:3px solid var(--brass-soft);outline-offset:0;box-shadow:0 0 0 2px var(--brass)}
 /* Visual refresh: Question papers page (calmer type, one row style, fewer borders) */
@@ -1059,7 +1100,7 @@ section.panel:has(> .suggest-row){position:relative}
 .saved-sec h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brass);margin:0 0 .4rem;font-weight:600}
 .saved-sec ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .saved-sec li{display:flex;align-items:baseline;gap:.6rem;border-bottom:1px solid var(--line);padding:.35rem 0}
-.saved-sec li > a{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline;color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:1px;text-underline-offset:3px}
+.saved-sec li > a{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-decoration-thickness:1px;text-underline-offset:3px}
 .saved-sec li b{font-weight:600}
 .saved-sec li span{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
 .saved-remove{flex:none;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:500 .8rem/1.2 system-ui,sans-serif;padding:.2rem .6rem;cursor:pointer}
@@ -1072,7 +1113,7 @@ section.panel:has(> .suggest-row){position:relative}
 .search-cat .centre-code{color:var(--muted);font-size:.85rem}
 .search-cat .centre-state{margin:.15rem 0 0;color:var(--muted);font-size:.9rem}
 .search-cat .centre-line{margin:.15rem 0 0;font-size:.92rem;overflow-wrap:anywhere}
-.search-cat .centre-row a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px}
+.search-cat .centre-row a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-underline-offset:3px}
 .search-cat .centre-row .muted{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
 
 /* Study Centre picker (Bhubaneswar card, Contacts tab) */
@@ -1084,7 +1125,7 @@ section.panel:has(> .suggest-row){position:relative}
 .sc-out p{margin:.15rem 0}
 .sc-name{font-weight:600}
 .sc-line{font-size:.92rem;overflow-wrap:anywhere}
-.sc-out a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px}
+.sc-out a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-underline-offset:3px}
 
 /* Notices tab */
 .notices{list-style:none;margin:1rem 0 0;padding:0}
@@ -1092,7 +1133,7 @@ section.panel:has(> .suggest-row){position:relative}
 .notice-date{display:block;font-size:.82rem;color:var(--muted)}
 .notice-title{display:block;font-weight:600;margin-top:.15rem}
 .notice-text{margin:.3rem 0 0;overflow-wrap:anywhere}
-.notice a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px}
+.notice a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-underline-offset:3px}
 
 /* Regional Centre boxes in the Notices tab */
 .rc-pick{border:0;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
@@ -1115,7 +1156,7 @@ section.panel:has(> .suggest-row){position:relative}
 .notice-session a{white-space:nowrap}
 @media (max-width:400px){.notice-session{grid-template-columns:minmax(0,1fr) auto}.notice-session .notice-time{grid-column:1 / -1}}
 .notice-time{font-weight:600;min-width:5.5rem}
-.notice-session a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px}
+.notice-session a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-underline-offset:3px}
 
 /* Social links (Links tab) */
 .social{display:grid;gap:.6rem}
@@ -1456,7 +1497,7 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
 /* Signed out, the account slot is empty but still took ~34px at the right edge, pushing the header buttons in from the gutter. Hide the empty slot until signed in. */
 body:not(.signed-in) header.top .auth-anchor{display:none!important}
 /* Question papers: restore the divider line between programme groups (removed by the card styling above). */
-#pres details.pyq-lvl{border-bottom:1px solid var(--line);padding-bottom:.25rem;margin-bottom:.25rem}
+#pres details.pyq-lvl{padding-bottom:.25rem;margin-bottom:.25rem}
 #pres details.pyq-lvl{border-radius:0;overflow:visible}
 /* Assignments: flat programme rows with divider lines between them (as before the card styling). */
 #assignments #ares{gap:0}
@@ -1575,7 +1616,22 @@ header.top .tab:focus-visible{outline:3px solid var(--on-green);outline-offset:2
 #pres details.pyq-grp > summary.pyq-prog{position:relative;padding:14px 48px 12px 16px;font-weight:600;font-size:1.05rem;border-bottom:1px solid var(--line);border-radius:16px 16px 0 0}
 #pres details.pyq-grp > summary.pyq-prog::after,#pres details.pyq-grp details.pyq-course > summary::after{content:"";position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;transition:transform .2s;pointer-events:none}
 #pres details.pyq-grp[open] > summary.pyq-prog::after,#pres details.pyq-grp details.pyq-course[open] > summary::after{transform:rotate(90deg)}
-#pres details.pyq-grp details.pyq-course{margin:8px 0 8px 16px;border-left:3px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+/* Level headings (Bachelor's, Master's, ...) are collapsible: show the same chevron as programme rows. */
+#pres details.pyq-lvl > summary.pyq-level{position:relative;padding-right:48px;cursor:pointer}
+#pres details.pyq-lvl > summary.pyq-level::after{content:"";position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--muted);position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;transition:transform .2s;pointer-events:none}
+#pres details.pyq-lvl[open] > summary.pyq-level::after{transform:rotate(90deg)}
+/* Hierarchy in the question papers tab, built only from the theme tokens so every palette keeps the same three steps:
+   level = bold heading with a brass rule; programme = card surface; course = a slightly tinted card inside it; papers = plain rows. */
+#pres details.pyq-lvl > summary.pyq-level{font:700 1.15rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);padding:14px 48px 10px 12px;border-left:4px solid var(--brass)}
+#pres details.pyq-lvl > summary.pyq-level .pyq-n{font:400 .9rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted)}
+#pres details.pyq-grp{background:var(--card);border:1px solid var(--line);border-radius:16px}
+#pres details.pyq-grp > summary.pyq-prog{font:600 1rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+#pres details.pyq-grp details.pyq-course > summary{font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+#pres details.pyq-grp details.pyq-course > ul.res > li > a{font:400 .92rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+/* Closed programme card: one outline only. The heading's rule and the card's padding show only when it is open. */
+#pres details.pyq-grp{padding:0}
+#pres details.pyq-grp:not([open]) > summary.pyq-prog{border-bottom:0}
+#pres details.pyq-grp details.pyq-course{margin:8px 0 8px 16px;border-left:3px solid var(--brass);border-radius:12px;background:color-mix(in srgb, var(--ink) 7%, var(--card));overflow:hidden}
 #pres details.pyq-grp details.pyq-course > summary{position:relative;font-weight:600;padding:12px 48px 12px 14px;min-height:52px}
 #pres details.pyq-grp details.pyq-course[open] > summary{border-bottom:1px solid var(--line)}
 #pres details.pyq-grp details.pyq-course > ul.res{padding:0;gap:0}
@@ -1588,6 +1644,11 @@ header.top .tab:focus-visible{outline:3px solid var(--on-green);outline-offset:2
 #pres details.pyq-grp details.pyq-course > ul.res > li > a{min-height:0;padding:.85rem 14px}
 #pres details.pyq-grp details.pyq-course{padding:0}
 #pres details.pyq-grp details.pyq-course > ul.res > li{margin:0}
+/* Paper rows inside a programme: one full-width divider per row, and the share icon sits inside the row. */
+#pres details.pyq-grp details.pyq-course > ul.res > li{position:relative;border-top:1px solid var(--line)}
+#pres details.pyq-grp details.pyq-course > ul.res > li:first-child{border-top:0}
+#pres details.pyq-grp details.pyq-course > ul.res > li > a{border-top:0}
+#pres details.pyq-grp details.pyq-course > ul.res > li[data-paper].has-share{border-bottom:0}
 
 /* ===== Light palettes only (data-mode="light"): tinted surfaces and a stronger accent, so the page is not washed out. ===== */
 :root[data-mode="light"] .quick .cat,
@@ -1630,10 +1691,11 @@ header.top nav.tabs2{scroll-snap-type:none}
 .item-share{position:absolute;top:.3rem;right:.3rem;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;opacity:.7;cursor:pointer}
 .item-share:hover,.item-share:focus-visible{opacity:1;border-color:currentColor}
 .item-share:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-#noticesList li.has-share,#pres li.has-share,#ares li.has-share,#courses li.has-share,.rc-card.has-share{padding-inline-end:2.75rem}
-.rc-card.has-share > details > summary{padding-inline-end:2.75rem}
+#noticesList li.has-share,#pres li.has-share,#ares li.has-share,#courses li.has-share{padding-inline-end:2.75rem}
+/* Regional Centre cards: the share button sits inside the border, top-right. */
+.state .rc > summary.has-share{position:relative;padding-inline-end:2.75rem}
 /* List rows: the button is centred on the row, and the row's divider runs under the button column. */
-#pres li.has-share > .item-share,#ares li.has-share > .item-share,#courses li.has-share > .item-share{top:50%;transform:translateY(-50%)}
+#pres li.has-share > .item-share,#courses li.has-share > .item-share{top:50%;transform:translateY(-50%)}
 #pres li[data-paper].has-share{border-bottom:1px solid var(--line)}
 #pres li[data-paper].has-share > a{border-bottom-color:transparent}
 .item-flash{outline:2px solid currentColor;outline-offset:3px;border-radius:6px;transition:outline-color .6s}

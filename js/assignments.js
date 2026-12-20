@@ -34,25 +34,30 @@
     if (text !== null && text !== undefined) n.textContent = text;
     return n;
   }
-  function link(url){
-    if (!/^https:\/\//i.test(url || '')) return elClass('span', 'muted', '');
-    var a = elClass('a', 'dl', 'Open');
+  // The row's own label (session tag or course code) is the link to its paper; no separate Open link.
+  function linked(node, url){
+    if (!/^https:\/\//i.test(url || '')) return node;
+    var a = elClass('a', node.className + ' row-link', node.textContent);
     a.href = url; a.target = '_blank'; a.rel = 'noopener';
     return a;
   }
   // Due dates and last-updated date, shown only where the data has them
   function tr(key, fallback){ return (window.UI && UI.t(key)) || fallback; }
-  function datesText(r){
-    var parts = [];
-    if (r.dueJune) parts.push(tr('dueJuneLabel', 'Due for June Term-End') + ': ' + r.dueJune);
-    if (r.dueDec) parts.push(tr('dueDecLabel', 'Due for Dec Term-End') + ': ' + r.dueDec);
-    if (r.dueDecPage) parts.push(tr('dueDecLabel', 'Due for Dec Term-End') + ': ' + r.dueDecPage);
-    if (r.updated) parts.push(tr('updatedLabel', 'Updated') + ': ' + r.updated);
-    return parts.join(" · ");
+  function dateLines(r){
+    var lines = [];
+    if (r.dueJune) lines.push(tr('dueJuneLabel', 'Due for June Term-End') + ': ' + r.dueJune);
+    if (r.dueDec) lines.push(tr('dueDecLabel', 'Due for Dec Term-End') + ': ' + r.dueDec);
+    if (r.dueDecPage) lines.push(tr('dueDecLabel', 'Due for Dec Term-End') + ': ' + r.dueDecPage);
+    if (r.updated) lines.push(tr('updatedLabel', 'Updated') + ': ' + r.updated);
+    return lines;
   }
+  // One date per line in a block of its own, so the row reads as: session and medium, then dates, then Open.
   function addDates(li, r){
-    var t = datesText(r);
-    if (t) li.appendChild(elClass("span", "muted", t));
+    var lines = dateLines(r);
+    if (!lines.length) return;
+    var box = elClass("div", "dates");
+    lines.forEach(function(t){ box.appendChild(elClass("span", "", t)); });
+    li.appendChild(box);
   }
   // Latest session in a label such as "July 2026,January 2027" => 2027*10+1
   function sessKey(s){
@@ -148,10 +153,9 @@
           if (shown >= CAP) return;
           shown++;
           var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
-          li.appendChild(elClass('span', 'tag', r.sessions || UI.t('notStated')));
+          li.appendChild(linked(elClass('span', 'tag', r.sessions || UI.t('notStated')), r.url));
           if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
           addDates(li, r);
-          li.appendChild(link(r.url));
           ul.appendChild(li);
         });
         wrap.appendChild(ul);
@@ -197,11 +201,10 @@
           if (shown >= CAP) return;
           shown++;
           var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
-          li.appendChild(elClass('span', 'code', r.course || pname(r.programme)));
+          li.appendChild(linked(elClass('span', 'code', r.course || pname(r.programme)), r.url));
           if (r.title) li.appendChild(elClass('span', 'ttl', r.title));
           if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
           addDates(li, r);
-          li.appendChild(link(r.url));
           ul.appendChild(li);
         });
         sub.appendChild(ul);
@@ -229,11 +232,10 @@
       var ul = elClass('ul', '');
       byP[pk].slice().sort(function(a, b){ return (SearchRank.pos(a.course + ' ' + (a.title || ''), HL) - SearchRank.pos(b.course + ' ' + (b.title || ''), HL)) || a.course.localeCompare(b.course, 'en', { numeric: true }); }).forEach(function(r){
         var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
-        li.appendChild(elClass('span', 'code', r.course || pname(r.programme)));
+        li.appendChild(linked(elClass('span', 'code', r.course || pname(r.programme)), r.url));
         if (r.title) li.appendChild(elClass('span', 'ttl', r.title));
         if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
-          addDates(li, r);
-        li.appendChild(link(r.url));
+        addDates(li, r);
         ul.appendChild(li);
       });
       sub.appendChild(ul);
@@ -360,8 +362,7 @@
       var ul = elClass('ul', '');
       groups[g].slice().sort(function(a, b){ return a.label.localeCompare(b.label, 'en', { numeric: true }); }).forEach(function(p){
         var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
-        li.appendChild(elClass('span', '', p.label));
-        li.appendChild(link(p.url));
+        li.appendChild(linked(elClass('span', '', p.label), p.url));
         ul.appendChild(li);
       });
       box.appendChild(ul);
