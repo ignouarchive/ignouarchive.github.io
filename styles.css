@@ -1326,7 +1326,7 @@ header.top .settings-body .theme,header.top .settings-body .fb{width:100%;height
 header.top .settings-body .fb svg{width:20px;height:20px}
 /* Contact us inside the settings panel, above the feedback button. */
 header.top .settings-body .settings-contact{display:flex;flex-direction:column;gap:.25rem;padding-top:.6rem;border-top:1px solid var(--line)}
-header.top .settings-body .settings-contact h3{display:flex;align-items:center;gap:.45rem;margin:0;font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+header.top .settings-body .settings-contact h3{display:flex;align-items:center;gap:.45rem;margin:0;font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--brass)}
 header.top .settings-body .settings-contact ul{list-style:none;margin:0;padding:0}
 header.top .settings-body .settings-contact li a{display:flex;align-items:center;gap:.5rem;min-height:32px;font-size:.9rem;color:var(--ink);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-decoration-thickness:1px;text-underline-offset:3px}
 header.top .settings-body .settings-contact li svg{width:1.1rem;height:1.1rem;flex:none;margin:0}
