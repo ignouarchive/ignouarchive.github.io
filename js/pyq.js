@@ -287,7 +287,9 @@
             lst+='<li data-paper="'+esc(r[0])+'"><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
           });
           pyqLists.push(lst);
-          html+='<details class="pyq-course" data-course="'+esc(c)+'" data-k="'+(pyqLists.length-1)+'"><summary>'+esc(c)+'</summary><ul class="res"></ul></details>';
+          var nPap=groups[c].length, sessTxt=groups[c].map(function(r){ return label(r[0]); }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join(', ');
+          var word=nPap===1 ? (tx('paperWord')||'paper') : (tx('papersWord')||'papers');
+          html+='<details class="pyq-course" data-course="'+esc(c)+'" data-k="'+(pyqLists.length-1)+'"><summary><b class="pc-code">'+esc(c)+'</b><span class="pc-main"><span class="pc-n">'+nPap+' '+esc(word)+'</span><small>'+esc(sessTxt)+'</small></span></summary><ul class="res"></ul></details>';
         });
         html+='</details>';
       });

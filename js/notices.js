@@ -183,6 +183,23 @@
         seenId[base] = (seenId[base] || 0) + 1;
         n._id = seenId[base] > 1 ? base + '-' + seenId[base] : base;
       });
+      // Find tab: the three newest notices, with a link to the full list.
+      (function(){
+        var box = document.getElementById('latestNotices');
+        if (!box) return;
+        var old = box.querySelector('.latest-list'); if (old) old.remove();
+        var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var ul = document.createElement('ul'); ul.className = 'latest-list';
+        all.slice(0, 3).forEach(function(n){
+          var li = document.createElement('li');
+          var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(n.date || '');
+          var d = document.createElement('span'); d.className = 'latest-date'; d.textContent = m ? (parseInt(m[3], 10) + ' ' + MON[parseInt(m[2], 10) - 1]) : (n.date || '');
+          var a = document.createElement('a'); a.href = '#notices'; a.textContent = n.title || '';
+          li.appendChild(d); li.appendChild(a); ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        box.hidden = !all.length;
+      })();
       fillSelects(v[1].centres || []);
       // A shared notice link (?item=) clears the filters, then highlights that notice.
       var itemId = new URLSearchParams(location.search).get('item');

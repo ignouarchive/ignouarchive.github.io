@@ -306,6 +306,10 @@
     var exact = !!term && data.master.some(function(r){ return codeMatch(r, term); });
     var rows = pool.filter(function(r){
       if (p && (r.programme || '').split(/,\s*/).indexOf(p) === -1) return false;
+      // Current = offered in a current session (July 2026, January 2027); Earlier years = all others.
+      var isCur = (r.sessions || '').split(/,\s*/).some(function(t){ return CURRENT_SESSIONS.indexOf(t) !== -1; });
+      if (scope === 'current' && !isCur) return false;
+      if (scope === 'earlier' && isCur) return false;
       if (s && (r.sessions || '').split(/,\s*/).indexOf(s) === -1) return false;
       if (m && !hasMedium(r, m)) return false;
       if (!term) return true;
@@ -370,6 +374,14 @@
     });
   }
 
+  var scope = 'current';
+  var CURRENT_SESSIONS = ['July 2026', 'January 2027'];
+  function setScope(v){
+    scope = v;
+    document.getElementById('as-current').setAttribute('aria-pressed', String(v === 'current'));
+    document.getElementById('as-earlier').setAttribute('aria-pressed', String(v === 'earlier'));
+    renderAssignments();
+  }
   function setView(v){
     view = v;
     vCourse.setAttribute('aria-pressed', String(v === 'course'));
@@ -405,6 +417,8 @@
   sel.addEventListener('change', renderAssignments);
   med.addEventListener('change', renderAssignments);
   document.getElementById('aclear').addEventListener('click', function(){ q.value=''; prog.value=''; sel.value=''; med.value=''; [prog, sel, med].forEach(function(x){ x.dispatchEvent(new Event('change')); }); renderAssignments(); renderProgPages(); });
+  document.getElementById('as-current').addEventListener('click', function(){ setScope('current'); });
+  document.getElementById('as-earlier').addEventListener('click', function(){ setScope('earlier'); });
   vCourse.addEventListener('click', function(){ setView('course'); });
   vSession.addEventListener('click', function(){ setView('session'); });
 
