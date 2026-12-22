@@ -1014,6 +1014,17 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
 .grp-list{list-style:none;margin:0;padding:0}
 .grp-list li + li{border-top:1px dashed var(--line)}
 #res li.ingrp{display:none}
+/* Blocks and units under a course row (MEG-01 so far). The nested links must not take the row link's icon, chevron or grid. */
+#res li > details.parts{border:0;padding:0 1rem .85rem 4.3rem;margin:0}
+#res li > details.parts > summary{font:600 .85rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted);padding:.2rem 0;cursor:pointer}
+#res li > details.parts[open] > summary{color:var(--ink)}
+#res li .parts-list{display:grid;gap:.55rem;margin-top:.35rem}
+#res li .parts a{min-height:0;background:none}
+#res li .part > a{display:block;font-weight:600;font-size:.88rem;color:var(--ink);padding:.15rem 0}
+#res li .part-units{display:flex;flex-wrap:wrap;gap:.25rem .55rem;margin-top:.2rem;padding-inline-start:.9rem}
+#res li .part-units a{display:block;font-size:.84rem;color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:.1rem 0;background:none}
+#res li .parts a::before,#res li .parts a::after{content:none;display:none}
+#res li .parts a:hover{background:none}
 /* Search and course index: programme-group header, code column, title with programme name */
 .grp{margin:0 0 .6rem;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .grp[hidden]{display:none}

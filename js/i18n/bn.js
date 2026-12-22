@@ -6,6 +6,7 @@ window.UI_LANG_DATA["bn"]={
     "findPh": "কোর্স কোড, প্রোগ্রাম বা শহর",
     "shareTitle": "এই পাতাটি শেয়ার করুন",
     "shareItem": "এই আইটেমের লিংক কপি করুন",
+    "blocksUnits": "ব্লক ও ইউনিট",
     "settingsLabel": "সেটিংস",
     "navMain": "মূল",
     "cityAria": "শহর অনুসারে আঞ্চলিক কেন্দ্র খুঁজুন",

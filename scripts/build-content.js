@@ -88,7 +88,18 @@ function renderCourse(r) {
   const title = esc(r.title).replace(/\/(?! )/g, '/&#8203;');
   const body = `<b>${esc(r.code)}</b>${small}<span>${title}</span>`;
   // A row without a url is shown as plain text, not a link.
-  return r.url ? `${open}<a ${ext(r.url)}>${body}</a></li>` : `${open}${body}</li>`;
+  const link = r.url ? `<a ${ext(r.url)}>${body}</a>` : body;
+  return `${open}${link}${r.parts ? renderParts(r.parts) : ''}</li>`;
+}
+
+// Blocks and units of a course, under its row. Nested links are <a> inside a <details>, not <li>,
+// so the row count in #res stays one per course.
+function renderParts(parts) {
+  const blocks = parts.map((b) => {
+    const units = b.units.map((u) => `<a ${ext(u.url)}>${esc(u.title)}</a>`).join('');
+    return `<div class="part"><a ${ext(b.url)}>${esc(b.title)}</a><div class="part-units">${units}</div></div>`;
+  }).join('');
+  return `<details class="parts"><summary data-i18n="blocksUnits">Blocks and units</summary><div class="parts-list">${blocks}</div></details>`;
 }
 
 // The rows are fetched on first use (js/search-tabs.js), so they stay out of the page's first load.

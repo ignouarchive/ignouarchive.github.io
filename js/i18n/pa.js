@@ -6,6 +6,7 @@ window.UI_LANG_DATA["pa"]={
     "findPh": "ਕੋਰਸ ਕੋਡ, ਪ੍ਰੋਗਰਾਮ ਜਾਂ ਸ਼ਹਿਰ",
     "shareTitle": "ਇਹ ਪੰਨਾ ਸਾਂਝਾ ਕਰੋ",
     "shareItem": "ਇਸ ਆਈਟਮ ਦਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ",
+    "blocksUnits": "ਬਲਾਕ ਅਤੇ ਯੂਨਿਟ",
     "settingsLabel": "ਸੈਟਿੰਗਾਂ",
     "navMain": "ਮੁੱਖ",
     "cityAria": "ਸ਼ਹਿਰ ਅਨੁਸਾਰ ਖੇਤਰੀ ਕੇਂਦਰ ਲੱਭੋ",

@@ -6,6 +6,7 @@ window.UI_LANG_DATA["mr"]={
     "findPh": "कोर्स कोड, प्रोग्राम किंवा शहर",
     "shareTitle": "हे पृष्ठ शेअर करा",
     "shareItem": "या आयटमची लिंक कॉपी करा",
+    "blocksUnits": "ब्लॉक आणि घटक",
     "settingsLabel": "सेटिंग्ज",
     "navMain": "मुख्य",
     "cityAria": "शहरानुसार प्रादेशिक केंद्र शोधा",

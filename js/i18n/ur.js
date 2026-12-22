@@ -6,6 +6,7 @@ window.UI_LANG_DATA["ur"]={
     "findPh": "کورس کوڈ، پروگرام یا شہر",
     "shareTitle": "یہ صفحہ شیئر کریں",
     "shareItem": "اس آئٹم کا لنک کاپی کریں",
+    "blocksUnits": "بلاکس اور یونٹس",
     "settingsLabel": "ترتیبات",
     "navMain": "مرکزی",
     "cityAria": "شہر کے لحاظ سے علاقائی مرکز تلاش کریں",

@@ -6755,91 +6755,3128 @@
   "progs": "MAEG MAEGOY MEG MEGOL PGDBLT",
   "url": "https://egyankosh.ac.in/handle/123456789/21560",
   "code": "MEG-01",
-  "title": "British Poetry"
+  "title": "British Poetry",
+  "parts": [
+   {
+    "title": "Block-1",
+    "url": "https://egyankosh.ac.in/handle/123456789/21565",
+    "units": [
+     {
+      "title": "Unit-1 From the Evaluation of Portraits towards the Explication of Poems",
+      "url": "https://egyankosh.ac.in/handle/123456789/22127"
+     },
+     {
+      "title": "Unit-2 A Prelude to the Study of Poetry",
+      "url": "https://egyankosh.ac.in/handle/123456789/22130"
+     },
+     {
+      "title": "Unit-3 The Age of Chaucer",
+      "url": "https://egyankosh.ac.in/handle/123456789/22134"
+     },
+     {
+      "title": "Unit-4 Chaucer's Poetry: A General survey",
+      "url": "https://egyankosh.ac.in/handle/123456789/22136"
+     },
+     {
+      "title": "Unit-5 The General Prologue to The Canterbury Tales",
+      "url": "https://egyankosh.ac.in/handle/123456789/22142"
+     },
+     {
+      "title": "Unit-6 A Study of 'The Nonnes Preests Tale'-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22145"
+     },
+     {
+      "title": "Unit-7 A Study of 'The Nonnes Preests Tale'-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22147"
+     }
+    ]
+   },
+   {
+    "title": "Block-2",
+    "url": "https://egyankosh.ac.in/handle/123456789/21566",
+    "units": [
+     {
+      "title": "Unit-8 The Renaissance",
+      "url": "https://egyankosh.ac.in/handle/123456789/22151"
+     },
+     {
+      "title": "Unit-9 Edmund Spenser",
+      "url": "https://egyankosh.ac.in/handle/123456789/22154"
+     },
+     {
+      "title": "Unit-10 Spenser's Poetry- I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22157"
+     },
+     {
+      "title": "Unit-11 Spenser's Poetry-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22158"
+     }
+    ]
+   },
+   {
+    "title": "Block-3",
+    "url": "https://egyankosh.ac.in/handle/123456789/21567",
+    "units": [
+     {
+      "title": "Unit-12 Poetry and Society in the seventeenth Century (Pre- Restoration)",
+      "url": "https://egyankosh.ac.in/handle/123456789/22161"
+     },
+     {
+      "title": "Unit-13 John Donne: Portrait of the Man, His Thematic and Technical Innovations and textual study of four Love Poems",
+      "url": "https://egyankosh.ac.in/handle/123456789/22164"
+     },
+     {
+      "title": "Unit-14 John Donne: Further explorations into Poems of Love and Faith",
+      "url": "https://egyankosh.ac.in/handle/123456789/22167"
+     },
+     {
+      "title": "Unit-15 George Herbert: A Study of Poems",
+      "url": "https://egyankosh.ac.in/handle/123456789/22169"
+     },
+     {
+      "title": "Unit-16 Andrew Marvell: A Study of his Poems",
+      "url": "https://egyankosh.ac.in/handle/123456789/22171"
+     }
+    ]
+   },
+   {
+    "title": "Block-4",
+    "url": "https://egyankosh.ac.in/handle/123456789/21568",
+    "units": [
+     {
+      "title": "Unit-17 The Late Renaissance",
+      "url": "https://egyankosh.ac.in/handle/123456789/22173"
+     },
+     {
+      "title": "Unit-18 Milton: The Life",
+      "url": "https://egyankosh.ac.in/handle/123456789/22175"
+     },
+     {
+      "title": "Unit-19 A Survey of Milton's lesser Poems and Prose",
+      "url": "https://egyankosh.ac.in/handle/123456789/22176"
+     },
+     {
+      "title": "Unit-20 ‘On the Morning of Christ’s Nativity’ and ’Lycidas’",
+      "url": "https://egyankosh.ac.in/handle/123456789/22179"
+     },
+     {
+      "title": "Unit-21 ‘L’Allegro’, ‘Il Penseroso’ and the Sonnets",
+      "url": "https://egyankosh.ac.in/handle/123456789/22181"
+     }
+    ]
+   },
+   {
+    "title": "Block-5",
+    "url": "https://egyankosh.ac.in/handle/123456789/21569",
+    "units": [
+     {
+      "title": "Unit-22 The Age of Dryden",
+      "url": "https://egyankosh.ac.in/handle/123456789/22182"
+     },
+     {
+      "title": "Unit-23 John Dryden",
+      "url": "https://egyankosh.ac.in/handle/123456789/22183"
+     },
+     {
+      "title": "Unit-24 Mac Flecknoe",
+      "url": "https://egyankosh.ac.in/handle/123456789/22185"
+     },
+     {
+      "title": "Unit-25 Pope: A Background to An Epistle to Dr. Arbuthnot",
+      "url": "https://egyankosh.ac.in/handle/123456789/22187"
+     },
+     {
+      "title": "Unit-26 Pope: The Study of An Epistle to Dr. Arbuthnot",
+      "url": "https://egyankosh.ac.in/handle/123456789/22189"
+     }
+    ]
+   },
+   {
+    "title": "Block-6",
+    "url": "https://egyankosh.ac.in/handle/123456789/21570",
+    "units": [
+     {
+      "title": "Unit-27 Introduction to Romantic Poetry",
+      "url": "https://egyankosh.ac.in/handle/123456789/22190"
+     },
+     {
+      "title": "Unit-28 William Blake",
+      "url": "https://egyankosh.ac.in/handle/123456789/22192"
+     },
+     {
+      "title": "Unit-29 Wordsworth's The Prelude Book I: A Critical Analysis",
+      "url": "https://egyankosh.ac.in/handle/123456789/22194"
+     },
+     {
+      "title": "Unit-30 Coleridge: Kubla Khan & 'Dejection': An Ode",
+      "url": "https://egyankosh.ac.in/handle/123456789/22195"
+     }
+    ]
+   },
+   {
+    "title": "Block-7",
+    "url": "https://egyankosh.ac.in/handle/123456789/21571",
+    "units": [
+     {
+      "title": "Unit-31 The Poet of Volcanic Hope: P.B. Shelley",
+      "url": "https://egyankosh.ac.in/handle/123456789/22197"
+     },
+     {
+      "title": "Unit-32 A Study of The Triumph of Life",
+      "url": "https://egyankosh.ac.in/handle/123456789/22198"
+     },
+     {
+      "title": "Unit-33 Keats: Hyperion: A Fragment-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22200"
+     },
+     {
+      "title": "Unit-34 Keats: Hyperion: A Fragment-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22202"
+     },
+     {
+      "title": "Unit-35 The Romantic Age: A Review",
+      "url": "https://egyankosh.ac.in/handle/123456789/22203"
+     }
+    ]
+   },
+   {
+    "title": "Block-8",
+    "url": "https://egyankosh.ac.in/handle/123456789/21572",
+    "units": [
+     {
+      "title": "Unit-36 The Victorian Age: Selected Studies",
+      "url": "https://egyankosh.ac.in/handle/123456789/22205"
+     },
+     {
+      "title": "Unit-37 Robert Browning: Life and Aspirations",
+      "url": "https://egyankosh.ac.in/handle/123456789/22206"
+     },
+     {
+      "title": "Unit-38 Robert Browning: Two Early Poems",
+      "url": "https://egyankosh.ac.in/handle/123456789/22208"
+     },
+     {
+      "title": "Unit-39 Two Poems From Men and Women (1855)",
+      "url": "https://egyankosh.ac.in/handle/123456789/22209"
+     },
+     {
+      "title": "Unit-40 The Pre-Raphaelite Brotherhood: Dante Gabriel Rossetti",
+      "url": "https://egyankosh.ac.in/handle/123456789/22210"
+     },
+     {
+      "title": "Unit-41 Oscar Wilde: The Ballad of Reading Goal",
+      "url": "https://egyankosh.ac.in/handle/123456789/22213"
+     }
+    ]
+   },
+   {
+    "title": "Block-9",
+    "url": "https://egyankosh.ac.in/handle/123456789/21574",
+    "units": [
+     {
+      "title": "Unit-42 Modern British Poetry: An introduction",
+      "url": "https://egyankosh.ac.in/handle/123456789/22217"
+     },
+     {
+      "title": "Unit-43 W.B. Yeats: Background, system and Poetic Career Until",
+      "url": "https://egyankosh.ac.in/handle/123456789/22219"
+     },
+     {
+      "title": "Unit-44 The Eater Poetry of W.B. Yeats",
+      "url": "https://egyankosh.ac.in/handle/123456789/22221"
+     },
+     {
+      "title": "Unit-45 T.S.Eliot: The Waste Land-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22223"
+     },
+     {
+      "title": "Unit-46 T.S.Eliot: The Waste Land-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22225"
+     },
+     {
+      "title": "Unit-47 T.S.Eliot: The Waste Land-III",
+      "url": "https://egyankosh.ac.in/handle/123456789/22228"
+     }
+    ]
+   },
+   {
+    "title": "Block-10",
+    "url": "https://egyankosh.ac.in/handle/123456789/21575",
+    "units": [
+     {
+      "title": "Unit-48 Dylan Thomas",
+      "url": "https://egyankosh.ac.in/handle/123456789/22230"
+     },
+     {
+      "title": "Unit-49 Philip Larkin and Movement Poetry",
+      "url": "https://egyankosh.ac.in/handle/123456789/22232"
+     },
+     {
+      "title": "Unit-50 Sylvia Plath and Confessional Poetry",
+      "url": "https://egyankosh.ac.in/handle/123456789/22233"
+     },
+     {
+      "title": "Unit-51 So! Now! What is Poetry ? Once again: A Symposium",
+      "url": "https://egyankosh.ac.in/handle/123456789/22234"
+     },
+     {
+      "title": "Unit-52 Essays and Evaluations",
+      "url": "https://egyankosh.ac.in/handle/123456789/22235"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MEG MEGOL",
   "url": "https://egyankosh.ac.in/handle/123456789/21561",
   "code": "MEG-02",
-  "title": "British Drama"
+  "title": "British Drama",
+  "parts": [
+   {
+    "title": "Block-1 Christopher Marlowe : Doctor Faustus",
+    "url": "https://egyankosh.ac.in/handle/123456789/21576",
+    "units": [
+     {
+      "title": "Unit-1 Christopher Marlowe And The Elizabethan Drama",
+      "url": "https://egyankosh.ac.in/handle/123456789/22245"
+     },
+     {
+      "title": "Unit-2 The Tragic Drama of Doctor Faustus",
+      "url": "https://egyankosh.ac.in/handle/123456789/22249"
+     },
+     {
+      "title": "Unit-3 Irony And The Tragic Dilemma In Doctor Faustus",
+      "url": "https://egyankosh.ac.in/handle/123456789/22250"
+     },
+     {
+      "title": "Unit-4 The Renaissance And Reformation In Doctor Faustus",
+      "url": "https://egyankosh.ac.in/handle/123456789/22252"
+     },
+     {
+      "title": "Unit-5 Dramatic Poetry In Doctor Faustus",
+      "url": "https://egyankosh.ac.in/handle/123456789/22254"
+     },
+     {
+      "title": "Unit-6 The Performance Of Doctor Faustus",
+      "url": "https://egyankosh.ac.in/handle/123456789/22257"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 William Shakespeare : A Midsummer Night's Dream",
+    "url": "https://egyankosh.ac.in/handle/123456789/21578",
+    "units": [
+     {
+      "title": "Unit-1 Background : Performance",
+      "url": "https://egyankosh.ac.in/handle/123456789/22259"
+     },
+     {
+      "title": "Unit-2 Romantic Comedy and the Language of the Play",
+      "url": "https://egyankosh.ac.in/handle/123456789/22260"
+     },
+     {
+      "title": "Unit-3 A Midsummer Night's Dream-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22262"
+     },
+     {
+      "title": "Unit-3 A Midsummer Night's Dream-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22263"
+     },
+     {
+      "title": "Unit-5 The Mechanicals",
+      "url": "https://egyankosh.ac.in/handle/123456789/22266"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 William Shakespeare : Hamlet",
+    "url": "https://egyankosh.ac.in/handle/123456789/21579",
+    "units": [
+     {
+      "title": "Unit-1 Background",
+      "url": "https://egyankosh.ac.in/handle/123456789/22269"
+     },
+     {
+      "title": "Unit-2 Interpretations",
+      "url": "https://egyankosh.ac.in/handle/123456789/22271"
+     },
+     {
+      "title": "Unit-3 Language of Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/22272"
+     },
+     {
+      "title": "Unit-4 Hamlet : Other Dimensions",
+      "url": "https://egyankosh.ac.in/handle/123456789/22274"
+     },
+     {
+      "title": "Unit-5 \"The World As Stage\" : Wider Perspective",
+      "url": "https://egyankosh.ac.in/handle/123456789/22275"
+     },
+     {
+      "title": "Unit-6 Current Critical Approaches to Hamlet",
+      "url": "https://egyankosh.ac.in/handle/123456789/22277"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 Ben Jonson : The Alchemist",
+    "url": "https://egyankosh.ac.in/handle/123456789/21580",
+    "units": [
+     {
+      "title": "Unit-1 The Dramatic Career of Ben Jonson",
+      "url": "https://egyankosh.ac.in/handle/123456789/22280"
+     },
+     {
+      "title": "Unit-2 Jonsonian Comedy and The Alchemist",
+      "url": "https://egyankosh.ac.in/handle/123456789/22283"
+     },
+     {
+      "title": "Unit-3 The Structure of The Alchemist",
+      "url": "https://egyankosh.ac.in/handle/123456789/22284"
+     },
+     {
+      "title": "Unit-4 The Alchemist in the Theatre",
+      "url": "https://egyankosh.ac.in/handle/123456789/22287"
+     },
+     {
+      "title": "Unit-5 Characterization and Language",
+      "url": "https://egyankosh.ac.in/handle/123456789/22289"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 The Playboy of the Western World",
+    "url": "https://egyankosh.ac.in/handle/123456789/21601",
+    "units": [
+     {
+      "title": "Unit-1 Background to the Playboy",
+      "url": "https://egyankosh.ac.in/handle/123456789/22292"
+     },
+     {
+      "title": "Unit-2 Critical Annotations to the Playboy",
+      "url": "https://egyankosh.ac.in/handle/123456789/22294"
+     },
+     {
+      "title": "Unit-3 Close Analysis of the Playboy",
+      "url": "https://egyankosh.ac.in/handle/123456789/22297"
+     },
+     {
+      "title": "Unit-4 The Playboy: A Discussion",
+      "url": "https://egyankosh.ac.in/handle/123456789/22300"
+     },
+     {
+      "title": "Unit-5 The Playboy: A Discussion (contd.)",
+      "url": "https://egyankosh.ac.in/handle/123456789/22303"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 Bernard Shaw: Pygmalion",
+    "url": "https://egyankosh.ac.in/handle/123456789/21602",
+    "units": [
+     {
+      "title": "Unit-1 Background of English Drama from the Restoration Period to Bernard Shaw",
+      "url": "https://egyankosh.ac.in/handle/123456789/22304"
+     },
+     {
+      "title": "Unit-2 Pygmalion : Themes and Issues",
+      "url": "https://egyankosh.ac.in/handle/123456789/22306"
+     },
+     {
+      "title": "Unit-3 Dramatic Structure and Mingling of Genres",
+      "url": "https://egyankosh.ac.in/handle/123456789/22308"
+     },
+     {
+      "title": "Unit-4 Language and Style",
+      "url": "https://egyankosh.ac.in/handle/123456789/22309"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 T.S. Eliot: Murder in the Cathedral",
+    "url": "https://egyankosh.ac.in/handle/123456789/21603",
+    "units": [
+     {
+      "title": "Unit-1 T.S.Eliot's Essays And Other Works Related to the Play",
+      "url": "https://egyankosh.ac.in/handle/123456789/22312"
+     },
+     {
+      "title": "Unit-2 Background, Production and Performance History",
+      "url": "https://egyankosh.ac.in/handle/123456789/22315"
+     },
+     {
+      "title": "Unit-3 Critical Approaches to Play-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22318"
+     },
+     {
+      "title": "Unit-4 Critical Approaches to Play-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22321"
+     },
+     {
+      "title": "Unit-5 General Comments and other Reading",
+      "url": "https://egyankosh.ac.in/handle/123456789/22323"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 John Osborne: Look In Anger",
+    "url": "https://egyankosh.ac.in/handle/123456789/21605",
+    "units": [
+     {
+      "title": "Unit-1 Background to the Play",
+      "url": "https://egyankosh.ac.in/handle/123456789/22325"
+     },
+     {
+      "title": "Unit-2 The Characters",
+      "url": "https://egyankosh.ac.in/handle/123456789/22327"
+     },
+     {
+      "title": "Unit-3 Language and Speech in Look Back in Anger",
+      "url": "https://egyankosh.ac.in/handle/123456789/22330"
+     },
+     {
+      "title": "Unit-4 Critical Approaches in Look Back in Anger",
+      "url": "https://egyankosh.ac.in/handle/123456789/22331"
+     },
+     {
+      "title": "Unit-5 Anger and After: The Play's Subsequent Importance",
+      "url": "https://egyankosh.ac.in/handle/123456789/22333"
+     }
+    ]
+   },
+   {
+    "title": "Block-9 Samuel Beckett: Waiting for Godot",
+    "url": "https://egyankosh.ac.in/handle/123456789/21607",
+    "units": [
+     {
+      "title": "Unit-1 Waiting for Godot: An Avant Garde Play",
+      "url": "https://egyankosh.ac.in/handle/123456789/22336"
+     },
+     {
+      "title": "Unit-2 Godot: A Critical Analysis- I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22338"
+     },
+     {
+      "title": "Unit-3 Critical Analysis- II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22341"
+     },
+     {
+      "title": "Unit-4 Themes and Issues- I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22344"
+     },
+     {
+      "title": "Unit-5 Themes and Issues- II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22345"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MEG MEGOL PGDBLT PGDNOV",
   "url": "https://egyankosh.ac.in/handle/123456789/21562",
   "code": "MEG-03",
-  "title": "British Novel"
+  "title": "British Novel",
+  "parts": [
+   {
+    "title": "Block-1 Henry Fielding: Tom Jones",
+    "url": "https://egyankosh.ac.in/handle/123456789/21609",
+    "units": [
+     {
+      "title": "Unit-1 Some Aspects of Fiction",
+      "url": "https://egyankosh.ac.in/handle/123456789/22349"
+     },
+     {
+      "title": "Unit-2 As We First Read Tom Jones",
+      "url": "https://egyankosh.ac.in/handle/123456789/22350"
+     },
+     {
+      "title": "Unit-3 Important Thematic Areas in Tom Jones",
+      "url": "https://egyankosh.ac.in/handle/123456789/22352"
+     },
+     {
+      "title": "Unit-4 Characters as Characterisations",
+      "url": "https://egyankosh.ac.in/handle/123456789/27924"
+     },
+     {
+      "title": "Unit-5 Artistic Unity or Socio-Cultural Concerns?",
+      "url": "https://egyankosh.ac.in/handle/123456789/22355"
+     },
+     {
+      "title": "Unit-6 Feminist Concerns in Fielding",
+      "url": "https://egyankosh.ac.in/handle/123456789/22356"
+     },
+     {
+      "title": "Unit-7 Some Critical Opinions on Tom Jones",
+      "url": "https://egyankosh.ac.in/handle/123456789/22358"
+     },
+     {
+      "title": "Unit-8 Narration in Fiction and Third World Preferences",
+      "url": "https://egyankosh.ac.in/handle/123456789/22360"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 Jane Austen: Pride and Prejudice",
+    "url": "https://egyankosh.ac.in/handle/123456789/21611",
+    "units": [
+     {
+      "title": "Unit-1 The Novel in its Context",
+      "url": "https://egyankosh.ac.in/handle/123456789/22362"
+     },
+     {
+      "title": "Unit-2 Main Themes in Pride and Prejudice-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22364"
+     },
+     {
+      "title": "Unit-3 Main Themes in Pride and Prejudice-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22366"
+     },
+     {
+      "title": "Unit-4 Characters in the Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/22368"
+     },
+     {
+      "title": "Unit-5 The Narrative of Pride and Prejudice",
+      "url": "https://egyankosh.ac.in/handle/123456789/22369"
+     },
+     {
+      "title": "Unit-6 Critical Perspectives",
+      "url": "https://egyankosh.ac.in/handle/123456789/22370"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 Wuthering Heights",
+    "url": "https://egyankosh.ac.in/handle/123456789/21612",
+    "units": [
+     {
+      "title": "Unit-1 Background to Wuthering Heights",
+      "url": "https://egyankosh.ac.in/handle/123456789/22376"
+     },
+     {
+      "title": "Unit-2 The Problem of Narrative",
+      "url": "https://egyankosh.ac.in/handle/123456789/22378"
+     },
+     {
+      "title": "Unit-3 'Gift of God' : Heathcliff",
+      "url": "https://egyankosh.ac.in/handle/123456789/22380"
+     },
+     {
+      "title": "Unit-4 'You Look Like A Lady Now' : Significance of Catherine",
+      "url": "https://egyankosh.ac.in/handle/123456789/22382"
+     },
+     {
+      "title": "Unit-5 Wuthering Heights : One Hundred and Fifty Years",
+      "url": "https://egyankosh.ac.in/handle/123456789/22384"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 Charles Dicknens: Great Expectations",
+    "url": "https://egyankosh.ac.in/handle/123456789/21614",
+    "units": [
+     {
+      "title": "Unit-1 Background",
+      "url": "https://egyankosh.ac.in/handle/123456789/22387"
+     },
+     {
+      "title": "Unit-2 Great Expectations and Self-Improvement",
+      "url": "https://egyankosh.ac.in/handle/123456789/22391"
+     },
+     {
+      "title": "Unit-3 Improvement Or Disintegration?",
+      "url": "https://egyankosh.ac.in/handle/123456789/22392"
+     },
+     {
+      "title": "Unit-4 Great Expectations And The Fairytale",
+      "url": "https://egyankosh.ac.in/handle/123456789/22395"
+     },
+     {
+      "title": "Unit-5 Crime And Respectability",
+      "url": "https://egyankosh.ac.in/handle/123456789/22397"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 George Eliot: Middlemarch",
+    "url": "https://egyankosh.ac.in/handle/123456789/21616",
+    "units": [
+     {
+      "title": "Unit-1 Approaching The Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/22401"
+     },
+     {
+      "title": "Unit-2 Themes, Characters, Techniques",
+      "url": "https://egyankosh.ac.in/handle/123456789/22403"
+     },
+     {
+      "title": "Unit-3 Philosophical Underpinnings",
+      "url": "https://egyankosh.ac.in/handle/123456789/22404"
+     },
+     {
+      "title": "Unit-4 Eliot's Perspectives",
+      "url": "https://egyankosh.ac.in/handle/123456789/22405"
+     },
+     {
+      "title": "Unit-5 The Finale",
+      "url": "https://egyankosh.ac.in/handle/123456789/22406"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 Joseph Conrad: heart of darkness",
+    "url": "https://egyankosh.ac.in/handle/123456789/21617",
+    "units": [
+     {
+      "title": "Unit-1 His Story and History",
+      "url": "https://egyankosh.ac.in/handle/123456789/22407"
+     },
+     {
+      "title": "Unit-2 Literary Analysis-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22408"
+     },
+     {
+      "title": "Unit-3 Literary Analysis-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22409"
+     },
+     {
+      "title": "Unit-4 Race, Empire, Gender in Heart of Darkness",
+      "url": "https://egyankosh.ac.in/handle/123456789/22410"
+     },
+     {
+      "title": "Unit-5 The Lengthening Shadow",
+      "url": "https://egyankosh.ac.in/handle/123456789/22411"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 James Joyce: A Portrait of The Artist As A Young Man",
+    "url": "https://egyankosh.ac.in/handle/123456789/21619",
+    "units": [
+     {
+      "title": "Unit-1 Contexts",
+      "url": "https://egyankosh.ac.in/handle/123456789/22414"
+     },
+     {
+      "title": "Unit-2 Genre, Overall Structure and Point of View",
+      "url": "https://egyankosh.ac.in/handle/123456789/22416"
+     },
+     {
+      "title": "Unit-3 Stephen's Growth and Personality",
+      "url": "https://egyankosh.ac.in/handle/123456789/22418"
+     },
+     {
+      "title": "Unit-4 Technique",
+      "url": "https://egyankosh.ac.in/handle/123456789/22420"
+     },
+     {
+      "title": "Unit-5 Critical Perspectives : A Brief Selective Overview",
+      "url": "https://egyankosh.ac.in/handle/123456789/22422"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 Edward Morgan Forester: A Passage to India",
+    "url": "https://egyankosh.ac.in/handle/123456789/21621",
+    "units": [
+     {
+      "title": "Unit-1 Passages to India",
+      "url": "https://egyankosh.ac.in/handle/123456789/22424"
+     },
+     {
+      "title": "Unit-2 Representations of India (A): Approaches to the Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/22427"
+     },
+     {
+      "title": "Unit-3 History and A Passage to India",
+      "url": "https://egyankosh.ac.in/handle/123456789/22429"
+     },
+     {
+      "title": "Unit-4 Race Class and Gender in A Passage to India",
+      "url": "https://egyankosh.ac.in/handle/123456789/22432"
+     },
+     {
+      "title": "Unit-5 Representations of India (B): Religions in the Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/22434"
+     },
+     {
+      "title": "Unit-6 Passages from India",
+      "url": "https://egyankosh.ac.in/handle/123456789/22436"
+     }
+    ]
+   },
+   {
+    "title": "Block-9 Muriel Sprak: The prime of Miss Jean Brodie",
+    "url": "https://egyankosh.ac.in/handle/123456789/21622",
+    "units": [
+     {
+      "title": "Unit-1 The English Novel: Modernism and After",
+      "url": "https://egyankosh.ac.in/handle/123456789/22438"
+     },
+     {
+      "title": "Unit-2 Muriel Spark : Her life, her Works, and the Text",
+      "url": "https://egyankosh.ac.in/handle/123456789/22440"
+     },
+     {
+      "title": "Unit-3 Analysing the Text-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22441"
+     },
+     {
+      "title": "Unit-4 Analysing the Text-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22444"
+     },
+     {
+      "title": "Unit-5 The English Novel: 1960s and After",
+      "url": "https://egyankosh.ac.in/handle/123456789/22446"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MEG",
   "url": "https://egyankosh.ac.in/handle/123456789/21563",
   "code": "MEG-04",
-  "title": "Aspects of Language"
+  "title": "Aspects of Language",
+  "parts": [
+   {
+    "title": "Block-1 What is Language?",
+    "url": "https://egyankosh.ac.in/handle/123456789/21623",
+    "units": [
+     {
+      "title": "Unit-1 The Nature of Language",
+      "url": "https://egyankosh.ac.in/handle/123456789/22459"
+     },
+     {
+      "title": "Unit-2 Looking at Data-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22462"
+     },
+     {
+      "title": "Unit-3 Looking at Data-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22465"
+     },
+     {
+      "title": "Unit-4 Language and Thought",
+      "url": "https://egyankosh.ac.in/handle/123456789/22468"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 History of English Language",
+    "url": "https://egyankosh.ac.in/handle/123456789/21624",
+    "units": [
+     {
+      "title": "Unit-1 An Introduction",
+      "url": "https://egyankosh.ac.in/handle/123456789/22470"
+     },
+     {
+      "title": "Unit-2 Changes in Sounds and Spelling",
+      "url": "https://egyankosh.ac.in/handle/123456789/22472"
+     },
+     {
+      "title": "Unit-3 Changes in Vocabulary",
+      "url": "https://egyankosh.ac.in/handle/123456789/22475"
+     },
+     {
+      "title": "Unit-4 Changes in Grammar",
+      "url": "https://egyankosh.ac.in/handle/123456789/22478"
+     }
+    ]
+   },
+   {
+    "title": "Block-3(A) English Phonetics and Phonology-I",
+    "url": "https://egyankosh.ac.in/handle/123456789/21629",
+    "units": [
+     {
+      "title": "Unit-1 The Speech Mechanism",
+      "url": "https://egyankosh.ac.in/handle/123456789/22485"
+     },
+     {
+      "title": "Unit-2 The Description and Classification of Consonants and Vowels",
+      "url": "https://egyankosh.ac.in/handle/123456789/22489"
+     },
+     {
+      "title": "Unit-3 Phonetic Transcription and Phonology",
+      "url": "https://egyankosh.ac.in/handle/123456789/22490"
+     },
+     {
+      "title": "Unit-4 The Consonants of English",
+      "url": "https://egyankosh.ac.in/handle/123456789/22492"
+     }
+    ]
+   },
+   {
+    "title": "Block-3(B) English Phonetics and Phonology-II",
+    "url": "https://egyankosh.ac.in/handle/123456789/21626",
+    "units": [
+     {
+      "title": "Unit-5 The Vowels of English (R.P)",
+      "url": "https://egyankosh.ac.in/handle/123456789/22495"
+     },
+     {
+      "title": "Unit-6 Word Accent, Stress and Rhythm in Connected Speech",
+      "url": "https://egyankosh.ac.in/handle/123456789/22497"
+     },
+     {
+      "title": "Unit-7 Intonation",
+      "url": "https://egyankosh.ac.in/handle/123456789/22504"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 English Morphology",
+    "url": "https://egyankosh.ac.in/handle/123456789/21631",
+    "units": [
+     {
+      "title": "Unit-1 The Study of Words",
+      "url": "https://egyankosh.ac.in/handle/123456789/22521"
+     },
+     {
+      "title": "Unit-2 Word-formation in English-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22524"
+     },
+     {
+      "title": "Unit-3 Word-formation in English-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22526"
+     },
+     {
+      "title": "Unit-4 Word-formation in English-III",
+      "url": "https://egyankosh.ac.in/handle/123456789/22527"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 English Syntax",
+    "url": "https://egyankosh.ac.in/handle/123456789/21632",
+    "units": [
+     {
+      "title": "Unit-1 Basic Notions of Syntactic Constituents and Phrase Structure",
+      "url": "https://egyankosh.ac.in/handle/123456789/22531"
+     },
+     {
+      "title": "Unit-2 Types of Clauses and Sentences",
+      "url": "https://egyankosh.ac.in/handle/123456789/22533"
+     },
+     {
+      "title": "Unit-3 Grammatical Functions, Cases, and Thematic Roles",
+      "url": "https://egyankosh.ac.in/handle/123456789/22534"
+     },
+     {
+      "title": "Unit-4 The Syntax of Inflectional Elements: Tense & Agreement",
+      "url": "https://egyankosh.ac.in/handle/123456789/22536"
+     },
+     {
+      "title": "Unit-5 Pronouns, Reflexives, and Other Bound Elements",
+      "url": "https://egyankosh.ac.in/handle/123456789/22537"
+     },
+     {
+      "title": "Unit-6 Syntax of Scope: Adverbs, Quantifiers, and Negation",
+      "url": "https://egyankosh.ac.in/handle/123456789/22539"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 Language in Use-I",
+    "url": "https://egyankosh.ac.in/handle/123456789/21633",
+    "units": [
+     {
+      "title": "Unit-1 Introduction to Sociolinguistics",
+      "url": "https://egyankosh.ac.in/handle/123456789/22541"
+     },
+     {
+      "title": "Unit-2 Speech Community and Multilingualism",
+      "url": "https://egyankosh.ac.in/handle/123456789/22544"
+     },
+     {
+      "title": "Unit-3 Bilingualism",
+      "url": "https://egyankosh.ac.in/handle/123456789/22546"
+     },
+     {
+      "title": "Unit-4 Language Standardization",
+      "url": "https://egyankosh.ac.in/handle/123456789/22549"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 Language in Use-II",
+    "url": "https://egyankosh.ac.in/handle/123456789/21634",
+    "units": [
+     {
+      "title": "Unit-1 Multilingual Use of codes",
+      "url": "https://egyankosh.ac.in/handle/123456789/22551"
+     },
+     {
+      "title": "Unit-2 Language Planning",
+      "url": "https://egyankosh.ac.in/handle/123456789/22554"
+     },
+     {
+      "title": "Unit-3 Conversational Analysis",
+      "url": "https://egyankosh.ac.in/handle/123456789/22556"
+     },
+     {
+      "title": "Unit-4 Learner Factors in Second Language Acquisition-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22559"
+     },
+     {
+      "title": "Unit-5 Learner Factors in Second Language Acquisition-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22560"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 The Spread of english",
+    "url": "https://egyankosh.ac.in/handle/123456789/21635",
+    "units": [
+     {
+      "title": "Unit-1 Variation And Varieties",
+      "url": "https://egyankosh.ac.in/handle/123456789/22561"
+     },
+     {
+      "title": "Unit-2 Consolidation and Standardization of English",
+      "url": "https://egyankosh.ac.in/handle/123456789/22563"
+     },
+     {
+      "title": "Unit-3 The Spread and Rise of Englishes",
+      "url": "https://egyankosh.ac.in/handle/123456789/22564"
+     },
+     {
+      "title": "Unit-4 Indian English",
+      "url": "https://egyankosh.ac.in/handle/123456789/22565"
+     }
+    ]
+   },
+   {
+    "title": "Block-9 Stylistics",
+    "url": "https://egyankosh.ac.in/handle/123456789/21637",
+    "units": [
+     {
+      "title": "Unit-1 Language Variation- the context of Situation",
+      "url": "https://egyankosh.ac.in/handle/123456789/22567"
+     },
+     {
+      "title": "Unit-2 The Connection between Linguistics, Literary Criticism and Stylistics",
+      "url": "https://egyankosh.ac.in/handle/123456789/22569"
+     },
+     {
+      "title": "Unit-3 Style and Content",
+      "url": "https://egyankosh.ac.in/handle/123456789/22571"
+     },
+     {
+      "title": "Unit-4 Analysing Texts-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22576"
+     },
+     {
+      "title": "Unit-5 Analysing Texts-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22586"
+     },
+     {
+      "title": "Unit-6 Analysing Texts-III",
+      "url": "https://egyankosh.ac.in/handle/123456789/22588"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MEG MEGOL PGDAML PGDBLT PGDNLEG PGDNOV PGDWI PGDWM",
-  "url": "https://egyankosh.ac.in/handle/123456789/128649",
+  "url": "https://egyankosh.ac.in/handle/123456789/21564",
   "code": "MEG-05",
-  "title": "Literary Criticism and Theory"
+  "title": "Literary Criticism and Theory",
+  "parts": [
+   {
+    "title": "Block-1 An Introduction",
+    "url": "https://egyankosh.ac.in/handle/123456789/128713",
+    "units": [
+     {
+      "title": "Unit-1 Literature, Criticism and Theory",
+      "url": "https://egyankosh.ac.in/handle/123456789/128666"
+     },
+     {
+      "title": "Unit-2 Overview of Western Critical Thought",
+      "url": "https://egyankosh.ac.in/handle/123456789/128667"
+     },
+     {
+      "title": "Unit-3 Twentieth Century Developments",
+      "url": "https://egyankosh.ac.in/handle/123456789/128668"
+     },
+     {
+      "title": "Unit-4 The Function of Criticism",
+      "url": "https://egyankosh.ac.in/handle/123456789/128669"
+     },
+     {
+      "title": "Unit-5 Indian Aesthetics",
+      "url": "https://egyankosh.ac.in/handle/123456789/128670"
+     },
+     {
+      "title": "Unit-6 Resistance to Theory/How to Read a Reader",
+      "url": "https://egyankosh.ac.in/handle/123456789/128671"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 Classical Criticism",
+    "url": "https://egyankosh.ac.in/handle/123456789/128714",
+    "units": [
+     {
+      "title": "Unit-1 Features of Classical Criticism",
+      "url": "https://egyankosh.ac.in/handle/123456789/128672"
+     },
+     {
+      "title": "Unit-2 Plato on Imitation and Art",
+      "url": "https://egyankosh.ac.in/handle/123456789/128673"
+     },
+     {
+      "title": "Unit-3 Aristotle's Theory of Imitation",
+      "url": "https://egyankosh.ac.in/handle/123456789/128674"
+     },
+     {
+      "title": "Unit-4 Aristotle's Theory of Tragedy-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/128675"
+     },
+     {
+      "title": "Unit-5 Aristotle's Theory of Tragedy-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/128676"
+     },
+     {
+      "title": "Unit-6 Criticism as Dialogue",
+      "url": "https://egyankosh.ac.in/handle/123456789/128677"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 Romantic Criticism",
+    "url": "https://egyankosh.ac.in/handle/123456789/128715",
+    "units": [
+     {
+      "title": "Unit-1 Romanticism",
+      "url": "https://egyankosh.ac.in/handle/123456789/128678"
+     },
+     {
+      "title": "Unit-2 Words Worth: Preface to the Lyrical Ballads",
+      "url": "https://egyankosh.ac.in/handle/123456789/128679"
+     },
+     {
+      "title": "Unit-3 Coleridge: Biographia Literaria",
+      "url": "https://egyankosh.ac.in/handle/123456789/128680"
+     },
+     {
+      "title": "Unit-4 P.B.Shelley: A Defiance of Poetry",
+      "url": "https://egyankosh.ac.in/handle/123456789/128681"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 New Criticism",
+    "url": "https://egyankosh.ac.in/handle/123456789/128716",
+    "units": [
+     {
+      "title": "Unit-1 I.A.Richards",
+      "url": "https://egyankosh.ac.in/handle/123456789/128682"
+     },
+     {
+      "title": "Unit-2 T.S.Eliot",
+      "url": "https://egyankosh.ac.in/handle/123456789/128683"
+     },
+     {
+      "title": "Unit-3 F.R.Leavis",
+      "url": "https://egyankosh.ac.in/handle/123456789/128684"
+     },
+     {
+      "title": "Unit-4 John Crowe Ransom and Cleanth Brooks",
+      "url": "https://egyankosh.ac.in/handle/123456789/128685"
+     },
+     {
+      "title": "Unit-5 W.K.Wimsatt",
+      "url": "https://egyankosh.ac.in/handle/123456789/128686"
+     },
+     {
+      "title": "Unit-6 Conclusion",
+      "url": "https://egyankosh.ac.in/handle/123456789/128687"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 Marxist View of Literature",
+    "url": "https://egyankosh.ac.in/handle/123456789/128717",
+    "units": [
+     {
+      "title": "Unit-1 Marxism and Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/128688"
+     },
+     {
+      "title": "Unit-2 Society and History: Marxist View",
+      "url": "https://egyankosh.ac.in/handle/123456789/128689"
+     },
+     {
+      "title": "Unit-3 Representing and Critiquing SOCIETY: Superstructures",
+      "url": "https://egyankosh.ac.in/handle/123456789/128690"
+     },
+     {
+      "title": "Unit-4 Commitment in Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/128691"
+     },
+     {
+      "title": "Unit-5 Autonomy in Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/128692"
+     },
+     {
+      "title": "Unit-6 Literature and Ideology",
+      "url": "https://egyankosh.ac.in/handle/123456789/128693"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 Feminist Theories",
+    "url": "https://egyankosh.ac.in/handle/123456789/128718",
+    "units": [
+     {
+      "title": "Unit-1 Features of Feminist Criticism",
+      "url": "https://egyankosh.ac.in/handle/123456789/128694"
+     },
+     {
+      "title": "Unit-2 Mary Wollstonecraft: A Vindication of the Rights of woman",
+      "url": "https://egyankosh.ac.in/handle/123456789/128695"
+     },
+     {
+      "title": "Unit-3 Virginia Woolf: A Room of One's Own",
+      "url": "https://egyankosh.ac.in/handle/123456789/128696"
+     },
+     {
+      "title": "Unit-4 Simone de Beauvoir: The Second Sex",
+      "url": "https://egyankosh.ac.in/handle/123456789/128697"
+     },
+     {
+      "title": "Unit-5 Elaine Showalter: 'Feminist Criticism in the Wilderness'",
+      "url": "https://egyankosh.ac.in/handle/123456789/128698"
+     },
+     {
+      "title": "Unit-6 Feminist Concerns in India Today",
+      "url": "https://egyankosh.ac.in/handle/123456789/128699"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 Deconstruction",
+    "url": "https://egyankosh.ac.in/handle/123456789/128719",
+    "units": [
+     {
+      "title": "Unit-1 Roots: New Criticism and Structuralism",
+      "url": "https://egyankosh.ac.in/handle/123456789/128700"
+     },
+     {
+      "title": "Unit-2 Beginning Deconstruction",
+      "url": "https://egyankosh.ac.in/handle/123456789/128701"
+     },
+     {
+      "title": "Unit-3 Implications",
+      "url": "https://egyankosh.ac.in/handle/123456789/128702"
+     },
+     {
+      "title": "Unit-4 Deconstructing Poetry",
+      "url": "https://egyankosh.ac.in/handle/123456789/128703"
+     },
+     {
+      "title": "Unit-5 Deconstructing Drama",
+      "url": "https://egyankosh.ac.in/handle/123456789/128704"
+     },
+     {
+      "title": "Unit-6 Re-Assessing Deconstruction",
+      "url": "https://egyankosh.ac.in/handle/123456789/128705"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 Contemporary Literary theory",
+    "url": "https://egyankosh.ac.in/handle/123456789/128720",
+    "units": [
+     {
+      "title": "Unit-1 Some Basic Issues",
+      "url": "https://egyankosh.ac.in/handle/123456789/128706"
+     },
+     {
+      "title": "Unit-2 Postmodernism : The Basics",
+      "url": "https://egyankosh.ac.in/handle/123456789/128707"
+     },
+     {
+      "title": "Unit-3 Psychoanalysis: Freud and Lacan",
+      "url": "https://egyankosh.ac.in/handle/123456789/128708"
+     },
+     {
+      "title": "Unit-4 Postcolonial Theory: Said, Spivak and Bhabha",
+      "url": "https://egyankosh.ac.in/handle/123456789/128709"
+     },
+     {
+      "title": "Unit-5 Beginnings of Cultural Studies and New Historicism",
+      "url": "https://egyankosh.ac.in/handle/123456789/128710"
+     },
+     {
+      "title": "Unit-6 Literary Criticism and Theory: A Summing Up",
+      "url": "https://egyankosh.ac.in/handle/123456789/128711"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MEG MEGOL PGDAML",
   "url": "https://egyankosh.ac.in/handle/123456789/21657",
   "code": "MEG-06",
-  "title": "American Literature"
+  "title": "American Literature",
+  "parts": [
+   {
+    "title": "Block-1 Contexts of American Literature",
+    "url": "https://egyankosh.ac.in/handle/123456789/21672",
+    "units": [
+     {
+      "title": "Unit-1 The Puritan Context",
+      "url": "https://egyankosh.ac.in/handle/123456789/22724"
+     },
+     {
+      "title": "Unit-2 The Consolidation and Dispersal of the Puritan Utopia",
+      "url": "https://egyankosh.ac.in/handle/123456789/22726"
+     },
+     {
+      "title": "Unit-3 The Puritans as Literary Artists",
+      "url": "https://egyankosh.ac.in/handle/123456789/22728"
+     },
+     {
+      "title": "Unit-4 Some \"Other\" Contexts of American Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/22730"
+     },
+     {
+      "title": "Unit-5 From the Colonial to the Federal: The Contexts of the American Enlightenment",
+      "url": "https://egyankosh.ac.in/handle/123456789/22733"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 American Fiction-I",
+    "url": "https://egyankosh.ac.in/handle/123456789/21673",
+    "units": [
+     {
+      "title": "Unit-6 Background",
+      "url": "https://egyankosh.ac.in/handle/123456789/22734"
+     },
+     {
+      "title": "Unit-7 Reading the Text",
+      "url": "https://egyankosh.ac.in/handle/123456789/22737"
+     },
+     {
+      "title": "Unit-8 Characterization",
+      "url": "https://egyankosh.ac.in/handle/123456789/22740"
+     },
+     {
+      "title": "Unit-9 Narrative technique and Structure",
+      "url": "https://egyankosh.ac.in/handle/123456789/22742"
+     },
+     {
+      "title": "Unit-10 Critical Perspective",
+      "url": "https://egyankosh.ac.in/handle/123456789/22744"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 American Fiction-II",
+    "url": "https://egyankosh.ac.in/handle/123456789/21676",
+    "units": [
+     {
+      "title": "Unit-11 Background to Adventures of Huckleberry Finn",
+      "url": "https://egyankosh.ac.in/handle/123456789/22746"
+     },
+     {
+      "title": "Unit-12 Huckleberry Finn and its Narrative",
+      "url": "https://egyankosh.ac.in/handle/123456789/22749"
+     },
+     {
+      "title": "Unit-13 Themes and Characterization in Huckleberry Finn",
+      "url": "https://egyankosh.ac.in/handle/123456789/22752"
+     },
+     {
+      "title": "Unit-14 Language in Huckleberry Finn",
+      "url": "https://egyankosh.ac.in/handle/123456789/22755"
+     },
+     {
+      "title": "Unit-15 Humour and Other Issues in Huckleberry Finn",
+      "url": "https://egyankosh.ac.in/handle/123456789/22757"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 American Prose",
+    "url": "https://egyankosh.ac.in/handle/123456789/21679",
+    "units": [
+     {
+      "title": "Unit-1 Revolutionary Prose in America",
+      "url": "https://egyankosh.ac.in/handle/123456789/22761"
+     },
+     {
+      "title": "Unit-2 American prose in the Period of National Consolidation",
+      "url": "https://egyankosh.ac.in/handle/123456789/22763"
+     },
+     {
+      "title": "Unit-3 The 'Other' Side of American Romanticism",
+      "url": "https://egyankosh.ac.in/handle/123456789/22765"
+     },
+     {
+      "title": "Unit-4 American Prose Around the Civil War",
+      "url": "https://egyankosh.ac.in/handle/123456789/22768"
+     },
+     {
+      "title": "Unit-5 American Prose in the Post-Civil War Period, 1865-1890",
+      "url": "https://egyankosh.ac.in/handle/123456789/22771"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 American Poetry-I",
+    "url": "https://egyankosh.ac.in/handle/123456789/21681",
+    "units": [
+     {
+      "title": "Unit-1 Background",
+      "url": "https://egyankosh.ac.in/handle/123456789/22775"
+     },
+     {
+      "title": "Unit-2 The Text 1: Walt Whitman",
+      "url": "https://egyankosh.ac.in/handle/123456789/22779"
+     },
+     {
+      "title": "Unit-3 The Text 2: Emily Dickinson",
+      "url": "https://egyankosh.ac.in/handle/123456789/22782"
+     },
+     {
+      "title": "Unit-4 Structure and Style",
+      "url": "https://egyankosh.ac.in/handle/123456789/22785"
+     },
+     {
+      "title": "Unit-5 Critical Perspective",
+      "url": "https://egyankosh.ac.in/handle/123456789/22786"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 American Poetry-II",
+    "url": "https://egyankosh.ac.in/handle/123456789/21683",
+    "units": [
+     {
+      "title": "Unit-26 Robert Frost (1874-1963)",
+      "url": "https://egyankosh.ac.in/handle/123456789/22790"
+     },
+     {
+      "title": "Unit-27 Wallace Stevens (1879-1955)",
+      "url": "https://egyankosh.ac.in/handle/123456789/22792"
+     },
+     {
+      "title": "Unit-28 William Carlos Williams (1883-1963)",
+      "url": "https://egyankosh.ac.in/handle/123456789/22794"
+     },
+     {
+      "title": "Unit-29 Ezra Pound (1885-1972)",
+      "url": "https://egyankosh.ac.in/handle/123456789/22796"
+     },
+     {
+      "title": "Unit-30 Adrienne Rich (1929--)",
+      "url": "https://egyankosh.ac.in/handle/123456789/22798"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 American Short Story",
+    "url": "https://egyankosh.ac.in/handle/123456789/21686",
+    "units": [
+     {
+      "title": "Unit-1 The American Short Story",
+      "url": "https://egyankosh.ac.in/handle/123456789/22805"
+     },
+     {
+      "title": "Unit-2 Hemingway: A Clean, Well- Lighted Place",
+      "url": "https://egyankosh.ac.in/handle/123456789/22808"
+     },
+     {
+      "title": "Unit-3 William Faulkner: The Bear",
+      "url": "https://egyankosh.ac.in/handle/123456789/22811"
+     },
+     {
+      "title": "Unit-4 Comparisons and Contrasts",
+      "url": "https://egyankosh.ac.in/handle/123456789/22812"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 American Drama",
+    "url": "https://egyankosh.ac.in/handle/123456789/21688",
+    "units": [
+     {
+      "title": "Unit-1 American Drama: An introduction",
+      "url": "https://egyankosh.ac.in/handle/123456789/22813"
+     },
+     {
+      "title": "Unit-2 The Question of Identity in the Hairy Ape",
+      "url": "https://egyankosh.ac.in/handle/123456789/22814"
+     },
+     {
+      "title": "Unit-3 Death of a Salesman as Tragedy",
+      "url": "https://egyankosh.ac.in/handle/123456789/22815"
+     },
+     {
+      "title": "Unit-4 The Novel Use of Structure in Death of a Salesman",
+      "url": "https://egyankosh.ac.in/handle/123456789/22816"
+     },
+     {
+      "title": "Unit-5 A Comparison Between Eugene O'Neill and Arthur Miller",
+      "url": "https://egyankosh.ac.in/handle/123456789/22817"
+     }
+    ]
+   },
+   {
+    "title": "Block-9 The Bluest eye by Toni Morrison",
+    "url": "https://egyankosh.ac.in/handle/123456789/21690",
+    "units": [
+     {
+      "title": "Unit-1 The Bluest Eye: Background",
+      "url": "https://egyankosh.ac.in/handle/123456789/22818"
+     },
+     {
+      "title": "Unit-2 A Brief View of African American Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/22819"
+     },
+     {
+      "title": "Unit-3 The Bluest Eye and its Narrative",
+      "url": "https://egyankosh.ac.in/handle/123456789/22820"
+     },
+     {
+      "title": "Unit-4 The Dangerous Idea of Physical Beauty in the Bluest eye",
+      "url": "https://egyankosh.ac.in/handle/123456789/22821"
+     },
+     {
+      "title": "Unit-5 Sex and Love in The Bluest Eye",
+      "url": "https://egyankosh.ac.in/handle/123456789/22822"
+     },
+     {
+      "title": "Unit-6 Conclusion",
+      "url": "https://egyankosh.ac.in/handle/123456789/22823"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MAEGOY MEG MEGOL PGDWI",
   "url": "https://egyankosh.ac.in/handle/123456789/21658",
   "code": "MEG-07",
-  "title": "Indian English Literature"
+  "title": "Indian English Literature",
+  "parts": [
+   {
+    "title": "Block-1 Non-Fictional Prose",
+    "url": "https://egyankosh.ac.in/handle/123456789/21693",
+    "units": [
+     {
+      "title": "Unit-1 Non-Fictional Prose: A Survey",
+      "url": "https://egyankosh.ac.in/handle/123456789/22824"
+     },
+     {
+      "title": "Unit-2 Swami Vivekananda, Sri Aurobindo, and Ananda Coomaraswamy",
+      "url": "https://egyankosh.ac.in/handle/123456789/22825"
+     },
+     {
+      "title": "Unit-3 Gandhi",
+      "url": "https://egyankosh.ac.in/handle/123456789/22826"
+     },
+     {
+      "title": "Unit-4 Jawaharlal Nehru",
+      "url": "https://egyankosh.ac.in/handle/123456789/22827"
+     },
+     {
+      "title": "Unit-5 Nirad C. Chaudhuri",
+      "url": "https://egyankosh.ac.in/handle/123456789/22828"
+     },
+     {
+      "title": "Unit-6 Vikram Seth and Amitav Ghosh",
+      "url": "https://egyankosh.ac.in/handle/123456789/22829"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 Mulk Raj Anand: Untouchable",
+    "url": "https://egyankosh.ac.in/handle/123456789/21696",
+    "units": [
+     {
+      "title": "Unit-1 A Short History of the Indian English Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/22830"
+     },
+     {
+      "title": "Unit-2 Life and Work of Mulk Raj Anand",
+      "url": "https://egyankosh.ac.in/handle/123456789/22831"
+     },
+     {
+      "title": "Unit-3 Untouchable: Title, Theme, Plot and Characterisation",
+      "url": "https://egyankosh.ac.in/handle/123456789/22832"
+     },
+     {
+      "title": "Unit-4 The Picture of a Fragmented Nation in Anand's Untouchable",
+      "url": "https://egyankosh.ac.in/handle/123456789/22833"
+     },
+     {
+      "title": "Unit-5 The Gandhian Influence",
+      "url": "https://egyankosh.ac.in/handle/123456789/22834"
+     },
+     {
+      "title": "Unit-6 Style",
+      "url": "https://egyankosh.ac.in/handle/123456789/22835"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 Raja Rao: Kanthapura",
+    "url": "https://egyankosh.ac.in/handle/123456789/21697",
+    "units": [
+     {
+      "title": "Unit-1 Raja Rao: Career and Works",
+      "url": "https://egyankosh.ac.in/handle/123456789/22836"
+     },
+     {
+      "title": "Unit-2 Kanthapura: Background",
+      "url": "https://egyankosh.ac.in/handle/123456789/22837"
+     },
+     {
+      "title": "Unit-3 Kanthapura: Themes",
+      "url": "https://egyankosh.ac.in/handle/123456789/22838"
+     },
+     {
+      "title": "Unit-4 Kanthapura: Structure and Technique",
+      "url": "https://egyankosh.ac.in/handle/123456789/22839"
+     },
+     {
+      "title": "Unit-5 Kanthapura: Characters",
+      "url": "https://egyankosh.ac.in/handle/123456789/22840"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 Anita Desai: Clear Light of Day",
+    "url": "https://egyankosh.ac.in/handle/123456789/21699",
+    "units": [
+     {
+      "title": "Unit-1 Anita Desai: Life, Works and the Language Issue",
+      "url": "https://egyankosh.ac.in/handle/123456789/22841"
+     },
+     {
+      "title": "Unit-2 Clear Light of Day: Themes, Techniques, Time",
+      "url": "https://egyankosh.ac.in/handle/123456789/22842"
+     },
+     {
+      "title": "Unit-3 Political Dimension, Major Characters",
+      "url": "https://egyankosh.ac.in/handle/123456789/22843"
+     },
+     {
+      "title": "Unit-4 Music, Minor Characters",
+      "url": "https://egyankosh.ac.in/handle/123456789/22844"
+     },
+     {
+      "title": "Unit-5 Anita Desai's Contribution to Indian English Fiction",
+      "url": "https://egyankosh.ac.in/handle/123456789/22845"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 Midnight's Children",
+    "url": "https://egyankosh.ac.in/handle/123456789/21700",
+    "units": [
+     {
+      "title": "Unit-1 Background",
+      "url": "https://egyankosh.ac.in/handle/123456789/22846"
+     },
+     {
+      "title": "Unit-2 Midnight's Children: The De-doxified English",
+      "url": "https://egyankosh.ac.in/handle/123456789/22847"
+     },
+     {
+      "title": "Unit-3 Themes in Midnight's Children",
+      "url": "https://egyankosh.ac.in/handle/123456789/22848"
+     },
+     {
+      "title": "Unit-4 Techniques in Midnight Children",
+      "url": "https://egyankosh.ac.in/handle/123456789/22849"
+     },
+     {
+      "title": "Unit-5 Characterization in Midnight's Children",
+      "url": "https://egyankosh.ac.in/handle/123456789/22850"
+     },
+     {
+      "title": "Unit-6 Midnight's Children As a Literary Event",
+      "url": "https://egyankosh.ac.in/handle/123456789/22851"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 The Short Story",
+    "url": "https://egyankosh.ac.in/handle/123456789/21702",
+    "units": [
+     {
+      "title": "Unit-1 About the Short Story",
+      "url": "https://egyankosh.ac.in/handle/123456789/22852"
+     },
+     {
+      "title": "Unit-2 R.K.Narayan",
+      "url": "https://egyankosh.ac.in/handle/123456789/22853"
+     },
+     {
+      "title": "Unit-3 Arun Joshi and Manoj Das",
+      "url": "https://egyankosh.ac.in/handle/123456789/22854"
+     },
+     {
+      "title": "Unit-4 Subhadra Sen Gupta and Raji Narasimhan",
+      "url": "https://egyankosh.ac.in/handle/123456789/22855"
+     },
+     {
+      "title": "Unit-5 Shashi Deshpande and Githa Hariharan",
+      "url": "https://egyankosh.ac.in/handle/123456789/22856"
+     },
+     {
+      "title": "Unit-6 Ruskin Bond",
+      "url": "https://egyankosh.ac.in/handle/123456789/22857"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 Poetry",
+    "url": "https://egyankosh.ac.in/handle/123456789/21704",
+    "units": [
+     {
+      "title": "Unit-1 Background to Indian English Poetry",
+      "url": "https://egyankosh.ac.in/handle/123456789/22858"
+     },
+     {
+      "title": "Unit-2 Henry Derozio and Toru Dutt",
+      "url": "https://egyankosh.ac.in/handle/123456789/22859"
+     },
+     {
+      "title": "Unit-3 Sri Aurobindo and Sarojini Naidu",
+      "url": "https://egyankosh.ac.in/handle/123456789/22860"
+     },
+     {
+      "title": "Unit-4 Nissim Ezekiel and Kamala Das",
+      "url": "https://egyankosh.ac.in/handle/123456789/22861"
+     },
+     {
+      "title": "Unit-5 A.K. Ramanujan, Arun Kolatkar, and Jayanta Mahapatra",
+      "url": "https://egyankosh.ac.in/handle/123456789/22862"
+     },
+     {
+      "title": "Unit-6 R.Parthasarathy and Keki N. Daruwalla",
+      "url": "https://egyankosh.ac.in/handle/123456789/22863"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 Mahesh Dattani: Tara",
+    "url": "https://egyankosh.ac.in/handle/123456789/21707",
+    "units": [
+     {
+      "title": "Unit-1 An Overview of Indian English Drama",
+      "url": "https://egyankosh.ac.in/handle/123456789/22864"
+     },
+     {
+      "title": "Unit-2 A Preview of Dattani's Dramatic World",
+      "url": "https://egyankosh.ac.in/handle/123456789/22865"
+     },
+     {
+      "title": "Unit-3 Reading Tara",
+      "url": "https://egyankosh.ac.in/handle/123456789/22866"
+     },
+     {
+      "title": "Unit-4 Appreciating Tara",
+      "url": "https://egyankosh.ac.in/handle/123456789/22867"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MEG PGDNLEG",
   "url": "https://egyankosh.ac.in/handle/123456789/21661",
   "code": "MEG-08",
-  "title": "New Literatures in English"
+  "title": "New Literatures in English",
+  "parts": [
+   {
+    "title": "Block-1 Introduction",
+    "url": "https://egyankosh.ac.in/handle/123456789/21710",
+    "units": [
+     {
+      "title": "Unit-1 Naming the Discipline",
+      "url": "https://egyankosh.ac.in/handle/123456789/22904"
+     },
+     {
+      "title": "Unit-2 African Literature: Culture and Post- Nationalist Politics in Kenya and Nigeria",
+      "url": "https://egyankosh.ac.in/handle/123456789/22905"
+     },
+     {
+      "title": "Unit-3 Caribbean Literature: The Aesthetic of Diaspora",
+      "url": "https://egyankosh.ac.in/handle/123456789/22907"
+     },
+     {
+      "title": "Unit-4 South Asian Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/22909"
+     },
+     {
+      "title": "Unit-5 Australian Literature: Interrogating National Myths",
+      "url": "https://egyankosh.ac.in/handle/123456789/22910"
+     },
+     {
+      "title": "Unit-6 Canadian Literature: Scanning the Literary Landscape",
+      "url": "https://egyankosh.ac.in/handle/123456789/22912"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 A Gain of wheat: Ngugi Wa Thiong'o",
+    "url": "https://egyankosh.ac.in/handle/123456789/21712",
+    "units": [
+     {
+      "title": "Unit-1 Africa- the dark Continent and Kenya—the Land of Gikuyu and Mumbi",
+      "url": "https://egyankosh.ac.in/handle/123456789/22915"
+     },
+     {
+      "title": "Unit-2 Literature and Politics",
+      "url": "https://egyankosh.ac.in/handle/123456789/22917"
+     },
+     {
+      "title": "Unit-3 Modern Novel in Africa",
+      "url": "https://egyankosh.ac.in/handle/123456789/22918"
+     },
+     {
+      "title": "Unit-4 Modern Ngugi wa Thiong'o- Life, Literature and Ideology",
+      "url": "https://egyankosh.ac.in/handle/123456789/22920"
+     },
+     {
+      "title": "Unit-5 A Grain of Wheat- Summary",
+      "url": "https://egyankosh.ac.in/handle/123456789/22921"
+     },
+     {
+      "title": "Unit-6 A Grain of Wheat-An Evaluation",
+      "url": "https://egyankosh.ac.in/handle/123456789/22923"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 A Dance of Forests: Wole Soyinka",
+    "url": "https://egyankosh.ac.in/handle/123456789/21713",
+    "units": [
+     {
+      "title": "Unit-1 An Introduction to Nigeria and to the Yoruba World",
+      "url": "https://egyankosh.ac.in/handle/123456789/22925"
+     },
+     {
+      "title": "Unit-2 Whole Soyinka's Life and Work",
+      "url": "https://egyankosh.ac.in/handle/123456789/22927"
+     },
+     {
+      "title": "Unit-3 A Dance of the Forests: Summary",
+      "url": "https://egyankosh.ac.in/handle/123456789/22928"
+     },
+     {
+      "title": "Unit-4 Critical Commentary on a Dance of the Forests",
+      "url": "https://egyankosh.ac.in/handle/123456789/22929"
+     },
+     {
+      "title": "Unit-5 Whole Soyinka's Major Dramatic Works Excluding: A Dance of the Forests",
+      "url": "https://egyankosh.ac.in/handle/123456789/22930"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 Bapsi Sidhwa: Ice-Candy-Man",
+    "url": "https://egyankosh.ac.in/handle/123456789/21715",
+    "units": [
+     {
+      "title": "Unit-1 The Author Background, Works, and Significance of the Title",
+      "url": "https://egyankosh.ac.in/handle/123456789/22932"
+     },
+     {
+      "title": "Unit-2 The Narrative Voice in Ice Candy- Man",
+      "url": "https://egyankosh.ac.in/handle/123456789/22933"
+     },
+     {
+      "title": "Unit-3 Feminist Inscription in Ice Candy- Man",
+      "url": "https://egyankosh.ac.in/handle/123456789/22935"
+     },
+     {
+      "title": "Unit-4 Parsi Identity in Ice-Candy Man",
+      "url": "https://egyankosh.ac.in/handle/123456789/22936"
+     },
+     {
+      "title": "Unit-5 Ice Candy- Man as a Novel of Partition",
+      "url": "https://egyankosh.ac.in/handle/123456789/22938"
+     },
+     {
+      "title": "Unit-6 Bapsi Sidhwa's Ice Candy- Man: A Postcolonial Perspective",
+      "url": "https://egyankosh.ac.in/handle/123456789/22939"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 A House for Mr. Biswas: V.S. Naipaul",
+    "url": "https://egyankosh.ac.in/handle/123456789/21717",
+    "units": [
+     {
+      "title": "Unit-1 Naipaul and His Critics",
+      "url": "https://egyankosh.ac.in/handle/123456789/22940"
+     },
+     {
+      "title": "Unit-2 Mr.Biswas and the Tulsis",
+      "url": "https://egyankosh.ac.in/handle/123456789/22941"
+     },
+     {
+      "title": "Unit-3 Mr. Biswas and his Dream House",
+      "url": "https://egyankosh.ac.in/handle/123456789/22942"
+     },
+     {
+      "title": "Unit-4 Why did Mr. Biswas want a House",
+      "url": "https://egyankosh.ac.in/handle/123456789/22943"
+     },
+     {
+      "title": "Unit-5 Putting A House for Mr. Biswas in Perspective",
+      "url": "https://egyankosh.ac.in/handle/123456789/22944"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 Caribbean Poetry: Derek Walcott and Edward Brathwaite",
+    "url": "https://egyankosh.ac.in/handle/123456789/21720",
+    "units": [
+     {
+      "title": "Unit-1 Introduction to Caribbean Poetry",
+      "url": "https://egyankosh.ac.in/handle/123456789/22946"
+     },
+     {
+      "title": "Unit-2 Derek Walcott-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22948"
+     },
+     {
+      "title": "Unit-3 Derek Walcott-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22950"
+     },
+     {
+      "title": "Unit-4 (Edward) Kamau Brathwaite-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/22951"
+     },
+     {
+      "title": "Unit-5 (Edward) Kamau Brathwaite-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/22953"
+     },
+     {
+      "title": "Unit-6 Theoretical Paradigms for Caribbean Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/22954"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 The Solid Mandala: Patrick white",
+    "url": "https://egyankosh.ac.in/handle/123456789/21722",
+    "units": [
+     {
+      "title": "Unit-1 The Novelist and the Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/22956"
+     },
+     {
+      "title": "Unit-2 Openings and Preoccupations",
+      "url": "https://egyankosh.ac.in/handle/123456789/22957"
+     },
+     {
+      "title": "Unit-3 Denizens of the Australian Emptiness",
+      "url": "https://egyankosh.ac.in/handle/123456789/22959"
+     },
+     {
+      "title": "Unit-4 Message in Motifs",
+      "url": "https://egyankosh.ac.in/handle/123456789/22961"
+     },
+     {
+      "title": "Unit-5 Techniques",
+      "url": "https://egyankosh.ac.in/handle/123456789/22962"
+     },
+     {
+      "title": "Unit-6 Perspectives",
+      "url": "https://egyankosh.ac.in/handle/123456789/22963"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 The Stone Angle: Margaret Laurence",
+    "url": "https://egyankosh.ac.in/handle/123456789/21724",
+    "units": [
+     {
+      "title": "Unit-1 The Novelist and Her Main Thematic Concerns",
+      "url": "https://egyankosh.ac.in/handle/123456789/22964"
+     },
+     {
+      "title": "Unit-2 Hager and Theme of Self- Alienation",
+      "url": "https://egyankosh.ac.in/handle/123456789/22965"
+     },
+     {
+      "title": "Unit-3 The Stone Angel: A Novel of Awakening",
+      "url": "https://egyankosh.ac.in/handle/123456789/22967"
+     },
+     {
+      "title": "Unit-4 Major Aspects of the Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/22969"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MEG PGDNLEG",
   "url": "https://egyankosh.ac.in/handle/123456789/21662",
   "code": "MEG-09",
-  "title": "Australian Literature"
+  "title": "Australian Literature",
+  "parts": [
+   {
+    "title": "Block-1 An Introduction to Australian Literature",
+    "url": "https://egyankosh.ac.in/handle/123456789/21726",
+    "units": [
+     {
+      "title": "Unit-1 Australian Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/23070"
+     },
+     {
+      "title": "Unit-2 Australia- Land and History",
+      "url": "https://egyankosh.ac.in/handle/123456789/23071"
+     },
+     {
+      "title": "Unit-3 Australia-People and Culture",
+      "url": "https://egyankosh.ac.in/handle/123456789/23072"
+     },
+     {
+      "title": "Unit-4 Literary Beginnings-Oral Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/23073"
+     },
+     {
+      "title": "Unit-5 Early Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/23074"
+     },
+     {
+      "title": "Unit-6 Themes and Trends",
+      "url": "https://egyankosh.ac.in/handle/123456789/23075"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 Nineteenth Century Australian Poetry",
+    "url": "https://egyankosh.ac.in/handle/123456789/21729",
+    "units": [
+     {
+      "title": "Unit-1 Nineteenth century Australian poetry: An Introduction",
+      "url": "https://egyankosh.ac.in/handle/123456789/23076"
+     },
+     {
+      "title": "Unit-2 W.C.Wentworth",
+      "url": "https://egyankosh.ac.in/handle/123456789/23077"
+     },
+     {
+      "title": "Unit-3 Charles Harpur",
+      "url": "https://egyankosh.ac.in/handle/123456789/23078"
+     },
+     {
+      "title": "Unit-4 Henry Kendall",
+      "url": "https://egyankosh.ac.in/handle/123456789/23079"
+     },
+     {
+      "title": "Unit-5 A.L. Gordon and A.B.Paterson",
+      "url": "https://egyankosh.ac.in/handle/123456789/23083"
+     },
+     {
+      "title": "Unit-6 Ada Cambridge",
+      "url": "https://egyankosh.ac.in/handle/123456789/23085"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 Introduction to Short Fiction",
+    "url": "https://egyankosh.ac.in/handle/123456789/21730",
+    "units": [
+     {
+      "title": "Unit-1 Introduction to Short Fiction/Story",
+      "url": "https://egyankosh.ac.in/handle/123456789/23088"
+     },
+     {
+      "title": "Unit-2 Marcus Clarke: The Seizure of the Cyprus",
+      "url": "https://egyankosh.ac.in/handle/123456789/23090"
+     },
+     {
+      "title": "Unit-3 Barbara Baynton: The Chosen Vessel",
+      "url": "https://egyankosh.ac.in/handle/123456789/23092"
+     },
+     {
+      "title": "Unit-4 Henry Lawson: The Drover's Wife/: The Union Buries It's Dead",
+      "url": "https://egyankosh.ac.in/handle/123456789/23095"
+     },
+     {
+      "title": "Unit-5 Arthur Hoey Davis: Cranky Jack",
+      "url": "https://egyankosh.ac.in/handle/123456789/23096"
+     },
+     {
+      "title": "Unit-6 Christina Stead: The Old School",
+      "url": "https://egyankosh.ac.in/handle/123456789/23099"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 Modern Australian Poetry (1901-1970)",
+    "url": "https://egyankosh.ac.in/handle/123456789/21732",
+    "units": [
+     {
+      "title": "Unit-1 Introduction: An Overview",
+      "url": "https://egyankosh.ac.in/handle/123456789/23101"
+     },
+     {
+      "title": "Unit-2 Beginnings",
+      "url": "https://egyankosh.ac.in/handle/123456789/23103"
+     },
+     {
+      "title": "Unit-3 The Notion of Australia",
+      "url": "https://egyankosh.ac.in/handle/123456789/23106"
+     },
+     {
+      "title": "Unit-4 Keepers of the Flame",
+      "url": "https://egyankosh.ac.in/handle/123456789/23107"
+     },
+     {
+      "title": "Unit-5 Coming of Age",
+      "url": "https://egyankosh.ac.in/handle/123456789/23110"
+     },
+     {
+      "title": "Unit-6 The Marginalised Voice",
+      "url": "https://egyankosh.ac.in/handle/123456789/23112"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 VOSS",
+    "url": "https://egyankosh.ac.in/handle/123456789/21734",
+    "units": [
+     {
+      "title": "Unit-1 Rise and Development of the Australian Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/23114"
+     },
+     {
+      "title": "Unit-2 As We First Read: Voss",
+      "url": "https://egyankosh.ac.in/handle/123456789/23116"
+     },
+     {
+      "title": "Unit-3 Romantic Elements in Voss",
+      "url": "https://egyankosh.ac.in/handle/123456789/23118"
+     },
+     {
+      "title": "Unit-4 Multiple Themes in Voss",
+      "url": "https://egyankosh.ac.in/handle/123456789/23121"
+     },
+     {
+      "title": "Unit-5 Modern Readings: Some Important Area",
+      "url": "https://egyankosh.ac.in/handle/123456789/23123"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 Contemporary Australian Poetry (1970-onwards)",
+    "url": "https://egyankosh.ac.in/handle/123456789/21736",
+    "units": [
+     {
+      "title": "Unit-1 Contemporary Australia",
+      "url": "https://egyankosh.ac.in/handle/123456789/23126"
+     },
+     {
+      "title": "Unit-2 Bruce Dawe & Les Murray",
+      "url": "https://egyankosh.ac.in/handle/123456789/23128"
+     },
+     {
+      "title": "Unit-3 Chris Wallace-Crabbe & Gwen Harwood",
+      "url": "https://egyankosh.ac.in/handle/123456789/23129"
+     },
+     {
+      "title": "Unit-4 Ee Tiang Hong & Kevin Gilbert",
+      "url": "https://egyankosh.ac.in/handle/123456789/23131"
+     },
+     {
+      "title": "Unit-5 Mudrooroo Narogin & Gig Ryan",
+      "url": "https://egyankosh.ac.in/handle/123456789/23134"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 David Malouf: Remembering Babylon",
+    "url": "https://egyankosh.ac.in/handle/123456789/21737",
+    "units": [
+     {
+      "title": "Unit-1 Contemporary Australian Fiction: An Overview",
+      "url": "https://egyankosh.ac.in/handle/123456789/23137"
+     },
+     {
+      "title": "Unit-2 The Author, His Creativity and Remembering Babylon",
+      "url": "https://egyankosh.ac.in/handle/123456789/23138"
+     },
+     {
+      "title": "Unit-3 Structure, Characters and Metaphors",
+      "url": "https://egyankosh.ac.in/handle/123456789/23139"
+     },
+     {
+      "title": "Unit-4 Narrative Strategies and Communication",
+      "url": "https://egyankosh.ac.in/handle/123456789/23141"
+     },
+     {
+      "title": "Unit-5 Themes",
+      "url": "https://egyankosh.ac.in/handle/123456789/23142"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 David Williamson: The Removalists",
+    "url": "https://egyankosh.ac.in/handle/123456789/21740",
+    "units": [
+     {
+      "title": "Unit-1 An Overview of Australian Drama",
+      "url": "https://egyankosh.ac.in/handle/123456789/23143"
+     },
+     {
+      "title": "Unit-2 David Williamson's Dramatic World",
+      "url": "https://egyankosh.ac.in/handle/123456789/23144"
+     },
+     {
+      "title": "Unit-3 Reading The Removalists",
+      "url": "https://egyankosh.ac.in/handle/123456789/23145"
+     },
+     {
+      "title": "Unit-4 Themes and Techniques",
+      "url": "https://egyankosh.ac.in/handle/123456789/23146"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEGOY MEG",
   "url": "https://egyankosh.ac.in/handle/123456789/21665",
   "code": "MEG-10",
-  "title": "English Studies in India"
+  "title": "English Studies in India",
+  "parts": [
+   {
+    "title": "Block-1 Institutionalisation of English Studies in India",
+    "url": "https://egyankosh.ac.in/handle/123456789/21742",
+    "units": [
+     {
+      "title": "Unit-1 Entry of English : A Historical Overview",
+      "url": "https://egyankosh.ac.in/handle/123456789/23156"
+     },
+     {
+      "title": "Unit-2 Macaulay, Raja Ram Mohun Roy and Charles E Trevelyan",
+      "url": "https://egyankosh.ac.in/handle/123456789/23158"
+     },
+     {
+      "title": "Unit-3 A View of Post Independence Debates",
+      "url": "https://egyankosh.ac.in/handle/123456789/23159"
+     },
+     {
+      "title": "Unit-4 Setting Down of English as Studies and Medium",
+      "url": "https://egyankosh.ac.in/handle/123456789/23162"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 Beginnings of Indian English Writing",
+    "url": "https://egyankosh.ac.in/handle/123456789/21744",
+    "units": [
+     {
+      "title": "Unit-1 The Context of the Earliest Indian English Writings",
+      "url": "https://egyankosh.ac.in/handle/123456789/23164"
+     },
+     {
+      "title": "Unit-2 Henry Louis Vivian Derozio and the Early Voice of Identity",
+      "url": "https://egyankosh.ac.in/handle/123456789/23165"
+     },
+     {
+      "title": "Unit-3 Michael Madhusudan Dutt and the Evolution of Modernity",
+      "url": "https://egyankosh.ac.in/handle/123456789/23168"
+     },
+     {
+      "title": "Unit-4 Toru Dutt : Assertions of Indian Life",
+      "url": "https://egyankosh.ac.in/handle/123456789/23169"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 Beginnings of the Indian English Novel",
+    "url": "https://egyankosh.ac.in/handle/123456789/21745",
+    "units": [
+     {
+      "title": "Unit-1 The Contexts of Bankim",
+      "url": "https://egyankosh.ac.in/handle/123456789/23170"
+     },
+     {
+      "title": "Unit-2 Themes in Rajmohan's Wife-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/23171"
+     },
+     {
+      "title": "Unit-3 Themes in Rajmohan's Wife-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/23172"
+     },
+     {
+      "title": "Unit-4 Marriage and Transgression in Bankim's Other Novels",
+      "url": "https://egyankosh.ac.in/handle/123456789/23174"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 Different Englishes",
+    "url": "https://egyankosh.ac.in/handle/123456789/21747",
+    "units": [
+     {
+      "title": "Unit-1 Evolution of English",
+      "url": "https://egyankosh.ac.in/handle/123456789/23179"
+     },
+     {
+      "title": "Unit-2 Nativisation of English in Post-Independent India:Functions of English",
+      "url": "https://egyankosh.ac.in/handle/123456789/23180"
+     },
+     {
+      "title": "Unit-3 Nativisation of English Discourse: Syntax, Morphology, Phonology",
+      "url": "https://egyankosh.ac.in/handle/123456789/23183"
+     },
+     {
+      "title": "Unit-4 Intelligibility of Indian English Globally",
+      "url": "https://egyankosh.ac.in/handle/123456789/23186"
+     },
+     {
+      "title": "Unit-5 Debate Over Native and Non-Native English",
+      "url": "https://egyankosh.ac.in/handle/123456789/23189"
+     },
+     {
+      "title": "Unit-6 Space of English in Multilingual India",
+      "url": "https://egyankosh.ac.in/handle/123456789/23190"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 Problems of Teaching and Learning English Literature",
+    "url": "https://egyankosh.ac.in/handle/123456789/21748",
+    "units": [
+     {
+      "title": "Unit-1 Problems of Teaching and Learning English Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/23192"
+     },
+     {
+      "title": "Unit-2 The March of TELI",
+      "url": "https://egyankosh.ac.in/handle/123456789/23193"
+     },
+     {
+      "title": "Unit-3 Role and Function of TELI in the Contemporary Context",
+      "url": "https://egyankosh.ac.in/handle/123456789/23195"
+     },
+     {
+      "title": "Unit-4 English Teaching in India",
+      "url": "https://egyankosh.ac.in/handle/123456789/23196"
+     },
+     {
+      "title": "Unit-5 The Lie of the Land : English in India",
+      "url": "https://egyankosh.ac.in/handle/123456789/23198"
+     },
+     {
+      "title": "Unit-6 Publishing in India and English Studies",
+      "url": "https://egyankosh.ac.in/handle/123456789/23200"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 Questioning the 'Canon'",
+    "url": "https://egyankosh.ac.in/handle/123456789/21751",
+    "units": [
+     {
+      "title": "Unit-1 Questioning the Canon, Ideology and Assumptions of the Canon",
+      "url": "https://egyankosh.ac.in/handle/123456789/23202"
+     },
+     {
+      "title": "Unit-2 The Rise of English and Issues Concerning the 'Canon'",
+      "url": "https://egyankosh.ac.in/handle/123456789/23204"
+     },
+     {
+      "title": "Unit-3 Possibilities of New Agreements",
+      "url": "https://egyankosh.ac.in/handle/123456789/23206"
+     },
+     {
+      "title": "Unit-4 Exploding English: Criticism, Theory and Culture",
+      "url": "https://egyankosh.ac.in/handle/123456789/23207"
+     },
+     {
+      "title": "Unit-5 The Crisis in English Studies",
+      "url": "https://egyankosh.ac.in/handle/123456789/23209"
+     },
+     {
+      "title": "Unit-6 Base, Text And Context: on The Triumph of Theory, The Resistance to Reading and the Question of Material Base",
+      "url": "https://egyankosh.ac.in/handle/123456789/23212"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 Evolutions of Canons in Indian English Writing",
+    "url": "https://egyankosh.ac.in/handle/123456789/21752",
+    "units": [
+     {
+      "title": "Unit-1 Canon Making in the Era of Gandhi, Nehru, Socialism",
+      "url": "https://egyankosh.ac.in/handle/123456789/23214"
+     },
+     {
+      "title": "Unit-2 Tagore, Premchand, Mulk Raj Anand and Raja Rao",
+      "url": "https://egyankosh.ac.in/handle/123456789/23216"
+     },
+     {
+      "title": "Unit-3 Feminism : Indian English Writers",
+      "url": "https://egyankosh.ac.in/handle/123456789/23217"
+     },
+     {
+      "title": "Unit-4 The Dalit Canon",
+      "url": "https://egyankosh.ac.in/handle/123456789/23219"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 Decolonising the Mind",
+    "url": "https://egyankosh.ac.in/handle/123456789/21754",
+    "units": [
+     {
+      "title": "Unit-1 Orientalism And After",
+      "url": "https://egyankosh.ac.in/handle/123456789/23220"
+     },
+     {
+      "title": "Unit-2 Literature and Nationalism",
+      "url": "https://egyankosh.ac.in/handle/123456789/23222"
+     },
+     {
+      "title": "Unit-3 Decolonising the Mind",
+      "url": "https://egyankosh.ac.in/handle/123456789/23225"
+     },
+     {
+      "title": "Unit-4 Civilisational Conflicts in Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/23226"
+     },
+     {
+      "title": "Unit-5 Resisting Colonisation and Re-Colonisation",
+      "url": "https://egyankosh.ac.in/handle/123456789/23229"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MAEGOY MEG PGDAML PGDNOV",
   "url": "https://egyankosh.ac.in/handle/123456789/21667",
   "code": "MEG-11",
-  "title": "American Novel"
+  "title": "American Novel",
+  "parts": [
+   {
+    "title": "Block-1 James F. Cooper: the Last of the Mohicans",
+    "url": "https://egyankosh.ac.in/handle/123456789/21756",
+    "units": [
+     {
+      "title": "Unit-1 The Beginnings",
+      "url": "https://egyankosh.ac.in/handle/123456789/23233"
+     },
+     {
+      "title": "Unit-2 The Man, The Milieu, And The Moment",
+      "url": "https://egyankosh.ac.in/handle/123456789/23234"
+     },
+     {
+      "title": "Unit-3 The Last of the Mohicans: An Analysis",
+      "url": "https://egyankosh.ac.in/handle/123456789/23237"
+     },
+     {
+      "title": "Unit-4 Perspectives on the Novel-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/23239"
+     },
+     {
+      "title": "Unit-5 Perspectives on the Novel-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/23241"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 Theodore Dreiser: Sister Carrie",
+    "url": "https://egyankosh.ac.in/handle/123456789/21757",
+    "units": [
+     {
+      "title": "Unit-1 The Literary Context",
+      "url": "https://egyankosh.ac.in/handle/123456789/23244"
+     },
+     {
+      "title": "Unit-2 Theodore Dreiser: The Man and The Writer",
+      "url": "https://egyankosh.ac.in/handle/123456789/23245"
+     },
+     {
+      "title": "Unit-3 Sister Carrie: A Critical Summary",
+      "url": "https://egyankosh.ac.in/handle/123456789/23246"
+     },
+     {
+      "title": "Unit-4 Sister Carrie: A Critical Study of the Major Themes",
+      "url": "https://egyankosh.ac.in/handle/123456789/23247"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 F. Scott Fitzgerald: The Great Gatsby",
+    "url": "https://egyankosh.ac.in/handle/123456789/21758",
+    "units": [
+     {
+      "title": "Unit-1 The Man, The Milieu, And The Moment",
+      "url": "https://egyankosh.ac.in/handle/123456789/23248"
+     },
+     {
+      "title": "Unit-2 The Plot and The Self-Improving Hero",
+      "url": "https://egyankosh.ac.in/handle/123456789/23249"
+     },
+     {
+      "title": "Unit-3 The Great Gatsby and Fable, Symbol and Allegory",
+      "url": "https://egyankosh.ac.in/handle/123456789/23251"
+     },
+     {
+      "title": "Unit-4 The Great Gatsby: And The Narrative Technique",
+      "url": "https://egyankosh.ac.in/handle/123456789/23255"
+     },
+     {
+      "title": "Unit-5 Critics and Criticism: An Overview",
+      "url": "https://egyankosh.ac.in/handle/123456789/23256"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 William Faulkner: Light In August",
+    "url": "https://egyankosh.ac.in/handle/123456789/21760",
+    "units": [
+     {
+      "title": "Unit-1 American Fiction in 1920s and 1930s",
+      "url": "https://egyankosh.ac.in/handle/123456789/23257"
+     },
+     {
+      "title": "Unit-2 The Novel In The South",
+      "url": "https://egyankosh.ac.in/handle/123456789/23258"
+     },
+     {
+      "title": "Unit-3 Light In August: Structure and Narrative Strategies",
+      "url": "https://egyankosh.ac.in/handle/123456789/23260"
+     },
+     {
+      "title": "Unit-4 Characterisation and Critical Approaches",
+      "url": "https://egyankosh.ac.in/handle/123456789/23261"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 Henry Miller: Black Spring",
+    "url": "https://egyankosh.ac.in/handle/123456789/21762",
+    "units": [
+     {
+      "title": "Unit-1 Sexual Revolution In Modern American Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/23263"
+     },
+     {
+      "title": "Unit-2 The Great Tradition",
+      "url": "https://egyankosh.ac.in/handle/123456789/23265"
+     },
+     {
+      "title": "Unit-3 The Outsider",
+      "url": "https://egyankosh.ac.in/handle/123456789/23266"
+     },
+     {
+      "title": "Unit-4 The Indelible Impact",
+      "url": "https://egyankosh.ac.in/handle/123456789/23268"
+     },
+     {
+      "title": "Unit-5 Henry Miller's Works: Black Spring",
+      "url": "https://egyankosh.ac.in/handle/123456789/23269"
+     },
+     {
+      "title": "Unit-6 Critical Approaches",
+      "url": "https://egyankosh.ac.in/handle/123456789/23271"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 J.D. Salinger: The Catcher In The Rye",
+    "url": "https://egyankosh.ac.in/handle/123456789/21763",
+    "units": [
+     {
+      "title": "Unit-1 The Author and the Plot",
+      "url": "https://egyankosh.ac.in/handle/123456789/23273"
+     },
+     {
+      "title": "Unit-2 The Main themes and Characters",
+      "url": "https://egyankosh.ac.in/handle/123456789/23274"
+     },
+     {
+      "title": "Unit-3 The Language In The Catcher In The Rye",
+      "url": "https://egyankosh.ac.in/handle/123456789/23276"
+     },
+     {
+      "title": "Unit-4 Critical Interpretations",
+      "url": "https://egyankosh.ac.in/handle/123456789/23278"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 John Barth: Floating Opera",
+    "url": "https://egyankosh.ac.in/handle/123456789/21766",
+    "units": [
+     {
+      "title": "Unit-1 The Postwar American Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/23281"
+     },
+     {
+      "title": "Unit-2 The Experimental Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/23284"
+     },
+     {
+      "title": "Unit-3 The Floating Opera: An Analysis of Text",
+      "url": "https://egyankosh.ac.in/handle/123456789/23285"
+     },
+     {
+      "title": "Unit-4 Philosophic Formulations And The Farce of Reason",
+      "url": "https://egyankosh.ac.in/handle/123456789/23286"
+     },
+     {
+      "title": "Unit-5 From Modernity to Post Modernity",
+      "url": "https://egyankosh.ac.in/handle/123456789/23288"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 Scott Mamaday : a House Made of Dawn",
+    "url": "https://egyankosh.ac.in/handle/123456789/21767",
+    "units": [
+     {
+      "title": "Unit-1 Native American Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/23290"
+     },
+     {
+      "title": "Unit-2 Native American Fiction",
+      "url": "https://egyankosh.ac.in/handle/123456789/23291"
+     },
+     {
+      "title": "Unit-3 The Making of Momaday",
+      "url": "https://egyankosh.ac.in/handle/123456789/23292"
+     },
+     {
+      "title": "Unit-4 House made of dawn: An Analysis",
+      "url": "https://egyankosh.ac.in/handle/123456789/23293"
+     },
+     {
+      "title": "Unit-5 Critical Perspectives",
+      "url": "https://egyankosh.ac.in/handle/123456789/23295"
+     }
+    ]
+   },
+   {
+    "title": "Block-9 Alice Walker: The color Purple",
+    "url": "https://egyankosh.ac.in/handle/123456789/21770",
+    "units": [
+     {
+      "title": "Unit-1 The Women, The Moment and the Milieu-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/23302"
+     },
+     {
+      "title": "Unit-2 The Women, The Moment and the Milieu-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/23305"
+     },
+     {
+      "title": "Unit-3 The Color Purple and Its Structure",
+      "url": "https://egyankosh.ac.in/handle/123456789/23307"
+     },
+     {
+      "title": "Unit-4 Analysis of Celie's Letters-I",
+      "url": "https://egyankosh.ac.in/handle/123456789/23309"
+     },
+     {
+      "title": "Unit-5 Analysis of Celie's Letters-II",
+      "url": "https://egyankosh.ac.in/handle/123456789/23312"
+     },
+     {
+      "title": "Unit-6 Themes emerging from Celie's Letters",
+      "url": "https://egyankosh.ac.in/handle/123456789/23313"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MEG PGDNLEG",
   "url": "https://egyankosh.ac.in/handle/123456789/21669",
   "code": "MEG-12",
-  "title": "A Survey Course in 20th Century Canadian Literature"
+  "title": "A Survey Course in 20th Century Canadian Literature",
+  "parts": [
+   {
+    "title": "Block-1 Contexts of Canadian Writing",
+    "url": "https://egyankosh.ac.in/handle/123456789/21773",
+    "units": [
+     {
+      "title": "Unit-1 Canada: Land and People",
+      "url": "https://egyankosh.ac.in/handle/123456789/23322"
+     },
+     {
+      "title": "Unit-2 Literary Beginnings",
+      "url": "https://egyankosh.ac.in/handle/123456789/23323"
+     },
+     {
+      "title": "Unit-3 English Canadian Theatre and Drama : Its Evolution",
+      "url": "https://egyankosh.ac.in/handle/123456789/23324"
+     },
+     {
+      "title": "Unit-4 Canadian Discourse on Nature and Technology",
+      "url": "https://egyankosh.ac.in/handle/123456789/23326"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 Recent Canadian Poetry",
+    "url": "https://egyankosh.ac.in/handle/123456789/21774",
+    "units": [
+     {
+      "title": "Unit-5 The Growth of Canadian Poetry",
+      "url": "https://egyankosh.ac.in/handle/123456789/23328"
+     },
+     {
+      "title": "Unit-6 Recent Common Wealth Poetry and Canada's Place In It",
+      "url": "https://egyankosh.ac.in/handle/123456789/23329"
+     },
+     {
+      "title": "Unit-7 Two Major Novelists As Poets",
+      "url": "https://egyankosh.ac.in/handle/123456789/23331"
+     },
+     {
+      "title": "Unit-8 Five Other Important Poets",
+      "url": "https://egyankosh.ac.in/handle/123456789/23333"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 Surfacing",
+    "url": "https://egyankosh.ac.in/handle/123456789/21775",
+    "units": [
+     {
+      "title": "Unit-9 Development of the Canadian Novel",
+      "url": "https://egyankosh.ac.in/handle/123456789/23334"
+     },
+     {
+      "title": "Unit-10 Margaret Atwood : Life and Works",
+      "url": "https://egyankosh.ac.in/handle/123456789/23336"
+     },
+     {
+      "title": "Unit-11 Surfacing : Theme, Structure, Technique and Characterization",
+      "url": "https://egyankosh.ac.in/handle/123456789/23338"
+     },
+     {
+      "title": "Unit-12 Surfacing : Language",
+      "url": "https://egyankosh.ac.in/handle/123456789/23339"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 The Tin Flute (Novel)",
+    "url": "https://egyankosh.ac.in/handle/123456789/21777",
+    "units": [
+     {
+      "title": "Unit-13 French Canadian Writing (Quebec)",
+      "url": "https://egyankosh.ac.in/handle/123456789/23341"
+     },
+     {
+      "title": "Unit-14 Gabrielle Roy : Life and Works",
+      "url": "https://egyankosh.ac.in/handle/123456789/23344"
+     },
+     {
+      "title": "Unit-15 The Tin Flute : Structure and Theme",
+      "url": "https://egyankosh.ac.in/handle/123456789/23346"
+     },
+     {
+      "title": "Unit-16 The Tin Flute : Characterization and Technique",
+      "url": "https://egyankosh.ac.in/handle/123456789/23347"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 The English Patient",
+    "url": "https://egyankosh.ac.in/handle/123456789/21778",
+    "units": [
+     {
+      "title": "Unit-17 Canadian-South Asian Diasporic Writing",
+      "url": "https://egyankosh.ac.in/handle/123456789/23350"
+     },
+     {
+      "title": "Unit-18 Onadaatje : Life and Works",
+      "url": "https://egyankosh.ac.in/handle/123456789/23351"
+     },
+     {
+      "title": "Unit-19 The English Patient : Theme, Structure and Characterization",
+      "url": "https://egyankosh.ac.in/handle/123456789/23353"
+     },
+     {
+      "title": "Unit-20 The English Patient : Technique",
+      "url": "https://egyankosh.ac.in/handle/123456789/23355"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 Canadian short Story",
+    "url": "https://egyankosh.ac.in/handle/123456789/21780",
+    "units": [
+     {
+      "title": "Unit-21 Short Fiction in General and the Canadian Short Story",
+      "url": "https://egyankosh.ac.in/handle/123456789/23358"
+     },
+     {
+      "title": "Unit-22 'A Mother in India' : Sara Jenette Duncan",
+      "url": "https://egyankosh.ac.in/handle/123456789/23360"
+     },
+     {
+      "title": "Unit-23 'Sunday Afternoon' : Alice Munro; 'Where is the Voice Coming From' Rudy Wiebe",
+      "url": "https://egyankosh.ac.in/handle/123456789/23362"
+     },
+     {
+      "title": "Unit-24 'Swimming Lessons' Rohinton Mistry; 'The Door is Shut Behind Me' : Uma Parameswaran",
+      "url": "https://egyankosh.ac.in/handle/123456789/23364"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 The Ecstasy of Rita Joe : Drama",
+    "url": "https://egyankosh.ac.in/handle/123456789/21781",
+    "units": [
+     {
+      "title": "Unit-25 Canadian Drama : The General Dramatic Scene",
+      "url": "https://egyankosh.ac.in/handle/123456789/23365"
+     },
+     {
+      "title": "Unit-26 Introduction to Writer and the Structure of the Play",
+      "url": "https://egyankosh.ac.in/handle/123456789/23367"
+     },
+     {
+      "title": "Unit-27 The Ecstasy of Rita Joe : Theme and Characterization",
+      "url": "https://egyankosh.ac.in/handle/123456789/23368"
+     },
+     {
+      "title": "Unit-28 Dramatic Technique in the Ecstasy of Rita Joe and the Brechtian Angle",
+      "url": "https://egyankosh.ac.in/handle/123456789/23370"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 Development of Canadian Criticism",
+    "url": "https://egyankosh.ac.in/handle/123456789/21784",
+    "units": [
+     {
+      "title": "Unit-29 The Recent Development of Canadian Criticism",
+      "url": "https://egyankosh.ac.in/handle/123456789/23373"
+     },
+     {
+      "title": "Unit-30 Northrop Frye",
+      "url": "https://egyankosh.ac.in/handle/123456789/23375"
+     },
+     {
+      "title": "Unit-31 Linda Hutcheon",
+      "url": "https://egyankosh.ac.in/handle/123456789/23377"
+     },
+     {
+      "title": "Unit-32 Smaro Kamboureli",
+      "url": "https://egyankosh.ac.in/handle/123456789/23380"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MAEGOY MEG PGDWM",
   "url": "https://egyankosh.ac.in/handle/123456789/52244",
   "code": "MEG-13",
-  "title": "Writings from Margins"
+  "title": "Writings from Margins",
+  "parts": [
+   {
+    "title": "Block-1 Theory, culture and history of dalits",
+    "url": "https://egyankosh.ac.in/handle/123456789/52245",
+    "units": []
+   },
+   {
+    "title": "Block-2 Fiction and autobiographical writing",
+    "url": "https://egyankosh.ac.in/handle/123456789/52246",
+    "units": []
+   },
+   {
+    "title": "Block-3 Poetry",
+    "url": "https://egyankosh.ac.in/handle/123456789/52247",
+    "units": []
+   },
+   {
+    "title": "Block-4 Drama and short fiction",
+    "url": "https://egyankosh.ac.in/handle/123456789/52248",
+    "units": []
+   },
+   {
+    "title": "Block-5 Theory, culture and the history of tribals",
+    "url": "https://egyankosh.ac.in/handle/123456789/52249",
+    "units": []
+   },
+   {
+    "title": "Block-6 Oral narratives",
+    "url": "https://egyankosh.ac.in/handle/123456789/52250",
+    "units": []
+   },
+   {
+    "title": "Block-7 Fiction and autobiography",
+    "url": "https://egyankosh.ac.in/handle/123456789/52251",
+    "units": []
+   },
+   {
+    "title": "Block-8 Poetry, drama and short fiction",
+    "url": "https://egyankosh.ac.in/handle/123456789/52252",
+    "units": []
+   }
+  ]
  },
  {
   "progs": "MAEG MAEGOY MATS MATSOL MEG MEGOL",
   "url": "https://egyankosh.ac.in/handle/123456789/39654",
   "code": "MEG-14",
-  "title": "Contemporary Indian Literature in English Translation"
+  "title": "Contemporary Indian Literature in English Translation",
+  "parts": [
+   {
+    "title": "Block-1 Background Studies",
+    "url": "https://egyankosh.ac.in/handle/123456789/39655",
+    "units": [
+     {
+      "title": "Unit-1 The Concept of Indian Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/39668"
+     },
+     {
+      "title": "Unit-2 The Concept of Indian Literature : Modern Period",
+      "url": "https://egyankosh.ac.in/handle/123456789/39669"
+     },
+     {
+      "title": "Unit-3 Comparative Studies in Indian Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/39670"
+     },
+     {
+      "title": "Unit-4 English Translation of Indian Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/39671"
+     }
+    ]
+   },
+   {
+    "title": "Block-2 Samskara : U. R. Anantha Murthy",
+    "url": "https://egyankosh.ac.in/handle/123456789/39656",
+    "units": [
+     {
+      "title": "Unit-1 The Writer and his Literary Context",
+      "url": "https://egyankosh.ac.in/handle/123456789/39672"
+     },
+     {
+      "title": "Unit-2 Samskara : The Narrative",
+      "url": "https://egyankosh.ac.in/handle/123456789/39673"
+     },
+     {
+      "title": "Unit-3 Samskara : Form and Themes",
+      "url": "https://egyankosh.ac.in/handle/123456789/39674"
+     },
+     {
+      "title": "Unit-4 Samskara : Characters, Title, Literary Criticism and Contemporary Relevance",
+      "url": "https://egyankosh.ac.in/handle/123456789/39675"
+     }
+    ]
+   },
+   {
+    "title": "Block-3 Tamas : Bhisham Sahni",
+    "url": "https://egyankosh.ac.in/handle/123456789/39657",
+    "units": [
+     {
+      "title": "Unit-1 The Writer and the Partition",
+      "url": "https://egyankosh.ac.in/handle/123456789/39676"
+     },
+     {
+      "title": "Unit-2 Getting to Know the Text",
+      "url": "https://egyankosh.ac.in/handle/123456789/39677"
+     },
+     {
+      "title": "Unit-3 Making Sense of the Narrative",
+      "url": "https://egyankosh.ac.in/handle/123456789/39678"
+     },
+     {
+      "title": "Unit-4 Characters and Characterization",
+      "url": "https://egyankosh.ac.in/handle/123456789/39679"
+     },
+     {
+      "title": "Unit-5 An Overview",
+      "url": "https://egyankosh.ac.in/handle/123456789/39680"
+     }
+    ]
+   },
+   {
+    "title": "Block-4 Short Story-I",
+    "url": "https://egyankosh.ac.in/handle/123456789/39658",
+    "units": [
+     {
+      "title": "Unit-1 Mahasweta Devi : Salt",
+      "url": "https://egyankosh.ac.in/handle/123456789/39681"
+     },
+     {
+      "title": "Unit-2 Vaikom Muhammad Basheer : Birthday",
+      "url": "https://egyankosh.ac.in/handle/123456789/39682"
+     },
+     {
+      "title": "Unit-3 Nirmal Verma : Birds",
+      "url": "https://egyankosh.ac.in/handle/123456789/39683"
+     },
+     {
+      "title": "Unit-4 Ismat Chughtai : Tiny's Granny",
+      "url": "https://egyankosh.ac.in/handle/123456789/39684"
+     },
+     {
+      "title": "Unit-5 Gopinath Mohanty : Tadpa",
+      "url": "https://egyankosh.ac.in/handle/123456789/39685"
+     }
+    ]
+   },
+   {
+    "title": "Block-5 Short Story-II",
+    "url": "https://egyankosh.ac.in/handle/123456789/39659",
+    "units": [
+     {
+      "title": "Unit-1 Indira Goswami (Mamoni Raisom Goswami) : The Empty Chest",
+      "url": "https://egyankosh.ac.in/handle/123456789/39686"
+     },
+     {
+      "title": "Unit-2 Motilal Jotwani : Very Lonely, She",
+      "url": "https://egyankosh.ac.in/handle/123456789/39687"
+     },
+     {
+      "title": "Unit-3 Afsar Ahmed : Headmaster, Prawn, Chanachur",
+      "url": "https://egyankosh.ac.in/handle/123456789/39688"
+     },
+     {
+      "title": "Unit-4 Vijaydan Detha : The Compromise",
+      "url": "https://egyankosh.ac.in/handle/123456789/39689"
+     }
+    ]
+   },
+   {
+    "title": "Block-6 Poetry",
+    "url": "https://egyankosh.ac.in/handle/123456789/39660",
+    "units": [
+     {
+      "title": "Unit-1 K. S. Nongkynrih : Requiem (Khasi)",
+      "url": "https://egyankosh.ac.in/handle/123456789/39690"
+     },
+     {
+      "title": "Unit-2 Haribhajan Singh : Tree and the Sage",
+      "url": "https://egyankosh.ac.in/handle/123456789/39691"
+     },
+     {
+      "title": "Unit-3 Dina Nath Nadim : The Moon",
+      "url": "https://egyankosh.ac.in/handle/123456789/39692"
+     },
+     {
+      "title": "Unit-4 Kondepudi Nirmala : Mother Serious",
+      "url": "https://egyankosh.ac.in/handle/123456789/39693"
+     },
+     {
+      "title": "Unit-5 Ramakanta Rath : Sri Radha",
+      "url": "https://egyankosh.ac.in/handle/123456789/39694"
+     },
+     {
+      "title": "Unit-6 Sitanshu Yashashchandra : Orpheus",
+      "url": "https://egyankosh.ac.in/handle/123456789/39695"
+     }
+    ]
+   },
+   {
+    "title": "Block-7 Tughlaq : Girish Karnad",
+    "url": "https://egyankosh.ac.in/handle/123456789/39661",
+    "units": [
+     {
+      "title": "Unit-1 Introducting Contemporary Indian Literature",
+      "url": "https://egyankosh.ac.in/handle/123456789/39696"
+     },
+     {
+      "title": "Unit-2 Introducting The Author and the Play",
+      "url": "https://egyankosh.ac.in/handle/123456789/39697"
+     },
+     {
+      "title": "Unit-3 Tughlaq : Structure, Themes and Motifs",
+      "url": "https://egyankosh.ac.in/handle/123456789/39698"
+     },
+     {
+      "title": "Unit-4 Characters and Critical Comments on the Play",
+      "url": "https://egyankosh.ac.in/handle/123456789/39699"
+     }
+    ]
+   },
+   {
+    "title": "Block-8 Non-Fictional Prose",
+    "url": "https://egyankosh.ac.in/handle/123456789/39663",
+    "units": [
+     {
+      "title": "Unit-1 Amrita Rai : Prem Chand, His Life and Times",
+      "url": "https://egyankosh.ac.in/handle/123456789/39700"
+     },
+     {
+      "title": "Unit-2 Bama (Faustina mary Fatima Rani) : Karukku",
+      "url": "https://egyankosh.ac.in/handle/123456789/39701"
+     },
+     {
+      "title": "Unit-3 Saadat Hasan Manto : On Ismat",
+      "url": "https://egyankosh.ac.in/handle/123456789/39702"
+     },
+     {
+      "title": "Unit-4 Uma Prasad Mukhopadhyaya : Manimahesh",
+      "url": "https://egyankosh.ac.in/handle/123456789/39703"
+     }
+    ]
+   }
+  ]
  },
  {
   "progs": "MAEG MAEGOY MATS MATSOL MEG MEGOL",
   "url": "https://egyankosh.ac.in/handle/123456789/48622",
   "code": "MEG-15",
-  "title": "Comparative Literature: Theory and Practice"
+  "title": "Comparative Literature: Theory and Practice",
+  "parts": [
+   {
+    "title": "Block-1 Introduction",
+    "url": "https://egyankosh.ac.in/handle/123456789/48623",
+    "units": []
+   },
+   {
+    "title": "Block-2 Comparative Indian Literature-1",
+    "url": "https://egyankosh.ac.in/handle/123456789/48624",
+    "units": []
+   },
+   {
+    "title": "Block-3 Comparative Indian Literature-2",
+    "url": "https://egyankosh.ac.in/handle/123456789/48626",
+    "units": []
+   },
+   {
+    "title": "Block-4 Comparative World Literature-1",
+    "url": "https://egyankosh.ac.in/handle/123456789/48627",
+    "units": []
+   },
+   {
+    "title": "Block-5 Comparative World Literature-2",
+    "url": "https://egyankosh.ac.in/handle/123456789/48628",
+    "units": []
+   },
+   {
+    "title": "Block-6 Literature and Culture: Exchanges and Negotiations-1",
+    "url": "https://egyankosh.ac.in/handle/123456789/48629",
+    "units": []
+   },
+   {
+    "title": "Block-7 Literature and Culture: Exchanges and Negotiations-2",
+    "url": "https://egyankosh.ac.in/handle/123456789/48630",
+    "units": []
+   }
+  ]
  },
  {
   "progs": "MAEG MEG PGDWM",

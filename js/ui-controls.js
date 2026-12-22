@@ -14,6 +14,7 @@
   var T={en: {
       "shareTitle": "Share this page",
       "shareItem": "Copy link to this item",
+      "blocksUnits": "Blocks and units",
       "settingsLabel": "Settings",
       "navMain": "Main",
       "cityAria": "Find a regional centre by city",

@@ -6,6 +6,7 @@ window.UI_LANG_DATA["gu"]={
     "findPh": "કોર્સ કોડ, પ્રોગ્રામ અથવા શહેર",
     "shareTitle": "આ પૃષ્ઠ શેર કરો",
     "shareItem": "આ આઇટમની લિંક કૉપિ કરો",
+    "blocksUnits": "બ્લોક અને યુનિટ",
     "settingsLabel": "સેટિંગ્સ",
     "navMain": "મુખ્ય",
     "cityAria": "શહેર પ્રમાણે પ્રાદેશિક કેન્દ્ર શોધો",
