@@ -84,7 +84,7 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
   check('quick links: 10 groups, 28 links (Contact us is in settings)', counts.groups === 10 && counts.links === 28, JSON.stringify(counts));
   check('regional centres: 32 states, 58 centres', counts.states === 32 && counts.centres === 58, `${counts.states}/${counts.centres}`);
   check('helpdesk: 17 rows', counts.desk === 17, `${counts.desk}`);
-  check('course books: all rows rendered', counts.courses === 2297, `${counts.courses}`);
+  check('course books: all rows rendered', counts.courses === 1839, `${counts.courses}`);
   const signedOut = await page.evaluate(() => ({
     fb: getComputedStyle(document.getElementById('feedbackLink')).display !== 'none',
     suggest: [...document.querySelectorAll('.suggest-row')].length > 0 && [...document.querySelectorAll('.suggest-row')].every((r) => getComputedStyle(r).display !== 'none'),

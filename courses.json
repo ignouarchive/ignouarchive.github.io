@@ -1,10 +1,5 @@
 [
  {
-  "progs": "BDP",
-  "code": "ACC-01",
-  "title": ""
- },
- {
   "url": "https://egyankosh.ac.in/handle/123456789/40595",
   "code": "ACE",
   "title": "SLM · full content download"
@@ -32,11 +27,6 @@
   "title": ""
  },
  {
-  "progs": "BCOMF",
-  "code": "AED-01",
-  "title": ""
- },
- {
   "progs": "BDP",
   "alias": "AFW-1",
   "url": "https://egyankosh.ac.in/handle/123456789/13023",
@@ -45,29 +35,9 @@
   "title": ""
  },
  {
-  "progs": "CES",
-  "code": "AHE-001",
-  "title": ""
- },
- {
-  "progs": "BBA-RETAILING-OLD BCOMF",
-  "code": "AMK-01",
-  "title": ""
- },
- {
   "progs": "MIL",
   "url": "https://egyankosh.ac.in/handle/123456789/13030",
   "code": "AMT-01",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "ANC-01",
-  "title": ""
- },
- {
-  "progs": "BCOMF",
-  "code": "AOM-01",
   "title": ""
  },
  {
@@ -84,11 +54,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/40852",
   "code": "APVPFV-Hindi",
   "title": "SLM · full content download"
- },
- {
-  "progs": "BCOMF",
-  "code": "ASP-01",
-  "title": ""
  },
  {
   "progs": "BDP",
@@ -326,35 +291,10 @@
   "title": "Fundamentals of Social and Cultural Anthropology"
  },
  {
-  "progs": "BAM",
-  "code": "BANC-133E",
-  "title": ""
- },
- {
-  "progs": "BAM",
-  "code": "BANC-133H",
-  "title": ""
- },
- {
   "progs": "BAG",
   "url": "https://egyankosh.ac.in/handle/123456789/71466",
   "code": "BANC-134",
   "title": "Fundamentals of Archaeological Anthropology"
- },
- {
-  "progs": "BAG",
-  "code": "BANC-134E",
-  "title": ""
- },
- {
-  "progs": "BAG",
-  "code": "BANC-134H",
-  "title": ""
- },
- {
-  "progs": "CBCS",
-  "code": "BANC-183",
-  "title": ""
  },
  {
   "progs": "BSCANH",
@@ -382,29 +322,9 @@
  },
  {
   "progs": "BAG",
-  "code": "BANE-145E",
-  "title": ""
- },
- {
-  "progs": "BAG",
-  "code": "BANE-145H",
-  "title": ""
- },
- {
-  "progs": "BAG",
   "url": "https://egyankosh.ac.in/handle/123456789/83136",
   "code": "BANE-146",
   "title": "Anthropology of Indigenous People"
- },
- {
-  "progs": "BAG",
-  "code": "BANE-146E",
-  "title": ""
- },
- {
-  "progs": "BAG",
-  "code": "BANE-146H",
-  "title": ""
  },
  {
   "progs": "BSCANH",
@@ -443,16 +363,6 @@
   "title": "Public Health and Epidemiology"
  },
  {
-  "progs": "BAG",
-  "code": "BANS-184E",
-  "title": ""
- },
- {
-  "progs": "BAG",
-  "code": "BANS-184H",
-  "title": ""
- },
- {
   "progs": "COF",
   "url": "https://egyankosh.ac.in/handle/123456789/389",
   "code": "BAP-001",
@@ -468,36 +378,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/40602",
   "code": "BAPC",
   "title": "SLM · full content download"
- },
- {
-  "progs": "BAFPA BAPAH",
-  "code": "BAPC-103",
-  "title": ""
- },
- {
-  "progs": "BAPAH",
-  "code": "BAPC-105",
-  "title": ""
- },
- {
-  "progs": "BAPAH",
-  "code": "BAPC-106",
-  "title": ""
- },
- {
-  "progs": "BAPAH",
-  "code": "BAPC-108",
-  "title": ""
- },
- {
-  "progs": "BAPAH",
-  "code": "BAPC-109",
-  "title": ""
- },
- {
-  "progs": "BAPAH",
-  "code": "BAPC-111",
-  "title": ""
  },
  {
   "progs": "COF",
@@ -543,11 +423,6 @@
  },
  {
   "progs": "DAQ",
-  "code": "BAQ-001",
-  "title": ""
- },
- {
-  "progs": "DAQ",
   "url": "https://egyankosh.ac.in/handle/123456789/88209",
   "code": "BAQ-002",
   "title": ""
@@ -585,11 +460,6 @@
   "progs": "BSCFBC",
   "url": "https://egyankosh.ac.in/handle/123456789/105495",
   "code": "BBCCT-117",
-  "title": ""
- },
- {
-  "progs": "BAG(CBCS)",
-  "code": "BBGLA-135",
   "title": ""
  },
  {
@@ -682,11 +552,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/71348",
   "code": "BCOC-138",
   "title": "Cost Accounting"
- },
- {
-  "progs": "BCOMF",
-  "code": "BCOE-108",
-  "title": ""
  },
  {
   "progs": "BAMSAPS BAMSME BAVMSME BBA BBARIL BCOMF BCOMG",
@@ -866,11 +731,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/116605",
   "code": "BCS-131",
   "title": "Programming in C++"
- },
- {
-  "progs": "BCA_NEW BCA_NEWOL",
-  "code": "BCS-151",
-  "title": "Introduction to Software Engineering"
  },
  {
   "progs": "BCAOL BCA_NEW BCA_NEWOL",
@@ -1124,11 +984,6 @@
   "title": ""
  },
  {
-  "progs": "BDP",
-  "code": "BECE-107",
-  "title": ""
- },
- {
   "progs": "BAECH",
   "url": "https://egyankosh.ac.in/handle/123456789/81247",
   "code": "BECE-141",
@@ -1189,16 +1044,6 @@
   "title": "Family Life Education and Healthcare"
  },
  {
-  "progs": "DPVE",
-  "code": "BEDS-101",
-  "title": "Concepts and Dynamics of Human Values"
- },
- {
-  "progs": "DPVE",
-  "code": "BEDS-102",
-  "title": "Value Development and Activities"
- },
- {
   "progs": "BAFEC BAFEDU BAFEG BAFFSM BAFHD BAFHI BAFHSC BAFJDM BAFPA BAFPC BAFPS BAFPY BAFSK BAFSO BAFUD BAFVTM BAM BAMSME BCOMF BFSW BFTTM BPAFHM BSCFAN BSCFBC BSCFFSQM BSCFMT BSCM",
   "url": "https://egyankosh.ac.in/handle/123456789/106015",
   "code": "BEDSV-101",
@@ -1244,11 +1089,6 @@
   "progs": "BDP",
   "url": "https://egyankosh.ac.in/handle/123456789/53512",
   "code": "BEGA-001",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "BEGA-102",
   "title": ""
  },
  {
@@ -1316,11 +1156,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/75132",
   "code": "BEGC-110",
   "title": "British Literature: 19th Century"
- },
- {
-  "progs": "BAEGH",
-  "code": "BEGC-111",
-  "title": "Women’s Writing"
  },
  {
   "progs": "BAEGH BAFEG CBCS",
@@ -1575,31 +1410,6 @@
   "title": ""
  },
  {
-  "progs": "BAMSME",
-  "code": "BERM-161",
-  "title": ""
- },
- {
-  "progs": "BAMSME",
-  "code": "BERM-162",
-  "title": ""
- },
- {
-  "progs": "CPDT",
-  "code": "BES-061",
-  "title": "Understanding and Managing Adolescence Issues"
- },
- {
-  "progs": "CPDT",
-  "code": "BES-062",
-  "title": "Self- Development of Teachers"
- },
- {
-  "progs": "CPDT",
-  "code": "BES-063",
-  "title": "Institutional Life and Culture: Jawahar Navodaya Vidyalaya"
- },
- {
   "progs": "B.ED",
   "url": "https://egyankosh.ac.in/handle/123456789/46388",
   "code": "BES-121",
@@ -1676,11 +1486,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/46655",
   "code": "BES-144",
   "title": "Teaching of English"
- },
- {
-  "progs": "B.ED",
-  "code": "BES-145",
-  "title": "Pedagogy of Hindi"
  },
  {
   "progs": "BAFEDU",
@@ -1761,21 +1566,6 @@
   "title": ""
  },
  {
-  "progs": "CSWM",
-  "code": "BEV-001",
-  "title": "Introduction to Solid Waste Management"
- },
- {
-  "progs": "CSWM",
-  "code": "BEV-002",
-  "title": "Municipal, Agricultural, Industrial and Hazardous Waste Management"
- },
- {
-  "progs": "CSWM",
-  "code": "BEV-003",
-  "title": ""
- },
- {
   "progs": "BAAPS BAFSM BAG BAMSAPS BAMSME BAVMSME BBA BBARIL BCA_NEW BCA_NEWOL BCOMAPS BCOMF BCOMG BSCAEY BSCAPS BSCG BTMAPS CBCS",
   "url": "https://egyankosh.ac.in/handle/123456789/62392",
   "code": "BEVAE-181",
@@ -1819,50 +1609,15 @@
  },
  {
   "progs": "BSCAEY",
-  "code": "BEY-007",
-  "title": ""
- },
- {
-  "progs": "BSCAEY",
-  "code": "BEY-008",
-  "title": "Solar Energy Compulsory, Theory"
- },
- {
-  "progs": "BSCAEY",
-  "code": "BEY-009",
-  "title": "Wind Energy Compulsory, Theory"
- },
- {
-  "progs": "BSCAEY",
-  "code": "BEY-010",
-  "title": "Energy Economics Compulsory, Theory"
- },
- {
-  "progs": "BSCAEY",
-  "code": "BEY-011",
-  "title": "Energy and Buildings Compulsory, Theory"
- },
- {
-  "progs": "BSCAEY",
   "url": "https://egyankosh.ac.in/handle/123456789/103874",
   "code": "BEY-012",
   "title": "Electrical and Electronic Sciences Compulsory, Theory"
  },
  {
   "progs": "BSCAEY",
-  "code": "BEY-013",
-  "title": "Energy Conversion and Storage Compulsory, Theory"
- },
- {
-  "progs": "BSCAEY",
   "url": "https://egyankosh.ac.in/handle/123456789/126924",
   "code": "BEY-014",
   "title": "Statistical Methods Compulsory, Theory"
- },
- {
-  "progs": "BSCAEY",
-  "code": "BEY-015",
-  "title": "Data Analysis with R and Python Compulsory, Theory"
  },
  {
   "progs": "BSCAEY",
@@ -1884,29 +1639,9 @@
  },
  {
   "progs": "BSCAEY",
-  "code": "BEYE-022",
-  "title": "Sanskrit Bhasha aur Sampreshan Elective, Theory"
- },
- {
-  "progs": "BSCAEY",
   "url": "https://egyankosh.ac.in/handle/123456789/126893",
   "code": "BEYE-023",
   "title": ""
- },
- {
-  "progs": "BSCAEY",
-  "code": "BEYE-024",
-  "title": "Hindi ka Rashtriya evam Sanskritik Kavya Elective, Theory"
- },
- {
-  "progs": "BSCAEY",
-  "code": "BEYE-025",
-  "title": ""
- },
- {
-  "progs": "BSCAEY",
-  "code": "BEYE-026",
-  "title": "Vaidik Ganit ke Anuprayog Elective, Theory"
  },
  {
   "progs": "BSCFFAD",
@@ -1924,11 +1659,6 @@
   "progs": "BSCFFAD",
   "url": "https://egyankosh.ac.in/handle/123456789/128090",
   "code": "BFADM-162",
-  "title": ""
- },
- {
-  "progs": "BSCFFAD",
-  "code": "BFADM-168",
   "title": ""
  },
  {
@@ -1972,11 +1702,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/61751",
   "code": "BFDI-073",
   "title": "Introduction to Fashion Industry"
- },
- {
-  "progs": "CFDE",
-  "code": "BFDI-074",
-  "title": ""
  },
  {
   "progs": "CAFE DAFE",
@@ -2171,11 +1896,6 @@
   "title": "Gender Sensitization: Society and Culture"
  },
  {
-  "progs": "BSCAPS",
-  "code": "BGGCT-13",
-  "title": ""
- },
- {
   "progs": "BSCAPS BSCG BSCM",
   "url": "https://egyankosh.ac.in/handle/123456789/107042",
   "code": "BGGCT-131",
@@ -2326,206 +2046,6 @@
   "title": ""
  },
  {
-  "progs": "BAHDH",
-  "code": "BHDA-101",
-  "title": ""
- },
- {
-  "progs": "BAFHD BAGS BAHDH BAMSME BAVMSME BSCAEY BTMAPS CBCS",
-  "code": "BHDAE-182",
-  "title": "Hindi Bhasha aur Sampreshan"
- },
- {
-  "progs": "BAM",
-  "code": "BHDC-101",
-  "title": ""
- },
- {
-  "progs": "BAM",
-  "code": "BHDC-102",
-  "title": ""
- },
- {
-  "progs": "BAHDH",
-  "code": "BHDC-103",
-  "title": ""
- },
- {
-  "progs": "BAHDH",
-  "code": "BHDC-104",
-  "title": "आधुनिक हिंदी कविता (छायावाद तक)"
- },
- {
-  "progs": "BAHDH",
-  "code": "BHDC-105",
-  "title": "छायावादोत्तर हिंदी कविता"
- },
- {
-  "progs": "CBCS",
-  "code": "BHDC-106",
-  "title": ""
- },
- {
-  "progs": "CBCS MAHV MHD MHDOL",
-  "code": "BHDC-107",
-  "title": ""
- },
- {
-  "progs": "BAHDH",
-  "code": "BHDC-108",
-  "title": "भाषा विज्ञान और हिंदी भाषा"
- },
- {
-  "progs": "BAAHD BAHDH CBCS",
-  "code": "BHDC-109",
-  "title": "हिन्दी उपन्यास"
- },
- {
-  "progs": "BAAHD BAG BAG(CBCS) BAHDH CBCS",
-  "code": "BHDC-110",
-  "title": "हिंदी कहानी"
- },
- {
-  "progs": "BAAHD BAHDH CBCS",
-  "code": "BHDC-111",
-  "title": "हिंदी नाटक एवं एकांकी"
- },
- {
-  "progs": "BAAHD BAG BAG(CBCS) BAHDH CBCS",
-  "code": "BHDC-112",
-  "title": "हिंदी निबंध और अन्य गद्य विधाएँ Major (Core)"
- },
- {
-  "progs": "BAHDH",
-  "code": "BHDC-113",
-  "title": "हिंदी की साहित्यिक पत्रकारिता"
- },
- {
-  "progs": "BAG BAG(CBCS) BAHDH CBCS",
-  "code": "BHDC-114",
-  "title": ""
- },
- {
-  "progs": "BAAHD BAAPS BAHDH BAM CBCS",
-  "code": "BHDC-131",
-  "title": "Hindi Sahitya ka Itihas"
- },
- {
-  "progs": "BAAPS BAG BAM CBCS",
-  "code": "BHDC-132",
-  "title": "Madhyakalin Hindi Kavita"
- },
- {
-  "progs": "BAAPS BAG(CBCS) CBCS",
-  "code": "BHDC-133",
-  "title": "Adhunik Hindi Kavita"
- },
- {
-  "progs": "BAAHD",
-  "code": "BHDC-134",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "BHDE-106",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "BHDE-107",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "BHDE-108",
-  "title": ""
- },
- {
-  "progs": "BAG(CBCS)",
-  "code": "BHDE-141",
-  "title": "Hindi Sahitya"
- },
- {
-  "progs": "BAHDH",
-  "code": "BHDE-142",
-  "title": "Rashtriya Kavyadhara"
- },
- {
-  "progs": "CBCS",
-  "code": "BHDE-143",
-  "title": ""
- },
- {
-  "progs": "BAG BAHDH CBCS",
-  "code": "BHDE-144",
-  "title": "Chhayavad"
- },
- {
-  "progs": "MIL",
-  "code": "BHDF-01",
-  "title": ""
- },
- {
-  "progs": "BAAHD BAASK BAFHD BAHDH CBCS",
-  "code": "BHDG-173",
-  "title": "समाचार पत्र और फीचर लेखन"
- },
- {
-  "progs": "BAASK BAG BAM CBCS",
-  "code": "BHDG-175",
-  "title": "Madhyakaneen Bharatiya Sahitya Evam Sanskriti"
- },
- {
-  "progs": "BAAHD BAG CBCS",
-  "code": "BHDLA-135",
-  "title": "Hindi Bhasha: Vividh Prayog"
- },
- {
-  "progs": "BAAHD BAG BCOMG CBCS",
-  "code": "BHDLA-136",
-  "title": "Hindi Bhasha: Lekhan Kaushal"
- },
- {
-  "progs": "BAG BCOMG CBCS",
-  "code": "BHDLA-137",
-  "title": "Hindi Bhasha: Sangpreshan Kaushal"
- },
- {
-  "progs": "BAG",
-  "code": "BHDLA-138",
-  "title": ""
- },
- {
-  "progs": "BAFHD BAM(FYUP)",
-  "code": "BHDM-161",
-  "title": ""
- },
- {
-  "progs": "BAFHD",
-  "code": "BHDM-162",
-  "title": ""
- },
- {
-  "progs": "BAFHD BAM",
-  "code": "BHDM-163",
-  "title": ""
- },
- {
-  "progs": "BAAHD BAASK BAG CBCS",
-  "code": "BHDS-183",
-  "title": "Anuvaad Sidhaant Evam Pravidhi"
- },
- {
-  "progs": "BAAHD BAASK BAM CBCS MAHV MHD MHDOL",
-  "code": "BHDS-184",
-  "title": "Radio Lekhan"
- },
- {
-  "progs": "BAAHD",
-  "code": "BHDS-185",
-  "title": "Television Lekhan"
- },
- {
   "progs": "BAG BAHIH BAM CBCS",
   "url": "https://egyankosh.ac.in/handle/123456789/107352",
   "code": "BHIC-101",
@@ -2536,11 +2056,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/107361",
   "code": "BHIC-102",
   "title": "Social Formations and Cultural Patterns of the Ancient World"
- },
- {
-  "progs": "BAG BAHIH BAM CBCS",
-  "code": "BHIC-103",
-  "title": "History of India - II"
  },
  {
   "progs": "BAG BAHIH CBCS",
@@ -2555,11 +2070,6 @@
   "title": ""
  },
  {
-  "progs": "BAFHI BAHIH",
-  "code": "BHIC-105E",
-  "title": ""
- },
- {
   "progs": "BAHIH",
   "url": "https://egyankosh.ac.in/handle/123456789/106058",
   "code": "BHIC-106",
@@ -2569,11 +2079,6 @@
   "progs": "BAFHI BAG BAHIH CBCS",
   "url": "https://egyankosh.ac.in/handle/123456789/106025",
   "code": "BHIC-107",
-  "title": ""
- },
- {
-  "progs": "BAFHI BAHIH",
-  "code": "BHIC-107E",
   "title": ""
  },
  {
@@ -2602,16 +2107,6 @@
  },
  {
   "progs": "BAHIH",
-  "code": "BHIC-111E",
-  "title": ""
- },
- {
-  "progs": "BAFHI BAG BAHIH CBCS",
-  "code": "BHIC-112",
-  "title": ""
- },
- {
-  "progs": "BAHIH",
   "url": "https://egyankosh.ac.in/handle/123456789/106057",
   "code": "BHIC-113",
   "title": ""
@@ -2620,11 +2115,6 @@
   "progs": "BAHIH",
   "url": "https://egyankosh.ac.in/handle/123456789/106077",
   "code": "BHIC-114",
-  "title": ""
- },
- {
-  "progs": "BAHIH",
-  "code": "BHIC-114E",
   "title": ""
  },
  {
@@ -2646,25 +2136,10 @@
   "title": "History of India from c. 1206 to 1707"
  },
  {
-  "progs": "BAAPS",
-  "code": "BHIC-133E",
-  "title": ""
- },
- {
   "progs": "BAAPS BAG BDP CBCS",
   "url": "https://egyankosh.ac.in/simple-search?query=BHIC-134",
   "code": "BHIC-134",
   "title": "History of India, 1707 to 1950"
- },
- {
-  "progs": "BDP",
-  "code": "BHIE-107",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "BHIE-107E",
-  "title": ""
  },
  {
   "progs": "BAG BAHIH CBCS",
@@ -2697,11 +2172,6 @@
   "title": "Some Aspects of European History, 1789 to 1945"
  },
  {
-  "progs": "BAG",
-  "code": "BHIE-145E",
-  "title": ""
- },
- {
   "progs": "BAFHI",
   "url": "https://egyankosh.ac.in/handle/123456789/115639",
   "code": "BHIM-161",
@@ -2711,11 +2181,6 @@
   "progs": "BAFHI",
   "url": "https://egyankosh.ac.in/handle/123456789/116350",
   "code": "BHIM-162",
-  "title": ""
- },
- {
-  "progs": "BAFHI",
-  "code": "BHIM-162E",
   "title": ""
  },
  {
@@ -2741,21 +2206,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/58500",
   "code": "BHM-102",
   "title": "Health Care Waste Management: Concepts, Technologies and Training"
- },
- {
-  "progs": "BPAFHM",
-  "code": "BHMCT-101",
-  "title": ""
- },
- {
-  "progs": "BPAFHM",
-  "code": "BHMCT-103",
-  "title": ""
- },
- {
-  "progs": "BPAFHM PGSKT",
-  "code": "BHMCT-105",
-  "title": ""
  },
  {
   "progs": "CHCWM",
@@ -2866,16 +2316,6 @@
   "title": "Select Laws and Legal Research"
  },
  {
-  "progs": "DIPP",
-  "code": "BLEP-105",
-  "title": "Project"
- },
- {
-  "progs": "CLIS",
-  "code": "BLI-011",
-  "title": ""
- },
- {
   "progs": "CLIS",
   "url": "https://egyankosh.ac.in/handle/123456789/34853",
   "code": "BLII-012",
@@ -2902,16 +2342,6 @@
   "progs": "CIS",
   "url": "https://egyankosh.ac.in/handle/123456789/507",
   "code": "BLP-001",
-  "title": ""
- },
- {
-  "progs": "CIS",
-  "code": "BLP-002",
-  "title": ""
- },
- {
-  "progs": "CIS",
-  "code": "BLP-003",
   "title": ""
  },
  {
@@ -2981,11 +2411,6 @@
   "title": "Manipuri"
  },
  {
-  "progs": "CBCS",
-  "code": "BMRLA-135",
-  "title": ""
- },
- {
   "progs": "BAM BSCFMT",
   "url": "https://egyankosh.ac.in/handle/123456789/109249",
   "code": "BMTC-131",
@@ -3001,11 +2426,6 @@
   "progs": "BAM",
   "url": "https://egyankosh.ac.in/handle/123456789/82438",
   "code": "BMTE-141",
-  "title": ""
- },
- {
-  "progs": "BAG(CBCS)",
-  "code": "BMYLA-135",
   "title": ""
  },
  {
@@ -3064,11 +2484,6 @@
  },
  {
   "progs": "BAFJDM",
-  "code": "BNM-030",
-  "title": ""
- },
- {
-  "progs": "BAFJDM",
   "url": "https://egyankosh.ac.in/handle/123456789/125552",
   "code": "BNM-031",
   "title": ""
@@ -3089,16 +2504,6 @@
   "progs": "BAFJDM",
   "url": "https://egyankosh.ac.in/handle/123456789/128324",
   "code": "BNM-034",
-  "title": ""
- },
- {
-  "progs": "BAFJDM",
-  "code": "BNM-035",
-  "title": ""
- },
- {
-  "progs": "BAFJDM",
-  "code": "BNM-036",
   "title": ""
  },
  {
@@ -3130,11 +2535,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/123287",
   "code": "BNME-001",
   "title": ""
- },
- {
-  "progs": "BAG BAG(CBCS) MIL",
-  "code": "BNPLA-135",
-  "title": "Nepali"
  },
  {
   "progs": "DWM",
@@ -3291,11 +2691,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/102310",
   "code": "BNS-211",
   "title": ""
- },
- {
-  "progs": "BAG(CBCS)",
-  "code": "BODLA-135",
-  "title": "Odia"
  },
  {
   "progs": "BAFPA BAM BAPAH CBCS",
@@ -3592,11 +2987,6 @@
   "title": "Statistical Methods and Psychological Research"
  },
  {
-  "progs": "BAUDH",
-  "code": "BPCC-173",
-  "title": ""
- },
- {
   "url": "https://egyankosh.ac.in/handle/123456789/48086",
   "code": "BPCCHN",
   "title": "SLM · full content download"
@@ -3735,16 +3125,6 @@
  },
  {
   "progs": "DBPOFA",
-  "code": "BPOI-001",
-  "title": ""
- },
- {
-  "progs": "DBPOFA",
-  "code": "BPOI-002",
-  "title": ""
- },
- {
-  "progs": "DBPOFA",
   "url": "https://egyankosh.ac.in/handle/123456789/49827",
   "code": "BPOI-003",
   "title": ""
@@ -3789,11 +3169,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/108827",
   "code": "BPSC-102",
   "title": "Constitutional Government and Democracy in India"
- },
- {
-  "progs": "BAFPS BAM BAPSH CBCS",
-  "code": "BPSC-103",
-  "title": "Political Theory-Concepts and Debates"
  },
  {
   "progs": "BAFPS BAM BAPSH CBCS",
@@ -3874,25 +3249,10 @@
   "title": "Introduction to International Relations"
  },
  {
-  "progs": "BAFPS",
-  "code": "BPSC-141",
-  "title": ""
- },
- {
-  "progs": "BAG",
-  "code": "BPSE-134",
-  "title": ""
- },
- {
   "progs": "BAAHD BAASK BAAUD BAFPS BAM BAPSH CBCS",
   "url": "https://egyankosh.ac.in/handle/123456789/98340",
   "code": "BPSE-141",
   "title": "Gandhi and the Contemporary World"
- },
- {
-  "progs": "BDP",
-  "code": "BPSE-142",
-  "title": "India's Foreign Policy in a Globalising World"
  },
  {
   "progs": "BAFPS BAPSH CBCS",
@@ -3985,11 +3345,6 @@
   "title": "Processing of Animal Produce"
  },
  {
-  "progs": "BSCFFSQM",
-  "code": "BPVC-108",
-  "title": "Food Safety and Quality Management System"
- },
- {
   "progs": "DVAPFV",
   "url": "https://egyankosh.ac.in/handle/123456789/1038",
   "code": "BPVI-001",
@@ -4053,21 +3408,6 @@
   "progs": "DDT",
   "url": "https://egyankosh.ac.in/handle/123456789/680",
   "code": "BPVI-013",
-  "title": ""
- },
- {
-  "progs": "DDT",
-  "code": "BPVI-014",
-  "title": ""
- },
- {
-  "progs": "DDT",
-  "code": "BPVI-015",
-  "title": ""
- },
- {
-  "progs": "DDT",
-  "code": "BPVI-016",
   "title": ""
  },
  {
@@ -4242,11 +3582,6 @@
   "progs": "BAG",
   "url": "https://egyankosh.ac.in/handle/123456789/99044",
   "code": "BPYE-142",
-  "title": ""
- },
- {
-  "progs": "BFTTMOL",
-  "code": "BPYG-101",
   "title": ""
  },
  {
@@ -4455,214 +3790,14 @@
  },
  {
   "progs": "BDP",
-  "code": "BRPA-101",
-  "title": ""
- },
- {
-  "progs": "BDP",
   "url": "https://egyankosh.ac.in/handle/123456789/16240",
   "code": "BSHF-101",
   "title": ""
  },
  {
-  "progs": "BAFSK BAG BAM BASKH BSCAEY CBCS PGSKT",
-  "code": "BSKAE-181",
-  "title": "Bhartiya Gyan Parampara Elective, Theory"
- },
- {
-  "progs": "BAM",
-  "code": "BSKAE-182",
-  "title": ""
- },
- {
-  "progs": "BAM",
-  "code": "BSKC-101",
-  "title": ""
- },
- {
-  "progs": "BAG BASKH CBCS",
-  "code": "BSKC-102",
-  "title": "संस्कृत साहित्य का आलोचनात्मक विश्लेषण"
- },
- {
-  "progs": "CBCS",
-  "code": "BSKC-103",
-  "title": ""
- },
- {
-  "progs": "BAFSK BASKH CBCS",
-  "code": "BSKC-104",
-  "title": "गीता में आत्म प्रबंधन"
- },
- {
-  "progs": "BASKH",
-  "code": "BSKC-105",
-  "title": "लौहकक संस्कृ त साहित्य"
- },
- {
-  "progs": "BAFSK BASKH",
-  "code": "BSKC-106",
-  "title": "काव्यशास्त्र साहित्यिक आलोचना"
- },
- {
-  "progs": "BAASK BAFSK BASKH CBCS",
-  "code": "BSKC-107",
-  "title": ""
- },
- {
-  "progs": "BAAHD BASKH",
-  "code": "BSKC-108",
-  "title": ""
- },
- {
-  "progs": "CBCS",
-  "code": "BSKC-109",
-  "title": ""
- },
- {
-  "progs": "BAFSK BASKH CBCS",
-  "code": "BSKC-110",
-  "title": ""
- },
- {
-  "progs": "BAASK",
-  "code": "BSKC-111",
-  "title": ""
- },
- {
-  "progs": "BASKH",
-  "code": "BSKC-112",
-  "title": "संस्कृ त व्याकरण"
- },
- {
-  "progs": "CBCS",
-  "code": "BSKC-113",
-  "title": ""
- },
- {
-  "progs": "CBCS",
-  "code": "BSKC-114",
-  "title": ""
- },
- {
-  "progs": "BAAPS BAASK BAG BAM",
-  "code": "BSKC-131",
-  "title": "Sanskrit Padya Sahitya"
- },
- {
-  "progs": "BAASK BAG BAM",
-  "code": "BSKC-132",
-  "title": "Sanskrit Gadya Sahitya"
- },
- {
-  "progs": "BAASK BAG CBCS",
-  "code": "BSKC-133",
-  "title": "Sanskrit Natak"
- },
- {
-  "progs": "BAASK",
-  "code": "BSKC-134",
-  "title": ""
- },
- {
-  "progs": "BAASK BAFSK BASKH",
-  "code": "BSKC-186",
-  "title": ""
- },
- {
-  "progs": "BAAHD BAASK CBCS",
-  "code": "BSKE-141",
-  "title": ""
- },
- {
-  "progs": "CBCS",
-  "code": "BSKE-142",
-  "title": ""
- },
- {
-  "progs": "BAAHD BAASK BAFSK BASKH CBCS",
-  "code": "BSKE-143",
-  "title": ""
- },
- {
-  "progs": "CBCS",
-  "code": "BSKE-144",
-  "title": ""
- },
- {
-  "progs": "BAG BASKH CBCS",
-  "code": "BSKE-150",
-  "title": "Sanskrit Bhasha Vigyan"
- },
- {
   "progs": "BDP MIL",
   "url": "https://egyankosh.ac.in/handle/123456789/15262",
   "code": "BSKF-001",
-  "title": ""
- },
- {
-  "progs": "BAG",
-  "code": "BSKG-133",
-  "title": ""
- },
- {
-  "progs": "BAFSK BASKH CBCS",
-  "code": "BSKG-171",
-  "title": "भारतीय सौंदर्यशास्त्र"
- },
- {
-  "progs": "BASKH",
-  "code": "BSKG-172",
-  "title": "भारतीय दर्शन के मूल सिद्धांत"
- },
- {
-  "progs": "BAFSK BASKH CBCS",
-  "code": "BSKG-173",
-  "title": "Adhar Sanskrit"
- },
- {
-  "progs": "BAFSK BASKH CBCS",
-  "code": "BSKG-176",
-  "title": ""
- },
- {
-  "progs": "BAG BAM BASKH CBCS PGSKT",
-  "code": "BSKG-178",
-  "title": "Pracheen Bharatiya Rajniti"
- },
- {
-  "progs": "BAASK",
-  "code": "BSKG-180",
-  "title": ""
- },
- {
-  "progs": "BAASK BAFSK BASKH CBCS",
-  "code": "BSKLA-135",
-  "title": "Sanskrit Bhasha o Sahitya"
- },
- {
-  "progs": "BAFSK",
-  "code": "BSKM-161",
-  "title": ""
- },
- {
-  "progs": "BAFSK BASKH CBCS",
-  "code": "BSKS-185",
-  "title": ""
- },
- {
-  "progs": "BAAHD BAASK BAFSK BAM CBCS",
-  "code": "BSKS-186",
-  "title": ""
- },
- {
-  "progs": "BAFSK BAG CBCS",
-  "code": "BSKS-187",
-  "title": ""
- },
- {
-  "progs": "CBCS",
-  "code": "BSKS-191",
   "title": ""
  },
  {
@@ -5049,11 +4184,6 @@
  },
  {
   "progs": "BSW",
-  "code": "BSWE-005",
-  "title": "Introduction to HIV/AIDS"
- },
- {
-  "progs": "BSW",
   "url": "https://egyankosh.ac.in/handle/123456789/17069",
   "code": "BSWE-006",
   "title": "Substance Abuse and Counseling"
@@ -5066,34 +4196,9 @@
  },
  {
   "progs": "DTH",
-  "code": "BTH-001",
-  "title": ""
- },
- {
-  "progs": "DTH",
-  "code": "BTHI-004",
-  "title": ""
- },
- {
-  "progs": "DTH",
   "url": "https://egyankosh.ac.in/handle/123456789/74622",
   "code": "BTHI-005",
   "title": ""
- },
- {
-  "progs": "DTH",
-  "code": "BTHL-002",
-  "title": ""
- },
- {
-  "progs": "DTH",
-  "code": "BTHL-003",
-  "title": ""
- },
- {
-  "progs": "BAG(CBCS)",
-  "code": "BTLLA-135",
-  "title": "Tamil"
  },
  {
   "progs": "BAFVTM BAVTM BTMAPS",
@@ -5162,16 +4267,6 @@
   "title": ""
  },
  {
-  "progs": "BAFVTM BAVTM",
-  "code": "BTMG-171",
-  "title": ""
- },
- {
-  "progs": "BAFVTM BAVTM",
-  "code": "BTMG-172",
-  "title": ""
- },
- {
   "progs": "BAFVTM BAVTM BTS BTSOL",
   "url": "https://egyankosh.ac.in/handle/123456789/80713",
   "code": "BTMS-185",
@@ -5219,90 +4314,10 @@
   "title": ""
  },
  {
-  "progs": "BAFUD BAG BAM BAUDH CBCS",
-  "code": "BUDAE-181",
-  "title": "Study of Classical Urdu Ghazal"
- },
- {
-  "progs": "BAFUD BAG BAM BAUDH CBCS",
-  "code": "BUDAE-182",
-  "title": "Study of Urdu Progressive Poetry"
- },
- {
-  "progs": "BAFUD BAG",
-  "code": "BUDAE-183",
-  "title": ""
- },
- {
-  "progs": "BAFUD BAM BAUDH CBCS",
-  "code": "BUDC-101",
-  "title": "Study of Urdu Fiction"
- },
- {
-  "progs": "BAAUD BAFUD BAM BAUDH CBCS",
-  "code": "BUDC-102",
-  "title": "Study of Urdu Non Fiction"
- },
- {
-  "progs": "BAFUD BAUDH CBCS",
-  "code": "BUDC-103",
-  "title": "Study of Modern Urdu Nazam"
- },
- {
-  "progs": "BAUDH",
-  "code": "BUDC-104",
-  "title": "Study of Modern Urdu Ghazal"
- },
- {
-  "progs": "BAUDH",
-  "code": "BUDC-105",
-  "title": "Study of Shibli Nomani"
- },
- {
-  "progs": "BAFUD BAUDH CBCS",
-  "code": "BUDC-106",
-  "title": "Study of Altaf Hussain Ali"
- },
- {
-  "progs": "BAUDH",
-  "code": "BUDC-107",
-  "title": "Study of Sir Sayed Ahmad Khan"
- },
- {
   "progs": "BAAUD BAFUD BAUDH CBCS",
   "url": "https://egyankosh.ac.in/handle/123456789/104312",
   "code": "BUDC-108",
   "title": "Study of Classical Prose"
- },
- {
-  "progs": "BAUDH",
-  "code": "BUDC-109",
-  "title": "Urdu Tanz-o-Mazah Major Core"
- },
- {
-  "progs": "BAUDH",
-  "code": "BUDC-110",
-  "title": "Tanqeed-Aur-Balaghat"
- },
- {
-  "progs": "BAUDH",
-  "code": "BUDC-111",
-  "title": "Study of Meer Taqi Meer"
- },
- {
-  "progs": "BAFUD BAUDH CBCS",
-  "code": "BUDC-112",
-  "title": "Study of Allama Iqbal"
- },
- {
-  "progs": "BAFUD BAM BAUDH CBCS",
-  "code": "BUDC-113",
-  "title": "History of Language and Literature"
- },
- {
-  "progs": "BAUDH",
-  "code": "BUDC-114",
-  "title": "Study of Literary Movements"
  },
  {
   "progs": "BAAPS BAAUD BAG BAM CBCS",
@@ -5317,90 +4332,15 @@
   "title": "Study of Urdu Classical Ghazal"
  },
  {
-  "progs": "BAAUD",
-  "code": "BUDC-133",
-  "title": ""
- },
- {
-  "progs": "BAAPS BAAUD CBCS",
-  "code": "BUDC-134",
-  "title": "Study of Urdu Nazm"
- },
- {
-  "progs": "BAUDH",
-  "code": "BUDE-141",
-  "title": "Study of Poet Mirza Ghalib"
- },
- {
-  "progs": "BAG BAG(CBCS) BAUDH CBCS",
-  "code": "BUDE-142",
-  "title": "Study of Prose Writer Meer Amman Dehlvi"
- },
- {
-  "progs": "BAG BAG(CBCS) BAUDH CBCS",
-  "code": "BUDE-143",
-  "title": "Study of Urdu Short Stories"
- },
- {
-  "progs": "BAG BAG(CBCS) BAUDH CBCS",
-  "code": "BUDE-144",
-  "title": "Study of Urdu Drama"
- },
- {
   "progs": "BAAUD BAG BAUDH CBCS",
   "url": "https://egyankosh.ac.in/handle/123456789/53067",
   "code": "BUDLA-135",
   "title": "Study of Modern Urdu Prose and Poetry"
  },
  {
-  "progs": "BAAUD BAFUD BAG BAM BAUDH",
-  "code": "BUDS-184",
-  "title": "Introduction of Mass Media in Urdu Skill Enhancement course"
- },
- {
   "progs": "BAFUD BAG BAM BAUDH",
   "url": "https://egyankosh.ac.in/handle/123456789/105001",
   "code": "BUDS-185",
-  "title": ""
- },
- {
-  "progs": "BAAUD",
-  "code": "BUDS-186",
-  "title": "Study of Electronic Media in Urdu Skill Enhancement course"
- },
- {
-  "progs": "BAAUD",
-  "code": "BUDS-189",
-  "title": "Urdu Essay Writing Skill Enhancement course"
- },
- {
-  "progs": "BDP BDPP",
-  "code": "BULE-001",
-  "title": ""
- },
- {
-  "progs": "BDP BDPP",
-  "code": "BULE-002",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "BULE-003",
-  "title": ""
- },
- {
-  "progs": "BDP BDPP",
-  "code": "BULE-004",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "BULE-005",
-  "title": ""
- },
- {
-  "progs": "BDP BDPP",
-  "code": "BULE-006",
   "title": ""
  },
  {
@@ -5426,11 +4366,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/94240",
   "code": "BWA-004",
   "title": "Disposal of Wastes"
- },
- {
-  "progs": "DWED",
-  "code": "BWEE-002",
-  "title": ""
  },
  {
   "progs": "DWED",
@@ -5525,31 +4460,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/41000",
   "code": "CAHT-Hindi",
   "title": "SLM · full content download"
- },
- {
-  "progs": "BAM COF",
-  "code": "CBKG-001",
-  "title": ""
- },
- {
-  "progs": "BAAHD BAASK BSCAEY",
-  "code": "CBKG-002",
-  "title": "Kalganana ki vidhiyan Elective, Theory"
- },
- {
-  "progs": "COF",
-  "code": "CBKG-003",
-  "title": ""
- },
- {
-  "progs": "COF",
-  "code": "CBKG-004",
-  "title": ""
- },
- {
-  "progs": "BAM",
-  "code": "CBKG-101",
-  "title": ""
  },
  {
   "url": "https://egyankosh.ac.in/handle/123456789/40804",
@@ -5737,16 +4647,6 @@
   "title": "SLM · full content download"
  },
  {
-  "progs": "CAHC",
-  "code": "CNS-AH-001",
-  "title": ""
- },
- {
-  "progs": "CAHC",
-  "code": "CNS-AH-002",
-  "title": ""
- },
- {
   "url": "https://egyankosh.ac.in/handle/123456789/40855",
   "code": "COF-English",
   "title": "SLM · full content download"
@@ -5869,16 +4769,6 @@
  },
  {
   "progs": "CTE",
-  "code": "CTE-04",
-  "title": ""
- },
- {
-  "progs": "CTE",
-  "code": "CTE-05",
-  "title": ""
- },
- {
-  "progs": "CTE",
   "url": "https://egyankosh.ac.in/handle/123456789/73368",
   "code": "CTE-101",
   "title": "The Language and the Learner"
@@ -5894,11 +4784,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/73416",
   "code": "CTE-103",
   "title": "Teaching Strategies"
- },
- {
-  "progs": "CTE",
-  "code": "CTE-104",
-  "title": "Teaching English-Elementary School"
  },
  {
   "progs": "CTE",
@@ -5940,26 +4825,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/47468",
   "code": "CVAP",
   "title": "SLM · full content download"
- },
- {
-  "progs": "BAM BASKH CVG",
-  "code": "CVG-001",
-  "title": "संस्कृत में गणितीय परम्परा"
- },
- {
-  "progs": "BAAHD BAASK BAFSK BAM BASKH CVG",
-  "code": "CVG-002",
-  "title": "वैदिक अंकगणित Skill Enhancement course"
- },
- {
-  "progs": "BAFSK BASKH CVG",
-  "code": "CVG-003",
-  "title": "वैदिक बीजगणित"
- },
- {
-  "progs": "CVG",
-  "code": "CVG-004",
-  "title": "वैदिक रेखागणित एवं त्रिकोणमिति"
  },
  {
   "url": "https://egyankosh.ac.in/handle/123456789/41016",
@@ -6008,41 +4873,6 @@
   "progs": "DCE DCEOL",
   "url": "https://egyankosh.ac.in/handle/123456789/21527",
   "code": "DCE-05",
-  "title": ""
- },
- {
-  "progs": "DCYP",
-  "code": "DCYP-1",
-  "title": ""
- },
- {
-  "progs": "DCYP",
-  "code": "DCYP-2",
-  "title": ""
- },
- {
-  "progs": "DCYP",
-  "code": "DCYP-3",
-  "title": ""
- },
- {
-  "progs": "DCYP",
-  "code": "DCYP-4",
-  "title": ""
- },
- {
-  "progs": "DCYP",
-  "code": "DCYP-5",
-  "title": ""
- },
- {
-  "progs": "DCYP",
-  "code": "DCYP-6",
-  "title": ""
- },
- {
-  "progs": "DCYP",
-  "code": "DCYP-7",
   "title": ""
  },
  {
@@ -6264,61 +5094,6 @@
  },
  {
   "progs": "BDP",
-  "code": "EEC-011",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EEC-013",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EEG-006",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EHD-01",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EHD-02",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EHD-03",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EHD-04",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EHD-05",
-  "title": ""
- },
- {
-  "progs": "BDP BDPP",
-  "code": "EHD-06",
-  "title": ""
- },
- {
-  "progs": "BDP BDPP",
-  "code": "EHD-07",
-  "title": ""
- },
- {
-  "progs": "BDP BDPP",
-  "code": "EHD-08",
-  "title": ""
- },
- {
-  "progs": "BDP",
   "url": "https://egyankosh.ac.in/handle/123456789/17814",
   "code": "EHI-01",
   "title": ""
@@ -6375,21 +5150,6 @@
   "progs": "BDP",
   "url": "https://egyankosh.ac.in/handle/123456789/18038",
   "code": "EPA-06",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EPS-011",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EPS-012",
-  "title": ""
- },
- {
-  "progs": "BDP",
-  "code": "EPS-015",
   "title": ""
  },
  {
@@ -6489,11 +5249,6 @@
   "title": ""
  },
  {
-  "progs": "MIL",
-  "code": "FHD-01",
-  "title": ""
- },
- {
   "progs": "BDP MIL",
   "url": "https://egyankosh.ac.in/handle/123456789/15571",
   "code": "FHD-02",
@@ -6548,36 +5303,6 @@
   "code": "FUD-1",
   "alsoCode": "FUD-001, FUD-01",
   "title": ""
- },
- {
-  "progs": "MCOM MCOM-OLD MCOMOL PGDIBO",
-  "code": "IBO-01",
-  "title": "International Business Environment"
- },
- {
-  "progs": "MCOM MCOM-OLD MCOMOL PGDIBO",
-  "code": "IBO-02",
-  "title": "International Marketing Management"
- },
- {
-  "progs": "MCOM MCOM-OLD PGDIBO",
-  "code": "IBO-03",
-  "title": ""
- },
- {
-  "progs": "MCOM MCOM-OLD PGDIBO",
-  "code": "IBO-04",
-  "title": ""
- },
- {
-  "progs": "MCOM MCOM-OLD PGDIBO",
-  "code": "IBO-05",
-  "title": ""
- },
- {
-  "progs": "MCOM MCOM-OLD MCOMOL PGDIBO",
-  "code": "IBO-06",
-  "title": "International Business Finance"
  },
  {
   "url": "https://egyankosh.ac.in/handle/123456789/1",
@@ -6677,11 +5402,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/40517",
   "code": "MAH-Hindi",
   "title": "SLM · full content download"
- },
- {
-  "progs": "MAH",
-  "code": "MAHI-104",
-  "title": ""
  },
  {
   "progs": "MBAABM PGDAB",
@@ -6983,56 +5703,6 @@
   "title": "SLM · full content download"
  },
  {
-  "progs": "MABGS",
-  "code": "MBG-001",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MBG-002",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MBG-003",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MBG-004",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MBG-005",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MBG-006",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MBG-007",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MBG-008",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MBG-009",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MBG-010",
-  "title": ""
- },
- {
   "progs": "PGDBP",
   "url": "https://egyankosh.ac.in/handle/123456789/39148",
   "code": "MBP-001",
@@ -7285,24 +5955,9 @@
  },
  {
   "progs": "MCOM MCOM-OLD MCOMOL",
-  "code": "MCO-03",
-  "title": "Research Methodology and Statistical Analysis"
- },
- {
-  "progs": "MCOM MCOM-OLD MCOMOL",
   "url": "https://egyankosh.ac.in/handle/123456789/125249",
   "code": "MCO-04",
   "title": "Business Environment"
- },
- {
-  "progs": "MCOM MCOM-OLD MCOMOL",
-  "code": "MCO-05",
-  "title": "Accounting for Managerial Decisions"
- },
- {
-  "progs": "MCOM MCOM-OLD MCOMOL",
-  "code": "MCO-06",
-  "title": "Marketing Management"
  },
  {
   "progs": "MCOM MCOM-OLD MCOMOL",
@@ -7311,16 +5966,6 @@
   "code": "MCO-07",
   "alsoCode": "MCO-7",
   "title": "Financial Management"
- },
- {
-  "progs": "MCOM MCOMOL",
-  "code": "MCO-15",
-  "title": ""
- },
- {
-  "progs": "MCOM MCOMOL",
-  "code": "MCO-21",
-  "title": ""
  },
  {
   "progs": "MCOM MCOMOL",
@@ -7333,11 +5978,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/125260",
   "code": "MCO-23",
   "title": "Strategic Management"
- },
- {
-  "progs": "MCOM MCOMOL",
-  "code": "MCO-24",
-  "title": "Business Ethics and CSR"
  },
  {
   "progs": "BCAOL",
@@ -7802,16 +6442,6 @@
   "title": "Health and Development"
  },
  {
-  "progs": "MADVSOY",
-  "code": "MDV-201",
-  "title": ""
- },
- {
-  "progs": "MADVSOY",
-  "code": "MDV-206",
-  "title": ""
- },
- {
   "url": "https://egyankosh.ac.in/handle/123456789/22562",
   "code": "MEC-001",
   "title": "Micro Economic Analysis"
@@ -8132,21 +6762,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/21561",
   "code": "MEG-02",
   "title": "British Drama"
- },
- {
-  "progs": "MAEGOY",
-  "code": "MEG-021",
-  "title": ""
- },
- {
-  "progs": "MAEGOY",
-  "code": "MEG-022",
-  "title": ""
- },
- {
-  "progs": "MAEGOY",
-  "code": "MEG-023",
-  "title": ""
  },
  {
   "progs": "MAEG MEG MEGOL PGDBLT PGDNOV",
@@ -8598,11 +7213,6 @@
   "title": "Occupational Health and Safety Compulsory"
  },
  {
-  "progs": "PGDPSM",
-  "code": "MEV-006",
-  "title": ""
- },
- {
   "progs": "MSCENV PGDEML",
   "url": "https://egyankosh.ac.in/handle/123456789/96331",
   "code": "MEV-011",
@@ -8795,63 +7405,6 @@
   "title": "Approaches to Folklore"
  },
  {
-  "progs": "MAFL",
-  "code": "MFL-001",
-  "title": "Introduction to Linguistics Theory"
- },
- {
-  "progs": "MAFL",
-  "alias": "MFl-002",
-  "code": "MFL-002",
-  "alsoCode": "MFl-002",
-  "title": "La vie contemporaine francaise et francophone Theory"
- },
- {
-  "progs": "MAFL",
-  "code": "MFL-003",
-  "title": "Introduction a Ia traductologie Theory"
- },
- {
-  "progs": "MAFL",
-  "code": "MFL-004",
-  "title": "Introduction à la didactique Theory"
- },
- {
-  "progs": "MAFL",
-  "code": "MFL-005",
-  "title": "Research Methodology-I Theory"
- },
- {
-  "progs": "MAFL",
-  "code": "MFL-007",
-  "title": "Littérature francaise et Francophone Theory"
- },
- {
-  "progs": "MAFL",
-  "code": "MFL-009",
-  "title": "Histoire francaise Theory"
- },
- {
-  "progs": "MAFL",
-  "code": "MFL-010",
-  "title": "Research Methodology-II Theory"
- },
- {
-  "progs": "MAFL",
-  "code": "MFLI-008",
-  "title": "Traductologie appliquée Integrated"
- },
- {
-  "progs": "MAFL",
-  "code": "MFLP-001",
-  "title": ""
- },
- {
-  "progs": "MAFL",
-  "code": "MFLP-011",
-  "title": "Dissertation Project"
- },
- {
   "progs": "MSCDFSM",
   "url": "https://egyankosh.ac.in/handle/123456789/32932",
   "code": "MFN-001",
@@ -8906,11 +7459,6 @@
   "title": ""
  },
  {
-  "progs": "MSCDFSM",
-  "code": "MFN-10",
-  "title": ""
- },
- {
   "progs": "MP",
   "url": "https://egyankosh.ac.in/handle/123456789/53003",
   "code": "MFP-4",
@@ -8920,11 +7468,6 @@
   "progs": "MP",
   "url": "https://egyankosh.ac.in/handle/123456789/52998",
   "code": "MFP-5",
-  "title": ""
- },
- {
-  "progs": "MABGS",
-  "code": "MGB-001",
   "title": ""
  },
  {
@@ -9034,41 +7577,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/108993",
   "code": "MGS-001",
   "title": ""
- },
- {
-  "progs": "MAGD",
-  "code": "MGS-2",
-  "title": "Gender, Development Goals and Praxis"
- },
- {
-  "progs": "MAGD",
-  "code": "MGS-3",
-  "title": "Gender Analysis"
- },
- {
-  "progs": "MAGD",
-  "code": "MGS-4",
-  "title": "Gender-Sensitive Planning and Policy Making"
- },
- {
-  "progs": "CGAS",
-  "code": "MGS-41",
-  "title": ""
- },
- {
-  "progs": "CGAS",
-  "code": "MGS-42",
-  "title": ""
- },
- {
-  "progs": "CGAS",
-  "code": "MGS-43",
-  "title": ""
- },
- {
-  "progs": "MAGD",
-  "code": "MGS-5",
-  "title": "Research Methodologies in Gender and Development Studies"
  },
  {
   "progs": "MAGD",
@@ -9196,16 +7704,6 @@
   "title": "SLM · full content download"
  },
  {
-  "progs": "MAHV MHD MHDOL",
-  "code": "MHD-01",
-  "title": ""
- },
- {
-  "progs": "MAHD MAHV MHD",
-  "code": "MHD-02",
-  "title": ""
- },
- {
   "progs": "MAHD MAHV MHD MHDOL",
   "url": "https://egyankosh.ac.in/handle/123456789/21841",
   "code": "MHD-03",
@@ -9215,101 +7713,6 @@
   "progs": "MAHV MHD MHDOL",
   "url": "https://egyankosh.ac.in/handle/123456789/21854",
   "code": "MHD-04",
-  "title": ""
- },
- {
-  "progs": "MAHD MAHV MHD MHDOL",
-  "code": "MHD-05",
-  "title": ""
- },
- {
-  "progs": "MHD",
-  "code": "MHD-07",
-  "title": ""
- },
- {
-  "progs": "MHD MHDOL",
-  "code": "MHD-09",
-  "title": ""
- },
- {
-  "progs": "MAHD MHD MHDOL",
-  "code": "MHD-10",
-  "title": ""
- },
- {
-  "progs": "MAHD MHD MHDOL",
-  "code": "MHD-11",
-  "title": ""
- },
- {
-  "progs": "MAHD MHD MHDOL",
-  "code": "MHD-12",
-  "title": ""
- },
- {
-  "progs": "MHD MHDOL",
-  "code": "MHD-13",
-  "title": ""
- },
- {
-  "progs": "MAHD MAHV MHD",
-  "code": "MHD-14",
-  "title": ""
- },
- {
-  "progs": "MAHD MAHV MHD MHDOL",
-  "code": "MHD-15",
-  "title": ""
- },
- {
-  "progs": "MHD MHDOL",
-  "code": "MHD-16",
-  "title": ""
- },
- {
-  "progs": "MHD MHDOL",
-  "code": "MHD-17",
-  "title": ""
- },
- {
-  "progs": "MHD MHDOL",
-  "code": "MHD-18",
-  "title": ""
- },
- {
-  "progs": "MHD MHDOL",
-  "code": "MHD-19",
-  "title": ""
- },
- {
-  "progs": "MHD",
-  "code": "MHD-20",
-  "title": ""
- },
- {
-  "progs": "MAHD MHD MHDOL",
-  "code": "MHD-21",
-  "title": ""
- },
- {
-  "progs": "MAHD MHD MHDOL",
-  "code": "MHD-22",
-  "title": ""
- },
- {
-  "progs": "MAHD MHD MHDOL",
-  "code": "MHD-23",
-  "title": ""
- },
- {
-  "progs": "MAHD MHD MHDOL",
-  "code": "MHD-24",
-  "title": ""
- },
- {
-  "progs": "BAHDH MAHD MAHV MHD",
-  "code": "MHD-6",
   "title": ""
  },
  {
@@ -9398,11 +7801,6 @@
  },
  {
   "progs": "MAH",
-  "code": "MHI-02E",
-  "title": ""
- },
- {
-  "progs": "MAH",
   "url": "https://egyankosh.ac.in/handle/123456789/44373",
   "code": "MHI-03",
   "title": ""
@@ -9456,11 +7854,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/99698",
   "code": "MHI-102",
   "title": "Modern World"
- },
- {
-  "progs": "MAHI",
-  "code": "MHI-102E",
-  "title": ""
  },
  {
   "progs": "MAHI",
@@ -9557,26 +7950,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/124340",
   "code": "MHU-007",
   "title": "Research and Innovation Ethics Theory"
- },
- {
-  "progs": "MAHV",
-  "code": "MHV-007",
-  "title": ""
- },
- {
-  "progs": "MAHV",
-  "code": "MHV-008",
-  "title": ""
- },
- {
-  "progs": "MAHV",
-  "code": "MHV-009",
-  "title": ""
- },
- {
-  "progs": "MAHV",
-  "code": "MHV-10",
-  "title": ""
  },
  {
   "progs": "CSCDM DSCDM",
@@ -9711,46 +8084,6 @@
   "title": "Communication Skills for Industrial Safety Personnel"
  },
  {
-  "progs": "MSCIDS",
-  "code": "MIS-031",
-  "title": "Fire Safety Theory,Compulsory"
- },
- {
-  "progs": "MSCIDS",
-  "code": "MIS-032",
-  "title": "Risk Assessment and Vulnerability Analysis Theory,Compulsory"
- },
- {
-  "progs": "MSCIDS",
-  "code": "MIS-033",
-  "title": "Disaster Management Theory,Compulsory"
- },
- {
-  "progs": "MSCIDS",
-  "code": "MIS-034",
-  "title": "Research Methodology Theory,Compulsory"
- },
- {
-  "progs": "MSCIDS",
-  "code": "MIS-035",
-  "title": "Safety in Various Industrial Sectors Theory,Compulsory"
- },
- {
-  "progs": "MSCIDS",
-  "code": "MIS-036",
-  "title": ""
- },
- {
-  "progs": "MSCIDS",
-  "code": "MIS-037",
-  "title": "Safety Audit Theory,Compulsory"
- },
- {
-  "progs": "MSCIDS",
-  "code": "MIS-038",
-  "title": "Hazardous Material Management Theory,Compulsory"
- },
- {
   "progs": "MAJMC",
   "url": "https://egyankosh.ac.in/handle/123456789/92137",
   "code": "MJM-020",
@@ -9841,36 +8174,6 @@
   "title": "Criminal Justice Research and Advocacy Theory"
  },
  {
-  "progs": "MEG",
-  "code": "MLE-111",
-  "title": ""
- },
- {
-  "progs": "MEG",
-  "code": "MLE-112",
-  "title": ""
- },
- {
-  "progs": "MEG",
-  "code": "MLE-113",
-  "title": ""
- },
- {
-  "progs": "MEG",
-  "code": "MLE-114",
-  "title": ""
- },
- {
-  "progs": "MEG",
-  "code": "MLE-115",
-  "title": ""
- },
- {
-  "progs": "MEG",
-  "code": "MLE-116",
-  "title": ""
- },
- {
   "progs": "MLIS",
   "url": "https://egyankosh.ac.in/handle/123456789/4777",
   "code": "MLI-101",
@@ -9946,16 +8249,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/40515",
   "code": "MLIS",
   "title": "SLM · full content download"
- },
- {
-  "progs": "PGCMDM",
-  "code": "MME-011",
-  "title": ""
- },
- {
-  "progs": "PGCMDM",
-  "code": "MME-012",
-  "title": ""
  },
  {
   "progs": "PGDGM",
@@ -10346,11 +8639,6 @@
   "title": ""
  },
  {
-  "progs": "MAHV",
-  "code": "MMT-016",
-  "title": ""
- },
- {
   "progs": "MSCMACS",
   "url": "https://egyankosh.ac.in/handle/123456789/63880",
   "code": "MMTE-001",
@@ -10378,11 +8666,6 @@
   "progs": "MSCMACS",
   "url": "https://egyankosh.ac.in/handle/123456789/104767",
   "code": "MMTE-005",
-  "title": ""
- },
- {
-  "progs": "MSCMACS",
-  "code": "MMTE-006",
   "title": ""
  },
  {
@@ -10432,11 +8715,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/39825",
   "code": "MNRE-015",
   "title": ""
- },
- {
-  "progs": "PGCAP PGCAPOL",
-  "code": "MNRE-16",
-  "title": "Project Analysis"
  },
  {
   "progs": "PGDDM",
@@ -10786,11 +9064,6 @@
  },
  {
   "progs": "MAPS",
-  "code": "MPS-106",
-  "title": "Political Theory: Contemporary Debates"
- },
- {
-  "progs": "MAPS",
   "url": "https://egyankosh.ac.in/handle/123456789/126865",
   "code": "MPS-107",
   "title": "Indian Political System: Processes and Dynamics"
@@ -11114,11 +9387,6 @@
   "title": "Introduction to the Research Methodology"
  },
  {
-  "progs": "MARUS",
-  "code": "MRUP-012",
-  "title": "Project Work"
- },
- {
   "progs": "MSCRWEE",
   "url": "https://egyankosh.ac.in/handle/123456789/92152",
   "code": "MRW-001",
@@ -11389,11 +9657,6 @@
  },
  {
   "progs": "MSCIS PGDIS",
-  "code": "MSEI-024",
-  "title": ""
- },
- {
-  "progs": "MSCIS PGDIS",
   "url": "https://egyankosh.ac.in/handle/123456789/50872",
   "code": "MSEI-025",
   "title": ""
@@ -11414,96 +9677,6 @@
   "progs": "MSCIS",
   "url": "https://egyankosh.ac.in/handle/123456789/91821",
   "code": "MSEL-032",
-  "title": ""
- },
- {
-  "progs": "MSCIS",
-  "code": "MSEL-037",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSK-001",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSK-002",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSK-003",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSK-004",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSK-005",
-  "title": ""
- },
- {
-  "progs": "MSK MSKOL",
-  "code": "MSK-006",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSK-007",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSK-008",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSK-011",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSK-012",
-  "title": ""
- },
- {
-  "progs": "PGSKT",
-  "code": "MSK-021",
-  "title": ""
- },
- {
-  "progs": "PGSKT",
-  "code": "MSK-022",
-  "title": "संस्कृत वाङ्मय: प्रमुख वैज्ञानिक सिद्धान्त"
- },
- {
-  "progs": "PGSKT",
-  "code": "MSK-023",
-  "title": "संस्कृत में रसायन, धातु, चिकित्सा एवं वनस्पति विज्ञान का प्रायोगिक स्वरूप"
- },
- {
-  "progs": "PGSKT",
-  "code": "MSK-024",
-  "title": "संस्कृत: अभियांत्रिकी कृषि विज्ञान एवं पर्यावरण विज्ञान"
- },
- {
-  "progs": "PGSKT",
-  "code": "MSK-025",
-  "title": "लौकिक संस्कृत साहित्य में विज्ञान"
- },
- {
-  "progs": "MSK",
-  "code": "MSKE-009",
-  "title": ""
- },
- {
-  "progs": "MSK",
-  "code": "MSKE-010",
   "title": ""
  },
  {
@@ -11559,11 +9732,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/127984",
   "code": "MSO-106",
   "title": "Rural Sociology"
- },
- {
-  "progs": "MASO",
-  "code": "MSO-107",
-  "title": "Foundations of Social Science Research"
  },
  {
   "progs": "MASO",
@@ -11869,21 +10037,6 @@
   "title": ""
  },
  {
-  "progs": "CCJSW",
-  "code": "MSW-131",
-  "title": "Social Work Intervention in Correctional Settings Theory"
- },
- {
-  "progs": "CCJSW",
-  "code": "MSW-132",
-  "title": "Criminal Justice and Correctional System Theory"
- },
- {
-  "progs": "CCJSW",
-  "code": "MSW-133",
-  "title": "Protection of Vulnerable Groups and Legal Remedies Theory"
- },
- {
   "url": "https://egyankosh.ac.in/handle/123456789/40550",
   "code": "MSW-English",
   "title": "SLM · full content download"
@@ -11927,41 +10080,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/118556",
   "code": "MSWE-010",
   "title": ""
- },
- {
-  "progs": "MPATHA",
-  "code": "MTH-031",
-  "title": "Classical Indian and Folk Theatre Theory"
- },
- {
-  "progs": "MPATHA",
-  "code": "MTH-034",
-  "title": ""
- },
- {
-  "progs": "PGCBHT PGCMHT PGDSHST",
-  "code": "MTT-001",
-  "title": "Bhartiya Bhashaon Mein Anuvaad"
- },
- {
-  "progs": "PGCBHT",
-  "code": "MTT-002",
-  "title": "Bangla-Hindi Anuvaad: Tulana Aur Punah Srijan"
- },
- {
-  "progs": "PGCBHT",
-  "code": "MTT-003",
-  "title": "Bangla Aur Hindi Ke Vibhinna Bhashik Kshetroan Mein Anuvaad"
- },
- {
-  "progs": "PGCMHT",
-  "code": "MTT-004",
-  "title": "Malayalam-Hindi Anuvaad: Tulana Aur Punah Srijan"
- },
- {
-  "progs": "PGCMHT",
-  "code": "MTT-005",
-  "title": "Malayalam Aur Hindi Ke Vibhinna Bhashik Kshetron Mein Anuvaad"
  },
  {
   "progs": "MATS MATSOL",
@@ -12025,79 +10143,9 @@
  },
  {
   "progs": "MATS MATSOL",
-  "code": "MTT-020",
-  "title": "अनुवाद प्रहक्रया (Translation Process)"
- },
- {
-  "progs": "MATS MATSOL",
   "url": "https://egyankosh.ac.in/handle/123456789/114355",
   "code": "MTT-021",
   "title": "अनुवाद प्रहर्क्षण (Translation Training)"
- },
- {
-  "progs": "PGCAR",
-  "code": "MTT-031",
-  "title": "Anuvaad evam Rupantaran ke Vividh Ayaam"
- },
- {
-  "progs": "PGCAR",
-  "code": "MTT-032",
-  "title": "Anuvaad, Rupantaran evam Mudrit Madhyam"
- },
- {
-  "progs": "PGCAR",
-  "code": "MTT-033",
-  "title": "Script Lekhan, Rupantaran evam Drishya-Shravya Madhyam"
- },
- {
-  "progs": "PGDSHST",
-  "code": "MTT-041",
-  "title": "Sindhi-Hindi Anuvaad: Tulna Aur Punah Srijan"
- },
- {
-  "progs": "PGDSHST",
-  "code": "MTT-042",
-  "title": "Sindhi-Hindi Ke Vividh Kshetron Mein Anuvaad"
- },
- {
-  "progs": "PGDSHST",
-  "code": "MTT-043",
-  "title": "Anuvaad Siddhant Aur Sindhi-Hindi-Sindhi Anuvaad Parampara"
- },
- {
-  "progs": "PGDSHST",
-  "code": "MTT-044",
-  "title": "Anuvaad Prakriya Aur Prividhi: Sindhi-Hindi-Sindhi ka Sandarbh"
- },
- {
-  "progs": "PGDSHST",
-  "code": "MTT-045",
-  "title": "Hindi-Sindhi Ke Vividh Kshetron Mein Anuvaad"
- },
- {
-  "progs": "PGDT",
-  "code": "MTT-051",
-  "title": "Anuvaad: Siddhant Aur Parampara"
- },
- {
-  "progs": "PGDT",
-  "code": "MTT-052",
-  "title": "Anuvaad: Prakriya Aur Pravidhi"
- },
- {
-  "progs": "PGDT",
-  "code": "MTT-053",
-  "title": "Anuvaad: Bhashik Aur Samajik-Sanskritik Sandarbh"
- },
- {
-  "progs": "PGDT",
-  "code": "MTT-054",
-  "title": ""
- },
- {
-  "progs": "PGDT",
-  "code": "MTT-055",
-  "title": ""
  },
  {
   "url": "https://egyankosh.ac.in/handle/123456789/40548",
@@ -12221,211 +10269,6 @@
   "title": ""
  },
  {
-  "progs": "MTTM",
-  "code": "MTTM-9",
-  "title": ""
- },
- {
-  "progs": "PGCBHT",
-  "code": "MTTP-001",
-  "title": "Anuvaad Pariyojana (Translation Project)"
- },
- {
-  "progs": "PGCMHT",
-  "code": "MTTP-002",
-  "title": "Anuvaad Pariyojana (Translation Project)"
- },
- {
-  "progs": "PGCAR",
-  "code": "MTTP-003",
-  "title": ""
- },
- {
-  "progs": "PGDSHST",
-  "code": "MTTP-004",
-  "title": "Sindhi-Hindi-Sindhi Anuvaad Pariyojana"
- },
- {
-  "progs": "PGDSHST",
-  "code": "MTTP-005",
-  "title": "Hindi-Sindhi-Hindi Anuvaad Pariyojana"
- },
- {
-  "progs": "PGDT",
-  "code": "MTTP-054",
-  "title": ""
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-001",
-  "title": "History of Urdu Language and Literature"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-002",
-  "title": ""
- },
- {
-  "progs": "MAUD",
-  "code": "MUD-003",
-  "title": "Urdu Fiction"
- },
- {
-  "progs": "MAUD",
-  "code": "MUD-004",
-  "title": "Urdu Non-Fiction"
- },
- {
-  "progs": "MAUD",
-  "code": "MUD-005",
-  "title": "Premchand aur Qurrat-ul-Ain Hyder ka Khusoosi Mutala"
- },
- {
-  "progs": "MAUD",
-  "code": "MUD-006",
-  "title": "Nazeer Akbar Abadi aur Allama Iqbal ka Khusoosi Mutala"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-007",
-  "title": "Urdu Nazm"
- },
- {
-  "progs": "MAUD",
-  "code": "MUD-008",
-  "title": "Classical Urdu Poetry: Qasida, Masnavi, Mrsiya"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-009",
-  "title": "Criticism and Research"
- },
- {
-  "progs": "MAUD",
-  "code": "MUD-010",
-  "title": ""
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-011",
-  "title": ""
- },
- {
-  "progs": "MAUD",
-  "code": "MUD-012",
-  "title": ""
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-021",
-  "title": "Urdu Adab Ki Tareekh Theory"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-022",
-  "title": "Urdu Shairi Theory"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-023",
-  "title": "Urdu Ghair Afsanavi Adab Theory"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-024",
-  "title": "Tarjume Ke Usool Aur Tareeq-e-Kar Theory"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-025",
-  "title": "Tarjume Ka Dair-e-Kar Aur Adab Theory"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-026",
-  "title": "Urdu Tahqeeq-o-Tanqeed Theory"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-027",
-  "title": "Awami Zaraye Tarseel Aur Samaj Theory"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUD-028",
-  "title": "ICT, Peshawarana Maharatein Aur Akhlaqiyat Theory"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUDE-029",
-  "title": "Urdu Afsanavi Ada Elective/Optional"
- },
- {
-  "progs": "MAAUD",
-  "code": "MUDE-030",
-  "title": "Urdu Sahafat Elective/Optional"
- },
- {
-  "progs": "MADP MFAP",
-  "code": "MVA-020",
-  "title": "Modern Art of India"
- },
- {
-  "progs": "MADP",
-  "code": "MVA-023",
-  "title": ""
- },
- {
-  "progs": "MADP MFAP",
-  "code": "MVA-026",
-  "title": "Understanding, Aesthetics and Art Education"
- },
- {
-  "progs": "MADP",
-  "code": "MVA-029",
-  "title": ""
- },
- {
-  "progs": "MADP MFAP",
-  "code": "MVAL-021",
-  "title": "Understanding Elements of Art"
- },
- {
-  "progs": "MADP MFAP",
-  "code": "MVAL-022",
-  "title": "Study of Principle of Composition"
- },
- {
-  "progs": "MADP",
-  "code": "MVAL-024",
-  "title": ""
- },
- {
-  "progs": "MADP",
-  "code": "MVAL-025",
-  "title": ""
- },
- {
-  "progs": "MADP MFAP",
-  "code": "MVAL-027",
-  "title": "Creative Portraiture"
- },
- {
-  "progs": "MADP MFAP",
-  "code": "MVAL-028",
-  "title": "Creative Composition"
- },
- {
-  "progs": "MADP",
-  "code": "MVAL-030",
-  "title": ""
- },
- {
-  "progs": "MADP",
-  "code": "MVAL-031",
-  "title": ""
- },
- {
   "progs": "PGDPSM",
   "url": "https://egyankosh.ac.in/handle/123456789/38303",
   "code": "MVE-001",
@@ -12505,11 +10348,6 @@
  },
  {
   "progs": "MSCFSQM",
-  "code": "MVP-008",
-  "title": ""
- },
- {
-  "progs": "MSCFSQM",
   "url": "https://egyankosh.ac.in/handle/123456789/99965",
   "code": "MVP-009",
   "title": "Research methodology"
@@ -12549,11 +10387,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/1403",
   "code": "MWG-005",
   "title": "Research Methods"
- },
- {
-  "progs": "MAWGSR PGDWGSR",
-  "code": "MWG-101",
-  "title": "Theories of Women’s & Gender Studies"
  },
  {
   "progs": "MAWGSR PGDWGSR",
@@ -12718,26 +10551,6 @@
   "title": ""
  },
  {
-  "progs": "CPAKM",
-  "code": "OMU-5",
-  "title": "An Introduction to Karnatak Music (Theory)"
- },
- {
-  "progs": "CPAHM",
-  "code": "OMUL-002",
-  "title": ""
- },
- {
-  "progs": "CPAHM",
-  "code": "OMUL-003",
-  "title": ""
- },
- {
-  "progs": "CPAHM",
-  "code": "OMUL-004",
-  "title": ""
- },
- {
   "progs": "CWHM",
   "url": "https://egyankosh.ac.in/handle/123456789/45322",
   "code": "ONR-001",
@@ -12769,11 +10582,6 @@
  },
  {
   "progs": "ACISE",
-  "code": "OSEI-043",
-  "title": ""
- },
- {
-  "progs": "ACISE",
   "url": "https://egyankosh.ac.in/handle/123456789/50039",
   "code": "OSEI-044",
   "title": ""
@@ -12782,56 +10590,6 @@
   "progs": "CPATHA",
   "url": "https://egyankosh.ac.in/handle/123456789/47343",
   "code": "OTH-001",
-  "title": ""
- },
- {
-  "progs": "CPATHA",
-  "code": "OTHL-002",
-  "title": ""
- },
- {
-  "progs": "CPATHA",
-  "code": "OTHL-003",
-  "title": ""
- },
- {
-  "progs": "CPATHA",
-  "code": "OTHL-004",
-  "title": ""
- },
- {
-  "progs": "CUL CULOL",
-  "code": "OUL-001",
-  "title": "Script & Pronunciation"
- },
- {
-  "progs": "CUL CULOL",
-  "code": "OUL-002",
-  "title": "Communicative & Comprehensive Skills"
- },
- {
-  "progs": "CUL DUL DULOL",
-  "code": "OUL-003",
-  "title": "History of Urdu Language & Literature"
- },
- {
-  "progs": "BAFUD BAM DUL DULOL",
-  "code": "OULE-001",
-  "title": "Contemporary Urdu Poetry"
- },
- {
-  "progs": "BAFUD DUL DULOL",
-  "code": "OULE-002",
-  "title": "Contemporary Urdu Fiction"
- },
- {
-  "progs": "BAAUD BAFUD DUL DULOL",
-  "code": "OULE-005",
-  "title": "Principles of Translation Skill Enhancement course"
- },
- {
-  "progs": "DUL",
-  "code": "OULP-001",
   "title": ""
  },
  {
@@ -12851,38 +10609,6 @@
   "url": "https://egyankosh.ac.in/handle/123456789/47441",
   "code": "OVA-003",
   "title": "An Introduction to Indian Arts (Theory)"
- },
- {
-  "progs": "CVAA CVAP",
-  "code": "OVAL-004",
-  "title": "Direct Study from Simple Objects (Practical)"
- },
- {
-  "progs": "CVAP",
-  "code": "OVAL-005",
-  "title": "Study from Still Life (Practical)"
- },
- {
-  "progs": "CVAP",
-  "code": "OVAL-006",
-  "title": "Composition in Painting (Practical)"
- },
- {
-  "progs": "CVAA",
-  "code": "OVAL-007",
-  "title": "Geometrical Design (Practical)"
- },
- {
-  "progs": "CVAA",
-  "code": "OVAL-008",
-  "title": "Graphic Design (Practical)"
- },
- {
-  "progs": "BCOMF BDP",
-  "alias": "PCO-001",
-  "code": "PCO-01",
-  "alsoCode": "PCO-001",
-  "title": ""
  },
  {
   "url": "https://egyankosh.ac.in/handle/123456789/43470",
@@ -13085,21 +10811,6 @@
   "title": "SLM · full content download"
  },
  {
-  "progs": "CSWATT",
-  "code": "SSB-001",
-  "title": ""
- },
- {
-  "progs": "CSWATT",
-  "code": "SSB-002",
-  "title": ""
- },
- {
-  "progs": "BAASK BAM CSWATT",
-  "code": "SSB-003",
-  "title": ""
- },
- {
   "progs": "BTS BTSOL CTS CTSOL DTS DTSOL MTTM",
   "url": "https://egyankosh.ac.in/handle/123456789/16350",
   "code": "TS-1",
@@ -13139,11 +10850,6 @@
   "progs": "BTS BTSOL",
   "url": "https://egyankosh.ac.in/handle/123456789/16360",
   "code": "TS-7",
-  "title": ""
- },
- {
-  "progs": "CVAA",
-  "code": "VA-002",
   "title": ""
  }
 ]
