@@ -86,7 +86,9 @@ function renderCourse(r) {
   const small = r.alsoCode ? `<small>(also ${esc(r.alsoCode)})</small>` : '';
   // Zero-width break after a slash that has no space after it, so long titles wrap cleanly.
   const title = esc(r.title).replace(/\/(?! )/g, '/&#8203;');
-  return `${open}<a ${ext(r.url)}><b>${esc(r.code)}</b>${small}<span>${title}</span></a></li>`;
+  const body = `<b>${esc(r.code)}</b>${small}<span>${title}</span>`;
+  // A row without a url is shown as plain text, not a link.
+  return r.url ? `${open}<a ${ext(r.url)}>${body}</a></li>` : `${open}${body}</li>`;
 }
 
 // The rows are fetched on first use (js/search-tabs.js), so they stay out of the page's first load.
