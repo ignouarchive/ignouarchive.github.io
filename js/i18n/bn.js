@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["bn"]={
   ui: {
+    "findIntro": "IGNOU-র প্রশ্নপত্র, অ্যাসাইনমেন্ট, কোর্স বই ও যোগাযোগের তথ্য",
+    "assignPh": "কোর্স, প্রোগ্রাম বা সেশন",
+    "findPh": "কোর্স কোড, প্রোগ্রাম বা শহর",
     "shareTitle": "এই পাতাটি শেয়ার করুন",
     "shareItem": "এই আইটেমের লিংক কপি করুন",
     "settingsLabel": "সেটিংস",
@@ -17,7 +20,7 @@ window.UI_LANG_DATA["bn"]={
     "contactUs": "যোগাযোগ করুন",
     "searchAll": "সব খুঁজুন",
     "findCentreCity": "শহর অনুযায়ী কেন্দ্র খুঁজুন",
-    "fineprint": "archive.letsprepare.in একটি অনানুষ্ঠানিক ছাত্র নির্দেশিকা। এটি IGNOU দ্বারা পরিচালিত বা সংযুক্ত নয়। তারিখ, ফি ও নিয়ম ignou.ac.in-এ যাচাই করুন।",
+    "fineprint": "এটি একটি অনানুষ্ঠানিক ছাত্র নির্দেশিকা, IGNOU দ্বারা পরিচালিত নয়।",
     "privacyLink": "গোপনীয়তা",
     "fineProgramme": "IGNOU Archive একটি অনানুষ্ঠানিক ছাত্র নির্দেশিকা। সরকারি তালিকার জন্য IGNOU-এর অফিসিয়াল ওয়েবসাইট দেখুন।",
     "fbSelectType": "মতামতের ধরন নির্বাচন করুন",

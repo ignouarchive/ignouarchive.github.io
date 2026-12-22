@@ -158,7 +158,7 @@
       "pinNotFound": "This pincode is not in the Odisha post office list.",
       "searchAll": "Search all",
       "findCentreCity": "Find a centre by city",
-      "fineprint": "archive.letsprepare.in is an unofficial student guide. It is not run by or affiliated with IGNOU. Confirm dates, fees and rules on ignou.ac.in.",
+      "fineprint": "An unofficial student guide, not run by IGNOU.",
       "privacyLink": "Privacy",
       "fineProgramme": "IGNOU Archive is an unofficial student guide. Check the official IGNOU website for the authoritative list.",
       "contactUs": "Contact us",

@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["pa"]={
   ui: {
+    "findIntro": "IGNOU ਦੇ ਪ੍ਰਸ਼ਨ ਪੱਤਰ, ਅਸਾਈਨਮੈਂਟ, ਕੋਰਸ ਕਿਤਾਬਾਂ ਅਤੇ ਸੰਪਰਕ",
+    "assignPh": "ਕੋਰਸ, ਪ੍ਰੋਗਰਾਮ ਜਾਂ ਸੈਸ਼ਨ",
+    "findPh": "ਕੋਰਸ ਕੋਡ, ਪ੍ਰੋਗਰਾਮ ਜਾਂ ਸ਼ਹਿਰ",
     "shareTitle": "ਇਹ ਪੰਨਾ ਸਾਂਝਾ ਕਰੋ",
     "shareItem": "ਇਸ ਆਈਟਮ ਦਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ",
     "settingsLabel": "ਸੈਟਿੰਗਾਂ",
@@ -17,7 +20,7 @@ window.UI_LANG_DATA["pa"]={
     "contactUs": "ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
     "searchAll": "ਸਭ ਲੱਭੋ",
     "findCentreCity": "ਸ਼ਹਿਰ ਅਨੁਸਾਰ ਕੇਂਦਰ ਲੱਭੋ",
-    "fineprint": "archive.letsprepare.in ਇੱਕ ਗੈਰ-ਸਰਕਾਰੀ ਵਿਦਿਆਰਥੀ ਗਾਈਡ ਹੈ। ਇਹ IGNOU ਵੱਲੋਂ ਚਲਾਈ ਜਾਂ ਸੰਬੰਧਿਤ ਨਹੀਂ ਹੈ। ਤਾਰੀਖਾਂ, ਫੀਸਾਂ ਅਤੇ ਨਿਯਮ ignou.ac.in 'ਤੇ ਜਾਂਚੋ।",
+    "fineprint": "ਇਹ ਇੱਕ ਗ਼ੈਰ-ਸਰਕਾਰੀ ਵਿਦਿਆਰਥੀ ਗਾਈਡ ਹੈ, IGNOU ਵੱਲੋਂ ਨਹੀਂ ਚਲਾਈ ਜਾਂਦੀ।",
     "privacyLink": "ਗੋਪਨੀਯਤਾ",
     "fineProgramme": "IGNOU Archive ਇੱਕ ਗੈਰ-ਸਰਕਾਰੀ ਵਿਦਿਆਰਥੀ ਗਾਈਡ ਹੈ। ਪ੍ਰਮਾਣਿਕ ਸੂਚੀ ਲਈ IGNOU ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ਦੇਖੋ।",
     "fbSelectType": "ਫੀਡਬੈਕ ਦੀ ਕਿਸਮ ਚੁਣੋ",

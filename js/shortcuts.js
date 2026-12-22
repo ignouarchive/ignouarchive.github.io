@@ -106,10 +106,7 @@
     }
   });
 
-  // Print button on the Assignments tab: prints the list as currently filtered.
-  // Collapsed groups are opened for printing and closed again afterwards, so Ctrl+P prints the same.
-  var aprint = document.getElementById('aprint');
-  if (aprint) aprint.addEventListener('click', function () { window.print(); });
+  // Printing (Ctrl+P) opens collapsed groups and closes them again afterwards.
   var reopened = [];
   window.addEventListener('beforeprint', function () {
     reopened = [];

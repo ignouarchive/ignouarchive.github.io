@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["or"]={
   ui: {
+    "findIntro": "IGNOU ପ୍ରଶ୍ନପତ୍ର, ଆସାଇନମେଣ୍ଟ, କୋର୍ସ ବହି ଏବଂ ଯୋଗାଯୋଗ",
+    "assignPh": "କୋର୍ସ, ପ୍ରୋଗ୍ରାମ ବା ସେସନ୍",
+    "findPh": "କୋର୍ସ କୋଡ୍, ପ୍ରୋଗ୍ରାମ ବା ସହର",
     "shareTitle": "ଏହି ପୃଷ୍ଠା ସେୟାର କରନ୍ତୁ",
     "shareItem": "ଏହି ଆଇଟମ୍‌ର ଲିଙ୍କ୍ କପି କରନ୍ତୁ",
     "settingsLabel": "ସେଟିଂସ",
@@ -17,7 +20,7 @@ window.UI_LANG_DATA["or"]={
     "contactUs": "ଆମ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ",
     "searchAll": "ସମସ୍ତ ଖୋଜନ୍ତୁ",
     "findCentreCity": "ସହର ଅନୁସାରେ କେନ୍ଦ୍ର ଖୋଜନ୍ତୁ",
-    "fineprint": "archive.letsprepare.in ଏକ ଅନଧିକୃତ ଛାତ୍ର ମାର୍ଗଦର୍ଶିକା। ଏହା IGNOU ଦ୍ୱାରା ପରିଚାଳିତ ବା ସଂଯୁକ୍ତ ନୁହେଁ। ତାରିଖ, ଫି ଓ ନିୟମ ignou.ac.in ରେ ନିଶ୍ଚିତ କରନ୍ତୁ।",
+    "fineprint": "ଏହା ଏକ ଅନଧିକୃତ ଛାତ୍ର ମାର୍ଗଦର୍ଶିକା, IGNOU ଦ୍ୱାରା ପରିଚାଳିତ ନୁହେଁ।",
     "privacyLink": "ଗୋପନୀୟତା",
     "fineProgramme": "IGNOU Archive ଏକ ଅନଧିକୃତ ଛାତ୍ର ମାର୍ଗଦର୍ଶିକା। ଅଧିକୃତ ତାଲିକା ପାଇଁ IGNOUର ଅଫିସିଆଲ ୱେବସାଇଟ୍ ଦେଖନ୍ତୁ।",
     "fbSelectType": "ମତାମତର ପ୍ରକାର ବାଛନ୍ତୁ",

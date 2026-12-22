@@ -1,28 +1,27 @@
 // Shared search helpers, used by course books, Search all and the centre finder.
-// Matching: every typed word must appear in the text, as typed or with punctuation removed (MCS202 finds MCS-202).
-// Ordering: the earlier the typed text first appears in an item, the higher it ranks (search "b": B… before …B).
+// Matching: every typed word must start a word of the text, as typed or with punctuation removed (MCS202 finds MCS-202; A finds words starting with A).
+// Ordering: an item whose word starts with the typed text ranks first, earlier positions first (search "a": A… before …a…).
 (function(){
   function norm(s){ return String(s || '').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ''); }
   function words(raw){ return String(raw || '').toLowerCase().split(/\s+/).filter(Boolean); }
 
-  // A typed word matches only as a whole word of the text: exact, with punctuation ignored (MCS202 finds MCS-202).
-  // Adjacent words may join to make it (mcs + 202). No partial or inside-the-word matches ("MA" does not find "MAH").
+  // A typed word matches a word of the text that starts with it, with punctuation ignored (MCS202 finds MCS-202, "A" finds every word that begins with A).
+  // Adjacent words may join to make it (mcs + 202). Matching is from the start of a word, never inside one ("MA" finds "MAH", not "ENGLISH").
   function wordHit(text, w){
     var nw = norm(w);
     if (!nw) return true;
-    var codeLike = /\p{L}/u.test(nw) && /\p{N}/u.test(nw);
     var digitsOnly = /^\p{N}+$/u.test(nw) && nw.length >= 3;
     var toks = String(text || '').toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+    // A single typed letter finds the words that begin with it (A finds Arts, Accounting; not Bachelor).
+    if (nw.length === 1){ for (var k = 0; k < toks.length; k++){ if (toks[k].charAt(0) === nw) return true; } return false; }
     for (var i = 0; i < toks.length; i++){
       // A typed number finds a study centre code with a letter suffix: 2197 finds 2197P (but not 21970 or 2197X2).
       if (digitsOnly && /^\d+\p{L}$/u.test(toks[i]) && toks[i].indexOf(nw) === 0) return true;
+      if (toks[i].indexOf(nw) === 0) return true;
       var joined = '';
       for (var j = i; j < toks.length && j < i + 3; j++){
         joined += toks[j];
-        if (joined === nw) return true;
-        // A typed code (letters then digits, such as mcs2) may stop partway through a code: mcs2 finds mcs202.
-        if (codeLike && joined.indexOf(nw) === 0) return true;
-        if (!codeLike && joined.length > nw.length) break;
+        if (joined.indexOf(nw) === 0) return true;
       }
     }
     return false;
@@ -34,14 +33,34 @@
     return ws.every(function(w){ return wordHit(text, w); });
   }
 
-  // Position of the earliest typed word in the text; Infinity when no word appears.
+  // Rank of one typed word in a text: a match at the start of the text or of a word ranks by its place (first letter A before anything else);
+  // a match inside a word ranks after every word-start match. Infinity when the word is absent.
+  function wordStartRank(t, w){
+    var best = Infinity, from = 0, i;
+    while ((i = t.indexOf(w, from)) !== -1){
+      var before = i === 0 ? '' : t.charAt(i - 1);
+      var atWordStart = i === 0 || !/[\p{L}\p{M}\p{N}]/u.test(before);
+      var r = atWordStart ? i : 1000000 + i;
+      if (r < best) best = r;
+      from = i + 1;
+    }
+    return best;
+  }
+
+  // Position of the earliest typed word in the text, with word starts ranked first (so "a" puts A-items ahead of items with an "a" inside a word).
+  // Infinity when no word appears.
   function pos(text, raw){
     var ws = words(raw);
     var t = String(text || '').toLowerCase(), tn = norm(text), best = Infinity;
     ws.forEach(function(w){
-      var i = t.indexOf(w);
-      if (i === -1) i = tn.indexOf(norm(w));
-      if (i !== -1 && i < best) best = i;
+      var r = wordStartRank(t, w);
+      var nw = norm(w);
+      if (nw){
+        var j = tn.indexOf(nw);
+        if (j === 0) r = Math.min(r, 0);
+        else if (j > 0) r = Math.min(r, 1000000 + j);
+      }
+      if (r < best) best = r;
     });
     return best;
   }

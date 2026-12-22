@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["te"]={
   ui: {
+    "findIntro": "IGNOU ప్రశ్నపత్రాలు, అసైన్‌మెంట్లు, కోర్సు పుస్తకాలు మరియు సంప్రదింపులు",
+    "assignPh": "కోర్సు, ప్రోగ్రాం లేదా సెషన్",
+    "findPh": "కోర్సు కోడ్, ప్రోగ్రాం లేదా నగరం",
     "shareTitle": "ఈ పేజీని షేర్ చేయండి",
     "shareItem": "ఈ అంశం లింక్‌ను కాపీ చేయండి",
     "settingsLabel": "సెట్టింగ్‌లు",
@@ -17,7 +20,7 @@ window.UI_LANG_DATA["te"]={
     "contactUs": "మమ్మల్ని సంప్రదించండి",
     "searchAll": "అన్నీ వెతకండి",
     "findCentreCity": "నగరం ప్రకారం కేంద్రాన్ని వెతకండి",
-    "fineprint": "archive.letsprepare.in ఇది అధికారికం కాని విద్యార్థి మార్గదర్శి. ఇది IGNOU ద్వారా నడపబడదు లేదా దానితో అనుబంధించబడలేదు. తేదీలు, ఫీజులు, నియమాలను ignou.ac.in లో నిర్ధారించుకోండి.",
+    "fineprint": "ఇది అధికారికం కాని విద్యార్థి మార్గదర్శి; IGNOU నిర్వహించేది కాదు.",
     "privacyLink": "గోప్యత",
     "fineProgramme": "IGNOU Archive ఇది అధికారికం కాని విద్యార్థి మార్గదర్శి. అధికారిక జాబితా కోసం IGNOU అధికారిక వెబ్‌సైట్‌ను చూడండి.",
     "fbSelectType": "అభిప్రాయ రకాన్ని ఎంచుకోండి",
@@ -31,7 +34,7 @@ window.UI_LANG_DATA["te"]={
     "pyqNote": function(n){return "IGNOU సెషన్ జాబితాల ప్రశ్నపత్రాలు: మొత్తం "+n+" .";},
     "skip": "లింకులకు వెళ్లండి",
     "navLinks": "వెతకండి",
-    "navPyq": "ప్రశ్నపత్రాలు",
+    "navPyq": "పేపర్లు",
     "navBooks": "పుస్తకాలు",
     "coursesH": "కోర్సు పుస్తకాలు",
     "showAll": "అన్నీ చూడండి",
@@ -46,7 +49,7 @@ window.UI_LANG_DATA["te"]={
     "paperWord": "ప్రశ్నపత్రం",
     "papersWord": "ప్రశ్నపత్రాలు",
     "navContacts": "సంప్రదింపులు",
-    "navAssign": "అసైన్‌మెంట్లు",
+    "navAssign": "అసైన్‌మెంట్",
     "themeSystem": "సిస్టమ్",
     "themeLight": "లైట్",
     "themeDark": "డార్క్",

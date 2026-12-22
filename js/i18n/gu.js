@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["gu"]={
   ui: {
+    "findIntro": "IGNOU ના પ્રશ્નપત્રો, અસાઇનમેન્ટ, કોર્સ પુસ્તકો અને સંપર્કો",
+    "assignPh": "કોર્સ, પ્રોગ્રામ અથવા સત્ર",
+    "findPh": "કોર્સ કોડ, પ્રોગ્રામ અથવા શહેર",
     "shareTitle": "આ પૃષ્ઠ શેર કરો",
     "shareItem": "આ આઇટમની લિંક કૉપિ કરો",
     "settingsLabel": "સેટિંગ્સ",
@@ -17,7 +20,7 @@ window.UI_LANG_DATA["gu"]={
     "contactUs": "અમારો સંપર્ક કરો",
     "searchAll": "બધું શોધો",
     "findCentreCity": "શહેર પ્રમાણે કેન્દ્ર શોધો",
-    "fineprint": "archive.letsprepare.in એ બિનસત્તાવાર વિદ્યાર્થી માર્ગદર્શિકા છે. તે IGNOU દ્વારા ચલાવાતી કે સંલગ્ન નથી. તારીખો, ફી અને નિયમો ignou.ac.in પર ચકાસો.",
+    "fineprint": "આ એક બિનસત્તાવાર વિદ્યાર્થી માર્ગદર્શિકા છે, IGNOU દ્વારા ચલાવાતી નથી.",
     "privacyLink": "ગોપનીયતા",
     "fineProgramme": "IGNOU Archive એ બિનસત્તાવાર વિદ્યાર્થી માર્ગદર્શિકા છે. અધિકૃત યાદી માટે IGNOUની સત્તાવાર વેબસાઇટ તપાસો.",
     "fbSelectType": "પ્રતિસાદનો પ્રકાર પસંદ કરો",

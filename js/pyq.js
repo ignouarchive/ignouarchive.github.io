@@ -214,6 +214,19 @@
     var pg=progOf(course);
     return course+' '+(pg.indexOf('C:')===0 ? groupTitle(pg) : pg+' '+progLabel(pg));
   };
+  // One course row: code, paper count, sessions; its paper links are filled on open.
+  function courseRow(c){
+    var order=Object.keys(DATA.sessions);
+    var lst='';
+    groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
+      lst+='<li data-paper="'+esc(r[0])+'"><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+    });
+    pyqLists.push(lst);
+    var nPap=groups[c].length, sessTxt=groups[c].map(function(r){ return label(r[0]); }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join(', ');
+    var word=nPap===1 ? (tx('paperWord')||'paper') : (tx('papersWord')||'papers');
+    return '<details class="pyq-course" data-course="'+esc(c)+'" data-k="'+(pyqLists.length-1)+'"><summary><b class="pc-code">'+esc(c)+'</b><span class="pc-main"><span class="pc-n">'+nPap+' '+esc(word)+'</span><small>'+esc(sessTxt)+'</small></span></summary><ul class="res"></ul></details>';
+  }
+  var groups={};
   function renderPyq(){
     pyqLists=[];
     if(!DATA) return;
@@ -240,7 +253,7 @@
     // Group by programme (as on the Course books tab); under each programme, one heading per course with a link per session.
     var order=Object.keys(DATA.sessions);
     var collate=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
-    var groups={}, names=[];
+    var names=[]; groups={};
     shown.forEach(function(r){
       if(!groups[r[1]]){ groups[r[1]]=[]; names.push(r[1]); }
       groups[r[1]].push(r);
@@ -252,6 +265,23 @@
       if(!byProg[key]){ byProg[key]=[]; progs.push(key); codeOf[key]=progOf(c); }
       byProg[key].push(c);
     });
+    if(w.length){
+      // A search groups matches by programme, programmes in alphabetical order, courses by code; no level headings.
+      if(pnote) pnote.hidden=true;
+      var sp=progs.slice().sort(function(a,b){ return collate.compare(groupTitle(a), groupTitle(b)); });
+      var sh='';
+      sp.forEach(function(grp){
+        var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
+        sh+='<details class="pyq-grp" open><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
+        byProg[grp].slice().sort(function(x,y){ return collate.compare(x,y); }).forEach(function(c){ sh+=courseRow(c); });
+        sh+='</details>';
+      });
+      var cn=tx('coursesN');
+      pcount.textContent = cn ? cn(names.length) : names.length+' courses';
+      pres.innerHTML=sh;
+      return;
+    }
+    if(pnote) pnote.hidden=false;
     var phrase=pq.value.trim().toLowerCase().replace(/\s+/g,' ');
     var phraseProg={};
     hits.forEach(function(r){ if(phrase && (renderPyq.hay[r[1]]||'').indexOf(phrase)!==-1) phraseProg[groupKey(r[1])]=true; });
@@ -282,14 +312,7 @@
         html+='<details class="pyq-grp"'+open+'><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
         byProg[grp].sort(function(a,b){ return (SearchRank.pos(a, phrase) - SearchRank.pos(b, phrase)) || collate.compare(a,b); }).forEach(function(c){
           // The paper links are built when the paper is opened (see fillPaper), so the page has far fewer nodes.
-          var lst='';
-          groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
-            lst+='<li data-paper="'+esc(r[0])+'"><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
-          });
-          pyqLists.push(lst);
-          var nPap=groups[c].length, sessTxt=groups[c].map(function(r){ return label(r[0]); }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join(', ');
-          var word=nPap===1 ? (tx('paperWord')||'paper') : (tx('papersWord')||'papers');
-          html+='<details class="pyq-course" data-course="'+esc(c)+'" data-k="'+(pyqLists.length-1)+'"><summary><b class="pc-code">'+esc(c)+'</b><span class="pc-main"><span class="pc-n">'+nPap+' '+esc(word)+'</span><small>'+esc(sessTxt)+'</small></span></summary><ul class="res"></ul></details>';
+          html+=courseRow(c);
         });
         html+='</details>';
       });

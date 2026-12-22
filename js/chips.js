@@ -28,7 +28,11 @@
     wrap.className = 'chips chips-src';
     wrap.setAttribute('role', 'group');
     wrap.setAttribute('aria-label', sel.getAttribute('aria-label') || '');
-    row.appendChild(wrap);
+    // The track is the chips' own box, so CSS can place an edge marker beside the chips and before "More".
+    var track = document.createElement('div');
+    track.className = 'chips-track';
+    track.appendChild(wrap);
+    row.appendChild(track);
 
     var more = null;
     var moreKey = sel.getAttribute('data-chips-more');
@@ -80,11 +84,22 @@
         more.value = inRest ? sel.value : '';
         more.classList.toggle('is-active', inRest);
       }
+      sync();
     }
+    // Marks the row when chips run off the right edge (fade and chevron in CSS), and when scrolled to the end.
+    function sync(){
+      var over = wrap.scrollWidth > wrap.clientWidth + 1;
+      row.classList.toggle('is-scrollable', over);
+      row.classList.toggle('at-end', !over || wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2);
+    }
+    wrap.addEventListener('scroll', sync, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(wrap);
+    else window.addEventListener('resize', sync);
     new MutationObserver(paint).observe(sel, { childList: true, subtree: true, characterData: true });
     document.addEventListener("uilang", paint);
     sel.addEventListener('change', paint);
     paint();
+    sync();
   }
   Array.prototype.forEach.call(document.querySelectorAll('select[data-chips]'), build);
 })();

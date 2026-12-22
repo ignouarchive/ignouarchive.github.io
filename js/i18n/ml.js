@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["ml"]={
   ui: {
+    "findIntro": "IGNOU ചോദ്യപേപ്പറുകൾ, അസൈൻമെന്റുകൾ, കോഴ്സ് പുസ്തകങ്ങൾ, ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ",
+    "assignPh": "കോഴ്സ്, പ്രോഗ്രാം അല്ലെങ്കിൽ സെഷൻ",
+    "findPh": "കോഴ്സ് കോഡ്, പ്രോഗ്രാം അല്ലെങ്കിൽ നഗരം",
     "shareTitle": "ഈ പേജ് പങ്കിടുക",
     "shareItem": "ഈ ഇനത്തിന്റെ ലിങ്ക് പകർത്തുക",
     "settingsLabel": "ക്രമീകരണങ്ങൾ",
@@ -17,7 +20,7 @@ window.UI_LANG_DATA["ml"]={
     "contactUs": "ഞങ്ങളെ ബന്ധപ്പെടുക",
     "searchAll": "എല്ലാം തിരയുക",
     "findCentreCity": "നഗരം അനുസരിച്ച് കേന്ദ്രം തിരയുക",
-    "fineprint": "archive.letsprepare.in ഔദ്യോഗികമല്ലാത്ത ഒരു വിദ്യാർഥി വഴികാട്ടിയാണ്. ഇത് IGNOU നടത്തുന്നതോ അതുമായി ബന്ധമുള്ളതോ അല്ല. തീയതികളും ഫീസും നിയമങ്ങളും ignou.ac.in ൽ ഉറപ്പാക്കുക.",
+    "fineprint": "ഇത് ഔദ്യോഗികമല്ലാത്ത ഒരു വിദ്യാർഥി വഴികാട്ടിയാണ്; IGNOU നടത്തുന്നതല്ല.",
     "privacyLink": "സ്വകാര്യത",
     "fineProgramme": "IGNOU Archive ഔദ്യോഗികമല്ലാത്ത ഒരു വിദ്യാർഥി വഴികാട്ടിയാണ്. ഔദ്യോഗിക പട്ടികയ്ക്കായി IGNOU-ന്റെ വെബ്‌സൈറ്റ് പരിശോധിക്കുക.",
     "fbSelectType": "ഫീഡ്‌ബായ്ക്കിന്റെ തരം തിരഞ്ഞെടുക്കുക",
@@ -31,7 +34,7 @@ window.UI_LANG_DATA["ml"]={
     "pyqNote": function(n){return "IGNOU-വിന്റെ സെഷൻ പട്ടികകളിലെ ചോദ്യപേപ്പറുകൾ: ആകെ "+n+" .";},
     "skip": "ലിങ്കുകളിലേക്ക് പോകുക",
     "navLinks": "കണ്ടെത്തുക",
-    "navPyq": "ചോദ്യപേപ്പറുകൾ",
+    "navPyq": "പേപ്പറുകൾ",
     "navBooks": "പുസ്തകങ്ങൾ",
     "coursesH": "കോഴ്സ് പുസ്തകങ്ങൾ",
     "showAll": "എല്ലാം കാണുക",
@@ -46,7 +49,7 @@ window.UI_LANG_DATA["ml"]={
     "paperWord": "ചോദ്യപേപ്പർ",
     "papersWord": "ചോദ്യപേപ്പറുകൾ",
     "navContacts": "ബന്ധപ്പെടുക",
-    "navAssign": "അസൈൻമെന്റുകൾ",
+    "navAssign": "അസൈൻമെന്റ്",
     "themeSystem": "സിസ്റ്റം",
     "themeLight": "ലൈറ്റ്",
     "themeDark": "ഡാർക്ക്",

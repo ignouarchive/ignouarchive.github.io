@@ -1,6 +1,9 @@
 window.UI_LANG_DATA=window.UI_LANG_DATA||{};
 window.UI_LANG_DATA["kn"]={
   ui: {
+    "findIntro": "IGNOU ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು, ಅಸೈನ್‌ಮೆಂಟ್‌ಗಳು, ಕೋರ್ಸ್ ಪುಸ್ತಕಗಳು ಮತ್ತು ಸಂಪರ್ಕಗಳು",
+    "assignPh": "ಕೋರ್ಸ್, ಕಾರ್ಯಕ್ರಮ ಅಥವಾ ಅವಧಿ",
+    "findPh": "ಕೋರ್ಸ್ ಕೋಡ್, ಕಾರ್ಯಕ್ರಮ ಅಥವಾ ನಗರ",
     "shareTitle": "ಈ ಪುಟವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
     "shareItem": "ಈ ಐಟಂನ ಲಿಂಕ್ ನಕಲಿಸಿ",
     "settingsLabel": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -17,7 +20,7 @@ window.UI_LANG_DATA["kn"]={
     "contactUs": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
     "searchAll": "ಎಲ್ಲವನ್ನೂ ಹುಡುಕಿ",
     "findCentreCity": "ನಗರದ ಮೂಲಕ ಕೇಂದ್ರ ಹುಡುಕಿ",
-    "fineprint": "archive.letsprepare.in ಇದು ಅಧಿಕೃತವಲ್ಲದ ವಿದ್ಯಾರ್ಥಿ ಮಾರ್ಗದರ್ಶಿ. ಇದು IGNOU ನಡೆಸುವುದಿಲ್ಲ ಅಥವಾ ಅದಕ್ಕೆ ಸಂಯೋಜಿತವಲ್ಲ. ದಿನಾಂಕ, ಶುಲ್ಕ ಮತ್ತು ನಿಯಮಗಳನ್ನು ignou.ac.in ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.",
+    "fineprint": "ಇದು ಅನಧಿಕೃತ ವಿದ್ಯಾರ್ಥಿ ಮಾರ್ಗದರ್ಶಿ, IGNOU ನಡೆಸುವುದಲ್ಲ.",
     "privacyLink": "ಗೌಪ್ಯತೆ",
     "fineProgramme": "IGNOU Archive ಅಧಿಕೃತವಲ್ಲದ ವಿದ್ಯಾರ್ಥಿ ಮಾರ್ಗದರ್ಶಿ. ಅಧಿಕೃತ ಪಟ್ಟಿಗಾಗಿ IGNOU ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಿ.",
     "fbSelectType": "ಪ್ರತಿಕ್ರಿಯೆಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
