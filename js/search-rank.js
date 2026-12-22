@@ -93,5 +93,13 @@
   // Mixed match: every typed word matches somewhere in the text (a course title and a programme name together).
   function mixedMatch(text, raw){ return matches(text, raw); }
 
-  window.SearchRank = { norm: norm, words: words, wordHit: wordHit, unitMatch: unitMatch, mixedMatch: mixedMatch, progText: progText, matches: matches, pos: pos, byPosition: byPosition };
+  // Base course of a question paper code: the year prefix from the file name, the sub-paper number, the part (I)/(II)
+  // and the Oriya medium suffix are removed, so "26 BLIE-227(I)-S-1" and "BLIE-227(II)-S-2" both become "BLIE-227".
+  function paperBase(code){
+    var c = String(code || '');
+    var b = c.trim().replace(/^\d+\s+/, '').replace(/-S-\d+$/i, '').replace(/\((I|II)\)/i, '').replace(/[-_ ](I|II)$/i, '').replace(/[_\- ]?\(?ORIY?A\)?$/i, '');
+    return b || c;
+  }
+
+  window.SearchRank = { norm: norm, words: words, wordHit: wordHit, unitMatch: unitMatch, mixedMatch: mixedMatch, progText: progText, matches: matches, pos: pos, byPosition: byPosition, paperBase: paperBase };
 })();

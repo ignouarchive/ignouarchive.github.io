@@ -292,6 +292,8 @@
   function renderAssignments(){
     results.textContent = '';
     var term = norm(q.value);
+    // A typed search gets the flat search-row style (styles.css); filter-only lists keep their cards.
+    results.classList.toggle('is-search', !!term);
     var p = prog.value, s = sel.value, m = med.value;
     if (!term && !p && !s && !m){
       if (view === 'session') { renderSessionIndex(); return; }

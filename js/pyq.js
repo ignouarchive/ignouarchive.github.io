@@ -48,6 +48,8 @@
       .then(function(d){
         if(!d || !Array.isArray(d.rows) || !d.sessions) throw new Error('shape');
         DATA=d; TOTAL=0; for(var k in d.sessions) TOTAL+=d.sessions[k];
+        // Sub-papers and Oriya variants list under their base course; each row keeps its own code (r[3]) for its link label.
+        if(window.SearchRank && SearchRank.paperBase) d.rows.forEach(function(r){ r[3]=r[1]; r[1]=SearchRank.paperBase(r[1]); });
         setNote();
         fillFilters();
         renderPyq();
@@ -219,7 +221,7 @@
     var order=Object.keys(DATA.sessions);
     var lst='';
     groups[c].sort(function(a,b){ return order.indexOf(a[0])-order.indexOf(b[0]); }).forEach(function(r){
-      lst+='<li data-paper="'+esc(r[0])+'"><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>PDF</span></a></li>';
+      lst+='<li data-paper="'+esc(r[0])+'"><a href="https://www.ignou.ac.in'+esc(r[2])+'" target="_blank" rel="noopener"><b>'+esc(label(r[0]))+'</b><span>'+esc(r[3] && r[3]!==r[1] ? r[3] : 'PDF')+'</span></a></li>';
     });
     pyqLists.push(lst);
     var nPap=groups[c].length, sessTxt=groups[c].map(function(r){ return label(r[0]); }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join(', ');
@@ -267,21 +269,18 @@
     });
     if(w.length){
       // A search groups matches by programme, programmes in alphabetical order, courses by code; no level headings.
+      // Matching courses are listed flat, sorted by course code, as in the reference; no programme or level headings.
       if(pnote) pnote.hidden=true;
-      var sp=progs.slice().sort(function(a,b){ return collate.compare(groupTitle(a), groupTitle(b)); });
+      pres.classList.add('is-search');
       var sh='';
-      sp.forEach(function(grp){
-        var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
-        sh+='<details class="pyq-grp" open><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
-        byProg[grp].slice().sort(function(x,y){ return collate.compare(x,y); }).forEach(function(c){ sh+=courseRow(c); });
-        sh+='</details>';
-      });
+      names.slice().sort(function(x,y){ return collate.compare(x.replace(/^\d+\s+/,''), y.replace(/^\d+\s+/,'')); }).forEach(function(c){ sh+=courseRow(c); });
       var cn=tx('coursesN');
       pcount.textContent = cn ? cn(names.length) : names.length+' courses';
       pres.innerHTML=sh;
       return;
     }
     if(pnote) pnote.hidden=false;
+    pres.classList.remove('is-search');
     var phrase=pq.value.trim().toLowerCase().replace(/\s+/g,' ');
     var phraseProg={};
     hits.forEach(function(r){ if(phrase && (renderPyq.hay[r[1]]||'').indexOf(phrase)!==-1) phraseProg[groupKey(r[1])]=true; });

@@ -1860,3 +1860,21 @@ header.top .settings-body>*{flex-shrink:0}
 #assignments .chips-row.is-scrollable:not(.at-end) .chips{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.5rem),transparent)}
 #assignments .chips-track::after{content:"";display:none;position:absolute;right:.2rem;top:calc(.25rem + 13px);width:7px;height:7px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}
 #assignments .chips-row.is-scrollable:not(.at-end) .chips-track::after{display:block}
+
+/* Question papers search, as the reference: a flat list of courses, one row each, divided by lines (no cards). */
+#pres.is-search{border-top:1px solid var(--line);padding-top:.25rem}
+#pres.is-search details.pyq-course{margin:0;border:0;border-radius:0;background:none;overflow:visible;border-bottom:1px solid var(--line)}
+#pres.is-search details.pyq-course > summary{position:relative;display:grid;grid-template-columns:minmax(7rem,9rem) 1fr;align-items:center;gap:.75rem;min-height:0;padding:.95rem 2.25rem .95rem .25rem;background:none;font:inherit}
+#pres.is-search details.pyq-course > summary:hover{background:var(--m3-state-hover)}
+#pres.is-search details.pyq-course > summary .pc-main{display:block;min-width:0}
+#pres.is-search details.pyq-course > summary .pc-main small{display:block;color:var(--muted);font-size:.85rem;line-height:1.4;margin-top:.15rem}
+#pres.is-search details.pyq-course > summary::after{content:"";position:absolute;right:.25rem;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;transition:transform .2s;pointer-events:none}
+#pres.is-search details.pyq-course[open] > summary::after{transform:rotate(90deg)}
+#pres.is-search details.pyq-course > ul.res{padding:0 0 .75rem .25rem;gap:.35rem}
+
+/* Every search (Find, Course books, Assignments) uses the reference row style: flat rows divided by lines, no cards */
+html body #sres ul.res > li, html body #res.res > li, html body #ares.is-search li.has-share { margin:0 !important; border:0 !important; border-bottom:1px solid var(--line) !important; border-radius:0 !important; background:none !important; box-shadow:none !important }
+html body #sres ul.res > li > a, html body #res.res > li > a, html body #ares.is-search li.has-share > a { background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; min-height:0; padding:.95rem .25rem !important }
+html body #sres ul.res > li > a:hover, html body #res.res > li > a:hover, html body #ares.is-search li.has-share > a:hover { background:var(--m3-state-hover) !important }
+html body #ares.is-search details.pgrp { background:none !important; border:0 !important; border-radius:0 !important; margin:0 0 .5rem !important }
+html body #ares.is-search div.course { background:none !important; border:0 !important; border-radius:0 !important; margin:0 !important }

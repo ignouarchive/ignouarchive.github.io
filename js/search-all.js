@@ -64,7 +64,8 @@
   function loadPapers(){
     return loadJson('papers', 'pyq.json', function(d){
       return (d.rows || []).map(function(r){
-        return { code: r[1], session: r[0], url: 'https://www.ignou.ac.in' + r[2], text: r[1] };
+        var base = (window.SearchRank && SearchRank.paperBase) ? SearchRank.paperBase(r[1]) : r[1];
+        return { code: base, session: r[0], url: 'https://www.ignou.ac.in' + r[2], text: base };
       });
     }).then(function(list){ papers = list; return list; });
   }
