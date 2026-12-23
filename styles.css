@@ -19,22 +19,22 @@
 }
 
 :root[data-palette="light"] {
-  --fill: #735217;
-  --on-fill: #FFFFFE;
-  --paper: #E6EEE8;
-  --card: #F4F8F5;
-  --well: #D6E2DA;
-  --ink: #17231F;
-  --muted: #3F4F48;
+  --fill: #1F5C4B;
+  --on-fill: #FFFFFF;
+  --paper: #FFFFFF;
+  --card: #FFFFFF;
+  --well: #F4F6F5;
+  --ink: #15201C;
+  --muted: #5B6862;
   --green: #163B32;
   --on-green: #F4F5F0;
   --header-muted: #E0EAE6;
   --header-border: #70867F;
   --header-accent: #DFB358;
-  --brass: #634613;
-  --brass-soft: rgba(99, 70, 19, 0.16);
-  --line: #6E8977;
-  --line-strong: #634613;
+  --brass: #7A5414;
+  --brass-soft: rgba(122, 84, 20, 0.12);
+  --line: #E6EBE8;
+  --line-strong: #C7D2CC;
   color-scheme: light;
 }
 
@@ -1929,3 +1929,22 @@ header.top .hdr-tools{flex:none}
 :root[data-palette] #pres details.pyq-lvl details.pyq-grp{margin:10px 0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--well);overflow:hidden}
 :root[data-palette] #pres details.pyq-grp > summary.pyq-prog{font:500 .95rem/1.35 Figtree,system-ui,sans-serif;padding:12px 48px 12px 14px}
 :root[data-palette] #pres details.pyq-grp > summary.pyq-prog .pyq-n{margin-top:.2rem}
+
+/* Classic light: plain white surfaces and neutral tints, no green-grey wash behind chips, lists and the search box. */
+:root[data-palette="light"] .quick .cat,
+:root[data-palette="light"] .search-cat,
+:root[data-palette="light"] .saved-sec,
+:root[data-palette="light"] .search input,
+:root[data-palette="light"] .tabs button{background:var(--card)}
+:root[data-palette="light"] .search input,
+:root[data-palette="light"] .controls input[type=search],
+:root[data-palette="light"] .controls select{background:var(--well)}
+:root[data-palette="light"] .quick .cat{box-shadow:inset 0 3px 0 var(--fill)}
+
+/* Classic light: the green top rule on quick-link cards sits above the heading with clear space, not on it. */
+:root[data-palette="light"] .quick .cat{padding:22px 16px 12px}
+:root[data-palette="light"] .quick .cat h3{margin-top:0}
+:root[data-palette="light"] .quick .cat{box-shadow:inset 0 4px 0 var(--fill)}
+
+/* Recently viewed boxes on Papers and Assignments: the generic section padding (top clamp 3-5rem) is cleared so the box sits close under its heading. */
+#pyq > .recent-docs,#assignments > .recent-docs{padding:0;margin:0 0 .9rem}
