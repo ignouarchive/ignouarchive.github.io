@@ -211,11 +211,6 @@
     if(/^C/.test(root)) return 5;
     return 6;
   }
-  // Text the all-search box matches for a paper: its course and programme, exactly as this tab matches.
-  window.pyqSearchText=function(course){
-    var pg=progOf(course);
-    return course+' '+(pg.indexOf('C:')===0 ? groupTitle(pg) : pg+' '+progLabel(pg));
-  };
   // One course row: code, paper count, sessions; its paper links are filled on open.
   function courseRow(c){
     var order=Object.keys(DATA.sessions);

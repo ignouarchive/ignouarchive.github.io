@@ -783,11 +783,11 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 #recent h3{margin:0 0 .7rem}
 #recent .res{margin-top:0}
 /* Recently viewed (js/recent-docs.js): each item is one chip; the link fills it and the share button sits inside it. */
-#pyq .recent-docs .res,#assignments .recent-docs .res{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+#pyq .recent-docs .res,#assignments .recent-docs .res{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
 #pyq .recent-docs .res li,#assignments .recent-docs .res li{position:relative;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 #pyq .recent-docs .res li:hover,#assignments .recent-docs .res li:hover{border-color:var(--line-strong)}
 #pyq .recent-docs .res li.has-share,#assignments .recent-docs .res li.has-share{padding-inline-end:3rem}
-#pyq .recent-docs .res li a,#assignments .recent-docs .res li a{display:grid;grid-template-columns:6.8rem minmax(0,1fr) auto;gap:.6rem;align-items:center;margin:0;padding:.75rem 1rem;border:0;border-radius:14px;background:none;color:var(--ink);text-decoration:none}
+#pyq .recent-docs .res li a,#assignments .recent-docs .res li a{display:grid;grid-template-columns:6.8rem minmax(0,1fr) auto;gap:.6rem;align-items:center;margin:0;padding:1rem 1.5rem;border:0;border-radius:14px;background:none;color:var(--ink);text-decoration:none}
 #pyq .recent-docs .res li a:hover,#assignments .recent-docs .res li a:hover{background:none}
 #pyq .recent-docs .res li a b,#assignments .recent-docs .res li a b{margin:0;padding:0;font:700 .95rem/1.3 Figtree,system-ui,sans-serif;color:var(--brass);text-decoration:none}
 #pyq .recent-docs .res li a span,#assignments .recent-docs .res li a span{min-width:0;padding:0;font:500 1rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
@@ -1102,7 +1102,7 @@ section.panel:has(> .suggest-row){position:relative}
 .suggest-row .suggest:hover{color:var(--ink)}
 .suggest-row .suggest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-/* Search all card (top of Quick links): same heading as the other cards, full width results */
+/* Search cards (Contacts centre finder): same heading as the other cards, full width results */
 .search-cat{margin:0 0 1rem;padding:0}
 .search-cat h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:1.2rem 0 .4rem}
 .search-cat input[type=search]{display:block;width:100%;height:3.2rem;margin:.2rem 0 .3rem;border-radius:var(--m3-shape-xl);padding:0 1.1rem;border:0;background:var(--well);box-shadow:none;font:inherit;color:inherit}
@@ -1226,10 +1226,10 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
 .quick .cat a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .quick .cat small{font-size:.8125rem;line-height:1.25;color:var(--muted)}
 /* Search fields: square, and one size everywhere: 56px tall, 16px text, same side padding. */
-.search input,.search-cat input[type=search],#assignments .controls input[type=search],#pyq .controls input[type=search],#sq,#cq,#q,#aq,#pq{
+.search input,.search-cat input[type=search],#assignments .controls input[type=search],#pyq .controls input[type=search],#cq,#q,#aq,#pq{
   border-radius:0 !important;height:56px;min-height:56px;font-size:16px;padding:0 17.6px;box-sizing:border-box}
 /* Same width everywhere: each search box fills its own row, so the selects below wrap under it on desktop. */
-#sq,#cq,#q,#aq,#pq{flex:1 1 100% !important;width:100% !important;max-width:100%}
+#cq,#q,#aq,#pq{flex:1 1 100% !important;width:100% !important;max-width:100%}
 #courses .search{display:block;max-width:none;width:100%}
 #q{display:block}
 #assignments .controls input[type=search],#pyq .controls input[type=search]{min-width:0}
@@ -1290,8 +1290,8 @@ main h2{font-size:1.5rem;margin:1.6rem 0 .8rem}
 
 /* search fields: one shape, generous height */
 input[type=search],input[type=text],input[type=email],input[type=tel]{border-radius:var(--radius-md)}
-#aq,#pq,#sq,#nq,#lq{height:52px;border-radius:16px;font-size:1.05rem;padding-inline:1rem}
-#aq:focus,#pq:focus,#sq:focus,input[type=search]:focus{outline:2px solid var(--line-strong);outline-offset:2px}
+#aq,#pq,#nq,#lq{height:52px;border-radius:16px;font-size:1.05rem;padding-inline:1rem}
+#aq:focus,#pq:focus,input[type=search]:focus{outline:2px solid var(--line-strong);outline-offset:2px}
 
 /* selects and buttons: consistent radius and height */
 select{border-radius:var(--radius-md)}
@@ -1346,6 +1346,7 @@ header.top .settings>summary{list-style:none}
 header.top .settings>summary::-webkit-details-marker{display:none}
 header.top .settings[open]>summary{background:var(--well)}
 header.top .settings-body{position:absolute;right:0;top:calc(100% + .5rem);z-index:60;width:min(17rem,calc(100vw - 2rem));display:flex;flex-direction:column;gap:.6rem;padding:.9rem;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+header.top .more-body{position:fixed;top:11rem;left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 header.top .settings-body .theme,header.top .settings-body .fb{width:100%;height:2.5rem;margin:0;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0 1rem;font:500 .9rem/1 Figtree,system-ui,sans-serif}
 header.top .settings-body .fb svg{width:20px;height:20px}
 /* Contact us inside the settings panel, above the feedback button. */
@@ -1453,29 +1454,7 @@ header.top nav.tabs2 .tab[aria-current="page"]{background:var(--fill);color:var(
 /* ===== Search tab in Material Design 3 (Links tab, "Search all") =====
    M3 roles mapped to the palette tokens: surface-container-high = --well, primary = --fill (on: --on-fill),
    on-surface-variant = --muted, outline = --line, state layer = --m3-state-hover. */
-#links .search-cat{margin:0 0 1.25rem}
-#links .search-cat > h3{display:flex;align-items:center;gap:.5rem;margin:0 0 .75rem;padding:0;border:0;font:500 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:var(--ink)}
-#links .search-cat > h3 .ci{width:20px;height:20px;color:var(--muted)}
-#links .search-cat input[type=search]{display:block;width:100%;height:56px;margin:0;padding:0 1.25rem;border:0;border-radius:28px;background:var(--well);color:var(--ink);font:400 1rem/1.5 Figtree,system-ui,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.18),0 1px 3px 1px rgba(0,0,0,.12)}
-#links .search-cat input[type=search]::placeholder{color:var(--muted);opacity:1}
-#links .search-cat input[type=search]:focus{outline:2px solid var(--fill);outline-offset:2px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-#links .search-cat .found{margin:.75rem 0 0;padding:0 1rem;font:500 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted);min-height:0}
-#links .search-cat .sgrp{margin:.5rem 0 0}
-#links .search-cat .sgrp > h4{margin:0;padding:1rem 1rem .25rem;border:0;font:500 .875rem/1.4 Figtree,system-ui,sans-serif;letter-spacing:.01em;color:var(--muted)}
-#links .search-cat ul.res{display:block;margin:0;padding:0;list-style:none;background:none;border:0}
-#links .search-cat ul.res li{border:0;margin:0;padding:0}
-#links .search-cat ul.res a{display:flex;flex-wrap:wrap;align-items:center;gap:.125rem .75rem;min-height:56px;padding:.75rem 1rem;border:0;border-radius:16px;background:none;color:var(--ink);text-decoration:none;font:400 1rem/1.4 Figtree,system-ui,sans-serif}
-#links .search-cat ul.res a:hover,#links .search-cat ul.res a:focus-visible{background:var(--m3-state-hover)}
-#links .search-cat ul.res a:focus-visible{outline:2px solid var(--fill);outline-offset:-2px}
-#links .search-cat ul.res b{font:500 1rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
-#links .search-cat ul.res span{font:400 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted)}
-#links .search-cat .sgrp-more{display:inline-flex;align-items:center;height:40px;margin:.25rem 0 0 .5rem;padding:0 .75rem;border:0;border-radius:20px;background:none;color:var(--fill);font:500 .875rem/1 Figtree,system-ui,sans-serif;cursor:pointer}
-#links .search-cat .sgrp-more:hover{background:var(--m3-state-hover)}
-#links .search-cat .sgrp-more:focus-visible{outline:2px solid var(--fill);outline-offset:2px}
 /* Search tab (M3): override the Bauhaus field and heading rules that still apply to these elements */
-#links .search-cat input[type=search]{border:0!important;border-bottom:0!important;border-radius:28px!important;outline-offset:2px}
-#links .search-cat .sgrp > h4{text-transform:none!important;letter-spacing:.01em!important;border-bottom:0!important}
-#links .search-cat .muted{padding:0 1rem;margin:.25rem 0 0}
 
 /* ===== Search fields on every tab, Material Design 3 =====
    Filled search bar: 56px, fully rounded, surface-container-high (--well), elevation 1, primary focus ring (--fill). */
@@ -1483,7 +1462,7 @@ input[type=search]{height:56px!important;min-height:56px;border:0!important;bord
 input[type=search]::placeholder{color:var(--muted);opacity:1}
 input[type=search]:focus,input[type=search]:focus-visible{outline:2px solid var(--fill)!important;outline-offset:2px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 input[type=search]::-webkit-search-cancel-button{cursor:pointer}
-#sq,#q,#cq,#aq,#pq,.controls input[type=search],.search-cat input[type=search]{border-radius:28px!important}
+#q,#cq,#aq,#pq,.controls input[type=search],.search-cat input[type=search]{border-radius:28px!important}
 #assignments #aq,#pyq #pq,#assignments .controls #aq,#pyq .controls #pq{border-radius:28px!important;height:56px!important}
 
 /* Material 3 result rows on Assignments, Course books, Contacts and Question papers (same treatment as Search all). */
@@ -1542,7 +1521,7 @@ body:not(.signed-in) header.top .auth-anchor{display:none!important}
 #assignments details.pgrp > summary{border-radius:0}
 /* Phone: a compact settings card anchored to the right gutter, so it stays on screen in right-to-left languages (Urdu) and at narrow widths. */
 @media (max-width:640px){
-  header.top .settings-body{position:fixed;top:4.5rem;left:auto;right:max(16px,env(safe-area-inset-right,0px));width:min(15rem,calc(100vw - 32px));max-width:none;padding:.6rem;gap:.4rem}
+  header.top .settings-body{position:fixed;top:6rem;left:auto;right:max(16px,env(safe-area-inset-right,0px));width:min(15rem,calc(100vw - 32px));max-width:none;padding:.6rem;gap:.4rem}
   header.top .settings-body .theme,header.top .settings-body .fb{height:2.25rem;font-size:.85rem}
   header.top .settings-body .ctl{gap:.2rem;font-size:.8rem}
   header.top .settings-body .ctl select{height:2.25rem}
@@ -1897,8 +1876,35 @@ header.top .settings-body>*{flex-shrink:0}
 #pres.is-search details.pyq-course > ul.res{padding:0 0 .75rem .25rem;gap:.35rem}
 
 /* Every search (Find, Course books, Assignments) uses the reference row style: flat rows divided by lines, no cards */
-html body #sres ul.res > li, html body #res.res > li, html body #ares.is-search li.has-share { margin:0 !important; border:0 !important; border-bottom:1px solid var(--line) !important; border-radius:0 !important; background:none !important; box-shadow:none !important }
-html body #sres ul.res > li > a, html body #res.res > li > a, html body #ares.is-search li.has-share > a { background:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; min-height:0; padding:.95rem .25rem !important }
-html body #sres ul.res > li > a:hover, html body #res.res > li > a:hover, html body #ares.is-search li.has-share > a:hover { background:var(--m3-state-hover) !important }
 html body #ares.is-search details.pgrp { background:none !important; border:0 !important; border-radius:0 !important; margin:0 0 .5rem !important }
 html body #ares.is-search div.course { background:none !important; border:0 !important; border-radius:0 !important; margin:0 !important }
+header.top .site-title .brand{min-width:0;max-width:100%}
+header.top .brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header.top .hdr-tools{flex:none}
+@media (max-width:640px){:root[data-palette] header.top .brand-mark,header.top .brand-mark{display:none!important}}
+
+/* One rule for every chip with a copy-link button (js/item-share.js): the list item is the chip, the link fills it, the button sits inside its right edge. */
+#courses li.has-share,#noticesList li.has-share{position:relative;margin:0;padding:0 3rem 0 0;border:0;border-radius:16px;background:var(--well)}
+#courses li.has-share:hover,#noticesList li.has-share:hover{background:var(--m3-state-hover)}
+#courses li.has-share > a,#noticesList li.has-share > a{background:none!important;border-radius:16px}
+#courses li.has-share > a:hover,#noticesList li.has-share > a:hover{background:none!important}
+#courses li.has-share > .item-share,#noticesList li.has-share > .item-share{top:50%;right:.6rem;margin-top:-14px;opacity:.75}
+
+/* Recently viewed on Course books (js/search-tabs.js): same chip rule as the other lists. */
+#recent .res{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+#recent .res li{position:relative;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#recent .res li.has-share{padding-inline-end:3rem}
+#recent .res li a{display:grid;grid-template-columns:6.8rem minmax(0,1fr) auto;gap:.6rem;align-items:center;margin:0;padding:1rem 1.5rem;border:0;border-radius:14px;background:none;color:var(--ink);text-decoration:none}
+#recent .res li a::after{grid-column:3;grid-row:1;justify-self:center}
+#recent .res li a b{grid-column:1;grid-row:1;margin:0;padding:0;font:700 .95rem/1.3 Figtree,system-ui,sans-serif;color:var(--brass);text-decoration:none}
+#recent .res li a span{grid-column:2;grid-row:1;min-width:0;padding:0;font:500 1rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+#recent .res li .item-share{top:50%;right:.6rem;margin-top:-14px;opacity:.75}
+
+/* Desktop tab bar: one row of icon and label in a single pill, the active tab filled with the brand colour, no outline ring. */
+@media (min-width:641px){
+  :root[data-palette] header.top nav.tabs2{display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:.25rem;width:max-content;max-width:100%;margin:1rem 0 0;padding:.3rem;background:var(--well);border-radius:999px}
+  :root[data-palette] header.top nav.tabs2 .tab{flex:none;flex-direction:row;align-items:center;gap:.45rem;padding:.5rem 1rem;border:0;border-radius:999px;background:transparent;box-shadow:none;color:var(--muted);font:500 .95rem/1 Figtree,system-ui,sans-serif;white-space:nowrap;transform:none}
+  :root[data-palette] header.top nav.tabs2 .tab > .tab-ic{display:inline-block;width:18px;height:18px;flex:none}
+  :root[data-palette] header.top nav.tabs2 .tab:hover{background:var(--m3-state-hover);color:var(--ink)}
+  :root[data-palette] header.top nav.tabs2 .tab[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);font-weight:600;box-shadow:none;transform:none}
+}

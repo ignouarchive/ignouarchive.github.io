@@ -5,7 +5,7 @@
 //   g then   l links, c course books, a assignments, p question papers, n notices, t contacts
 //   ?        show this list
 (function () {
-  var SEARCH = { links: 'sq', courses: 'q', assignments: 'aq', pyq: 'pq', contacts: null, notices: null };
+  var SEARCH = { links: null, courses: 'q', assignments: 'aq', pyq: 'pq', contacts: null, notices: null };
   var GO = { l: 'links', c: 'courses', a: 'assignments', p: 'pyq', n: 'notices', t: 'contacts' };
   var HELP = [
     ['/', 'Focus the search box on this tab'],

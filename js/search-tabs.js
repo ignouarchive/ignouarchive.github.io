@@ -301,6 +301,8 @@ function renderRecent(){
     a.appendChild(s);
     li.appendChild(a);
     ul.appendChild(li);
+    // Same chip rule as the other lists: the copy-link button sits inside the chip (js/item-share.js).
+    if (window.ItemShare && x.code) ItemShare.attach(li, ItemShare.link({ q: x.code }, 'courses'));
   });
   box.appendChild(ul);
 }
@@ -325,6 +327,8 @@ function syncQuery(){
 q.addEventListener('input',syncQuery);
 q.addEventListener('input',renderRecent);
 renderRecent();
+// item-share.js loads after this script, so draw again once every script has run, to add the copy-link buttons.
+window.addEventListener('load', renderRecent);
 (function(){
   let initQ='';
   try{ initQ=new URLSearchParams(location.search).get('q')||''; }catch{}
