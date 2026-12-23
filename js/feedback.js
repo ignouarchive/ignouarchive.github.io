@@ -29,7 +29,12 @@
     '.fb-dlg button:focus-visible,.fb-dlg textarea:focus-visible,.fb-dlg input:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
     '.fb-acts{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem;flex-wrap:wrap}' +
     '.fb-note{min-height:1.4em;margin:.6rem 0 0;font-size:.9rem}' +
-    '.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}';
+    '.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
+    '.fb-dlg .settings-contact{display:flex;flex-direction:column;gap:.25rem;margin-top:1rem;padding-top:.6rem;border-top:1px solid var(--line,#c9c4b8)}' +
+    '.fb-dlg .settings-contact h3{display:flex;align-items:center;gap:.45rem;margin:0 0 .2rem;font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--brass,inherit)}' +
+    '.fb-dlg .settings-contact ul{list-style:none;margin:0;padding:0}' +
+    '.fb-dlg .settings-contact li a{display:flex;align-items:center;gap:.5rem;min-height:34px;font-size:.9rem;color:inherit;overflow-wrap:anywhere}' +
+    '.fb-dlg .settings-contact li svg{width:1.1rem;height:1.1rem;flex:none;margin:0}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send;
@@ -50,6 +55,8 @@
     cancel.textContent = tr('fbCancel');
     send.textContent = tr('fbSend');
     if (!FB_KEY) { note.textContent = tr('fbOff'); send.disabled = true; }
+    var contact = dlg && dlg.querySelector('.settings-contact');
+    if (contact) contact.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = tr(el.getAttribute('data-i18n')); });
   }
 
   function build(){
@@ -77,6 +84,8 @@
     form.appendChild(lblMail); form.appendChild(mailBox);
     form.appendChild(hp); form.appendChild(note); form.appendChild(acts);
     dlg.appendChild(head); dlg.appendChild(form);
+    var tpl = document.getElementById('contactTpl');
+    if (tpl) dlg.appendChild(tpl.content.cloneNode(true));
     document.body.appendChild(dlg);
 
     cancel.addEventListener('click', function(){ dlg.close(); });

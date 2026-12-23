@@ -1941,9 +1941,9 @@ header.top .hdr-tools{flex:none}
 :root[data-palette="light"] .controls select{background:var(--well)}
 :root[data-palette="light"] .quick .cat{box-shadow:inset 0 3px 0 var(--fill)}
 
-/* Classic light: the green top rule on quick-link cards sits above the heading with clear space, not on it. */
-:root[data-palette="light"] .quick .cat{padding:22px 16px 12px}
-:root[data-palette="light"] .quick .cat h3{margin-top:0}
+/* Light palettes: the coloured top rule on quick-link cards sits above the heading with clear space, not on it. */
+:root[data-mode="light"] .quick .cat{padding:22px 16px 12px}
+:root[data-mode="light"] .quick .cat h3{margin-top:0}
 :root[data-palette="light"] .quick .cat{box-shadow:inset 0 4px 0 var(--fill)}
 
 /* Recently viewed boxes on Papers and Assignments: the generic section padding (top clamp 3-5rem) is cleared so the box sits close under its heading. */
