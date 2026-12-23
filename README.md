@@ -96,3 +96,10 @@ Copyright (C) 2026 IGNOU Archive
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; see the [LICENSE](LICENSE) file for details.
 
 This licence applies to all of the code and content in this repository, including work committed before this licence was adopted. Copies of earlier versions that were distributed under the MIT licence remain available under the MIT terms to those who received them. Git history has not been rewritten.
+
+## Name and logo
+
+The AGPL licence covers the code. It does not give rights to the name "IGNOU Archive", the logo, or the
+archive.letsprepare.in branding. If you publish a fork or a modified copy, please give it a different name
+and logo, and say that it is not the official site. This project is not affiliated with IGNOU, and "IGNOU"
+is the name of Indira Gandhi National Open University.
