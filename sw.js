@@ -14,6 +14,7 @@ const PRECACHE = [
   'js/assignments.js',
   'js/chips.js',
   'js/feedback.js',
+  'js/site-window.js',
   'js/intro.js',
   'js/tilt.js',
   'js/recent-docs.js',
