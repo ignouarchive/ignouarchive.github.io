@@ -1830,7 +1830,7 @@ header.top .settings-body .find-rows a small{display:block;font-size:.78rem;colo
 /* Malayalam and Telugu are wider scripts: a touch smaller bottom-tab labels keep them on one or two tidy lines */
 html[lang="ml"] .top .tabs2 .tab,html[lang="te"] .top .tabs2 .tab{font-size:.72rem}
 /* Narrow phones: keep the full brand name on one line beside the three header buttons */
-@media (max-width:420px){header.top .brand{font-size:1.15rem}header.top .brand-mark{width:2rem;height:2rem;margin-right:.5rem}}
+@media (max-width:420px){:root[data-palette] header.top .brand{font-size:clamp(1.05rem, calc(11.73vw - 1.56rem), 1.3rem)}:root[data-palette] header.top .brand-mark{width:1.8rem;height:1.8rem;margin-right:.4rem;font-size:.7rem}}
 header.top .settings-body>*{flex-shrink:0}
 
 /* Papers level headers take the Programme pages card: rounded card, gold left edge, bold title, muted count */
@@ -1881,7 +1881,7 @@ html body #ares.is-search div.course { background:none !important; border:0 !imp
 header.top .site-title .brand{min-width:0;max-width:100%}
 header.top .brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 header.top .hdr-tools{flex:none}
-@media (max-width:640px){:root[data-palette] header.top .brand-mark,header.top .brand-mark{display:none!important}}
+/* The brand mark stays visible on phones */
 
 /* One rule for every chip with a copy-link button (js/item-share.js): the list item is the chip, the link fills it, the button sits inside its right edge. */
 #courses li.has-share,#noticesList li.has-share{position:relative;margin:0;padding:0 3rem 0 0;border:0;border-radius:16px;background:var(--well)}
@@ -1948,3 +1948,6 @@ header.top .hdr-tools{flex:none}
 
 /* Recently viewed boxes on Papers and Assignments: the generic section padding (top clamp 3-5rem) is cleared so the box sits close under its heading. */
 #pyq > .recent-docs,#assignments > .recent-docs{padding:0;margin:0 0 .9rem}
+
+/* Contacts and Notices at the bottom of the Find tab */
+#links .find-bottom{display:grid;gap:1.25rem;margin-top:1.5rem}
