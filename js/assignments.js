@@ -296,7 +296,6 @@
     if (!term && !p && !s && !m){
       if (view === 'session') { renderSessionIndex(); return; }
       count.textContent = '';
-      results.appendChild(elClass('p', 'hint', UI.t('hintSearch')));
       return;
     }
     HL = q.value.trim();
