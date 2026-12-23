@@ -11,8 +11,6 @@
   var results = document.getElementById('ares');
   var count = document.getElementById('acount');
   var progBox = document.getElementById('aprogbox');
-  var vCourse = document.getElementById('av-course');
-  var vSession = document.getElementById('av-session');
   var CAP = 400;
   var HL = '';
   function hl(parent, text, raw){
@@ -384,12 +382,6 @@
     document.getElementById('as-earlier').setAttribute('aria-pressed', String(v === 'earlier'));
     renderAssignments();
   }
-  function setView(v){
-    view = v;
-    vCourse.setAttribute('aria-pressed', String(v === 'course'));
-    vSession.setAttribute('aria-pressed', String(v === 'session'));
-    renderAssignments();
-  }
 
   var progs = {}, sessions = {};
   data.master.forEach(function(r){
@@ -421,8 +413,6 @@
   document.getElementById('aclear').addEventListener('click', function(){ q.value=''; prog.value=''; sel.value=''; med.value=''; [prog, sel, med].forEach(function(x){ x.dispatchEvent(new Event('change')); }); renderAssignments(); renderProgPages(); });
   document.getElementById('as-current').addEventListener('click', function(){ setScope('current'); });
   document.getElementById('as-earlier').addEventListener('click', function(){ setScope('earlier'); });
-  vCourse.addEventListener('click', function(){ setView('course'); });
-  vSession.addEventListener('click', function(){ setView('session'); });
 
   // A shared link (?aq=<course>#assignments) fills the search before the first render.
   if (sharedQuery && q) q.value = sharedQuery;

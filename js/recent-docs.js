@@ -42,12 +42,17 @@
       var ul = document.createElement('ul');
       ul.className = 'res';
       list.forEach(function (x) {
+        // The chip is the list item: the link fills it and the share button sits inside it, at its right edge.
         var li = document.createElement('li');
         var a = document.createElement('a');
         a.href = x.url; a.target = '_blank'; a.rel = 'noopener';
         var b = document.createElement('b'); b.textContent = x.code || '';
         var s = document.createElement('span'); s.textContent = x.title || '';
         a.appendChild(b); a.appendChild(s); li.appendChild(a); ul.appendChild(li);
+        if (window.ItemShare && x.code) {
+          var params = x.kind === 'pyq' ? { pq: x.code } : { aq: x.code };
+          ItemShare.attach(li, ItemShare.link(params, x.kind === 'pyq' ? 'pyq' : 'assignments'));
+        }
       });
       box.appendChild(ul);
     });
@@ -66,5 +71,7 @@
   }, true);
 
   window.addEventListener('hashchange', render);
+  // item-share.js loads after this script (both deferred), so draw again once every script has run, to add the share buttons.
+  window.addEventListener('load', render);
   render();
 })();

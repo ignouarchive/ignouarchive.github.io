@@ -217,5 +217,5 @@
   window.addEventListener('load', openSharedCentre);
   window.addEventListener('load', openSharedHelpdesk);
 
-  window.ItemShare = { flash: flash, slug: slug };
+  window.ItemShare = { flash: flash, slug: slug, attach: attach, link: link };
 })();

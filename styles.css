@@ -782,6 +782,19 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 /* Recently viewed: space between the heading and its card */
 #recent h3{margin:0 0 .7rem}
 #recent .res{margin-top:0}
+/* Recently viewed (js/recent-docs.js): each item is one chip; the link fills it and the share button sits inside it. */
+#pyq .recent-docs .res,#assignments .recent-docs .res{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+#pyq .recent-docs .res li,#assignments .recent-docs .res li{position:relative;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#pyq .recent-docs .res li:hover,#assignments .recent-docs .res li:hover{border-color:var(--line-strong)}
+#pyq .recent-docs .res li.has-share,#assignments .recent-docs .res li.has-share{padding-inline-end:3rem}
+#pyq .recent-docs .res li a,#assignments .recent-docs .res li a{display:grid;grid-template-columns:6.8rem minmax(0,1fr) auto;gap:.6rem;align-items:center;margin:0;padding:.75rem 1rem;border:0;border-radius:14px;background:none;color:var(--ink);text-decoration:none}
+#pyq .recent-docs .res li a:hover,#assignments .recent-docs .res li a:hover{background:none}
+#pyq .recent-docs .res li a b,#assignments .recent-docs .res li a b{margin:0;padding:0;font:700 .95rem/1.3 Figtree,system-ui,sans-serif;color:var(--brass);text-decoration:none}
+#pyq .recent-docs .res li a span,#assignments .recent-docs .res li a span{min-width:0;padding:0;font:500 1rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+#pyq .recent-docs .res li a::after,#assignments .recent-docs .res li a::after{grid-column:3;grid-row:1;justify-self:center}
+#pyq .recent-docs .res li a b,#assignments .recent-docs .res li a b{grid-column:1;grid-row:1}
+#pyq .recent-docs .res li a span,#assignments .recent-docs .res li a span{grid-column:2;grid-row:1}
+#pyq .recent-docs .item-share,#assignments .recent-docs .item-share{top:50%;right:.6rem;margin-top:-14px;opacity:.75}
 #ext a{grid-template-columns:minmax(0,1fr)}
 .found{font:500 .875rem/1.25 Figtree,system-ui,sans-serif;color:var(--muted)}
 .more-link .go{display:inline-flex;align-items:center;min-height:2.5rem;padding:.5rem 1.25rem;border-radius:999px;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:0;font:500 .875rem/1 Figtree,system-ui,sans-serif;box-shadow:none}
@@ -1796,7 +1809,7 @@ ul.res > li[data-paper] > a > span{margin-left:auto;font-size:.8rem;color:var(--
 :root[data-palette] #assignments .scope-note a{color:var(--brass)}
 :root[data-palette] .latest-head .latest-h{margin:0}
 :root[data-palette] #pres details.pyq-course{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;overflow:visible}
-:root[data-palette] #pres details.pyq-course > summary{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:.9rem;min-height:64px;padding:.7rem 0;background:none;list-style:none}
+:root[data-palette] #pres details.pyq-course > summary{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:.9rem;min-height:64px;padding:.7rem 1rem;background:none;list-style:none}
 :root[data-palette] #pres details.pyq-course > summary::-webkit-details-marker{display:none}
 :root[data-palette] #pres details.pyq-course > summary::after{content:"\203A";font-size:1.5rem;color:var(--muted);line-height:1;transition:transform .15s}
 :root[data-palette] #pres details.pyq-course[open] > summary::after{transform:rotate(90deg)}
@@ -1875,7 +1888,7 @@ header.top .settings-body>*{flex-shrink:0}
 /* Question papers search, as the reference: a flat list of courses, one row each, divided by lines (no cards). */
 #pres.is-search{border-top:1px solid var(--line);padding-top:.25rem}
 #pres.is-search details.pyq-course{margin:0;border:0;border-radius:0;background:none;overflow:visible;border-bottom:1px solid var(--line)}
-#pres.is-search details.pyq-course > summary{position:relative;display:grid;grid-template-columns:minmax(7rem,9rem) 1fr;align-items:center;gap:.75rem;min-height:0;padding:.95rem 2.25rem .95rem .25rem;background:none;font:inherit}
+#pres.is-search details.pyq-course > summary{position:relative;display:grid;grid-template-columns:minmax(7rem,9rem) 1fr;align-items:center;gap:.75rem;min-height:0;padding:.95rem 2.25rem .95rem 1rem;background:none;font:inherit}
 #pres.is-search details.pyq-course > summary:hover{background:var(--m3-state-hover)}
 #pres.is-search details.pyq-course > summary .pc-main{display:block;min-width:0}
 #pres.is-search details.pyq-course > summary .pc-main small{display:block;color:var(--muted);font-size:.85rem;line-height:1.4;margin-top:.15rem}

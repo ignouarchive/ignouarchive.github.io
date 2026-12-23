@@ -464,18 +464,13 @@
       <button type="button" id="as-current" aria-pressed="true">Current</button>
       <button type="button" id="as-earlier" aria-pressed="false">Earlier years</button>
     </div>
-    <p class="scope-note">Current follows <a href="https://www.ignou.ac.in/studentService/download/assignments" target="_blank" rel="noopener">IGNOU's assignments list</a>.</p>
     <div class="controls" role="search">
       <input id="aq" type="search" data-i18n-ph="assignPh" placeholder="Course, programme or session" aria-label="Search by course code, programme or session" autocomplete="off">
       <select id="aprog" aria-label="Filter by programme"><option value="" data-i18n="allProgs">All programmes</option></select>
-      <select id="asess" data-chips data-chips-min-year="2026" data-chips-more="chipMoreSess" aria-label="Filter by session"><option value="" data-i18n="allSess">All sessions</option></select>
-      <select id="amed" data-chips data-chips-keep="English,Hindi" data-chips-more="chipMoreMed" aria-label="Filter by medium"><option value="" data-i18n="allMeds">All mediums</option></select>
+      <select id="asess" aria-label="Filter by session"><option value="" data-i18n="allSess">All sessions</option></select>
+      <select id="amed" aria-label="Filter by medium"><option value="" data-i18n="allMeds">All mediums</option></select>
     </div>
     <div class="controls">
-      <div class="seg" role="group" aria-label="Group results" data-i18n-aria="groupAria">
-        <button type="button" id="av-course" aria-pressed="true" data-i18n="byProg">By programme</button>
-        <button type="button" id="av-session" aria-pressed="false" data-i18n="bySess">By session</button>
-      </div>
       <button type="button" id="aclear" class="clear-filters" data-i18n="clearFilters">Clear filters</button>
     </div>
     <div class="result-bar">
