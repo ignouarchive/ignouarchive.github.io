@@ -1967,3 +1967,9 @@ header.top .hdr-tools{flex:none}
   :root[data-palette] header.top nav.tabs2{width:100%;max-width:100%;box-sizing:border-box}
   :root[data-palette] header.top nav.tabs2 .tab{flex:1 1 0;justify-content:center}
 }
+
+/* Study-centre finder card: the pincode lookup, the centre select and their labels get the same side inset as the card's summary, so nothing touches the card's border. */
+#centres .rc > :not(summary):not(dl):not(p){padding-inline:1rem}
+
+/* Recently viewed heading on Papers and Assignments: clear space between the heading and the first item card. */
+#pyq > .recent-docs > h3,#assignments > .recent-docs > h3{margin:0 0 .7rem}
