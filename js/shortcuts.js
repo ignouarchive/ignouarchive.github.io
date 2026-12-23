@@ -8,15 +8,15 @@
   var SEARCH = { links: null, courses: 'q', assignments: 'aq', pyq: 'pq', contacts: null, notices: null };
   var GO = { l: 'links', c: 'courses', a: 'assignments', p: 'pyq', n: 'notices', t: 'contacts' };
   var HELP = [
-    ['/', 'Focus the search box on this tab'],
-    ['Esc', 'Clear the search box you are typing in'],
-    ['g then l', 'Go to Quick links'],
-    ['g then c', 'Go to Course books'],
-    ['g then a', 'Go to Assignments'],
-    ['g then p', 'Go to Question papers'],
-    ['g then n', 'Go to Notices'],
-    ['g then t', 'Go to Contacts'],
-    ['?', 'Show or hide this list']
+    ['/', 'kbFocusSearch'],
+    ['Esc', 'kbClearSearch'],
+    ['g then l', 'kbGoLinks'],
+    ['g then c', 'kbGoBooks'],
+    ['g then a', 'kbGoAssign'],
+    ['g then p', 'kbGoPapers'],
+    ['g then n', 'kbGoNotices'],
+    ['g then t', 'kbGoContacts'],
+    ['?', 'kbToggleHelp']
   ];
   var pendingG = false, pendingTimer = null, dlg = null;
 
@@ -42,6 +42,8 @@
     }
     return false;
   }
+  // Translated strings are read when the dialog is built, so it is rebuilt after each close.
+  function tx(k, fb) { var v = (window.UI && UI.t) ? UI.t(k) : k; return (v && v !== k) ? v : fb; }
   function buildHelp() {
     if (dlg) return dlg;
     dlg = document.createElement('dialog');
@@ -49,7 +51,7 @@
     dlg.setAttribute('aria-labelledby', 'kbHelpTitle');
     var h = document.createElement('h2');
     h.id = 'kbHelpTitle';
-    h.textContent = 'Keyboard shortcuts';
+    h.textContent = tx('shortcutsTitle', 'Keyboard shortcuts');
     dlg.appendChild(h);
     var dl = document.createElement('dl');
     HELP.forEach(function (row) {
@@ -58,14 +60,14 @@
       kbd.textContent = row[0];
       dt.appendChild(kbd);
       var dd = document.createElement('dd');
-      dd.textContent = row[1];
+      dd.textContent = tx(row[1], row[1]);
       dl.appendChild(dt); dl.appendChild(dd);
     });
     dlg.appendChild(dl);
     var close = document.createElement('button');
     close.type = 'button';
     close.className = 'clear-filters';
-    close.textContent = 'Close';
+    close.textContent = tx('shortcutsClose', 'Close');
     close.addEventListener('click', function () { dlg.close(); });
     dlg.appendChild(close);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
@@ -73,6 +75,7 @@
     return dlg;
   }
   function toggleHelp() {
+    if (dlg && !dlg.open) { dlg.remove(); dlg = null; }
     var d = buildHelp();
     if (d.open) d.close(); else if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }

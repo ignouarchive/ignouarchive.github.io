@@ -124,7 +124,7 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'rc-all';
-        btn.textContent = 'Show all regional centres in this state';
+        btn.textContent = (window.UI && UI.t) ? UI.t('showAllCentres') : 'Show all regional centres in this state';
         btn.addEventListener('click', function(){
           state.classList.remove('rc-only');
           card.classList.remove('rc-focus');
@@ -201,7 +201,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'desk-all';
-      btn.textContent = 'Show all helpdesk numbers';
+      btn.textContent = (window.UI && UI.t) ? UI.t('showAllHelpdesk') : 'Show all helpdesk numbers';
       btn.addEventListener('click', function(){
         ul.classList.remove('desk-only');
         ul.querySelectorAll(':scope > li').forEach(function(li){ li.classList.remove('desk-focus'); });
