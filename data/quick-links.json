@@ -76,6 +76,22 @@
           "label": "Current assignments",
           "url": "https://www.ignou.ac.in/studentService/download/assignments",
           "note": "Find your code with Ctrl+F"
+        },
+        {
+          "label": "Assignment cover page (PDF)",
+          "url": "assignment-cover-page.pdf"
+        },
+        {
+          "label": "Acknowledgement form (PDF)",
+          "url": "assignment-acknowledgement-form.pdf"
+        },
+        {
+          "label": "Internship SOP, BLII-230 (PDF)",
+          "url": "internship-sop-blii-230.pdf"
+        },
+        {
+          "label": "Internship report template (PDF)",
+          "url": "internship-report-template.pdf"
         }
       ]
     },
@@ -170,12 +186,8 @@
       },
       "items": [
         {
-          "label": "Learner FAQs",
-          "url": "faq-learners.html"
-        },
-        {
-          "label": "Admission FAQ",
-          "url": "faq-admission.html"
+          "label": "FAQs",
+          "url": "faq.html"
         }
       ]
     }

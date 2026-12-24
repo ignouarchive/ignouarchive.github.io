@@ -22,6 +22,8 @@
   td:nth-child(n+3), th:nth-child(n+3) { white-space:nowrap; }
   thead th { background:transparent; }
   table.timeline td, table.timeline th { white-space:normal; }
+  .faq-share { font:inherit; font-size:.8rem; margin-left:.6rem; padding:.1rem .5rem; color:var(--muted); background:none; border:1px solid var(--muted); border-radius:4px; cursor:pointer; vertical-align:middle; }
+  .faq-share:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 </style>
 </head>
 <body>
@@ -30,7 +32,7 @@
   <h1>Academic Calendar</h1>
   <p class="muted">Dates are shown as months, as published in the calendar. Yearly and semester programmes follow different schedules.</p>
 
-  <h2>A. Programmes under yearly system</h2>
+  <h2 id="yearly">A. Programmes under yearly system<button type="button" class="faq-share" data-id="yearly" aria-label="Copy link to this section">Share</button></h2>
   <div class="tbl-wrap">
   <table>
     <thead>
@@ -49,7 +51,7 @@
   </table>
   </div>
 
-  <h2>B. Programmes under semester system</h2>
+  <h2 id="semester">B. Programmes under semester system<button type="button" class="faq-share" data-id="semester" aria-label="Copy link to this section">Share</button></h2>
   <div class="tbl-wrap">
   <table>
     <thead>
@@ -68,7 +70,7 @@
   </table>
   </div>
 
-  <h2>C. Timeline for July 2026 batch</h2>
+  <h2 id="batch-2026">C. Timeline for July 2026 batch<button type="button" class="faq-share" data-id="batch-2026" aria-label="Copy link to this section">Share</button></h2>
   <p class="muted">Tentative dates.</p>
   <div class="tbl-wrap">
   <table class="timeline">
@@ -89,5 +91,29 @@
 
   <p class="muted foot">Unofficial student guide, not run by IGNOU. The tables are transcribed from a photo of the calendar, which does not show the year. The batch timeline is tentative. Check the official IGNOU site for the latest dates.</p>
 </main>
+<script>
+(function () {
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView(); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.faq-share');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var url = location.origin + location.pathname + '#' + b.dataset.id;
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Share'; }, 1500); };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); });
+    } else {
+      window.prompt('Copy this link', url);
+    }
+  });
+})();
+</script>
 </body>
 </html>
