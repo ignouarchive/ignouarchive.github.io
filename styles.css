@@ -1973,3 +1973,6 @@ header.top .hdr-tools{flex:none}
 
 /* Recently viewed heading on Papers and Assignments: clear space between the heading and the first item card. */
 #pyq > .recent-docs > h3,#assignments > .recent-docs > h3{margin:0 0 .7rem}
+
+/* Blocks and units heading in Books: the heading spans the full row and keeps its indent, so it never wraps into a narrow column (also when the phone's text size is larger). */
+#res li > details.parts > summary{margin-left:-4.3rem;padding-left:4.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
