@@ -9882,25 +9882,178 @@
   "progs": "MAEG MEG PGDWM",
   "url": "https://egyankosh.ac.in/handle/123456789/48227",
   "code": "MEG-16",
-  "title": "Indian Folk Literature"
+  "title": "Indian Folk Literature",
+  "parts": [
+   {
+    "title": "Block-1 Folk Literature and Language : Research and Pedagogy",
+    "url": "https://egyankosh.ac.in/handle/123456789/48228",
+    "units": []
+   },
+   {
+    "title": "Block-2 Identity and Hybridity : Kshetra and Desha",
+    "url": "https://egyankosh.ac.in/handle/123456789/48234",
+    "units": []
+   },
+   {
+    "title": "Block-3 Folk Literature : Sources, Characteristics, Classifications and Functions",
+    "url": "https://egyankosh.ac.in/handle/123456789/48239",
+    "units": []
+   },
+   {
+    "title": "Block-4 Folktales of India : Motifs, Modes and Mores",
+    "url": "https://egyankosh.ac.in/handle/123456789/48573",
+    "units": []
+   },
+   {
+    "title": "Block-5 Folk Poetry",
+    "url": "https://egyankosh.ac.in/handle/123456789/48574",
+    "units": []
+   },
+   {
+    "title": "Block-6 Folk in Contemporary Indian Fiction",
+    "url": "https://egyankosh.ac.in/handle/123456789/48575",
+    "units": []
+   },
+   {
+    "title": "Block-7 Folk Theatre",
+    "url": "https://egyankosh.ac.in/handle/123456789/48576",
+    "units": []
+   }
+  ]
  },
  {
   "progs": "MAEG MEG PGDAML",
   "url": "https://egyankosh.ac.in/handle/123456789/81868",
   "code": "MEG-17",
-  "title": "American Drama"
+  "title": "American Drama",
+  "parts": [
+   {
+    "title": "Block-1 American Drama: An Introduction",
+    "url": "https://egyankosh.ac.in/handle/123456789/81869",
+    "units": []
+   },
+   {
+    "title": "Block-2 Musicals and Farce",
+    "url": "https://egyankosh.ac.in/handle/123456789/81874",
+    "units": []
+   },
+   {
+    "title": "Block-3 Naturalism/Realism",
+    "url": "https://egyankosh.ac.in/handle/123456789/81883",
+    "units": []
+   },
+   {
+    "title": "Block-4 The Twentieth Century Poetic Drama",
+    "url": "https://egyankosh.ac.in/handle/123456789/81888",
+    "units": []
+   },
+   {
+    "title": "Block-5 Absurd Drama",
+    "url": "https://egyankosh.ac.in/handle/123456789/81894",
+    "units": []
+   },
+   {
+    "title": "Block-6 Expressionism",
+    "url": "https://egyankosh.ac.in/handle/123456789/81900",
+    "units": []
+   },
+   {
+    "title": "Block-7 Avant-gardism",
+    "url": "https://egyankosh.ac.in/handle/123456789/81906",
+    "units": []
+   }
+  ]
  },
  {
   "progs": "MAEG MEG PGDAML",
   "url": "https://egyankosh.ac.in/handle/123456789/81911",
   "code": "MEG-18",
-  "title": "American Poetry"
+  "title": "American Poetry",
+  "parts": [
+   {
+    "title": "Block-1 An Introduction to American Poetry: Themes and Issues",
+    "url": "https://egyankosh.ac.in/handle/123456789/81912",
+    "units": []
+   },
+   {
+    "title": "Block-2 Eighteen and the Nineteenth Century-I",
+    "url": "https://egyankosh.ac.in/handle/123456789/81917",
+    "units": []
+   },
+   {
+    "title": "Block-3 Eighteen and the Nineteenth Century-II",
+    "url": "https://egyankosh.ac.in/handle/123456789/81925",
+    "units": []
+   },
+   {
+    "title": "Block-4 Early Twentieth Century",
+    "url": "https://egyankosh.ac.in/handle/123456789/81931",
+    "units": []
+   },
+   {
+    "title": "Block-5 Mid Twentieth Century",
+    "url": "https://egyankosh.ac.in/handle/123456789/81938",
+    "units": []
+   },
+   {
+    "title": "Block-6 Late Twentieth Century",
+    "url": "https://egyankosh.ac.in/handle/123456789/81945",
+    "units": []
+   },
+   {
+    "title": "Block-7 Contemporary Poetry",
+    "url": "https://egyankosh.ac.in/handle/123456789/81952",
+    "units": []
+   }
+  ]
  },
  {
   "progs": "MEG PGDNLEG PGDNOV",
   "url": "https://egyankosh.ac.in/handle/123456789/86984",
   "code": "MEG-19",
-  "title": "Australian Novel"
+  "title": "Australian Novel",
+  "parts": [
+   {
+    "title": "Block-1 The Australian Novel: the Beginnings",
+    "url": "https://egyankosh.ac.in/handle/123456789/86985",
+    "units": []
+   },
+   {
+    "title": "Block-2 From Colony to Federation",
+    "url": "https://egyankosh.ac.in/handle/123456789/86987",
+    "units": []
+   },
+   {
+    "title": "Block-3 New Directions",
+    "url": "https://egyankosh.ac.in/handle/123456789/86989",
+    "units": []
+   },
+   {
+    "title": "Block-4 War Novels",
+    "url": "https://egyankosh.ac.in/handle/123456789/86991",
+    "units": []
+   },
+   {
+    "title": "Block-5 Fiction by Indigenous Writers",
+    "url": "https://egyankosh.ac.in/handle/123456789/86993",
+    "units": []
+   },
+   {
+    "title": "Block-6 Multicultural Writing",
+    "url": "https://egyankosh.ac.in/handle/123456789/86998",
+    "units": []
+   },
+   {
+    "title": "Block-7 Contemporary Novel (1)",
+    "url": "https://egyankosh.ac.in/handle/123456789/87002",
+    "units": []
+   },
+   {
+    "title": "Block-8 Contemporary Novel (2)",
+    "url": "https://egyankosh.ac.in/handle/123456789/87004",
+    "units": []
+   }
+  ]
  },
  {
   "progs": "MAER",
