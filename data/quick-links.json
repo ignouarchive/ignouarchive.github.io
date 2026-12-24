@@ -167,11 +167,11 @@
       "items": [
         {
           "label": "Learner FAQs",
-          "url": "https://www.researchgate.net/publication/367966562_Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU"
+          "url": "files/some-faqs-for-learners-2025.pdf"
         },
         {
-          "label": "Samarth FAQ",
-          "url": "https://ignou-nvs.samarth.edu.in/index.php/site/faq"
+          "label": "Admission FAQ",
+          "url": "faq-admission.html"
         }
       ]
     }
