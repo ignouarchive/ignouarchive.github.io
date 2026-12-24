@@ -51,7 +51,25 @@ function renderCentre(c) {
     const shown = c.website.replace(/^https?:\/\//, '').replace(/\/$/, '');
     dl += `<dt data-i18n="websiteLabel">Website</dt><dd><a href="${attr(c.website)}" target="_blank" rel="noopener">${esc(shown)}</a></dd>`;
   }
-  return `        <div class="rc-card"><details class="rc" data-rc="${attr(c.name)}"${open}>${head}<dl>${dl}</dl>${notices}</details></div>`;
+  // Optional extra lines below the main contacts: mail queries, help desk, escalation, RC notice links.
+  let more = '';
+  if (c.queries) {
+    const rows = c.queries.map((q) => {
+      const detail = q.detail ? `<br><small>${esc(q.detail)}</small>` : '';
+      return `<dt>${esc(q.label)}</dt><dd><a href="mailto:${attr(q.email)}">${esc(q.email)}</a>${detail}</dd>`;
+    }).join('');
+    more += `<p>${esc(c.queriesIntro)}</p><dl>${rows}</dl>`;
+  }
+  if (c.helpdesk) {
+    const phones = c.helpdesk.phones.map((p) => `<dt>${esc(p.label)}</dt><dd><a href="tel:${attr(p.tel)}">${esc(p.display)}</a></dd>`).join('');
+    more += `<p><strong>Help desk</strong> ${esc(c.helpdesk.hours)}</p><dl>${phones}</dl>`;
+  }
+  if (c.escalation) more += `<p>${esc(c.escalation)}</p>`;
+  if (c.circulars) {
+    const links = c.circulars.map((l) => `<a href="${attr(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a>`).join(', ');
+    more += `<p>RC notices: ${links}</p>`;
+  }
+  return `        <div class="rc-card"><details class="rc" data-rc="${attr(c.name)}"${open}>${head}<dl>${dl}</dl>${more}${notices}</details></div>`;
 }
 
 function renderCentres(data) {

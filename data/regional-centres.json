@@ -821,11 +821,27 @@
         {
           "name": "Bhubaneswar",
           "email": "rcbhubaneswar@ignou.ac.in",
+          "queriesIntro": "For RC-21 (Bhubaneswar and Rairangpur), mail your name, enrollment number, programme code, study centre code and a softcopy of your I-card for queries on:",
+          "queries": [
+            { "label": "Admission & re-registration", "detail": "course change, name, mobile no., email, address, credit transfer, migration, bona-fide certificate", "email": "admissionrc21@ignou.ac.in" },
+            { "label": "Examination", "detail": "form fill-up, hall ticket, certificate, marksheets", "email": "examinationrc21@ignou.ac.in" },
+            { "label": "Assignments", "email": "assignmentrc21@ignou.ac.in" },
+            { "label": "Project / internship / synopsis", "email": "project21rc@gmail.com" },
+            { "label": "Practical", "email": "pravat@ignou.ac.in" }
+          ],
+          "helpdesk": {
+            "hours": "Mon–Fri, 10 AM–1 PM and 2 PM–5 PM, excluding government holidays",
+            "phones": [
+              { "label": "Bhubaneswar", "display": "0674-2971071", "tel": "06742971071" },
+              { "label": "Rairangpur", "display": "06794-222097", "tel": "06794222097" }
+            ]
+          },
+          "escalation": "If there is no response, or the work is not done within a week, write to rcbhubaneswar@ignou.ac.in, quoting the last mail, and forward the same mail.",
+          "circulars": [
+            { "text": "rcbhubaneshwar.ignou.ac.in/studentcorner/5", "url": "http://rcbhubaneshwar.ignou.ac.in/studentcorner/5" },
+            { "text": "rcbhubaneshwar.ignou.ac.in/studentcorner/25", "url": "http://rcbhubaneshwar.ignou.ac.in/studentcorner/25" }
+          ],
           "phones": [
-            {
-              "display": "0674-2971071",
-              "tel": "06742971071"
-            },
             {
               "display": "0674-2301352",
               "tel": "06742301352"
@@ -862,7 +878,12 @@
         },
         {
           "name": "Rairangpur",
-          "note": "This newer centre in Mayurbhanj district has no email or phone number listed here yet. Check <a href=\"https://www.ignou.ac.in/\" target=\"_blank\" rel=\"noopener\">ignou.ac.in</a> for its contact details.",
+          "phones": [
+            {
+              "display": "06794-222097",
+              "tel": "06794222097"
+            }
+          ],
           "website": "http://rcbhubaneshwar.ignou.ac.in/"
         }
       ]
