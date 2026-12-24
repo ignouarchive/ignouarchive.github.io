@@ -38,6 +38,26 @@
   color-scheme: light;
 }
 
+:root[data-palette="ledger"] {
+  --fill: #DFB358;
+  --on-fill: #111916;
+  --paper: #0C1C18;
+  --card: #132720;
+  --well: #24443B;
+  --ink: #F6F8F5;
+  --muted: #A9BEB6;
+  --green: #0C1C18;
+  --on-green: #F6F8F5;
+  --header-muted: #ABBCB4;
+  --header-border: #636A67;
+  --header-accent: #DFB358;
+  --brass: #DFB358;
+  --brass-soft: rgba(223, 179, 88, 0.16);
+  --line: #2A4A42;
+  --line-strong: #DFB358;
+  color-scheme: dark;
+}
+
 :root[data-palette="dark"] {
   --fill: #8AB4F8;
   --on-fill: #0B1220;
@@ -1733,6 +1753,8 @@ header.top nav.tabs2{scroll-snap-type:none}
 /* Zip UI: green header band and ledger rows. The band applies to Classic dark, the default theme. */
 :root[data-palette="dark"] header.top{background:#1E1E1E;color:#EDEDED;padding:1rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px));margin:0}
 :root[data-palette="dark"] header.top .brand{color:#8AB4F8}
+:root[data-palette="ledger"] header.top{background:#163F35;color:#FEFEFF;padding:1rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px));margin:0}
+:root[data-palette="ledger"] header.top .brand{color:#DFB358}
 /* Paper rows as a ledger: code in its own gold serif column, trailing label at the end. */
 ul.res > li[data-paper] > a{display:flex;align-items:center;gap:.9rem;min-height:56px;text-decoration:none;color:var(--ink)}
 ul.res > li[data-paper] > a > b{flex:0 0 88px;font:700 15px/1.3 "Libre Caslon Text",Georgia,serif;color:var(--brass)}
@@ -1891,7 +1913,8 @@ header.top .hdr-tools{flex:none}
 #courses li.has-share:hover,#noticesList li.has-share:hover{background:var(--m3-state-hover)}
 #courses li.has-share > a,#noticesList li.has-share > a{background:none!important;border-radius:16px}
 #courses li.has-share > a:hover,#noticesList li.has-share > a:hover{background:none!important}
-#courses li.has-share > .item-share,#noticesList li.has-share > .item-share{top:50%;right:.6rem;margin-top:-14px;opacity:.75}
+#courses li.has-share > .item-share{top:50%;right:.6rem;margin-top:-14px;opacity:.75}
+#noticesList li.has-share > .item-share{top:.5rem;right:.6rem;margin-top:0;opacity:.75}
 
 /* Recently viewed on Course books (js/search-tabs.js): same chip rule as the other lists. */
 #recent .res{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
