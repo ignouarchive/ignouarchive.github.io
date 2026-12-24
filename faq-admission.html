@@ -15,25 +15,36 @@
   ul, ol { padding-left:1.2rem; }
   li { margin:.3rem 0; }
   p.muted { color:var(--muted); }
+  p.foot { font-size:.9rem; margin-top:2.4rem; }
   a { color:inherit; }
+  details.faq-q { border-top:1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding:.2rem 0; }
+  details.faq-q > summary { cursor:pointer; font-weight:600; font-size:1.05rem; padding:.6rem 1.4rem .6rem 0; list-style:none; position:relative; }
+  details.faq-q > summary::-webkit-details-marker { display:none; }
+  details.faq-q > summary::after { content:"+"; position:absolute; right:.2rem; top:.5rem; color:var(--muted); font-weight:400; }
+  details.faq-q[open] > summary::after { content:"\2212"; }
+  details.faq-q > summary:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  details.faq-q > *:not(summary) { margin:0 0 .6rem; }
+  details.faq-q > ol { margin-top:0; }
 </style>
 </head>
 <body>
 <main>
   <p><a href="index.html">&larr; Back to the archive</a></p>
   <h1>Admission FAQ</h1>
-  <p class="muted">Frequently asked questions about online admission to IGNOU programmes. Copied from the Samarth admission FAQ page, saved on 24 December 2026. This is an unofficial student guide, not run by IGNOU. For the latest rules, check the official admission site.</p>
 
-  <h2>Is it compulsory to register myself before submitting an admission form online?</h2>
+  <details class="faq-q"><summary>Is it compulsory to register myself before submitting an admission form online?</summary>
   <p>Yes, it is compulsory to register with our Online Admission System before you can submit your admission form online.</p>
 
-  <h2>Is Email address compulsory to fill online application form?</h2>
+  </details>
+  <details class="faq-q"><summary>Is Email address compulsory to fill online application form?</summary>
   <p>Yes, you are required to use E-mail address to register for Online Admission.</p>
 
-  <h2>If the power/internet connection fails during the application process, what should I do?</h2>
+  </details>
+  <details class="faq-q"><summary>If the power/internet connection fails during the application process, what should I do?</summary>
   <p>Since the data is saved at the end of every stage with the 'Save' button, your data is automatically saved till the previous stage. If you are within a particular stage and the system is interrupted due to power failure or loss of connectivity, then your current stage data will not be saved. Please log in again using your ID and password and complete the form submission process from the stage where the system got interrupted.</p>
 
-  <h2>What is the detailed process for submission of online application form and action to be taken by the candidate?</h2>
+  </details>
+  <details class="faq-q"><summary>What is the detailed process for submission of online application form and action to be taken by the candidate?</summary>
   <p>The submission of admission form passes through the following stages:</p>
   <ol>
     <li>Open the URL (https://ignou-nvs.samarth.edu.in)</li>
@@ -47,20 +58,19 @@
     <li>After the final submission of online application form, you may download the filled in application form and keep a printout for your record.</li>
   </ol>
 
-  <h2>What is Credit System?</h2>
+  </details>
+  <details class="faq-q"><summary>What is Credit System?</summary>
   <p>The University follows the 'Credit System' for all the programmes. Each credit in our system is equivalent to 30 hours of study comprising all learning activities (i.e. reading and comprehending the print material, listening to audio, watching video, attending counselling sessions, teleconference and writing assignment responses). Thus, a 4-credit course involves about 120 hours of study. This helps the learner to know the academic effort he/she has to put in, to successfully complete a course. Completion of an academic programme (Degree/ Diploma/ Certificate) requires successful completion of the assignments, practicals, projects and the term-end examination of each course in a programme.</p>
 
-  <h2>What is the system of evaluation followed by IGNOU?</h2>
+  </details>
+  <details class="faq-q"><summary>What is the system of evaluation followed by IGNOU?</summary>
   <p>The system of evaluation in IGNOU is different from that of conventional universities. IGNOU has a multi-tier system of evaluation - self-assessment exercises within each unit of study, continuous evaluation mainly through assignments which are tutor-marked, practical assignments and seminar/workshops/extended contact programmes, term-end examination, project work, etc. The evaluation of learners depends upon various instructional activities undertaken by them. A learner has to write assignment responses compulsorily before taking term-end examination from time to time to complete an academic programme. A learner has to submit tutor marked assignments (TMA) responses to the Coordinator of the Study Centre concerned to which s/he is attached.</p>
 
-  <h2>Are the Degrees/Diplomas/Certificates awarded by IGNOU recognized by UGC?</h2>
+  </details>
+  <details class="faq-q"><summary>Are the Degrees/Diplomas/Certificates awarded by IGNOU recognized by UGC?</summary>
   <p>Yes, recognized by UGC. IGNOU Degrees/Diplomas/Certificates are recognized by all member universities of the Association of Indian Universities (AIU) and are at par with Degrees/Diplomas/ Certificates of all Indian Universities/ Institutions, as per UGC Circular letter No. F.1-52/2000(CPP-II) dated 5th May, 2004, AIU Circular No. EV/11(449/94/176915-177115 dated January 14, 1994, AICTE Circular No. AICTE/Academic/ MOU-DEC/ 2005 dated May 13, 2005 and UGC/DEB/2013 dated 14.10.2013.</p>
-  <h2>Credits</h2>
-  <ul>
-    <li>Original questions and answers: Samarth, for IGNOU's online admission system. Copyright remains with Samarth and IGNOU.</li>
-    <li>Official page: <a href="https://ignou-nvs.samarth.edu.in/index.php/site/faq" target="_blank" rel="noopener">ignou-nvs.samarth.edu.in/index.php/site/faq</a></li>
-    <li>Official university site: <a href="https://www.ignou.ac.in/" target="_blank" rel="noopener">ignou.ac.in</a></li>
-  </ul>
+  </details>
+  <p class="muted foot">Unofficial student guide, not run by IGNOU. Copied from the Samarth admission FAQ on 24 December 2026; check the official admission site for the latest rules. Questions and answers are from Samarth, for IGNOU’s online admission system; copyright remains with Samarth and IGNOU. Source: <a href="https://ignou-nvs.samarth.edu.in/index.php/site/faq" target="_blank" rel="noopener">ignou-nvs.samarth.edu.in</a>. Official site: <a href="https://www.ignou.ac.in/" target="_blank" rel="noopener">ignou.ac.in</a>.</p>
 </main>
 </body>
 </html>
