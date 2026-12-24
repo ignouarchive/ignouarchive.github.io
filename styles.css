@@ -1029,16 +1029,17 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
 .grp-list li + li{border-top:1px dashed var(--line)}
 #res li.ingrp{display:none}
 /* Blocks and units under a course row (MEG-01 so far). The nested links must not take the row link's icon, chevron or grid. */
-#res li > details.parts{border:0;padding:0 1rem .85rem 4.3rem;margin:0}
-#res li > details.parts > summary{font:600 .85rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted);padding:.2rem 0;cursor:pointer}
-#res li > details.parts[open] > summary{color:var(--ink)}
-#res li .parts-list{display:grid;gap:.55rem;margin-top:.35rem}
-#res li .parts a{min-height:0;background:none}
-#res li .part > a{display:block;font-weight:600;font-size:.88rem;color:var(--ink);padding:.15rem 0}
-#res li .part-units{display:flex;flex-wrap:wrap;gap:.25rem .55rem;margin-top:.2rem;padding-inline-start:.9rem}
-#res li .part-units a{display:block;font-size:.84rem;color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:.1rem 0;background:none}
-#res li .parts a::before,#res li .parts a::after{content:none;display:none}
-#res li .parts a:hover{background:none}
+:is(#res li,.grp-list li) > details.parts{border:0;padding:0 1rem .85rem 4.3rem;margin:0}
+:is(#res li,.grp-list li) > details.parts > summary{display:list-item;list-style:disclosure-closed inside;padding:.35rem 0;border:0;font:600 .85rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted);cursor:pointer}
+:is(#res li,.grp-list li) > details.parts[open] > summary{list-style-type:disclosure-open;color:var(--ink);border:0}
+:is(#res li,.grp-list li) > details.parts > summary::after{content:none}
+:is(#res li,.grp-list li) .parts-list{display:grid;gap:.55rem;margin-top:.35rem}
+:is(#res li,.grp-list li) .parts a{min-height:0;background:none;grid-template-columns:none;transition:none}
+:is(#res li,.grp-list li) .part > a{display:block;font:600 .88rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink);padding:.15rem 0}
+:is(#res li,.grp-list li) .part-units{display:flex;flex-direction:column;gap:.35rem;margin-top:.25rem;padding-inline-start:.9rem}
+:is(#res li,.grp-list li) .part-units a{display:block;font:400 .84rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:.1rem 0}
+:is(#res li,.grp-list li) .parts a::before,:is(#res li,.grp-list li) .parts a::after{content:none;display:none}
+:is(#res li,.grp-list li) .parts a:hover{background:none}
 /* Search and course index: programme-group header, code column, title with programme name */
 .grp{margin:0 0 .6rem;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .grp[hidden]{display:none}
@@ -1973,6 +1974,3 @@ header.top .hdr-tools{flex:none}
 
 /* Recently viewed heading on Papers and Assignments: clear space between the heading and the first item card. */
 #pyq > .recent-docs > h3,#assignments > .recent-docs > h3{margin:0 0 .7rem}
-
-/* Blocks and units heading in Books: the heading spans the full row and keeps its indent, so it never wraps into a narrow column (also when the phone's text size is larger). */
-#res li > details.parts > summary{margin-left:-4.3rem;padding-left:4.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
