@@ -286,7 +286,21 @@
     if (!r._pc) r._pc = String(r.programme || '').split(/,\s*/).map(norm);
     return r._cd === t || r._pc.indexOf(t) !== -1;
   }
+  // Keep the search and filters in the address (?aq=&prog=&sess=&med=&scope=), so the Share button copies them.
+  function saveState(){
+    try{
+      var u = new URL(location.href);
+      var put = function(k, v){ if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
+      put('aq', q.value.trim());
+      put('prog', prog.value);
+      put('sess', sel.value);
+      put('med', med.value);
+      put('scope', scope === 'earlier' ? 'earlier' : '');
+      history.replaceState(history.state, '', u);
+    }catch(e){ /* address bar unavailable */ }
+  }
   function renderAssignments(){
+    saveState();
     results.textContent = '';
     var term = norm(q.value);
     // A typed search gets the flat search-row style (styles.css); filter-only lists keep their cards.
@@ -374,10 +388,13 @@
 
   var scope = 'current';
   var CURRENT_SESSIONS = ['July 2026', 'January 2027'];
-  function setScope(v){
+  function setScopeButtons(v){
     scope = v;
     document.getElementById('as-current').setAttribute('aria-pressed', String(v === 'current'));
     document.getElementById('as-earlier').setAttribute('aria-pressed', String(v === 'earlier'));
+  }
+  function setScope(v){
+    setScopeButtons(v);
     renderAssignments();
   }
 
@@ -412,13 +429,30 @@
   document.getElementById('as-current').addEventListener('click', function(){ setScope('current'); });
   document.getElementById('as-earlier').addEventListener('click', function(){ setScope('earlier'); });
 
-  // A shared link (?aq=<course>#assignments) fills the search before the first render.
+  // A shared link (?aq=&prog=&sess=&med=&scope=#assignments) restores the search and filters before the first render.
   if (sharedQuery && q) q.value = sharedQuery;
+  if (sharedProg) pickOption(prog, sharedProg);
+  if (sharedSess) pickOption(sel, sharedSess);
+  if (sharedMed) pickOption(med, sharedMed);
+  if (sharedScope === 'earlier') setScopeButtons('earlier');
   renderAssignments();
   renderProgPages();
   }
-  // A shared link (?aq=<course>#assignments) opens that course's search.
-  var sharedQuery = new URLSearchParams(location.search).get('aq');
+  // A shared link (?aq=<course>&prog=&sess=&med=&scope=#assignments) opens that search with its filters.
+  var sharedParams = new URLSearchParams(location.search);
+  var sharedQuery = sharedParams.get('aq');
+  var sharedProg = sharedParams.get('prog');
+  var sharedSess = sharedParams.get('sess');
+  var sharedMed = sharedParams.get('med');
+  var sharedScope = sharedParams.get('scope');
+  // Select the option whose value matches, ignoring case ('english' finds 'English').
+  function pickOption(node, want){
+    var w = String(want).toLowerCase();
+    Array.prototype.some.call(node.options, function(o){
+      if (o.value && o.value.toLowerCase() === w) { node.value = o.value; return true; }
+      return false;
+    });
+  }
   var READY = null;
   window.ensureAssignments = function(){
     if (!READY) {

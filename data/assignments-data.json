@@ -106642,10 +106642,12 @@
    "alias": "Certificate in International Humanitarian Law Online"
   },
   "BCOMFOL": {
-   "name": "Bachelor of Commerce (Online)"
+   "name": "Bachelor of Commerce (Online)",
+   "alias": "Bachelor of Commerce Online"
   },
   "BLISOL": {
-   "name": "Bachelor of Library and Information Science (Online)"
+   "name": "Bachelor of Library and Information Science (Online)",
+   "alias": "Bachelor of Library and Information Science Online"
   }
  }
 }

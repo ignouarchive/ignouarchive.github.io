@@ -25,6 +25,11 @@
   td:nth-child(n+3), th:nth-child(n+3) { white-space:nowrap; }
   thead th { background:transparent; }
   table.timeline td, table.timeline th { white-space:normal; }
+  @media (max-width:640px) {
+    table { min-width:0; font-size:.88rem; }
+    th, td { padding:.4rem .25rem; overflow-wrap:normal; word-break:normal; }
+    td:nth-child(n+3), th:nth-child(n+3) { white-space:nowrap; }
+  }
   .faq-share { font:inherit; font-size:.8rem; margin-left:.6rem; padding:.1rem .5rem; color:var(--muted); background:none; border:1px solid var(--muted); border-radius:4px; cursor:pointer; vertical-align:middle; }
   .faq-share:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 </style>
