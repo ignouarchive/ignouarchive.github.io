@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instructions - IGNOU Archive</title>
 <meta name="robots" content="index,follow">
+<script>try{var P=localStorage.getItem('palette');var M={light:'light',dark:'dark',ledger:'dark',amoled:'dark',latte:'light',mocha:'dark',tokyo:'dark',nord:'dark',gruvbox:'dark',rose:'dark',solar:'light',sakura:'light',ocean:'dark',lavender:'dark',sandstone:'light',forest:'dark',greenapple:'dark',midnight:'dark',strawberry:'dark',tako:'dark',teal:'dark',tidal:'dark',yinyang:'dark',yotsuba:'dark',mono:'dark'};var p=(!P||P==='system'||P==='dynamic')?'light':P;document.documentElement.setAttribute('data-palette',p);document.documentElement.setAttribute('data-mode',M[p]||'dark');}catch(e){document.documentElement.setAttribute('data-mode','light');}</script>
 <style>
   :root { color-scheme: light dark; --ink:#1b1b1b; --bg:#faf8f3; --muted:#5c5a55; }
   @media (prefers-color-scheme: dark) { :root { --ink:#eee; --bg:#151515; --muted:#aaa; } }
+  :root[data-mode="dark"] { color-scheme: dark; --ink:#eee; --bg:#151515; --muted:#aaa; }
+  :root[data-mode="light"] { color-scheme: light; --ink:#1b1b1b; --bg:#faf8f3; --muted:#5c5a55; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, sans-serif; overflow-wrap:anywhere; }
   main { max-width:40rem; margin:0 auto; padding:2rem 1rem 3rem; }
   h1 { font-size:1.6rem; margin:0 0 .5rem; }
