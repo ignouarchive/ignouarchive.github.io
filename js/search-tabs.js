@@ -95,7 +95,7 @@ showTab(tabFromHash(), true);
 let EXT=null, extLoading=null, extToken=0;
 function loadExt(){
   if(EXT) return Promise.resolve(EXT);
-  if(!extLoading) extLoading=fetch('egk-index.json').then(r=>r.json()).then(j=>{EXT=j.map(([t,p])=>({t,p,s:t.toLowerCase()})); return EXT;}).catch(()=>{EXT=[]; return EXT;});
+  if(!extLoading) extLoading=fetch('data/egk-index.json').then(r=>r.json()).then(j=>{EXT=j.map(([t,p])=>({t,p,s:t.toLowerCase()})); return EXT;}).catch(()=>{EXT=[]; return EXT;});
   return extLoading;
 }
 // Course codes first (by prefix, then number), then other titles A-Z.

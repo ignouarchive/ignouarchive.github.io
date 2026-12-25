@@ -320,7 +320,7 @@
   function getCatalogue(){
     if (catalogue) return Promise.resolve(catalogue);
     if (!catalogueP) {
-      catalogueP = fetch('program-courses.json')
+      catalogueP = fetch('data/program-courses.json')
         .then(function(r){ if (!r.ok) throw new Error('catalogue'); return r.json(); })
         .then(function(c){ catalogue = c; return c; });
     }

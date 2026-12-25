@@ -164,7 +164,8 @@
     return { total: rows.length, shown: shown, groups: progOrder.length };
   }
 
-  function renderSession(rows){
+  // Rows grouped by programme code, programmes sorted by name
+  function groupByProgramme(rows){
     var byP = {}, pOrder = [];
     rows.forEach(function(r){
       var key = r.programme || 'Other';
@@ -172,6 +173,24 @@
       byP[key].push(r);
     });
     pOrder.sort(function(a, b){ return pname(a).localeCompare(pname(b), 'en', { numeric: true }); });
+    return { byP: byP, pOrder: pOrder };
+  }
+  // Best text match first (per the search), then course code
+  function byCourseRank(a, b){
+    return (SearchRank.pos(a.course + ' ' + (a.title || ''), HL) - SearchRank.pos(b.course + ' ' + (b.title || ''), HL)) || a.course.localeCompare(b.course, 'en', { numeric: true });
+  }
+  // One assignment as a list item
+  function assignmentItem(r){
+    var li = elClass('li', ''); li.dataset.course = r.course || '';
+    li.appendChild(linked(elClass('span', 'code', r.course || pname(r.programme)), r.url));
+    if (r.title) li.appendChild(elClass('span', 'ttl', r.title));
+    if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
+    addDates(li, r);
+    return li;
+  }
+
+  function renderSession(rows){
+    var g = groupByProgramme(rows), byP = g.byP, pOrder = g.pOrder;
     var shown = 0;
     pOrder.forEach(function(pk){
       if (shown >= CAP) return;
@@ -193,17 +212,10 @@
         var sub = elClass('div', 'course');
         sub.appendChild(elClass('h3', '', k));
         var ul = elClass('ul', '');
-        bySess[k].slice().sort(function(a, b){
-          return (SearchRank.pos(a.course + ' ' + (a.title || ''), HL) - SearchRank.pos(b.course + ' ' + (b.title || ''), HL)) || a.course.localeCompare(b.course, 'en', { numeric: true });
-        }).forEach(function(r){
+        bySess[k].slice().sort(byCourseRank).forEach(function(r){
           if (shown >= CAP) return;
           shown++;
-          var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
-          li.appendChild(linked(elClass('span', 'code', r.course || pname(r.programme)), r.url));
-          if (r.title) li.appendChild(elClass('span', 'ttl', r.title));
-          if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
-          addDates(li, r);
-          ul.appendChild(li);
+          ul.appendChild(assignmentItem(r));
         });
         sub.appendChild(ul);
         box.appendChild(sub);
@@ -215,27 +227,14 @@
 
   // Session index: every session, newest first; contents are built when opened
   function fillSessionGroup(box, rows){
-    var byP = {}, pOrder = [];
-    rows.forEach(function(r){
-      var key = r.programme || 'Other';
-      if (!byP[key]) { byP[key] = []; pOrder.push(key); }
-      byP[key].push(r);
-    });
-    pOrder.sort(function(a, b){ return pname(a).localeCompare(pname(b), 'en', { numeric: true }); });
+    var g = groupByProgramme(rows), byP = g.byP, pOrder = g.pOrder;
     pOrder.forEach(function(pk){
       var sub = elClass('details', 'pgrp');
       var sum = elClass('summary', '', pshort(pk));
       sum.appendChild(elClass('small', '', ccodes(pk) + ' · ' + UI.t('assignmentsN')(byP[pk].length)));
       sub.appendChild(sum);
       var ul = elClass('ul', '');
-      byP[pk].slice().sort(function(a, b){ return (SearchRank.pos(a.course + ' ' + (a.title || ''), HL) - SearchRank.pos(b.course + ' ' + (b.title || ''), HL)) || a.course.localeCompare(b.course, 'en', { numeric: true }); }).forEach(function(r){
-        var li = elClass('li', ''); li.dataset.course = (typeof r !== 'undefined' && r && r.course) || '';
-        li.appendChild(linked(elClass('span', 'code', r.course || pname(r.programme)), r.url));
-        if (r.title) li.appendChild(elClass('span', 'ttl', r.title));
-        if (r.medium) li.appendChild(elClass('span', 'muted', r.medium));
-        addDates(li, r);
-        ul.appendChild(li);
-      });
+      byP[pk].slice().sort(byCourseRank).forEach(function(r){ ul.appendChild(assignmentItem(r)); });
       sub.appendChild(ul);
       box.appendChild(sub);
     });
@@ -423,7 +422,7 @@
   var READY = null;
   window.ensureAssignments = function(){
     if (!READY) {
-      READY = fetch('assignments-data.json')
+      READY = fetch('data/assignments-data.json')
         .then(function(r){ if (!r.ok) throw new Error('data'); return r.json(); })
         .then(function(d){ initAssignments(d); })
         .catch(function(){ READY = null; var m = document.getElementById('ares'); if (m) m.textContent = UI.t('loadErr'); });

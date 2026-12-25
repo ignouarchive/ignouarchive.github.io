@@ -26,12 +26,12 @@ so the content stays accurate.
 | --- | --- | --- |
 | Quick links | `index.html`, `#links` section | Links must point to official IGNOU or Samarth pages, or to the named free resources already listed. |
 | Regional Centre contacts | `index.html`, `#contacts` section | Use the number and email exactly as published by the Regional Centre. |
-| Course books | `courses.json`, `program-courses.json` | One record per course code. |
-| Previous year question papers | `pyq.json` | One record per paper, with the official PDF link. |
-| Assignments | `assignments-data.json` | Programme and course codes must match the IGNOU list. |
-| eGyanKosh index | `egk-index.json` | Generated from eGyanKosh. Please report errors rather than editing by hand. |
+| Course books | `data/courses.json`, `data/program-courses.json` | One record per course code. |
+| Previous year question papers | `data/pyq.json` | One record per paper, with the official PDF link. |
+| Assignments | `data/assignments-data.json` | Programme and course codes must match the IGNOU list. |
+| eGyanKosh index | `data/egk-index.json` | Generated from eGyanKosh. Please report errors rather than editing by hand. |
 
-After editing any data file (`courses.json`, `pyq.json`, `data/*.json`), regenerate the HTML and check it:
+After editing any data file (`data/courses.json`, `data/pyq.json`, `data/*.json`), regenerate the HTML and check it:
 
 ```
 node scripts/build-content.js          # writes index.html, and partials/ for quick links and Regional Centre contacts

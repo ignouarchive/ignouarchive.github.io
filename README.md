@@ -26,7 +26,7 @@ Live site: **https://archive.letsprepare.in**
 The site is static HTML, CSS and vanilla JavaScript, hosted on GitHub Pages. There is no framework and no bundler.
 
 - `index.html`, `assignments.html`, `styles.css` and `js/` make up the site.
-- `data/*.json` and `assignments-data.json`, `pyq.json`, `courses.json` hold the content.
+- `data/*.json` and `data/assignments-data.json`, `data/pyq.json`, `data/courses.json` hold the content.
 - `scripts/build-content.js` writes the generated parts of `index.html` and `partials/` from the JSON files.
 - `scripts/build-programme-pages.js` writes one HTML page per programme into `programmes/`, and `sitemap.xml`.
 - `js/i18n/` holds the translation files. The English strings are in `js/ui-controls.js`.

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Adds "parts" (blocks, and each block's units) to every course row in courses.json by reading the
+// Adds "parts" (blocks, and each block's units) to every course row in data/courses.json by reading the
 // course page and block pages on eGyanKosh. Rows that cannot be read keep what they had.
 //
 // Usage:
 //   node scripts/crawl-parts.js                       crawl every course with a handle URL
 //   node scripts/crawl-parts.js --only MEG-01,BAG     only these course codes
-//   node scripts/crawl-parts.js --dry-run             crawl and report, do not write courses.json
+//   node scripts/crawl-parts.js --dry-run             crawl and report, do not write data/courses.json
 // Options:
 //   --base URL         where to read pages from (default https://egyankosh.ac.in)
-//   --data FILE        the courses file (default courses.json in the repo)
+//   --data FILE        the courses file (default data/courses.json in the repo)
 //   --report FILE      tab-separated report (default crawl-report.tsv in the current folder)
 //   --concurrency N    pages fetched at once (default 4)
 //   --delay MS         pause after each course (default 300)
@@ -26,7 +26,7 @@ const flag = (name) => args.includes(name);
 
 const BASE = opt('--base', 'https://egyankosh.ac.in').replace(/\/$/, '');
 const CANON = 'https://egyankosh.ac.in'; // links written into courses.json always use the public address
-const DATA = path.resolve(opt('--data', path.join(__dirname, '..', 'courses.json')));
+const DATA = path.resolve(opt('--data', path.join(__dirname, '..', 'data', 'courses.json')));
 const REPORT = path.resolve(opt('--report', 'crawl-report.tsv'));
 const ONLY = opt('--only', '')
   ? new Set(opt('--only', '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean))

@@ -518,52 +518,6 @@
   color-scheme: dark;
 }
 
-/* Mode variants for the existing accent themes (System / Light / Dark tabs). Their own blocks above are unchanged. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ==========================================================================
-   Shared Polish: Link Sub-Labels & Active Header Tab Accent
-   ========================================================================== */
-
-.link-title {
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
-}
-
-.link-domain {
-  text-decoration: none;
-  color: var(--muted);
-}
-
-.nav-tab.active {
-  border-bottom-color: var(--header-accent, var(--brass));
-}
-
 /* Theme sheet: mode (System / Light / Dark) and the theme grid */
 .theme-sheet{border:1px solid var(--line);border-radius:22px;width:min(94vw,440px);max-height:88vh;padding:1.1rem 1rem 1rem;background:var(--paper);color:var(--ink);box-sizing:border-box}
 .theme-sheet::backdrop{background:rgba(0,0,0,.45)}
@@ -759,8 +713,8 @@ footer.fineprint{background:none;color:var(--muted);line-height:1.5;border-top:1
 section.panel{padding:.4rem 0 .5rem;scroll-margin-top:0}
 section.panel#links{margin-inline:-.35rem;padding-inline:.35rem}
 /* links: always underlined (overrides earlier resets) */
-.quick .cat a,.res a,.more-link .go{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.res a:hover,.quick .cat a:hover,.more-link .go:hover{text-decoration-thickness:2px}
+.quick .cat a, .res a {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.res a:hover, .quick .cat a:hover {text-decoration-thickness:2px}
 .top a,.top nav.tabs2 a{text-decoration:none}
 /* touch targets: each quick link at least 40px tall, with clear gaps */
 .quick .cat a{min-height:40px;display:flex;flex-direction:column;justify-content:center;padding:.4rem 0;margin-bottom:.1rem}
@@ -779,7 +733,6 @@ html[dir="rtl"] .quick{padding-inline:.35rem;margin-inline:-.35rem}
 .search input{color:var(--ink)}
 .search input:focus{border-color:var(--line-strong)}
 .res a{color:var(--ink)}
-.more-link .go:hover{color:var(--ink);border-color:var(--line-strong)}
 .top .bar{border-bottom:1px solid var(--header-border)}
 .top .brand,.top nav a,.top .tab{color:var(--on-green)}
 .top .tab[aria-pressed="true"]{border-bottom-color:var(--brass)}
@@ -817,10 +770,6 @@ body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;letter-spacing:.01em}
 #pyq .recent-docs .item-share,#assignments .recent-docs .item-share{top:50%;right:.6rem;margin-top:-14px;opacity:.75}
 #ext a{grid-template-columns:minmax(0,1fr)}
 .found{font:500 .875rem/1.25 Figtree,system-ui,sans-serif;color:var(--muted)}
-.more-link .go{display:inline-flex;align-items:center;min-height:2.5rem;padding:.5rem 1.25rem;border-radius:999px;background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border:0;font:500 .875rem/1 Figtree,system-ui,sans-serif;box-shadow:none}
-.more-link .go:hover{background:color-mix(in srgb, var(--green) 88%, var(--on-green))}
-.more-link .go:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.more-link .go{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .fb svg{width:24px;height:24px}.fb{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;color:inherit;text-decoration:none;background:none;padding:0;font:inherit;cursor:pointer}.fb:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .hdr-tools{display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem;min-width:0;margin-left:auto;flex:1 1 auto;justify-content:flex-start}.hdr-tools #feedbackLink,.hdr-tools .auth-anchor{margin-left:0}.hdr-tools .ctl{min-width:0;flex:1 1 0;max-width:9.5rem}.hdr-tools .ctl select{max-width:none;min-width:0;width:100%}
 /* Header controls: one row at every width, one control height */
@@ -1132,8 +1081,6 @@ section.panel:has(> .suggest-row){position:relative}
 .search-cat input[type=search]{display:block;width:100%;height:3.2rem;margin:.2rem 0 .3rem;border-radius:var(--m3-shape-xl);padding:0 1.1rem;border:0;background:var(--well);box-shadow:none;font:inherit;color:inherit}
 .search-cat input[type=search]:focus{outline:2px solid var(--brass-soft);outline-offset:1px}
 .search-cat .found{margin-top:.2rem}
-.search-cat .sgrp{margin:.7rem 0 0}
-.search-cat .sgrp > h4{font:600 .95rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);margin:0 0 .25rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
 .search-cat ul.res{display:block;list-style:none;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:visible}
 .search-cat ul.res li{border:0;border-bottom:1px solid var(--line);margin:0;padding:0}
 .search-cat ul.res li:last-child{border-bottom:0}
@@ -1183,16 +1130,10 @@ section.panel:has(> .suggest-row){position:relative}
 .notice-text{margin:.3rem 0 0;overflow-wrap:anywhere}
 .notice a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-underline-offset:3px}
 
-/* Regional Centre boxes in the Notices tab */
-.rc-pick{border:0;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
-.rc-pick legend{font-weight:600;margin-bottom:.4rem;padding:0}
-.rc-pick label{display:inline-flex;align-items:center;gap:.35rem;font-size:.95rem}
-
 /* Notices: filters, categories and sessions */
 .notice-filters{display:flex;flex-wrap:wrap;gap:.8rem 1rem;margin-top:.9rem}
 .notice-filters label{display:flex;flex-direction:column;gap:.3rem;font-weight:600;font-size:.92rem;flex:1 1 14rem;min-width:0}
 .notice-filters select{width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-bottom:4px solid var(--brass);border-radius:6px;background:var(--card)}
-.notice-group{font-size:1rem;margin:1.2rem 0 0;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
 .notice-sessions{list-style:none;margin:.5rem 0 0;padding:0}
 .notice-info{display:flex;gap:.4rem;align-items:baseline;margin:.5rem 0 0;font-size:.85rem;color:var(--muted,inherit);overflow-wrap:anywhere}
 .notice-info-icon{flex:none;display:inline-grid;place-items:center;width:1.1em;height:1.1em;border:1px solid currentColor;border-radius:50%;font-size:.7em;font-weight:700;font-style:normal;line-height:1}
@@ -1221,8 +1162,6 @@ section.panel:has(> .suggest-row){position:relative}
 /* Study-centre pincode lookup (Contacts tab) */
 .pin-lookup{margin:.25rem 0 .75rem}
 .pin-lookup input{display:block;box-sizing:border-box;width:100%;max-width:10rem;height:3.2rem;margin:.2rem 0 .3rem;padding:0 1.1rem;border:0;border-radius:var(--m3-shape-xl);background:var(--well);color:var(--ink);font:inherit;box-shadow:none}
-.contact-us .contact-cat li a{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.5rem;min-height:36px;overflow-wrap:anywhere;text-align:start}
-.contact-us .contact-cat li svg{display:inline-block;width:1.1rem;height:1.1rem;flex:none;margin:0}
 .pin-lookup input::placeholder{color:color-mix(in srgb,var(--ink) 60%,transparent);opacity:1}
 .pin-lookup input:focus{outline:2px solid var(--brass-soft);outline-offset:1px}
 button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
@@ -1273,38 +1212,8 @@ button.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:
 .clear-filters{align-self:flex-end;box-sizing:border-box;margin:0;border-radius:var(--m3-shape-s,6px);font:500 .95rem/1.4 Figtree,system-ui,sans-serif;padding:.45rem 1rem;background:var(--well,transparent);color:inherit;border:1px solid var(--line,currentColor);cursor:pointer;white-space:nowrap;width:auto;min-width:max-content}
 .clear-filters:hover{background:var(--fill,var(--green));color:var(--on-fill,var(--on-green))}
 .clear-filters:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-/* Share button: on the title row, centred on the heading and the same size as the header controls (profile badge). */
-.top .title-row{display:flex;align-items:center;gap:.5rem;min-width:0}
-.top .title-row .site-title{min-width:0}
-.title-row .share-icon{--hdr-h:2.1rem;flex:0 0 var(--hdr-h);width:var(--hdr-h);height:var(--hdr-h);min-width:var(--hdr-h);display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0 0 0 auto;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.title-row .share-icon svg{width:18px;height:18px}
-@media (min-width:401px) and (max-width:640px){ .title-row .share-icon{--hdr-h:2.1rem} }
-@media (max-width:400px){ .title-row .share-icon{--hdr-h:1.9rem} .title-row .share-icon svg{width:16px;height:16px} }
-@media (min-width:641px){ .title-row .share-icon{border:0;background:transparent} }
-.top .title-row{flex:1 1 100%}
-@media (min-width:641px){ .top .title-row{flex:0 1 auto} }
 /* Clear filters sits in the filter row: same height and inset as the selects beside it. */
 .controls .clear-filters,#assignments .controls .clear-filters,#pyq .controls .clear-filters{padding:.45rem 1rem;font:500 .95rem/1.4 Figtree,system-ui,sans-serif;height:auto;align-self:flex-end;margin:0}
-/* Search all: calmer rows. Only the code is underlined on hover; the subtitle is quieter. */
-.sgrp .res a{text-decoration:none}
-.sgrp .res a b{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
-.sgrp .res a:hover b,.sgrp .res a:focus-visible b{text-decoration-color:currentColor}
-.sgrp .res a span{opacity:.75;margin-left:.5rem}
-.sgrp-more{margin:.5rem 0 1rem;background:none;border:1px solid var(--line-strong,currentColor);border-radius:999px;padding:.4rem .9rem;font:500 .85rem/1 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}
-body .sgrp .res li a,body .sgrp .res li a span{text-decoration:none!important}
-body .sgrp .res li a:hover b,body .sgrp .res li a:focus-visible b{text-decoration:underline!important}
-/* Search all: one type scale, three levels. Section label > result (bold) > detail (muted, smaller). Figtree throughout. */
-body .sgrp{margin-top:1.2rem}
-body .sgrp h4{font:600 .78rem/1.2 Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 .25rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
-body .sgrp .res{display:block;margin:0;padding:0;border:0;list-style:none}
-body .sgrp .res li{margin:0;padding:0;border:0;border-bottom:1px solid var(--line)}
-body .sgrp .res li a{display:block;padding:.6rem .2rem;border:0;background:none;text-decoration:none!important;color:var(--ink);font:400 1rem/1.35 Figtree,system-ui,sans-serif}
-body .sgrp .res li a:hover,body .sgrp .res li a:focus-visible{background:var(--m3-state-hover,var(--card))}
-body .sgrp .res li a b{display:block;font:600 .95rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);letter-spacing:0}
-body .sgrp .res li a span{display:block;margin:.15rem 0 0;font:400 .85rem/1.35 Figtree,system-ui,sans-serif;color:var(--muted);opacity:1}
-body .sgrp .res li a:hover b,body .sgrp .res li a:focus-visible b{text-decoration:underline!important;text-underline-offset:3px}
-body .sgrp p.muted{font:400 .85rem/1.4 Figtree,system-ui,sans-serif;margin:.4rem 0 0}
-body .sgrp-more{font:500 .85rem/1 Figtree,system-ui,sans-serif;margin:.6rem 0 1rem}
 
 /* ===== Modern refresh (site-wide). Same tokens, palettes and layout; softer shapes, one type scale, calmer rows. ===== */
 :root{--radius-lg:18px;--radius-md:12px;--radius-pill:999px;--ring:0 0 0 2px var(--paper),0 0 0 4px var(--line-strong)}
@@ -1326,13 +1235,6 @@ button{border-radius:var(--radius-md)}
 .tabs{gap:.35rem;padding:.25rem;background:var(--well);border-radius:var(--radius-pill);width:max-content;max-width:100%;overflow-x:auto}
 .tabs button{border-radius:var(--radius-pill);background:transparent;padding:.5rem 1rem;font-size:.92rem;color:var(--muted);box-shadow:none}
 .tabs button[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);font-weight:600;box-shadow:none}
-
-/* result lists sit in a quiet card */
-.sgrp .res{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
-.sgrp .res li{border-bottom:1px solid var(--line)}
-.sgrp .res li:last-child{border-bottom:0}
-.sgrp h4{font-size:.78rem}
-.sgrp-more{border-radius:var(--radius-pill);background:var(--card);border:1px solid var(--line)}
 
 /* links in running text: thinner underline, clearer on hover */
 main a,.panel a,footer a{text-decoration-thickness:1px}
@@ -1370,7 +1272,6 @@ header.top .settings>summary{list-style:none}
 header.top .settings>summary::-webkit-details-marker{display:none}
 header.top .settings[open]>summary{background:var(--well)}
 header.top .settings-body{position:absolute;right:0;top:calc(100% + .5rem);z-index:60;width:min(17rem,calc(100vw - 2rem));display:flex;flex-direction:column;gap:.6rem;padding:.9rem;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.18)}
-header.top .more-body{position:fixed;top:11rem;left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 header.top .settings-body .theme,header.top .settings-body .fb{width:100%;height:2.5rem;margin:0;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0 1rem;font:500 .9rem/1 Figtree,system-ui,sans-serif}
 header.top .settings-body .fb svg{width:20px;height:20px}
 /* Contact us inside the settings panel, above the feedback button. */
@@ -1381,10 +1282,6 @@ header.top .settings-body .settings-contact li a{display:flex;align-items:center
 header.top .settings-body .settings-contact li svg{width:1.1rem;height:1.1rem;flex:none;margin:0}
 /* Contact us inside the settings panel, under the feedback button. */
 header.top .settings-body .settings-contact{display:flex;flex-direction:column;gap:.25rem;padding-top:.6rem;border-top:1px solid var(--line);order:3}
-header.top .settings-body .contact-block h3{display:flex;align-items:center;gap:.45rem;margin:0 0 .2rem;font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--brass)}
-header.top .settings-body .contact-block ul{list-style:none;margin:0;padding:0}
-header.top .settings-body .contact-block li a{display:flex;align-items:center;gap:.5rem;min-height:34px;font-size:.9rem;color:var(--ink);overflow-wrap:anywhere}
-header.top .settings-body .contact-block li svg{width:1.1rem;height:1.1rem;flex:none;margin:0;padding:0}
 header.top .settings-body .ctl{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;font-size:.85rem}
 header.top .settings-body .ctl label{position:static;width:auto;height:auto;clip:auto;overflow:visible;color:var(--muted)}
 header.top .settings-body .ctl select{width:100%;height:2.5rem;max-width:none;border-radius:12px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:0 .6rem}
@@ -1809,8 +1706,6 @@ ul.res > li[data-paper] > a > span{margin-left:auto;font-size:.8rem;color:var(--
 :root[data-palette] #assignments .seg.scope{display:grid;grid-template-columns:1fr 1fr;background:var(--well);border-radius:999px;padding:.3rem;margin:.6rem 0 .3rem}
 :root[data-palette] #assignments .seg.scope button{border:0;border-radius:999px;background:none;color:var(--muted);font:500 1rem/1 Figtree,system-ui,sans-serif;padding:.7rem .5rem}
 :root[data-palette] #assignments .seg.scope button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:600}
-:root[data-palette] #assignments .scope-note{font-size:.85rem;color:var(--muted);margin:.2rem 0 .8rem}
-:root[data-palette] #assignments .scope-note a{color:var(--brass)}
 :root[data-palette] .latest-head .latest-h{margin:0}
 :root[data-palette] #pres details.pyq-course{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;overflow:visible}
 :root[data-palette] #pres details.pyq-course > summary{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:.9rem;min-height:64px;padding:.7rem 1rem;background:none;list-style:none}
@@ -1829,17 +1724,14 @@ ul.res > li[data-paper] > a > span{margin-left:auto;font-size:.8rem;color:var(--
 :root[data-palette] .quick .cat li{margin:0}
 :root[data-palette] .quick .cat a{display:flex;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;min-height:3.2rem;padding:.6rem .25rem .6rem 0;margin:0;background:none;border-radius:0}
 :root[data-palette] .quick .cat a:hover{background:none}
-:root[data-palette] .find-intro{margin:.9rem 0 .4rem;font:400 .95rem/1.45 Figtree,system-ui,sans-serif;color:var(--muted)}
 :root[data-palette] .latest-list a::after{content:"\203A";color:var(--muted);font-size:1.4rem;line-height:1;margin-left:auto;flex:none}
 :root[data-palette] .latest-list li{align-items:center}
 :root[data-palette] .latest-list a{display:flex;align-items:center;gap:.5rem}
-:root[data-palette] .find-intro{padding-inline-end:3rem}
 :root[data-palette] .find-sec > .latest-h{margin:1.6rem 0 .4rem}
 :root[data-palette] .find-sec:first-of-type > .latest-h{margin-top:1rem}
 
 /* Notices and IGNOU contacts live in the settings (profile) menu */
 header.top .settings-body{max-height:min(72vh,36rem);overflow-y:auto}
-header.top .settings-body .settings-notices{display:flex;flex-direction:column;gap:.4rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
 header.top .settings-body .latest-head{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin:0}
 header.top .settings-body .latest-h{font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--brass);margin:0}
 header.top .settings-body .latest-all{font-size:.8rem;color:var(--brass)}
@@ -1876,7 +1768,6 @@ header.top .settings-body>*{flex-shrink:0}
 #assignments .chips-row{flex-wrap:nowrap;gap:.45rem;align-items:center}
 #assignments .chips-row .chips{flex:1 1 auto;width:auto;min-width:0}
 #assignments .chips-row .chips-more{flex:0 0 auto;width:auto;max-width:9.5rem;min-width:0;height:36px!important}
-#assignments .scope-note{margin:.35rem 0 .6rem;font-size:.82rem}
 #assignments .controls .clear-filters{align-self:center}
 
 /* Assignments filter chips scroll sideways on one line. When more chips sit off the right edge (chips.js sets

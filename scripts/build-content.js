@@ -4,7 +4,7 @@
 //   data/regional-centres.json -> partials/centres.html (written into index.html's slot)
 //   data/helpdesk.json         -> partials/helpdesk.html (All India helpdesk list, written into index.html's slot)
 //   partials/contact.html, partials/notices.html are hand-written; they are also written into index.html's slots.
-//   courses.json               -> data/course-books.html (Course books rows, fetched on first use by js/search-tabs.js)
+//   data/courses.json          -> data/course-books.html (Course books rows, fetched on first use by js/search-tabs.js)
 // Usage: node scripts/build-content.js          (write)
 //        node scripts/build-content.js --check  (exit 1 if index.html is out of date)
 'use strict';
@@ -16,7 +16,7 @@ const indexPath = path.join(root, 'index.html');
 const linksData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'quick-links.json'), 'utf8'));
 const centresData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'regional-centres.json'), 'utf8'));
 const helpdeskData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'helpdesk.json'), 'utf8'));
-const courseRows = JSON.parse(fs.readFileSync(path.join(root, 'courses.json'), 'utf8'));
+const courseRows = JSON.parse(fs.readFileSync(path.join(root, 'data', 'courses.json'), 'utf8'));
 
 // Text is escaped; `note` and `channel` fields are trusted inline HTML (links only).
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#x27;');

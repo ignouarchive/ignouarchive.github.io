@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Writes one plain-HTML page per programme code into programmes/, so search engines can read the assignment list
 // without running scripts. Also rewrites sitemap.xml to list the home page, privacy page and every programme page.
-// Source: assignments-data.json (rows with a multi-code programme value appear on each of its codes' pages).
+// Source: data/assignments-data.json (rows with a multi-code programme value appear on each of its codes' pages).
 // Usage: node scripts/build-programme-pages.js
 'use strict';
 const DL=`<svg class="dl" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`;
@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'assignments-data.json'), 'utf8'));
+const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'assignments-data.json'), 'utf8'));
 const SITE = 'https://archive.letsprepare.in';
 const outDir = path.join(root, 'programmes');
 
@@ -122,7 +122,7 @@ const wanted = new Set(codes.map((c) => slug(c) + '.html'));
 for (const f of fs.readdirSync(outDir)) if (f.endsWith('.html') && !wanted.has(f)) fs.unlinkSync(path.join(outDir, f));
 for (const code of codes) fs.writeFileSync(path.join(outDir, slug(code) + '.html'), page(code), 'utf8');
 
-const urls = [`${SITE}/`, `${SITE}/privacy.html`, ...codes.map((c) => `${SITE}/programmes/${slug(c)}.html`)];
+const urls = [`${SITE}/`, `${SITE}/pages/privacy.html`, ...codes.map((c) => `${SITE}/programmes/${slug(c)}.html`)];
 const lm = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

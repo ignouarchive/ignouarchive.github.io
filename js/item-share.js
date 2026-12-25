@@ -4,33 +4,12 @@
 (function(){
   var ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
   var status = document.getElementById('shareStatus');
-  var timer = null;
 
-  function say(msg){
-    if (!status) return;
-    clearTimeout(timer);
-    status.textContent = msg || '';
-    status.hidden = !msg;
-    if (msg) timer = setTimeout(function(){ status.hidden = true; }, 2200);
-  }
-
-  function fallbackCopy(text){
-    var t = document.createElement('textarea');
-    t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-    document.body.appendChild(t); t.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    t.remove();
-    return ok;
-  }
-
+  // Needs js/copy.js to load first.
   function copy(url){
-    var done = 'Link copied.', failed = 'Could not copy. Copy the address from the address bar.';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function(){ say(done); }, function(){ say(fallbackCopy(url) ? done : failed); });
-      return;
-    }
-    say(fallbackCopy(url) ? done : failed);
+    Copy.text(url,
+      function(){ Copy.announce(status, 'Link copied.'); },
+      function(){ Copy.announce(status, 'Could not copy. Copy the address from the address bar.'); });
   }
 
   function label(){

@@ -32,7 +32,7 @@
 </head>
 <body>
 <main>
-  <p><a href="index.html">&larr; Back to the archive</a></p>
+  <p><a href="../index.html">&larr; Back to the archive</a></p>
   <h1>FAQs</h1>
 
   <h2>Learner FAQ</h2>
@@ -160,7 +160,7 @@
     <li>Page 4 onwards: Answers, written along with the questions.</li>
   </ol>
   <p>Put your signature on all of the answered pages.</p>
-  <p>Forms: <a href="assignment-cover-page.pdf" target="_blank" rel="noopener">assignment cover page (PDF)</a> and <a href="assignment-acknowledgement-form.pdf" target="_blank" rel="noopener">assignments remittance-cum-acknowledgement form (PDF)</a>.</p>
+  <p>Forms: <a href="../pdfs/assignment-cover-page.pdf" target="_blank" rel="noopener">assignment cover page (PDF)</a> and <a href="../pdfs/assignment-acknowledgement-form.pdf" target="_blank" rel="noopener">assignments remittance-cum-acknowledgement form (PDF)</a>.</p>
   </details>
   <details class="faq-q" id="what-instructions-must-i-follow-for-writing-assignments"><summary>15. What instructions must I follow for writing assignments?<button type="button" class="faq-share" data-id="what-instructions-must-i-follow-for-writing-assignments" aria-label="Copy link to this question">Share</button></summary>
   <ol>
@@ -209,8 +209,8 @@
   <details class="faq-q" id="where-are-the-internship-sop-and-report-template"><summary>18. Where are the internship SOP and report template?<button type="button" class="faq-share" data-id="where-are-the-internship-sop-and-report-template" aria-label="Copy link to this question">Share</button></summary>
   <p>The BLII-230 internship is a required part of the BLIS programme. Read the SOP first, then use the report template to write your report.</p>
   <ul>
-    <li><a href="internship-sop-blii-230.pdf" target="_blank" rel="noopener">Internship SOP, BLII-230 (PDF)</a></li>
-    <li><a href="internship-report-template.pdf" target="_blank" rel="noopener">Internship report template, with the forms (PDF)</a></li>
+    <li><a href="../pdfs/internship-sop-blii-230.pdf" target="_blank" rel="noopener">Internship SOP, BLII-230 (PDF)</a></li>
+    <li><a href="../pdfs/internship-report-template.pdf" target="_blank" rel="noopener">Internship report template, with the forms (PDF)</a></li>
   </ul>
   </details>
   <h3>Re-Registration (RR)</h3>
@@ -317,29 +317,7 @@
 
   <p class="muted foot">Unofficial student guide, not run by IGNOU. Rules change, so check the official site for the latest. Prepared by Dr. Pravat Kumar Jena, Deputy Director, IGNOU Regional Centre, Bhubaneswar, compiled from the IGNOU website. Also published on <a href="https://www.researchgate.net/publication/367966562_Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU" target="_blank" rel="noopener">ResearchGate</a> and <a href="https://www.academia.edu/96163223/Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU" target="_blank" rel="noopener">Academia.edu</a>; author’s <a href="https://scholar.google.com/citations?hl=en&amp;user=9M8tHJ0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>. Official site: <a href="https://www.ignou.ac.in/" target="_blank" rel="noopener">ignou.ac.in</a>. Grievances: <a href="http://igram.ignou.ac.in/" target="_blank" rel="noopener">iGRAM</a>. Copied from the Samarth admission FAQ on 24 December 2026; check the official admission site for the latest rules. Questions and answers are from Samarth, for IGNOU’s online admission system; copyright remains with Samarth and IGNOU. Source: <a href="https://ignou-nvs.samarth.edu.in/index.php/site/faq" target="_blank" rel="noopener">ignou-nvs.samarth.edu.in</a>..</p>
 </main>
-<script>
-(function () {
-  function openFromHash() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    var el = id && document.getElementById(id);
-    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
-  }
-  openFromHash();
-  window.addEventListener('hashchange', openFromHash);
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.faq-share');
-    if (!b) return;
-    e.preventDefault();
-    e.stopPropagation();
-    var url = location.origin + location.pathname + '#' + b.dataset.id;
-    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Share'; }, 1500); };
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); });
-    } else {
-      window.prompt('Copy this link', url);
-    }
-  });
-})();
-</script>
+<script defer src="../js/copy.js"></script>
+<script defer src="../js/hash-share.js"></script>
 </body>
 </html>

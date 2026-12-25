@@ -60,7 +60,7 @@
 
   // ---- parsing into typed records ------------------------------------------------------------------
   function parseAssignments(c, top) {
-    var file = 'assignments-data.json';
+    var file = 'data/assignments-data.json';
     var obj = asObject(top, c, file); if (!obj) return null;
     var master = asList(obj.master, c, file + ' master').map(function (r, i) {
       var where = file + ' master[' + i + ']';
@@ -102,7 +102,7 @@
   }
 
   function parsePyq(c, top) {
-    var file = 'pyq.json';
+    var file = 'data/pyq.json';
     var obj = asObject(top, c, file); if (!obj) return null;
     var sessions = asObject(obj.sessions, c, file + ' sessions'); if (!sessions) return null;
     var rows = asList(obj.rows, c, file + ' rows').map(function (el, i) {
@@ -177,7 +177,7 @@
   }
 
   function parseCourses(c, top) {
-    var file = 'courses.json';
+    var file = 'data/courses.json';
     return asList(top, c, file).map(function (el, i) {
       var where = file + ' [' + i + ']';
       var r = asObject(el, c, where); if (!r) return null;
@@ -192,7 +192,7 @@
   }
 
   function ruleAssignments(c, a) {
-    var file = 'assignments-data.json';
+    var file = 'data/assignments-data.json';
     if (a.updated && !isDmy(a.updated) && !isYmd(a.updated)) c.error(file, '"updated" "' + a.updated + '" is not a date');
     var seen = new Map(), used = new Map();
     a.master.forEach(function (r, i) {
@@ -243,7 +243,7 @@
   }
 
   function rulePyq(c, p) {
-    var file = 'pyq.json';
+    var file = 'data/pyq.json';
     var seen = new Set();
     p.rows.forEach(function (r, i) {
       var where = file + ' rows[' + i + ']';
@@ -301,7 +301,7 @@
   }
 
   function ruleCourses(c, rows) {
-    var file = 'courses.json';
+    var file = 'data/courses.json';
     rows.forEach(function (r, i) {
       if (!r.code) c.error(file + ' [' + i + ']', 'missing code');
       if (!isHttps(r.url)) c.error(file + ' [' + i + ']', 'url is not https: ' + r.url);
@@ -336,13 +336,13 @@
       var parsed = parse(c, await load(rel));
       if (parsed) rule(c, parsed);
     }
-    await run('assignments-data.json', parseAssignments, ruleAssignments);
+    await run('data/assignments-data.json', parseAssignments, ruleAssignments);
     await run('data/notices.json', parseNotices, ruleNotices);
-    await run('pyq.json', parsePyq, rulePyq);
+    await run('data/pyq.json', parsePyq, rulePyq);
     await run('data/quick-links.json', parseQuickLinks, ruleQuickLinks);
     await run('data/regional-centres.json', parseCentres, ruleCentres);
     await run('data/helpdesk.json', parseHelpdesk, ruleHelpdesk);
-    ruleCourses(c, parseCourses(c, await load('courses.json')));
+    ruleCourses(c, parseCourses(c, await load('data/courses.json')));
 
     var html = await reader.text(reader.indexFile || 'index.html');
     if (html !== null) {

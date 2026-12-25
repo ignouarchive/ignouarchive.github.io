@@ -41,7 +41,7 @@
     if(hit){ hit.scrollIntoView({block:'center'}); if(window.ItemShare) ItemShare.flash(hit); }
   }
   function load(){
-    if(!LOADING) LOADING=fetch('pyq.json')
+    if(!LOADING) LOADING=fetch('data/pyq.json')
       .then(function(r){ if(!r.ok) throw new Error('status '+r.status); return r.json(); })
       // Programme names and levels come from the course rows, so wait for them first.
       .then(function(d){ return Promise.resolve(window.loadCourseBooks ? window.loadCourseBooks() : null).then(function(){ return d; }); })
