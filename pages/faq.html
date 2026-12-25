@@ -28,6 +28,14 @@
   details.faq-q > ol { margin-top:0; }
   .faq-share { font:inherit; font-size:.8rem; margin-left:.6rem; padding:.1rem .5rem; color:var(--muted); background:none; border:1px solid var(--muted); border-radius:4px; cursor:pointer; vertical-align:middle; }
   .faq-share:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  details.faq-section, details.faq-group { margin:0; }
+  details.faq-section > summary, details.faq-group > summary { list-style:none; cursor:pointer; position:relative; padding-right:1.6rem; }
+  details.faq-section > summary::-webkit-details-marker, details.faq-group > summary::-webkit-details-marker { display:none; }
+  details.faq-section > summary::after, details.faq-group > summary::after { content:"+"; position:absolute; right:.2rem; top:50%; transform:translateY(-50%); color:var(--muted); font-weight:400; }
+  details.faq-section[open] > summary::after, details.faq-group[open] > summary::after { content:"\2212"; }
+  details.faq-section > summary:focus-visible, details.faq-group > summary:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  details.faq-section > summary h2 { margin:2.2rem 0 .2rem; }
+  details.faq-group > summary h3 { margin:1.4rem 0 .4rem; }
 </style>
 </head>
 <body>
@@ -35,10 +43,10 @@
   <p><a href="../index.html">&larr; Back to the archive</a></p>
   <h1>FAQs</h1>
 
-  <h2>Learner FAQ</h2>
+  <details class="faq-section" open><summary><h2>Learner FAQ</h2></summary>
 
 
-  <h3>Fresh Admission</h3>
+  <details class="faq-group"><summary><h3>Fresh Admission</h3></summary>
   <details class="faq-q" id="how-to-take-admission-in-ignou"><summary>1. How to take admission in IGNOU?<button type="button" class="faq-share" data-id="how-to-take-admission-in-ignou" aria-label="Copy link to this question">Share</button></summary>
   <p>IGNOU offers admissions in January and July sessions every year in different programmes. IGNOU offers admission in ODL and Online mode also. Once the admission is published one can apply online through the link https://ignouadmission.samarth.edu.in/. The admission is to be taken online only.</p>
   </details>
@@ -75,7 +83,8 @@
   <p>IGNOU learners of all categories including SC/ST/PWD can apply for National Scholarship visiting the link https://scholarships.gov.in/. Learners of Odisha state can visit the State Scholarship Portal, Govt. of Odisha, https://scholarship.odisha.gov.in/website/home, submit the application online and may forward the hard copies of documents through the RC for further necessary action.</p>
 
   </details>
-  <h3>Study Materials</h3>
+</details>
+  <details class="faq-group"><summary><h3>Study Materials</h3></summary>
   <details class="faq-q" id="when-and-how-will-i-receive-material-after-confirmation-of-a"><summary>1. When and how will I receive material after confirmation of admission?<button type="button" class="faq-share" data-id="when-and-how-will-i-receive-material-after-confirmation-of-a" aria-label="Copy link to this question">Share</button></summary>
   <p>The study materials will be dispatched by MPDD, IGNOU New Delhi to your registered postal address OR your Regional Centre after confirmation of admission.</p>
   </details>
@@ -92,7 +101,8 @@
   <p>You may send email to registrarmpdd@ignou.ac.in</p>
 
   </details>
-  <h3>Counselling Sessions</h3>
+</details>
+  <details class="faq-group"><summary><h3>Counselling Sessions</h3></summary>
   <details class="faq-q" id="are-there-any-classes-for-my-programme"><summary>1. Are there any classes for my programme?<button type="button" class="faq-share" data-id="are-there-any-classes-for-my-programme" aria-label="Copy link to this question">Share</button></summary>
   <p>The Regional Centre organizes a fixed number of counselling sessions (on Saturday or Sunday) at your study centre. For online or offline counselling class schedule, learners are advised to visit the RC website frequently.</p>
   </details>
@@ -111,7 +121,8 @@
   <p>You may visit the official Facebook page of IGNOU for different activities of IGNOU from time to time: https://www.facebook.com/OfficialPageIGNOU/</p>
 
   </details>
-  <h3>Assignments</h3>
+</details>
+  <details class="faq-group"><summary><h3>Assignments</h3></summary>
   <details class="faq-q" id="where-should-i-submit-my-assignments"><summary>1. Where should I submit my assignments?<button type="button" class="faq-share" data-id="where-should-i-submit-my-assignments" aria-label="Copy link to this question">Share</button></summary>
   <p>The assignments are to be submitted at your study centre.</p>
   </details>
@@ -205,7 +216,8 @@
   </ul>
   <p>If this layout differs from the format in question 14 or from the booklet, follow the booklet and your programme guide.</p>
   </details>
-  <h3>Internship (BLII-230)</h3>
+</details>
+  <details class="faq-group"><summary><h3>Internship (BLII-230)</h3></summary>
   <details class="faq-q" id="where-are-the-internship-sop-and-report-template"><summary>18. Where are the internship SOP and report template?<button type="button" class="faq-share" data-id="where-are-the-internship-sop-and-report-template" aria-label="Copy link to this question">Share</button></summary>
   <p>The BLII-230 internship is a required part of the BLIS programme. Read the SOP first, then use the report template to write your report.</p>
   <ul>
@@ -213,7 +225,8 @@
     <li><a href="../pdfs/internship-report-template.pdf" target="_blank" rel="noopener">Internship report template, with the forms (PDF)</a></li>
   </ul>
   </details>
-  <h3>Re-Registration (RR)</h3>
+</details>
+  <details class="faq-group"><summary><h3>Re-Registration (RR)</h3></summary>
   <p>It is not compulsory to complete all courses of the 1st/2nd year or semester before taking admission for the 2nd/3rd year or semester. Without appearing in the TEE, you can take admission for the next year or semester. You may check the maximum duration of your programme from the prospectus or programme guide, and you are free to complete your programme at any time within the maximum duration. But try to do Re-Registration on time.</p>
   <details class="faq-q" id="how-to-apply-for-re-registration"><summary>1. How to apply for Re-registration?<button type="button" class="faq-share" data-id="how-to-apply-for-re-registration" aria-label="Copy link to this question">Share</button></summary>
   <p>The Re-registration process is online and can be done through the link https://onlinerr.ignou.ac.in/</p>
@@ -225,7 +238,8 @@
   <p>You may send an email to csrc@ignou.ac.in, marking a copy to your RC (for RC Bhubaneswar: rcbhubaneswar@ignou.ac.in).</p>
 
   </details>
-  <h3>Examination</h3>
+</details>
+  <details class="faq-group"><summary><h3>Examination</h3></summary>
   <details class="faq-q" id="when-would-my-exams-be-conducted"><summary>1. When would my exams be conducted?<button type="button" class="faq-share" data-id="when-would-my-exams-be-conducted" aria-label="Copy link to this question">Share</button></summary>
   <p>The exams are conducted twice a year by the University, in the months of June and December. Yearly-based programme learners who have taken admission in the January session are eligible to appear for TEE December, and July session learners are eligible to appear for TEE June. Semester-based programme learners who have taken admission in the January session are eligible to appear for TEE June, and July session learners are eligible to appear for TEE December.</p>
   </details>
@@ -273,7 +287,9 @@
 
   </details>
 
-  <h2>Admission FAQ</h2>
+</details>
+</details>
+  <details class="faq-section" open><summary><h2>Admission FAQ</h2></summary>
 
 
   <details class="faq-q" id="is-it-compulsory-to-register-myself-before-submitting-an-adm"><summary>Is it compulsory to register myself before submitting an admission form online?<button type="button" class="faq-share" data-id="is-it-compulsory-to-register-myself-before-submitting-an-adm" aria-label="Copy link to this question">Share</button></summary>
@@ -316,6 +332,7 @@
   </details>
 
   <p class="muted foot">Unofficial student guide, not run by IGNOU. Rules change, so check the official site for the latest. Prepared by Dr. Pravat Kumar Jena, Deputy Director, IGNOU Regional Centre, Bhubaneswar, compiled from the IGNOU website. Also published on <a href="https://www.researchgate.net/publication/367966562_Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU" target="_blank" rel="noopener">ResearchGate</a> and <a href="https://www.academia.edu/96163223/Some_Frequently_Asked_Questions_FAQs_for_learners_of_IGNOU" target="_blank" rel="noopener">Academia.edu</a>; author’s <a href="https://scholar.google.com/citations?hl=en&amp;user=9M8tHJ0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>. Official site: <a href="https://www.ignou.ac.in/" target="_blank" rel="noopener">ignou.ac.in</a>. Grievances: <a href="http://igram.ignou.ac.in/" target="_blank" rel="noopener">iGRAM</a>. Copied from the Samarth admission FAQ on 24 December 2026; check the official admission site for the latest rules. Questions and answers are from Samarth, for IGNOU’s online admission system; copyright remains with Samarth and IGNOU. Source: <a href="https://ignou-nvs.samarth.edu.in/index.php/site/faq" target="_blank" rel="noopener">ignou-nvs.samarth.edu.in</a>..</p>
+</details>
 </main>
 <script defer src="../js/copy.js"></script>
 <script defer src="../js/hash-share.js"></script>

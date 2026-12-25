@@ -1677,11 +1677,11 @@ ul.res > li[data-paper] > a > span{margin-left:auto;font-size:.8rem;color:var(--
 :root[data-palette] .find-rows a small{display:block;font-size:.85rem;color:var(--muted);font-weight:400}
 :root[data-palette] .find-rows a::after{content:"\2197";color:var(--muted);font-size:1.1rem;flex:none}
 :root[data-palette] .quick{display:block}
-:root[data-palette] .quick .cat{background:none;border:0;padding:0;margin:0 0 1.2rem}
-:root[data-palette] .quick .cat h3{font:600 1.3rem/1.2 "Libre Caslon Text",Georgia,serif;color:var(--ink);margin:1.1rem 0 .2rem}
+:root[data-palette] .quick .cat{background:none;border:0;padding:0;margin:0 0 .8rem}
+:root[data-palette] .quick .cat h3{font:600 1.2rem/1.2 "Libre Caslon Text",Georgia,serif;color:var(--ink);margin:.8rem 0 .2rem}
 :root[data-palette] .quick .cat ul{list-style:none;margin:0;padding:0}
 :root[data-palette] .quick .cat li{border-bottom:1px solid var(--line)}
-:root[data-palette] .quick .cat li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.2rem;padding:.6rem 0;color:var(--ink);text-decoration:none;font:500 1rem/1.35 Figtree,system-ui,sans-serif}
+:root[data-palette] .quick .cat li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.8rem;padding:.4rem 0;color:var(--ink);text-decoration:none;font:500 1rem/1.35 Figtree,system-ui,sans-serif}
 :root[data-palette] .quick .cat li a::after{content:"\2197";color:var(--muted);font-size:1.1rem;flex:none}
 :root[data-palette] .search-cat > h3{display:none}
 :root[data-palette] .search-cat input[type="search"],:root[data-palette] .panel input[type="search"]{min-height:3.4rem;border-radius:999px;background:var(--well);border:0;color:var(--ink);font:400 1.05rem/1.2 Figtree,system-ui,sans-serif;padding:.8rem 1.2rem}
@@ -1722,7 +1722,7 @@ ul.res > li[data-paper] > a > span{margin-left:auto;font-size:.8rem;color:var(--
 /* Find page: one clean pass, matching the reference */
 :root[data-palette] .quick{columns:auto;column-count:auto;display:block}
 :root[data-palette] .quick .cat li{margin:0}
-:root[data-palette] .quick .cat a{display:flex;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;min-height:3.2rem;padding:.6rem .25rem .6rem 0;margin:0;background:none;border-radius:0}
+:root[data-palette] .quick .cat a{display:flex;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;min-height:2.8rem;padding:.4rem .25rem .4rem 0;margin:0;background:none;border-radius:0}
 :root[data-palette] .quick .cat a:hover{background:none}
 :root[data-palette] .latest-list a::after{content:"\203A";color:var(--muted);font-size:1.4rem;line-height:1;margin-left:auto;flex:none}
 :root[data-palette] .latest-list li{align-items:center}

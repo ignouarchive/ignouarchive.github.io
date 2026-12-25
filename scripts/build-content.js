@@ -30,7 +30,7 @@ function renderQuick(data) {
     const items = c.items.map((it) =>
       `        <li><a ${/^https?:\/\//.test(it.url) ? ext(it.url) : `href="${attr(it.url)}"`}${it.i18n ? ` data-i18n="${attr(it.i18n)}"` : ''}>${esc(it.label)}</a>${it.note ? `<small>${esc(it.note)}</small>` : ''}</li>`
     ).join('\n');
-    return `      <div class="cat"><h3><svg class="ci" style="margin-left:${ml}em;margin-right:calc(.35rem + ${mr}em)" viewBox="0 0 24 24" aria-hidden="true"><path d="${attr(c.icon.path)}"/></svg><span data-i18n="${attr(c.i18n)}">${esc(c.heading)}</span></h3><ul>\n${items}\n      </ul></div>`;
+    return `      <div class="cat"><h3><svg class="ci" style="margin-left:${ml}em;margin-right:calc(.35rem + ${mr}em)" viewBox="0 0 24 24" aria-hidden="true"><path d="${attr(c.icon.path)}"/></svg>${c.headingUrl ? `<a href="${attr(c.headingUrl)}"><span data-i18n="${attr(c.i18n)}">${esc(c.heading)}</span></a>` : `<span data-i18n="${attr(c.i18n)}">${esc(c.heading)}</span>`}</h3><ul>\n${items}\n      </ul></div>`;
   });
   return `<div class="quick">\n${cats.join('\n')}\n    </div>`;
 }

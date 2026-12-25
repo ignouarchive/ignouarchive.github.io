@@ -6,6 +6,7 @@
     var el = id && document.getElementById(id);
     if (!el) return;
     if (el.tagName === 'DETAILS') el.open = true;
+    for (var p = el.parentElement; p; p = p.parentElement) { if (p.tagName === 'DETAILS') p.open = true; }
     el.scrollIntoView();
   }
   openFromHash();
