@@ -65,6 +65,15 @@
     var code = a.querySelector('b') ? a.querySelector('b').textContent.trim() : '';
     var title = a.textContent.replace(/\s+/g, ' ').trim();
     if (code && title.indexOf(code) === 0) title = title.slice(code.length).trim();
+    // A question paper's <b> is its session, so the course code comes from the group it sits in; the title keeps session and paper.
+    var group = kind === 'pyq' && a.closest('details.pyq-course');
+    if (group) {
+      var sp = a.querySelector('span');
+      code = group.getAttribute('data-course') || code;
+      title = sp ? sp.textContent.trim() : 'PDF';
+      var session = a.querySelector('b') ? a.querySelector('b').textContent.trim() : '';
+      if (session) title = session + ' · ' + title;
+    }
     var item = { url: a.href, code: code, title: title, kind: kind };
     writeAll([item].concat(readAll().filter(function (x) { return x.url !== item.url; })));
     render();

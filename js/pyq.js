@@ -24,6 +24,33 @@
     pnote.textContent=tx('pyqErr')||'Question papers could not be loaded. Try again later.';
     return null;
   }
+  // Keep the search and the programme and session filters in the address (?pq=&pprog=&psess=), so the Share button copies them.
+  function saveState(){
+    if(!DATA) return; // leave the address alone until the papers are in
+    try{
+      var u=new URL(location.href);
+      var put=function(k,v){ if(v) u.searchParams.set(k,v); else u.searchParams.delete(k); };
+      put('pq', pq.value.trim());
+      put('pprog', pprog.value);
+      put('psess', psess.value);
+      history.replaceState(history.state,'',u);
+    }catch(e){ /* address bar unavailable */ }
+  }
+  // A shared link (?pq=&pprog=&psess=#pyq) restores the search and the filters once the options exist.
+  function restoreFilters(){
+    var addr=sharedAddress;
+    if(!addr || location.hash!=='#pyq') return;
+    var sq=addr.get('pq'), sp=addr.get('pprog'), ss=addr.get('psess');
+    if(sq && !pq.value) pq.value=sq;
+    if(sp) pickOption(pprog, sp);
+    if(ss) pickOption(psess, ss);
+  }
+  function pickOption(node, want){
+    Array.prototype.some.call(node.options, function(o){
+      if(o.value && o.value.toLowerCase()===String(want).toLowerCase()){ node.value=o.value; return true; }
+      return false;
+    });
+  }
   // A shared paper link (?pq=<course>&paper=<session>#pyq) searches for the course and highlights that paper.
   function openSharedPaper(){
     var addr=sharedAddress; sharedAddress=null; // applies once, so a later visit keeps the reader's own search
@@ -52,6 +79,7 @@
         if(window.SearchRank && SearchRank.paperBase) d.rows.forEach(function(r){ r[3]=r[1]; r[1]=SearchRank.paperBase(r[1]); });
         setNote();
         fillFilters();
+        restoreFilters();
         renderPyq();
         openSharedPaper();
         return d;
@@ -227,6 +255,7 @@
   function renderPyq(){
     pyqLists=[];
     if(!DATA) return;
+    saveState();
     var w=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     // rows are [session, course, path]; the PDF lives at ignou.ac.in + path
     // A search matches the course code or title, and also the programme's code or name (e.g. BCA, or Computer Applications).

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; worker-src blob:; connect-src 'self' https://cdnjs.cloudflare.com https://*.ignou.ac.in https://ignou.ac.in; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>PDF viewer - IGNOU Archive</title>
+<style>
+  :root { color-scheme: light dark; --ink:#1b1b1b; --bg:#faf8f3; --muted:#5c5a55; --paper:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#eee; --bg:#151515; --muted:#aaa; --paper:#222; } }
+  :root[data-mode="dark"] { color-scheme: dark; --ink:#eee; --bg:#151515; --muted:#aaa; --paper:#222; }
+  :root[data-mode="light"] { color-scheme: light; --ink:#1b1b1b; --bg:#faf8f3; --muted:#5c5a55; --paper:#fff; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+  .bar { display:flex; flex-wrap:wrap; gap:.4rem .9rem; align-items:center; padding:.6rem max(16px, env(safe-area-inset-right, 0px)) .6rem max(16px, env(safe-area-inset-left, 0px)); border-bottom:1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+  .bar a { color:inherit; }
+  .bar .ttl { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; font-weight:600; }
+  main { max-width:56rem; margin:0 auto; padding:1rem max(16px, env(safe-area-inset-right, 0px)) 2rem max(16px, env(safe-area-inset-left, 0px)); }
+  #msg { color:var(--muted); margin:.5rem 0 1rem; }
+  #msg:empty { display:none; }
+  #pages { display:flex; flex-direction:column; align-items:center; gap:1rem; }
+  #pages canvas { display:block; max-width:100%; height:auto; background:var(--paper); box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  :focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html">&larr; Archive</a>
+  <span class="ttl" id="ttl"></span>
+  <a id="orig" href="#" target="_blank" rel="noopener">Open original</a>
+</header>
+<main>
+  <p id="msg" role="status">Loading the PDF&hellip;</p>
+  <div id="pages" aria-live="off"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="../js/pdf-viewer.js"></script>
+</body>
+</html>
