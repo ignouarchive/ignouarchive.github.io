@@ -1823,7 +1823,7 @@ header.top .hdr-tools{flex:none}
 @media (min-width:641px){
   :root[data-palette] header.top nav.tabs2{display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:.25rem;width:max-content;max-width:100%;margin:1rem 0 0;padding:.3rem;background:var(--well);border-radius:999px}
   :root[data-palette] header.top nav.tabs2 .tab{flex:none;flex-direction:row;align-items:center;gap:.45rem;padding:.5rem 1rem;border:0;border-radius:999px;background:transparent;box-shadow:none;color:var(--muted);font:500 .95rem/1 Figtree,system-ui,sans-serif;white-space:nowrap;transform:none}
-  :root[data-palette] header.top nav.tabs2 .tab > .tab-ic{display:inline-block;width:18px;height:18px;flex:none}
+  :root[data-palette] header.top nav.tabs2 .tab > .tab-ic{display:inline-block;width:18px;height:18px;flex:none;margin:0}
   :root[data-palette] header.top nav.tabs2 .tab:hover{background:var(--m3-state-hover);color:var(--ink)}
   :root[data-palette] header.top nav.tabs2 .tab[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);font-weight:600;box-shadow:none;transform:none}
 }

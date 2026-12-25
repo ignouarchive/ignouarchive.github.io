@@ -8,7 +8,7 @@ const CACHE = 'ignou-archive-' + VERSION;
 const PRECACHE = [
   './',
   'index.html',
-  'styles.css?v=6',
+  'styles.css?v=7',
   'auth.js?v=separate1',
   'js/analytics.js',
   'js/assignments.js',
