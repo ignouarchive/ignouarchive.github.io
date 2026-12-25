@@ -124,9 +124,11 @@
     }
 
     function fillSelects(studyList){
-      // Regional Centres: every centre in the master list (partials/centres), after the "both" option.
+      // Regional Centres: the "both" option in the markup is the only choice for now.
       var rcNames = [];
-      document.querySelectorAll('details.rc[data-rc]').forEach(function(d){ rcNames.push(d.getAttribute('data-rc')); });
+      // Only the combined "Bhubaneswar and Rairangpur" option is offered for now (the single centres are held back).
+      var ONLY_RC = [];
+      document.querySelectorAll('details.rc[data-rc]').forEach(function(d){ var n = d.getAttribute('data-rc'); if (ONLY_RC.indexOf(n) !== -1) rcNames.push(n); });
       rcNames.sort(function(a, b){ return a.localeCompare(b); }).forEach(function(name){
         var o = el('option', '', name); o.value = name; selRc.appendChild(o);
       });

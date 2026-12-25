@@ -73,6 +73,18 @@ function showTab(name, mode){
   }
 }
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+// In-page links to a tab (for example the Notices preview's "#notices") switch the tab directly, so they
+// do not depend on a hashchange event, which embedded views may not deliver.
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a) return;
+  const t=a.getAttribute('href').slice(1);
+  if(!TABS.includes(t)) return;
+  e.preventDefault();
+  showTab(t);
+  const panel=document.querySelector('[data-panel="'+t+'"]');
+  if(panel) panel.scrollIntoView({block:'start'});
+});
 // Start cards under the search open their section.
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
 // Tabs are buttons that name the panel they show; Left/Right, Home and End move between them (WAI-ARIA tab keys).
