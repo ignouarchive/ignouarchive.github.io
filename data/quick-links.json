@@ -17,10 +17,6 @@
           "url": "https://www.ignou.ac.in/announcements/0?nav=6"
         },
         {
-          "label": "Common Prospectus (July 2026, PDF)",
-          "url": "pdfs/common-prospectus-july-2026.pdf"
-        },
-        {
           "label": "Academic calendar",
           "url": "pages/academic-calendar.html"
         },
@@ -76,22 +72,6 @@
           "label": "Current assignments",
           "url": "https://www.ignou.ac.in/studentService/download/assignments",
           "note": "Find your code with Ctrl+F"
-        },
-        {
-          "label": "Assignment cover page (PDF)",
-          "url": "pdfs/assignment-cover-page.pdf"
-        },
-        {
-          "label": "Acknowledgement form (PDF)",
-          "url": "pdfs/assignment-acknowledgement-form.pdf"
-        },
-        {
-          "label": "Internship SOP, BLII-230 (PDF)",
-          "url": "pdfs/internship-sop-blii-230.pdf"
-        },
-        {
-          "label": "Internship report template (PDF)",
-          "url": "pdfs/internship-report-template.pdf"
         }
       ]
     },
@@ -174,6 +154,36 @@
           "label": "After 2024",
           "i18n": "periodAfter",
           "url": "https://www.ignou.ac.in/pages/221"
+        }
+      ]
+    },
+    {
+      "heading": "Instructions Materials (PDF)",
+      "i18n": "catInstruction",
+      "icon": {
+        "path": "M7 3h7l5 5v13H7z M14 3v5h5 M9.5 13h5 M9.5 16.5h5",
+        "marginLeft": -0.131
+      },
+      "items": [
+        {
+          "label": "Common Prospectus (July 2026, PDF)",
+          "url": "pdfs/common-prospectus-july-2026.pdf"
+        },
+        {
+          "label": "Assignment cover page (PDF)",
+          "url": "pdfs/assignment-cover-page.pdf"
+        },
+        {
+          "label": "Acknowledgement form (PDF)",
+          "url": "pdfs/assignment-acknowledgement-form.pdf"
+        },
+        {
+          "label": "Internship SOP, BLII-230 (PDF)",
+          "url": "pdfs/internship-sop-blii-230.pdf"
+        },
+        {
+          "label": "Internship report template (PDF)",
+          "url": "pdfs/internship-report-template.pdf"
         }
       ]
     },

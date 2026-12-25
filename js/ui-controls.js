@@ -59,6 +59,7 @@
       "catStatus": "Status",
       "catExams": "Exams and results",
       "catFaq": "FAQs",
+      "catInstruction": "Instructions Materials (PDF)",
       "coursesFound": function(n){return n+(n===1?' item':' items')+' found';},
       "noCourse": "No course matches.",
       "empty": "Nothing matches. Try a shorter word or a course code.",
