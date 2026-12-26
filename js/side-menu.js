@@ -32,6 +32,11 @@
     if (el) el.addEventListener('click', function(){ skipFocus = true; dlg.close(); });
   });
 
+  // Links to a panel on this page (#contacts, #notices): close the drawer and let focus go to the panel.
+  dlg.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){ skipFocus = true; dlg.close(); });
+  });
+
   // Mark the link for the page being viewed.
   var here = (location.pathname.split('/').pop() || '');
   dlg.querySelectorAll('a.side-item').forEach(function(a){

@@ -1059,9 +1059,6 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
   .hdr-tools #feedbackLink{order:1}
   .hdr-tools .auth-profile{order:2;margin-left:auto!important}
 }
-.suggest,#assignments .suggest{display:inline-block;min-height:40px;padding:.5rem 0;margin:0;background:none;border:0;font:inherit;font-size:.85rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.suggest:hover{color:var(--ink)}
-.suggest-row{margin:.4rem 0 0;display:block}
 /* Profile button: round, same height as the header controls (its inline size is overridden here) */
 .auth-profile{width:var(--hdr-h,2.1rem)!important;height:var(--hdr-h,2.1rem)!important;min-width:var(--hdr-h,2.1rem)!important;flex:0 0 var(--hdr-h,2.1rem)!important;border-radius:50%!important;aspect-ratio:1/1}
 /* Desktop header: one control shape. Pills and the language box share one outline; the feedback icon drops its ring. */
@@ -1077,11 +1074,6 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
 @media (min-width:641px){.top .site-title,.top .brand{margin-right:0}.hdr-tools{margin-left:auto;justify-content:flex-end}}
 
 /* Suggest-an-edit: a pencil icon at the top right of each section */
-section.panel:has(> .suggest-row){position:relative}
-.suggest-row{position:absolute;top:.25rem;right:0;margin:0;z-index:1}
-.suggest-row .suggest,#assignments .suggest-row .suggest{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;padding:0;margin:0;border:1px solid var(--header-border,currentColor);border-radius:50%;background:transparent;color:var(--muted);text-decoration:none;cursor:pointer}
-.suggest-row .suggest:hover{color:var(--ink)}
-.suggest-row .suggest:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* Search cards (Contacts centre finder): same heading as the other cards, full width results */
 .search-cat{margin:0 0 1rem;padding:0}
@@ -1351,7 +1343,6 @@ header.top .hdr-tools{position:absolute;top:1.1rem;right:max(16px,env(safe-area-
 
 /* Suggest-an-edit pencil: same right edge as the header buttons (16px from the screen edge) */
 body{container-type:inline-size}
-.suggest-row{top:.8rem;right:calc(min(540px,50cqw - 1rem) - 50cqw + 22px)}
 
 /* Phones: header buttons sit in the page flow at the right margin (same 16px line as the edit pencil) */
 @media (max-width:640px){
@@ -1440,7 +1431,7 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
   header.top .hdr-tools{justify-content:flex-end!important;margin-left:auto!important}
 }
 /* Signed out, the account slot is empty but still took ~34px at the right edge, pushing the header buttons in from the gutter. Hide the empty slot until signed in. */
-body:not(.signed-in) header.top .auth-anchor{display:none!important}
+/* The profile icon is shown signed out too (its panel holds Sign in and the settings). */
 /* Question papers: restore the divider line between programme groups (removed by the card styling above). */
 #pres details.pyq-lvl{padding-bottom:.25rem;margin-bottom:.25rem}
 #pres details.pyq-lvl{border-radius:0;overflow:visible}
@@ -1501,7 +1492,7 @@ header.top .edge{display:none}
   body *{visibility:hidden}
   #assignments,#assignments *{visibility:visible}
   #assignments{position:absolute;left:0;top:0;width:100%;margin:0;padding:0;background:#fff;color:#000;animation:none!important}
-  #assignments .controls,#assignments .recent,#assignments .recent-docs,#assignments button,#assignments .suggest-row,#assignments .progs,#assignments > p{display:none!important}
+  #assignments .controls,#assignments .recent,#assignments .recent-docs,#assignments button,#assignments .progs,#assignments > p{display:none!important}
   #assignments,#assignments *{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;opacity:1!important;-webkit-text-fill-color:#000!important}
   #assignments a{text-decoration:none}
   #assignments li,#assignments .grp,#assignments details{border-color:#bbb!important}
@@ -1519,9 +1510,9 @@ header.top .edge{display:none}
   details[open] > :not(summary){animation:m3Fade .3s var(--m3-effects) both}
   header.top details.settings[open] .settings-body{animation:m3Pop .32s var(--m3-fast) both}
   /* Pressable things: a quick springy squish on press, springing back on release. */
-  button,.tabs2 .tab,.chips .chip,.share-icon,.suggest-row button,summary{
+  button,.tabs2 .tab,.chips .chip,.share-icon,summary{
     transition:transform .32s var(--m3-fast),background-color .2s var(--m3-effects),color .2s var(--m3-effects),box-shadow .2s var(--m3-effects),border-color .2s var(--m3-effects),border-radius .32s var(--m3-fast)}
-  button:active,.tabs2 .tab:active,.chips .chip:active,.share-icon:active,.suggest-row button:active{transform:scale(.94);transition-duration:.12s}
+  button:active,.tabs2 .tab:active,.chips .chip:active,.share-icon:active{transform:scale(.94);transition-duration:.12s}
   /* State layers: a faint tint on hover and press, as M3 draws them. */
   button:hover,.tabs2 .tab:hover,.chips .chip:hover,.share-icon:hover{box-shadow:inset 0 0 0 999px var(--m3-state-hover)}
   button:active,.tabs2 .tab:active,.chips .chip:active{box-shadow:inset 0 0 0 999px var(--m3-state-press)}
@@ -1868,11 +1859,8 @@ header.top .hdr-tools{flex:none}
 :root[data-palette="light"] .controls select{background:var(--well)}
 :root[data-palette="light"] .quick .cat{box-shadow:inset 0 3px 0 var(--fill)}
 
-/* Find tab: the title sits in the same row as the suggest-edit pencil, like the other tabs; the first card starts below both. */
 #links > h2{font-weight:700;margin:.8rem 0}
 #links > #quick-links{margin-top:1rem}
-/* The Find panel bleeds .35rem for link hover fills; the pencil is offset by the same amount so it lines up with the other tabs. */
-#links .suggest-row{margin-right:.35rem}
 
 /* Light palettes: the coloured top rule on quick-link cards sits above the heading with clear space, not on it. */
 :root[data-mode="light"] .quick .cat{padding:22px 16px 12px}
@@ -1979,3 +1967,30 @@ main.wrap > p:has(> a[href="../index.html"]) > a{text-underline-offset:.2em}
   html.bottom-hidden body{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 @media (prefers-reduced-motion:reduce){header.top nav.tabs2,header.top .edge{transition:none}}
+
+/* Settings (theme, language) live in the profile panel, for signed-in and signed-out visitors. */
+#settingsBox[hidden]{display:none}
+.auth-panel .settings-body{display:flex;flex-direction:column;gap:.6rem;margin-top:.6rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.auth-panel .settings-body .theme{width:100%;height:2.5rem;margin:0;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font:500 .9rem/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.auth-panel .settings-body .ctl{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;font-size:.85rem}
+.auth-panel .settings-body .ctl label{color:var(--muted)}
+.auth-panel .settings-body .ctl select{width:100%;height:2.5rem;max-width:none;border-radius:12px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:0 .6rem}
+/* The panel sits inside the header, so the header's icon-button rules would size its controls. Reset them inside the panel. */
+header.top .auth-panel .settings-body{position:static;right:auto;top:auto;z-index:auto;width:auto;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;margin-top:.6rem;padding-top:.7rem}
+header.top .auth-panel .auth-btn{width:100%!important;height:auto;min-height:42px;margin:.5rem 0 0;padding:.5rem 1rem;border-radius:999px!important;font-size:.9rem!important;border:1px solid var(--line);background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));font:500 .9rem/1 Figtree,system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+header.top .auth-panel .auth-note{display:block}
+/* Compact account panel: tighter controls and spacing. */
+header.top .auth-panel .auth-btn{min-height:34px;margin:0;padding:.35rem 1rem}
+header.top .auth-panel .settings-body{gap:.4rem;margin-top:.4rem;padding-top:.5rem}
+header.top .auth-panel .settings-body .theme{height:2.1rem}
+header.top .auth-panel .settings-body .ctl{flex-direction:column;align-items:stretch;gap:.25rem}
+header.top .auth-panel .settings-body .ctl select{width:100%;height:2.1rem}
+/* Compact account panel on phones: a small card under the profile icon, not a full-screen sheet. */
+@media (max-width:640px){
+  header.top .auth-panel{left:auto!important;right:12px!important;top:72px!important;width:232px!important;max-width:calc(100vw - 24px)!important;max-height:none!important;padding:.5rem!important;border-radius:14px!important}
+}
+header.top .auth-panel .auth-btn{min-height:30px!important;padding:.25rem .7rem!important;font-size:.82rem!important}
+header.top .auth-panel .settings-body{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .4rem;margin-top:.35rem;padding-top:.4rem;align-items:end}
+header.top .auth-panel .settings-body .theme{height:2rem;font-size:.78rem!important;padding:0 .4rem}
+header.top .auth-panel .settings-body .ctl{gap:.1rem;font-size:.72rem}
+header.top .auth-panel .settings-body .ctl select{height:2rem;font-size:.78rem!important;padding:0 .35rem!important}

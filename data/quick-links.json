@@ -152,24 +152,6 @@
           "url": "https://www.ignou.ac.in/pages/221"
         }
       ]
-    },
-    {
-      "heading": "Instructions (FAQs)",
-      "i18n": "catInstruction",
-      "icon": {
-        "path": "M7 3h7l5 5v13H7z M14 3v5h5 M9.5 13h5 M9.5 16.5h5",
-        "marginLeft": -0.131
-      },
-      "items": [
-        {
-          "label": "Instruction materials (PDF)",
-          "url": "pages/instruction-materials.html"
-        },
-        {
-          "label": "FAQs",
-          "url": "pages/faq.html"
-        }
-      ]
     }
   ]
 }

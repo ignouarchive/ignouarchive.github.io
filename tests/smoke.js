@@ -87,10 +87,8 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
   check('course books: all rows rendered', counts.courses === 1839, `${counts.courses}`);
   const signedOut = await page.evaluate(() => ({
     fb: getComputedStyle(document.getElementById('feedbackLink')).display !== 'none',
-    suggest: [...document.querySelectorAll('.suggest-row')].length > 0 && [...document.querySelectorAll('.suggest-row')].every((r) => getComputedStyle(r).display !== 'none'),
   }));
   check('feedback button visible to all', signedOut.fb);
-  check('suggest-an-edit visible when signed out', signedOut.suggest);
   await page.click('#menuBtn');
   await page.click('#sideMenu #feedbackLink');
   await page.waitForTimeout(150);

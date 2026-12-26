@@ -30,7 +30,9 @@
     th, td { padding:.4rem .25rem; overflow-wrap:normal; word-break:normal; }
     td:nth-child(n+3), th:nth-child(n+3) { white-space:nowrap; }
   }
-  .faq-share { font:inherit; font-size:.8rem; margin-left:.6rem; padding:.1rem .5rem; color:var(--muted); background:none; border:1px solid var(--muted); border-radius:4px; cursor:pointer; vertical-align:middle; }
+  .faq-share { display:inline-flex; align-items:center; justify-content:center; width:1.6rem; height:1.6rem; margin-left:.3rem; padding:0; color:var(--muted); opacity:.6; background:none; border:0; border-radius:4px; cursor:pointer; vertical-align:middle; }
+  .faq-share:hover, .faq-share:focus-visible { opacity:1; }
+  .faq-share svg { width:15px; height:15px; display:block; }
   .faq-share:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 </style>
 </head>
@@ -39,7 +41,7 @@
   <p><a href="../index.html">&larr; Back to the archive</a></p>
   <h1>Academic Calendar</h1>
 
-  <h2 id="yearly">A. Programmes under yearly system<button type="button" class="faq-share" data-id="yearly" aria-label="Copy link to this section">Share</button></h2>
+  <h2 id="yearly">A. Programmes under yearly system<button type="button" class="faq-share" data-id="yearly" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></h2>
   <div class="tbl-wrap">
   <table>
     <thead>
@@ -58,7 +60,7 @@
   </table>
   </div>
 
-  <h2 id="semester">B. Programmes under semester system<button type="button" class="faq-share" data-id="semester" aria-label="Copy link to this section">Share</button></h2>
+  <h2 id="semester">B. Programmes under semester system<button type="button" class="faq-share" data-id="semester" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></h2>
   <div class="tbl-wrap">
   <table>
     <thead>
@@ -77,7 +79,7 @@
   </table>
   </div>
 
-  <h2 id="batch-2026">C. Timeline for July 2026 batch<button type="button" class="faq-share" data-id="batch-2026" aria-label="Copy link to this section">Share</button></h2>
+  <h2 id="batch-2026">C. Timeline for July 2026 batch<button type="button" class="faq-share" data-id="batch-2026" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></h2>
   <p class="muted">Tentative dates.</p>
   <div class="tbl-wrap">
   <table class="timeline">

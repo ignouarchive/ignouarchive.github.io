@@ -22,8 +22,6 @@ window.UI_LANG_DATA["pa"]={
     "fineProgramme": "IGNOU Archive ਇੱਕ ਗੈਰ-ਸਰਕਾਰੀ ਵਿਦਿਆਰਥੀ ਗਾਈਡ ਹੈ। ਪ੍ਰਮਾਣਿਕ ਸੂਚੀ ਲਈ IGNOU ਦੀ ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ ਦੇਖੋ।",
     "fbSelectType": "ਫੀਡਬੈਕ ਦੀ ਕਿਸਮ ਚੁਣੋ",
     "fbNeedType": "ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਫੀਡਬੈਕ ਦੀ ਕਿਸਮ ਚੁਣੋ।",
-    "fbNeedChange": "ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਦੱਸੋ ਕਿ ਕੀ ਬਦਲਣਾ ਚਾਹੀਦਾ ਹੈ।",
-    "suggestEdit": "ਸੋਧ ਸੁਝਾਓ",
     "skip": "ਲਿੰਕਾਂ ਤੇ ਜਾਓ",
     "navLinks": "ਲੱਭੋ",
     "navPyq": "ਪੇਪਰ",

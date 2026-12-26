@@ -1,6 +1,6 @@
 /* Google sign-in for the archive pages. Talks to the Cloudflare Worker in auth-worker/.
-   Signed out: a Sign in button in the header (.hdr-tools).
-   Signed in: the profile icon replaces the feedback icon. Its panel shows the account, student details, feedback and Sign out.
+   The profile icon is always in the header. Its panel holds the settings (theme, language) for everyone.
+   Signed out: the panel shows Sign in. Signed in: the panel shows the account, the menu (My profile, Sign out) and the settings.
    AUTH_BASE is empty until the Worker is deployed; while empty, nothing is shown. */
 (function(){
   var AUTH_BASE = 'https://ignou-archive-signin.ignouarchive.workers.dev';
@@ -50,20 +50,24 @@
   // The feedback icon may sit inside the Settings group now, so only a direct child is moved and positioned against.
   var fbDirect = !!feedback && feedback.parentNode === hdr;
 
-  // Sign-in button (signed out).
+  // Sign-in button (signed out): lives in the profile panel.
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'auth-btn hdr-auth';
-  hdr.insertBefore(btn, fbDirect ? feedback : null);
 
+  // Sign-in failure note (shown in the panel, which opens once).
+  var note = null;
+  var openOnce = failed;
   if (failed) {
-    var note = document.createElement('span');
+    note = document.createElement('span');
     note.className = 'auth-note';
     note.setAttribute('role', 'status');
-    note.style.cssText = 'font-size:.85rem;margin-right:.4rem';
+    note.style.cssText = 'display:block;font-size:.85rem;margin-bottom:.5rem';
     note.textContent = tr('errState');
-    hdr.insertBefore(note, btn);
   }
+
+  // Settings (theme, language) are moved into the panel, so they are always reachable from the profile icon.
+  var settingsBox = document.getElementById('settingsBox');
 
   // Anchor that holds the feedback icon, so the profile badge can sit on its top edge.
   var anchor = document.createElement('span');
@@ -85,7 +89,8 @@
   profile.setAttribute('aria-label', tr('account'));
   profile.title = tr('account');
   profile.style.cssText = 'display:none;width:44px;height:44px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;align-items:center;justify-content:center';
-  profile.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
+  var PROFILE_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>';
+  profile.innerHTML = PROFILE_ICON;
   if (fbDirect) anchor.insertBefore(profile, feedback); else anchor.appendChild(profile);
 
   var panel = document.createElement('div');
@@ -114,6 +119,10 @@
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !panel.hidden) { togglePanel(false); profile.focus(); }
   });
+  // Scrolling the page closes the panel (scrolling inside it does not). Capture catches scroll on any element.
+  document.addEventListener('scroll', function(e){
+    if (!panel.hidden && !panel.contains(e.target)) togglePanel(false);
+  }, { capture: true, passive: true });
 
   // Which view is showing, so it can be rebuilt when the language changes.
   var view = null;
@@ -126,8 +135,11 @@
     if (profileBox) profileBox.hidden = name !== 'profile';
   }
   function rerender(){
+    // Keep the panel open across a language change, so the language control does not close under the user.
+    var wasOpen = !panel.hidden;
     if (view === 'out') showSignedOut();
     else if (view) showSignedIn(view.user);
+    if (wasOpen) togglePanel(true);
   }
   // The page applies the saved language after this script runs, so rebuild on every change.
   document.addEventListener('uilang', rerender);
@@ -301,8 +313,14 @@
     document.body.classList.remove('signed-in'); document.body.classList.remove('verified-user'); window.archiveUser = null;
     clearSaved();
     if (feedback) feedback.style.display = '';
-    profile.style.display = 'none';
-    togglePanel(false);
+    profile.style.display = 'inline-flex';
+    profile.innerHTML = PROFILE_ICON;
+    profile.setAttribute('aria-label', tr('account'));
+    profile.title = tr('account');
+    togglePanel(openOnce);
+    openOnce = false;
+    panel.innerHTML = '';
+    if (note) { note.textContent = tr('errState'); panel.appendChild(note); }
     btn.style.display = '';
     btn.textContent = tr('signIn');
     btn.title = tr('signIn');
@@ -310,6 +328,8 @@
       var ret = window.location.href.split('#')[0];
       window.location.href = AUTH_BASE + '/auth/google/start?return=' + encodeURIComponent(ret);
     };
+    panel.appendChild(btn);
+    if (settingsBox) { settingsBox.hidden = false; panel.appendChild(settingsBox); }
   }
 
   // Student details, saved on the Worker per account. Nothing is fetched from IGNOU.
@@ -642,6 +662,7 @@
     sep.className = 'auth-menu-sep';
     menuBox.appendChild(sep);
     menuBox.appendChild(menuItem(tr('signOut'), ICON_POWER, false, signOutNow));
+    if (settingsBox) { settingsBox.hidden = false; menuBox.appendChild(settingsBox); }
     panel.appendChild(menuBox);
 
     // Profile view: back, the student details (with Edit details) and Delete my data. Sign out is in the menu.

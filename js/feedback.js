@@ -38,7 +38,6 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send;
-  var suggesting = false; // true while the dialog was opened from a "Suggest an edit" button
   var FB_TYPES = [['bug','Report a bug or error','fbTypeBug'], ['suggestion','Suggestion','fbTypeSuggestion'], ['query','Query','fbTypeQuery'], ['other','Others','fbTypeOther']];
   function txo(k, fb){ var v = tr(k); return (v && v !== k) ? v : fb; }
 
@@ -100,8 +99,8 @@
       note.textContent = txo('fbNeedType', 'Select a type of feedback before sending.');
       typeBox.focus(); return;
     }
-    if (!text || isTemplateOnly(text)) {
-      note.textContent = suggesting ? txo('fbNeedChange', 'Describe what should change before sending.') : tr('fbNeedMsg');
+    if (!text) {
+      note.textContent = tr('fbNeedMsg');
       msg.focus(); return;
     }
     send.disabled = true; note.textContent = tr('fbSending');
@@ -125,33 +124,16 @@
       });
   }
 
-  // The suggestion template (Section, labels) with nothing written under it does not count as a message.
-  function isTemplateOnly(text){
-    var rest = text.replace(/^Section:.*$/m, '').replace(/What should change:/, '').replace(/Official source( link)?( \(optional\))?:/, '').trim();
-    return !rest;
-  }
-  function openFb(type, prefill){
+  function openFb(type){
     if (!dlg) build();
-    // A normal open must not carry over an unfinished suggestion template.
-    if (!prefill && isTemplateOnly(msg.value)) msg.value = '';
     // Sign-in is optional: visitors who are not signed in can send, and may leave an email for a reply.
     var signedIn = !!(window.archiveUser && window.archiveUser.email);
     lblMail.hidden = signedIn; mailBox.hidden = signedIn;
     note.textContent = FB_KEY ? '' : tr('fbOff');
     send.disabled = !FB_KEY;
-    suggesting = !!prefill;
     typeBox.value = type || '';
-    if (prefill && !msg.value) msg.value = prefill;
     dlg.showModal();
     msg.focus();
   }
   btn.addEventListener('click', function(){ openFb(); });
-  // "Suggest an edit" buttons open the same dialog, set to Suggestion, with the section named.
-  document.querySelectorAll('[data-suggest]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var sec = b.getAttribute('data-suggest');
-      suggesting = true;
-      openFb('suggestion', 'Section: ' + sec + '\n\nWhat should change:\n\nOfficial source link (optional):\n');
-    });
-  });
 })();
