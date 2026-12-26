@@ -18,7 +18,9 @@
     e.preventDefault();
     e.stopPropagation();
     var url = location.origin + location.pathname + '#' + b.dataset.id;
-    var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Share'; }, 1500); };
+    var orig = b.innerHTML;
+    var tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>';
+    var done = function(){ b.innerHTML = tick; b.setAttribute('aria-label', 'Link copied'); setTimeout(function(){ b.innerHTML = orig; b.setAttribute('aria-label', 'Copy link to this question'); }, 1500); };
     Copy.text(url, done, function(){ window.prompt('Copy this link', url); });
   });
 })();

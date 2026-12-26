@@ -161,7 +161,7 @@
       "findCentreCity": "Find a centre by city",
       "fineprint": "An unofficial student guide, not run by IGNOU.",
       "privacyLink": "Privacy",
-      "menuTitle": "Menu", "menuOpen": "Open menu", "menuClose": "Close menu", "menuPages": "Pages", "menuTools": "Tools", "menuCommunities": "Communities",
+      "menuTitle": "Menu", "menuOpen": "Open menu", "menuClose": "Close menu", "menuPages": "Pages", "menuTools": "Tools", "menuCommunities": "Communities", "menuCommunity": "Community", "menuStudyGroups": "Study Groups", "menuContact": "Contact us", "menuLegal": "Legal", "menuPrivacyPolicy": "Privacy Policy", "menuTelegram": "Telegram", "menuEmail": "Email the archive", "menuTelegramChannel": "Telegram channel", "menuWhatsappChannel": "WhatsApp channel", "menuWhatsappGroup": "WhatsApp group (All India)", "menuWhatsappOdisha": "WhatsApp Odisha community", "menuTgArchive": "IGNOU Archive channel", "menuTgStudents": "IGNOU Archive Students Group", "menuWaArchive": "IGNOU Archive channel", "menuWaAllIndia": "IGNOU Archive group (All India students)", "menuWaOdisha": "IGNOU Odisha community", "menuWhatsapp": "WhatsApp",
       "fineProgramme": "IGNOU Archive is an unofficial student guide. Check the official IGNOU website for the authoritative list.",
       "catPrevPapers": "Previous year papers",
       "periodBefore": "Before 2024",

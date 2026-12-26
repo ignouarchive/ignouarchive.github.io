@@ -55,8 +55,6 @@
     cancel.textContent = tr('fbCancel');
     send.textContent = tr('fbSend');
     if (!FB_KEY) { note.textContent = tr('fbOff'); send.disabled = true; }
-    var contact = dlg && dlg.querySelector('.settings-contact');
-    if (contact) contact.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = tr(el.getAttribute('data-i18n')); });
   }
 
   function build(){
@@ -84,8 +82,6 @@
     form.appendChild(lblMail); form.appendChild(mailBox);
     form.appendChild(hp); form.appendChild(note); form.appendChild(acts);
     dlg.appendChild(head); dlg.appendChild(form);
-    var tpl = document.getElementById('contactTpl');
-    if (tpl) dlg.appendChild(tpl.content.cloneNode(true));
     document.body.appendChild(dlg);
 
     cancel.addEventListener('click', function(){ dlg.close(); });
