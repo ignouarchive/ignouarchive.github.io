@@ -161,6 +161,7 @@
       "findCentreCity": "Find a centre by city",
       "fineprint": "An unofficial student guide, not run by IGNOU.",
       "privacyLink": "Privacy",
+      "menuTitle": "Menu", "menuOpen": "Open menu", "menuClose": "Close menu", "menuPages": "Pages", "menuTools": "Tools", "menuCommunities": "Communities",
       "fineProgramme": "IGNOU Archive is an unofficial student guide. Check the official IGNOU website for the authoritative list.",
       "catPrevPapers": "Previous year papers",
       "periodBefore": "Before 2024",

@@ -944,6 +944,14 @@ main h2{font-size:1.5rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:-.
 .auth-panel .auth-btn:hover{border-color:var(--line-strong)}
 .auth-panel .auth-btn-primary{background:var(--fill,var(--green));color:var(--on-fill,var(--on-green));border-color:transparent}
 .auth-panel .auth-btn:disabled{opacity:.5;cursor:default}
+.auth-menu{display:grid;gap:.15rem;margin-top:.6rem}
+.auth-menu-item{display:flex;align-items:center;gap:.8rem;width:100%;min-height:44px;margin:0;padding:.6rem .75rem;border:0;border-radius:12px;background:transparent;color:var(--ink);font:500 .98rem/1.2 Figtree,system-ui,sans-serif;text-align:start;cursor:pointer}
+.auth-menu-item:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.auth-menu-item.is-selected{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+.auth-menu-item svg{flex:none}
+.auth-menu-sep{height:1px;margin:.45rem 0;background:var(--line)}
+.auth-panel .auth-back{display:inline-flex;align-items:center;min-height:36px;margin:0 0 .4rem;padding:0;border:0;background:transparent;color:var(--muted);font:500 .9rem/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.auth-panel .auth-back:hover{color:var(--ink)}
 .auth-confirm{margin-top:.6rem;font-size:.9rem}
 .auth-confirm p,.auth-err{margin:0 0 .5rem}
 .auth-err{color:var(--muted)}
@@ -1892,3 +1900,32 @@ header.top .hdr-tools{flex:none}
 #pyq > .recent-docs > h3,#assignments > .recent-docs > h3{margin:0 0 .7rem}
 /* Regional Centres: only Bhubaneswar and Rairangpur are shown for now. */
 .rc-card:has(> details.rc:not([data-rc="Bhubaneswar"]):not([data-rc="Rairangpur"])){display:none}
+
+/* ---- Header menu button and side drawer ---- */
+header.top .menu-btn{width:40px;height:40px;min-width:40px;border-radius:50%;border:0;padding:0;background:var(--well);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+header.top .menu-btn svg{width:18px;height:18px}
+header.top .menu-btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+@media (max-width:640px){header.top .menu-btn{width:38px;height:38px;min-width:38px}}
+
+.side-menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(84vw,20rem);max-width:none;height:100%;max-height:100%;padding:0;border:0;border-right:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);display:flex;flex-direction:column;box-sizing:border-box;box-shadow:4px 0 24px rgba(0,0,0,.18);overflow:hidden}
+.side-menu:not([open]){display:none}
+.side-menu::backdrop{background:rgba(0,0,0,.4)}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:calc(1rem + env(safe-area-inset-top,0px)) max(1rem,env(safe-area-inset-right,0px)) .75rem max(1rem,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.side-head h2{margin:0;font:600 1.05rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink)}
+.side-close{width:40px;height:40px;min-width:40px;border-radius:50%;border:0;padding:0;background:var(--well);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.side-close svg{width:18px;height:18px}
+.side-body{flex:1;overflow-y:auto;padding:.75rem max(.75rem,env(safe-area-inset-right,0px)) calc(1rem + env(safe-area-inset-bottom,0px)) max(.75rem,env(safe-area-inset-left,0px))}
+.side-sec{margin:.9rem .5rem .35rem;font:600 .8rem/1.3 Figtree,system-ui,sans-serif;color:var(--muted)}
+.side-sec:first-child{margin-top:.25rem}
+.side-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.15rem}
+.side-menu .side-item{display:flex;align-items:center;gap:.7rem;width:100%;min-height:44px;padding:.6rem .75rem;margin:0;box-sizing:border-box;border:0;border-radius:12px;background:transparent;color:var(--ink);font:500 .98rem/1.3 Figtree,system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.side-menu .side-item svg{width:20px;height:20px;flex:none}
+.side-menu .side-item:hover{background:var(--well)}
+.side-menu .side-item.is-current{background:var(--well);color:var(--brass);font-weight:600;box-shadow:inset 3px 0 0 var(--brass)}
+.side-menu .side-item:focus-visible,.side-close:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+/* The site sets nav{display:flex;flex-wrap:wrap} and nav a:hover underlines; the drawer is a plain list. */
+.side-menu .side-body{display:block;gap:0}
+.side-menu .side-sec{display:block;width:auto;flex:none;text-align:left}
+.side-menu .side-list{display:flex;flex-direction:column;width:100%}
+.side-menu .side-list li{display:block;margin:0;padding:0}
+.side-menu .side-item:hover{text-decoration:none}

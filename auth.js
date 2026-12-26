@@ -14,6 +14,7 @@
 
   var EN = {
     signIn: 'Sign in', signOut: 'Sign out', account: 'Account',
+    myProfile: 'My profile', back: 'Back',
     errState: 'The sign-in link expired. Please try again.',
     signOutAsk: 'Sign out of IGNOU Archive on this device?',
     cancel: 'Cancel', deleteData: 'Delete my data', deleteYes: 'Delete',
@@ -98,6 +99,7 @@
   function togglePanel(open){
     panel.hidden = !open;
     profile.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) showSub('menu');
   }
   profile.addEventListener('click', function(e){
     e.stopPropagation();
@@ -115,6 +117,14 @@
 
   // Which view is showing, so it can be rebuilt when the language changes.
   var view = null;
+  // Panel content when signed in: the menu, or the profile view opened from it.
+  var subView = 'menu';
+  var menuBox = null, profileBox = null;
+  function showSub(name){
+    subView = name;
+    if (menuBox) menuBox.hidden = name !== 'menu';
+    if (profileBox) profileBox.hidden = name !== 'profile';
+  }
   function rerender(){
     if (view === 'out') showSignedOut();
     else if (view) showSignedIn(view.user);
@@ -353,6 +363,33 @@
     return b;
   }
 
+  // Replace one node with another inside its own parent (the panel holds several containers now).
+  function swap(oldNode, newNode){
+    if (oldNode.parentNode) oldNode.parentNode.replaceChild(newNode, oldNode);
+  }
+
+  function signOutNow(){
+    if (!window.confirm(tr('signOutAsk'))) return;
+    store.del(TOKEN_KEY);
+    store.del(USER_KEY);
+    showSignedOut();
+  }
+
+  var ICON_USER = '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>';
+  var ICON_POWER = '<path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>';
+  function menuItem(label, icon, selected, onClick){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'auth-menu-item' + (selected ? ' is-selected' : '');
+    if (selected) b.setAttribute('aria-current', 'true');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + icon + '</svg>';
+    var t = document.createElement('span');
+    t.textContent = label;
+    b.appendChild(t);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
   function renderDetails(user, data){
     var box = document.createElement('div');
     box.style.cssText = 'margin-top:.8rem;font-size:.92rem';
@@ -471,7 +508,7 @@
     row.style.cssText = 'margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap';
     var save = button(tr('save'), true);
     var cancel = button(tr('cancel'), false);
-    cancel.addEventListener('click', function(){ panel.replaceChild(renderDetails(user, data), form); });
+    cancel.addEventListener('click', function(){ swap(form, renderDetails(user, data)); });
     row.appendChild(save);
     row.appendChild(cancel);
     form.appendChild(row);
@@ -524,7 +561,7 @@
       })
         .then(function(r){ if (!r.ok) throw new Error('save'); return r.json(); })
         .then(function(res){
-          panel.replaceChild(renderDetails(user, res.profile || {}), form);
+          swap(form, renderDetails(user, res.profile || {}));
         })
         .catch(function(){
           save.disabled = false;
@@ -532,7 +569,7 @@
         });
     });
 
-    panel.replaceChild(form, box);
+    swap(box, form);
   }
 
   function loadDetails(user, box){
@@ -542,14 +579,14 @@
       getCatalogue().catch(function(){ return null; })
     ])
       .then(function(res){
-        if (box.parentNode) panel.replaceChild(renderDetails(user, res[0].profile || {}), box);
+        swap(box, renderDetails(user, res[0].profile || {}));
       })
       .catch(function(){
         if (box.parentNode) {
           var err = document.createElement('div');
           err.style.cssText = 'margin-top:.8rem;font-size:.85rem;color:var(--muted,#555)';
           err.textContent = tr('loadErr');
-          panel.replaceChild(err, box);
+          swap(box, err);
         }
       });
   }
@@ -597,8 +634,24 @@
     panel.appendChild(who);
     panel.appendChild(mail);
 
+    // Menu: My profile (highlighted) and Sign out.
+    menuBox = document.createElement('div');
+    menuBox.className = 'auth-menu';
+    menuBox.appendChild(menuItem(tr('myProfile'), ICON_USER, true, function(){ showSub('profile'); }));
+    var sep = document.createElement('div');
+    sep.className = 'auth-menu-sep';
+    menuBox.appendChild(sep);
+    menuBox.appendChild(menuItem(tr('signOut'), ICON_POWER, false, signOutNow));
+    panel.appendChild(menuBox);
+
+    // Profile view: back, the student details (with Edit details) and Delete my data. Sign out is in the menu.
+    profileBox = document.createElement('div');
+    var back = button(tr('back'), false);
+    back.className = 'auth-back';
+    back.addEventListener('click', function(){ showSub('menu'); });
+    profileBox.appendChild(back);
     var box = renderDetails(user, null);
-    panel.appendChild(box);
+    profileBox.appendChild(box);
     loadDetails(user, box);
 
 
@@ -656,17 +709,12 @@
           err.textContent = tr('deleteErr');
         });
     });
-    panel.appendChild(del);
-    panel.appendChild(delBox);
+    profileBox.appendChild(del);
+    profileBox.appendChild(delBox);
 
-    var out = button(tr('signOut'), false);
-    out.addEventListener('click', function(){
-      if (!window.confirm(tr('signOutAsk'))) return;
-      store.del(TOKEN_KEY);
-      store.del(USER_KEY);
-      showSignedOut();
-    });
-    panel.appendChild(out);
+    panel.appendChild(profileBox);
+
+    showSub(subView);
   }
 
   // Returning visitor: show the cached account straight away, then confirm it with the Worker.
