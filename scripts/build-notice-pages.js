@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Writes one small page per notice into notice/<id>.html, so a shared notice link shows the notice
 // in link previews (crawlers do not run scripts, so the ?item= address alone shows the homepage tags).
-// Each page carries the notice's own title and description, and forwards visitors to the notice on the homepage.
+// Each page carries the notice's own title and description, and forwards visitors to the notice with a script.
+// No og:url, canonical or meta refresh: preview fetchers follow them and would show another page's tags.
 // IDs follow js/notices.js: "n-" + slug(date + title), with "-2", "-3"... for repeats, numbered after sorting by date (newest first).
 // Usage: node scripts/build-notice-pages.js          (write; removes stale notice pages)
 //        node scripts/build-notice-pages.js --check  (exit 1 if pages are out of date)
@@ -11,7 +12,6 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const outDir = path.join(root, 'notice');
-const SITE = 'https://archive.letsprepare.in';          // canonical domain (the same files are also served at ignouarchive.github.io)
 const IMAGE_SITE = 'https://ignouarchive.github.io';   // preview image host
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'notices.json'), 'utf8'));
 
@@ -37,7 +37,6 @@ for (const n of all) {
   const when = n.date ? ' (' + n.date + ')' : '';
   const desc = clip([n.rc ? 'RC ' + n.rc + '.' : '', n.text || title].filter(Boolean).join(' '), 200) || title;
   const home = '../?item=' + encodeURIComponent(id) + '#notices';
-  const url = SITE + '/notice/' + id + '.html';
   pages[id + '.html'] = `<!doctype html>
 <html lang="en">
 <head>
@@ -45,18 +44,15 @@ for (const n of all) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}${esc(when)} · IGNOU Archive</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${esc(url)}">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="IGNOU Archive">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${IMAGE_SITE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=${esc(home)}">
 </head>
 <body>
 <p><a href="${esc(home)}">${esc(title)}${esc(when)}: open this notice on IGNOU Archive</a></p>
