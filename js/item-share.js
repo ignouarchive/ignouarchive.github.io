@@ -43,6 +43,11 @@
     return location.origin + location.pathname + (parts.length ? '?' + parts.join('&') : '') + '#' + hash;
   }
 
+  // A notice's own page (notice/<id>.html, built by scripts/build-notice-pages.js), so link previews show the notice.
+  function noticeLink(id){
+    return location.origin + location.pathname.replace(/[^\/]*$/, '') + 'notice/' + encodeURIComponent(id) + '.html';
+  }
+
   function slug(s){
     return String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
@@ -121,7 +126,7 @@
   addCentreButtons();
 
   watch('#noticesList', 'li.notice', function(li){
-    return li.getAttribute('data-item') ? link({ item: li.getAttribute('data-item') }, 'notices') : null;
+    return li.getAttribute('data-item') ? noticeLink(li.getAttribute('data-item')) : null;
   });
   watch('#pres', 'li[data-paper]', function(li){
     var d = li.closest('details.pyq-course');
