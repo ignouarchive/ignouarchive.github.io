@@ -41,18 +41,31 @@ const BLOCK_RE = /^Block\s*-?\s*(\d+)\b/i;
 const UNIT_RE = /^Unit\s*-?\s*(\d+)\b/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const ENT = {
+  nbsp: ' ',
+  quot: '"',
+  apos: "'",
+  lsquo: '\u2018',
+  rsquo: '\u2019',
+  ldquo: '\u201c',
+  rdquo: '\u201d',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+};
+
 function decode(s) {
-  return s
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;|&apos;/g, "'")
-    .replace(/&lsquo;|&rsquo;/g, '\u2019')
-    .replace(/&ldquo;|&rdquo;/g, '"')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>');
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] === '#') {
+      const n = e[1] === 'x' || e[1] === 'X'
+        ? parseInt(e.slice(2), 16)
+        : parseInt(e.slice(1), 10);
+      return Number.isFinite(n) && n >= 0 && n <= 0x10ffff
+        ? String.fromCodePoint(n)
+        : m;
+    }
+    return ENT[e.toLowerCase()] ?? m;
+  });
 }
 
 // Every link on the page that points at a handle, with its visible text.
