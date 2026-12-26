@@ -639,7 +639,7 @@ section{padding:clamp(3rem,7vw,5rem) 0 0;scroll-margin-top:1rem}
 .desk-wrap > .item-share{top:.3rem}
 #noticesList.notice-only li.notice:not(.notice-focus){display:none}
 #noticesList.notice-only li.tl-day:not(:has(.notice-focus)){display:none}
-.notice-all{display:block;margin:0 0 .75rem;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;cursor:pointer}
+.notice-all{display:block;margin:1rem 0 .75rem;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;cursor:pointer}
 .rc-all{display:block;margin:0 0 .75rem;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;cursor:pointer}
 #helpdesk .desk-all{margin:.75rem 0 0;font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;cursor:pointer}
 
