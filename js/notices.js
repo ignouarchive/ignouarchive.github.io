@@ -35,8 +35,10 @@
       if (!n.rc) return true;
       return v === 'both' ? (n.rc === 'Bhubaneswar' || n.rc === 'Rairangpur') : n.rc === v;
     }
+    function hasCentre(s){ return !!s.centre; }
     function centreOk(n, cv){
-      if (!cv || !(n.sessions && n.sessions.length)) return true;
+      // Rows with no study centre (a timetable) apply to every centre.
+      if (!cv || !(n.sessions && n.sessions.some(hasCentre))) return true;
       return n.sessions.some(function(s){ return s.centre === cv; });
     }
     function progOk(n, pr){
@@ -71,12 +73,14 @@
       if (n.text) li.appendChild(el('p', 'notice-text', n.text));
       if (n.sessions && n.sessions.length) {
         var ul = el('ul', 'notice-sessions');
-        n.sessions.filter(function(s){ return !cv || s.centre === cv; }).forEach(function(s){ ul.appendChild(sessionRow(s)); });
+        n.sessions.filter(function(s){ return !cv || !s.centre || s.centre === cv; }).forEach(function(s){ ul.appendChild(sessionRow(s)); });
         li.appendChild(ul);
-        var info = el('p', 'notice-info');
-        info.appendChild(el('span', 'notice-info-icon', 'i'));
-        info.appendChild(document.createTextNode(' Students are requested to join on the link of their study centre only.'));
-        li.appendChild(info);
+        if (n.sessions.some(hasCentre)) {
+          var info = el('p', 'notice-info');
+          info.appendChild(el('span', 'notice-info-icon', 'i'));
+          info.appendChild(document.createTextNode(' Students are requested to join on the link of their study centre only.'));
+          li.appendChild(info);
+        }
       }
       if (safe(n.link)) li.appendChild(link(n.link, n.linkLabel || 'Open link'));
       return li;

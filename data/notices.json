@@ -206,6 +206,91 @@
       "programmes": [
         "MAEDU"
       ]
+    },
+    {
+      "category": "Grievance meeting",
+      "rc": "Bhubaneswar",
+      "date": "2026-12-27",
+      "title": "Online Grievance Redressal Meeting",
+      "text": "Sunday, 27 December 2026.",
+      "sessions": [
+        {
+          "time": "10:30 AM",
+          "centre": "2135",
+          "link": "https://meet.google.com/ssf-gtuz-tou"
+        },
+        {
+          "time": "11:00 AM",
+          "centre": "21209",
+          "link": "https://meet.google.com/ahs-uyuv-cut"
+        },
+        {
+          "time": "12:00 PM",
+          "centre": "2119",
+          "link": "https://meet.google.com/gpd-gtqp-vnj"
+        },
+        {
+          "time": "03:00 PM",
+          "centre": "2111",
+          "link": "https://calendar.app.google/1ZBdMrkAZ6rDK1Av7"
+        },
+        {
+          "time": "03:00 PM",
+          "centre": "2121",
+          "link": "https://meet.google.com/afb-gskw-rvq"
+        },
+        {
+          "time": "03:00 PM",
+          "centre": "21242",
+          "link": "https://calendar.app.google/LPGV5E51q5YxzW1L8"
+        },
+        {
+          "time": "03:30 PM",
+          "centre": "21198",
+          "link": "https://meet.google.com/fkt-yitk-opn"
+        },
+        {
+          "time": "04:00 PM",
+          "centre": "2100",
+          "link": "https://meet.google.com/gsn-hswk-xuj"
+        },
+        {
+          "time": "05:00 PM",
+          "centre": "2112",
+          "link": "https://meet.google.com/vrg-xjsy-iou"
+        }
+      ]
+    },
+    {
+      "category": "Counselling session",
+      "rc": "Bhubaneswar",
+      "date": "2027-01-04",
+      "title": "BLIE 227 counselling, 4 to 10 January 2027",
+      "text": "All four sessions are mandatory for the BLIE 227 practical examinations. Offline venue: IGNOU RC SC 2100, 3rd Floor, IGNOU Regional Centre, C-1, Institutional Area, Bhubaneswar - 751013.",
+      "sessions": [
+        {
+          "time": "4 Jan",
+          "name": "5:30–7:30 PM, online",
+          "link": "https://meet.google.com/dzw-motd-jyt"
+        },
+        {
+          "time": "5 Jan",
+          "name": "6:30–8:30 PM, online",
+          "link": "https://meet.google.com/dzw-motd-jyt"
+        },
+        {
+          "time": "9 Jan",
+          "name": "10 AM–12 noon and 2–4 PM, offline"
+        },
+        {
+          "time": "10 Jan",
+          "name": "10 AM–12 noon and 2–4 PM, offline"
+        }
+      ],
+      "programmes": [
+        "BLIS",
+        "BLISOL"
+      ]
     }
   ]
 }
