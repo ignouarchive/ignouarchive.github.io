@@ -1307,7 +1307,7 @@ header.top nav.tabs2 .tab::before{display:none}
 
 /* Phone: one header row, and a fixed bottom bar with icons (as in the mockup) */
 @media (max-width:640px){
-  body{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px))}
+  body::after{content:"";display:block;height:calc(4.5rem + env(safe-area-inset-bottom,0px))}
   header.top .brand{font-size:1.35rem}
   header.top .bar{gap:.5rem}
   header.top .hdr-tools{gap:.4rem}
@@ -1639,7 +1639,7 @@ header.top nav.tabs2{scroll-snap-type:none}
 .item-flash{outline:2px solid currentColor;outline-offset:3px;border-radius:6px;transition:outline-color .6s}
 
 /* Find tab: search stays visible while scrolling; latest notices block under it. */
-#courses > .search{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:.5rem}
+#courses > .search{position:sticky;top:0;z-index:5;background:var(--paper,#fff);padding-block:.5rem}
 .latest-notices{margin:.75rem 0 1rem;padding:.75rem 0 0;border-top:1px solid var(--line)}
 .latest-h{margin:0 0 .4rem;font:600 .95rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
 .latest-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
@@ -1895,7 +1895,7 @@ header.top .menu-btn svg{width:18px;height:18px}
 header.top .menu-btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media (max-width:640px){header.top .menu-btn{width:38px;height:38px;min-width:38px}}
 
-.side-menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(84vw,20rem);max-width:none;height:100%;max-height:100%;padding:0;border:0;border-right:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);display:flex;flex-direction:column;box-sizing:border-box;box-shadow:4px 0 24px rgba(0,0,0,.18);overflow:hidden}
+.side-menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(84vw,20rem);max-width:none;height:100%;max-height:100%;padding:0;border:0;border-right:1px solid var(--line);background:var(--paper,#fff);color:var(--ink);display:flex;flex-direction:column;box-sizing:border-box;box-shadow:4px 0 24px rgba(0,0,0,.18);overflow:hidden}
 .side-menu:not([open]){display:none}
 .side-menu::backdrop{background:rgba(0,0,0,.4)}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:calc(1rem + env(safe-area-inset-top,0px)) max(1rem,env(safe-area-inset-right,0px)) .75rem max(1rem,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
@@ -1964,7 +1964,6 @@ main.wrap > p:has(> a[href="../index.html"]) > a{text-underline-offset:.2em}
 @media (max-width:640px){
   header.top nav.tabs2,header.top .edge{transition:transform .25s ease}
   html.bottom-hidden header.top nav.tabs2,html.bottom-hidden header.top .edge{transform:translateY(120%)}
-  html.bottom-hidden body{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 @media (prefers-reduced-motion:reduce){header.top nav.tabs2,header.top .edge{transition:none}}
 
