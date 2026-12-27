@@ -158,6 +158,12 @@ for (const [id, body] of Object.entries(slots)) {
   next = next.replace(re, () => '<div id="' + id + '"><!--partial:' + id + '-->\n' + body + '<!--/partial:' + id + '--></div>');
 }
 
+// The Contacts state picker lists every state in regional-centres.json, in the same order as the state sections.
+const stateOptions = centresData.states.map((s) => `        <option>${esc(s.name)}</option>`).join('\n');
+const stateSelect = /(<select id="state">\n        <option value="" data-i18n="selState">Select state<\/option>\n)[\s\S]*?(\n      <\/select>)/;
+if (!stateSelect.test(next)) throw new Error('state picker not found in index.html');
+next = next.replace(stateSelect, (m, head, tail) => head + stateOptions + tail);
+
 let partialsOut = true;
 for (const [rel, body] of Object.entries(partials)) {
   const file = path.join(root, rel);

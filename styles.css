@@ -1397,6 +1397,8 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
 #res li a:hover,#res li a:focus-visible{background:var(--m3-state-hover)}
 #cres ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 #cres .centre-row{margin:0;padding:12px 16px;border:0;border-radius:16px;background:var(--well)}
+#cres .centre-row.has-share{padding-inline-end:3rem}
+#cres .centre-row > .item-share{top:.6rem;right:.6rem;opacity:.75}
 #pres details.pyq-course{margin:0 0 4px;border:0;border-radius:16px;background:var(--well);overflow:hidden}
 #pres details.pyq-course > summary{min-height:56px;padding:12px 16px;display:flex;align-items:center;font:500 1rem/1.4 Figtree,system-ui,sans-serif;color:var(--ink);border:0;background:transparent}
 /* Hover applies only where a pointer can hover. On touch screens a tap leaves :hover stuck on the last row, so the tapped row stays highlighted; :active gives the touch feedback instead. */
@@ -1886,8 +1888,6 @@ header.top .hdr-tools{flex:none}
 
 /* Recently viewed heading on Papers and Assignments: clear space between the heading and the first item card. */
 #pyq > .recent-docs > h3,#assignments > .recent-docs > h3{margin:0 0 .7rem}
-/* Regional Centres: only Bhubaneswar and Rairangpur are shown for now. */
-.rc-card:has(> details.rc:not([data-rc="Bhubaneswar"]):not([data-rc="Rairangpur"])){display:none}
 
 /* ---- Header menu button and side drawer ---- */
 header.top .menu-btn{width:40px;height:40px;min-width:40px;border-radius:50%;border:0;padding:0;background:var(--well);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}

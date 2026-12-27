@@ -48,6 +48,7 @@
 
   function row(c){
     var li = el('li', 'centre-row');
+    li.dataset.term = c.city;
     var head = el('div', 'centre-head');
     head.appendChild(el('b', '', c.city));
     if (c.code) head.appendChild(el('span', 'centre-code', 'Code ' + c.code));
@@ -86,6 +87,7 @@
 
   function placeRow(name, pin, stateName){
     var li = el('li', 'centre-row');
+    li.dataset.term = name;
     var head = el('div', 'centre-head');
     head.appendChild(el('b', '', name));
     head.appendChild(el('span', 'centre-code', 'PIN ' + pin));
@@ -103,6 +105,7 @@
   // Study centres (Bhubaneswar list): matched by name or by the text of their address line.
   function studyRow(c, rc){
     var li = el('li', 'centre-row');
+    li.dataset.term = c.name;
     var head = el('div', 'centre-head');
     head.appendChild(el('b', '', c.name));
     head.appendChild(el('span', 'centre-code', 'Study Centre ' + c.code));
@@ -162,6 +165,10 @@
       shownPlaces.forEach(function(p){ ul.appendChild(placeRow(p.name, p.pin, p.state)); });
       var shownStudy = studyHits.slice(0, 40);
       shownStudy.forEach(function(c){ ul.appendChild(studyRow(c, studies.rc)); });
+      // Each result gets a copy-link button; the link reopens this tab with the same search typed in (?cq=).
+      if (window.ItemShare) ul.querySelectorAll(':scope > li.centre-row').forEach(function(li){
+        ItemShare.attach(li, ItemShare.link({ cq: li.dataset.term }, 'contacts'));
+      });
       if (hits.length || shownPlaces.length || shownStudy.length) out.appendChild(ul);
       else out.appendChild(el('p', 'muted', 'No centre matches that city.'));
       if (placeHits.length > shownPlaces.length) out.appendChild(el('p', 'muted', 'Showing ' + shownPlaces.length + ' of ' + placeHits.length + ' places. Type more of the name to narrow it.'));
@@ -174,4 +181,8 @@
 
   var timer = null;
   box.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(render, 150); });
+
+  // A shared result link (?cq=<name>#contacts) fills in the search and shows its results.
+  var sharedCq = new URLSearchParams(location.search).get('cq');
+  if (sharedCq && location.hash === '#contacts') { box.value = sharedCq; render(); }
 })();

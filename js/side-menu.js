@@ -32,8 +32,9 @@
     if (el) el.addEventListener('click', function(){ skipFocus = true; dlg.close(); });
   });
 
-  // Links to a panel on this page (#contacts, #notices): close the drawer and let focus go to the panel.
-  dlg.querySelectorAll('a[href^="#"]').forEach(function(a){
+  // Any link in the drawer closes it: panels on this page (#contacts, #notices), pages, other sites, Telegram, WhatsApp, mail.
+  // Focus is not pulled back to the header, since the link takes the reader somewhere else (or into a new tab).
+  dlg.querySelectorAll('a[href]').forEach(function(a){
     a.addEventListener('click', function(){ skipFocus = true; dlg.close(); });
   });
 
