@@ -5,6 +5,8 @@
   var ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
   var status = document.getElementById('shareStatus');
 
+  function withLang(url){ return (window.UI && UI.withLang) ? UI.withLang(url) : url; }
+
   // Needs js/copy.js to load first.
   function copy(url){
     Copy.text(url,
@@ -40,12 +42,12 @@
     Object.keys(params).forEach(function(k){
       if (params[k]) parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
     });
-    return location.origin + location.pathname + (parts.length ? '?' + parts.join('&') : '') + '#' + hash;
+    return withLang(location.origin + location.pathname + (parts.length ? '?' + parts.join('&') : '') + '#' + hash);
   }
 
   // A notice's own page (notice/<id>.html, built by scripts/build-notice-pages.js), so link previews show the notice.
   function noticeLink(id){
-    return location.origin + location.pathname.replace(/[^\/]*$/, '') + 'notice/' + encodeURIComponent(id) + '.html';
+    return withLang(location.origin + location.pathname.replace(/[^\/]*$/, '') + 'notice/' + encodeURIComponent(id) + '.html');
   }
 
   function slug(s){

@@ -12,15 +12,34 @@
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
 
+  // The question and its answer as plain text: list items get a bullet, blocks get a line break.
+  function plainText(item){
+    var out = [];
+    (function walk(n){
+      if (n.nodeType === 3) { out.push(n.nodeValue); return; }
+      if (n.nodeType !== 1 || n.tagName === 'BUTTON' || n.tagName === 'SVG') return;
+      if (n.tagName === 'LI') out.push('\n- ');
+      else if (/^(P|DIV|H\d|UL|OL|BR|TABLE|TR|SUMMARY)$/.test(n.tagName)) out.push('\n');
+      for (var i = 0; i < n.childNodes.length; i++) walk(n.childNodes[i]);
+      if (/^(P|DIV|H\d|UL|OL|TR|SUMMARY)$/.test(n.tagName)) out.push('\n');
+    })(item);
+    return out.join('').replace(/[ \t\r]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function withLang(url){ return (window.UI && UI.withLang) ? UI.withLang(url) : url; }
+
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.faq-share');
     if (!b) return;
     e.preventDefault();
     e.stopPropagation();
-    var url = location.origin + location.pathname + '#' + b.dataset.id;
+    var url = withLang(location.origin + location.pathname + '#' + b.dataset.id);
+    // A question copies its question and answer as text, then the link; other items (calendar headings) copy the link only.
+    var item = b.closest('details.faq-q');
+    var text = item ? plainText(item) + '\n\n' + url : url;
     var orig = b.innerHTML;
     var tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>';
     var done = function(){ b.innerHTML = tick; b.setAttribute('aria-label', 'Link copied'); setTimeout(function(){ b.innerHTML = orig; b.setAttribute('aria-label', 'Copy link to this question'); }, 1500); };
-    Copy.text(url, done, function(){ window.prompt('Copy this link', url); });
+    Copy.text(text, done, function(){ window.prompt('Copy this', text); });
   });
 })();

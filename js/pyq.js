@@ -12,6 +12,23 @@
   }
   pres.addEventListener('toggle', function(e){ var d=e.target; if(d && d.classList && d.classList.contains('pyq-course') && d.open) fillPaper(d); }, true);
   var TOTAL=0;
+  // Level view: ?level=<slug>#pyq shows one level of the list. Its programme cards open their own pages (papers/).
+  var LEVEL_SLUG=['bachelors','masters','pg-diploma','pg-certificate','diploma','certificate','other'];
+  function levelFromUrl(){ var i=LEVEL_SLUG.indexOf(new URLSearchParams(location.search).get('level')); return i<0 ? null : i; }
+  var levelView=levelFromUrl();
+  function setLevel(i){
+    try{ var u=new URL(location.href); if(i===null) u.searchParams.delete('level'); else u.searchParams.set('level', LEVEL_SLUG[i]); history.pushState(history.state,'',u); }catch(e){ /* address bar unavailable */ }
+    levelView=i; if(DATA) renderPyq();
+  }
+  // The programme page path, as scripts/build-paper-programme-pages.js names it.
+  function paperSlug(code){ return String(code).replace(/[^A-Za-z0-9-]+/g, '_'); }
+  pres.addEventListener('click', function(e){
+    var a=e.target.closest && e.target.closest('a.lvl-card[data-level], a[data-level-back]');
+    if(!a) return;
+    e.preventDefault();
+    setLevel(a.hasAttribute('data-level-back') ? null : LEVEL_SLUG.indexOf(a.getAttribute('data-level')));
+  });
+  window.addEventListener('popstate', function(){ if(location.hash==='#pyq' && DATA){ levelView=levelFromUrl(); renderPyq(); } });
   function tx(k){ try { var v=window.UI && window.UI.t(k); return v; } catch(e){ return null; } }
   var pcount=document.getElementById('pcount'), pnote=document.getElementById('pnote');
   var pprog=document.getElementById('pprog'), psess=document.getElementById('psess');
@@ -323,21 +340,28 @@
       if(li===6 && LEVEL_BY_TEXT.hasOwnProperty(groupTitle(grp))) li=LEVEL_BY_TEXT[groupTitle(grp)];
       buckets[li].push(grp);
     });
-    var open=w.length?' open':'';
-    var html='';
+    if(levelView===null){
+      // No level chosen: one card per level, each opening that level in this tab.
+      var cards='';
+      buckets.forEach(function(list, li){
+        if(!list.length) return;
+        var lp=0;
+        list.forEach(function(grp){ byProg[grp].forEach(function(c){ lp+=groups[c].length; }); });
+        cards+='<a class="lvl-card" href="?level='+LEVEL_SLUG[li]+'#pyq" data-level="'+LEVEL_SLUG[li]+'"><span>'+esc(LVL[li])+'</span><small>'+list.length+' programmes, '+lp+' papers</small></a>';
+      });
+      pres.innerHTML=cards;
+      return;
+    }
+    var html='<p class="pyq-back"><a href="?#pyq" data-level-back>← Back to Question papers</a></p>';
     buckets.forEach(function(list, li){
-      if(!list.length) return;
+      if(!list.length || li!==levelView) return;
       var lvlPapers=0;
       list.forEach(function(grp){ byProg[grp].forEach(function(c){ lvlPapers+=groups[c].length; }); });
-      html+='<details class="pyq-lvl"'+open+'><summary class="pyq-level">'+esc(LVL[li])+' <span class="pyq-n">('+list.length+' programmes, '+lvlPapers+' papers)</span></summary>';
+      html+='<details class="pyq-lvl" open><summary class="pyq-level">'+esc(LVL[li])+' <span class="pyq-n">('+list.length+' programmes, '+lvlPapers+' papers)</span></summary>';
       list.forEach(function(grp){
         var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
-        html+='<details class="pyq-grp"'+open+'><summary class="pyq-prog">'+esc(groupTitle(grp))+' <span class="pyq-n">('+papers+')</span></summary>';
-        byProg[grp].sort(function(a,b){ return (SearchRank.pos(a, phrase) - SearchRank.pos(b, phrase)) || collate.compare(a,b); }).forEach(function(c){
-          // The paper links are built when the paper is opened (see fillPaper), so the page has far fewer nodes.
-          html+=courseRow(c);
-        });
-        html+='</details>';
+        // Programme card: its own page, opened in this tab.
+        html+='<a class="lvl-card" href="papers/'+paperSlug(codeOf[grp])+'.html"><span>'+esc(groupTitle(grp))+'</span><small>'+papers+(papers===1?' paper':' papers')+'</small></a>';
       });
       html+='</details>';
     });

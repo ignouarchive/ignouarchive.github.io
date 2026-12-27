@@ -353,6 +353,7 @@
   }
 
   var LEVEL = ["Bachelor's Programmes", "Master's Programmes", "PG Diploma Programmes", "PG Certificate Programmes", "Diploma Programmes", "Certificate Programmes"];
+  var LEVEL_PAGE = { "Bachelor's Programmes": "level-bachelors", "Master's Programmes": "level-masters", "PG Diploma Programmes": "level-pg-diploma", "PG Certificate Programmes": "level-pg-certificate", "Diploma Programmes": "level-diploma", "Certificate Programmes": "level-certificate" };
   function rank(g){ var i = LEVEL.indexOf(g); return i === -1 ? 99 : i; }
   function levelLabel(g){ var i = LEVEL.indexOf(g); var names = UI.t('levels'); return (i === -1 || !names) ? g : names[i]; }
   function renderProgPages(){
@@ -369,6 +370,18 @@
       return;
     }
     order.sort(function(a, b){ return rank(a) - rank(b); });
+    var linkCards = !term && order.every(function(g){ return LEVEL_PAGE.hasOwnProperty(g); });
+    if (linkCards){
+      // Without a search, each level card opens its own page in this tab (see scripts/build-programme-pages.js).
+      order.forEach(function(g){
+        var card = elClass('a', 'lvl-card', '');
+        card.href = 'programmes/' + LEVEL_PAGE[g] + '.html';
+        card.appendChild(elClass('span', '', levelLabel(g)));
+        card.appendChild(elClass('small', '', UI.t('pagesN')(groups[g].length)));
+        progBox.appendChild(card);
+      });
+      return;
+    }
     order.forEach(function(g){
       var box = elClass('details', 'pgrp');
       if (term) box.open = true;

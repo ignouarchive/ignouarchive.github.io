@@ -5,6 +5,7 @@
   var FIXED={light:'light',dark:'dark',ledger:'dark',amoled:'dark',latte:'light',mocha:'dark',tokyo:'dark',nord:'dark',gruvbox:'dark',rose:'dark',solar:'light',sakura:'light',ocean:'dark',lavender:'dark',sandstone:'light',forest:'dark',greenapple:'dark',midnight:'dark',strawberry:'dark',tako:'dark',teal:'dark',tidal:'dark',yinyang:'dark',yotsuba:'dark',mono:'dark'};
   try{
     var sp=localStorage.getItem('palette'), sl=localStorage.getItem('lang');
+    var ul=new URLSearchParams(location.search).get('lang'); if(ul && /^(bn|en|gu|hi|kn|ml|mr|or|pa|ta|te|ur)$/.test(ul)) sl=ul;
     document.documentElement.setAttribute('data-palette', normPal(sp));
     document.documentElement.setAttribute('data-mode', FIXED[normPal(sp)]||'dark');
     if(sl){document.documentElement.lang=sl;document.documentElement.dir=(sl==='ur')?'rtl':'ltr';}
@@ -277,7 +278,9 @@
     });
   }
   function fill(sel,list){ if(!sel) return; list.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];sel.appendChild(o);}); }
-  window.UI={t:t,lang:lang};
+  // A share link carries the language as ?lang=<code>; English is the default, so it adds nothing.
+  function withLang(url){ var l=lang(); if(!isLang(l) || l==='en') return url; var u=new URL(url, location.href); u.searchParams.set('lang', l); return u.toString(); }
+  window.UI={t:t,lang:lang,withLang:withLang};
   // The quick links arrive after load (js/partials.js); translate them once they are in place.
   document.addEventListener('partials-ready',function(){ applyLang(lang()); });
   document.addEventListener('DOMContentLoaded',function(){
@@ -297,7 +300,9 @@
       sheet.addEventListener('click',function(e){ if(e.target===sheet) sheet.close(); });
     }
     document.querySelectorAll('[data-mode-set]').forEach(function(b){ b.addEventListener('click',function(){ applyMode(b.dataset.modeSet,true); }); });
-    var saved=store.get('lang');
+    // A ?lang= link opens in that language for this visit; it does not replace the viewer's saved choice.
+    var fromLink=new URLSearchParams(location.search).get('lang');
+    var saved=isLang(fromLink)?fromLink:store.get('lang');
     var nav=(navigator.language||'en').slice(0,2);
     applyLang(saved||(isLang(nav)?nav:'en'));
     if(ls) ls.addEventListener('change',function(){applyLang(ls.value); store.set('lang',ls.value);});

@@ -1994,3 +1994,16 @@ header.top .auth-panel .settings-body{display:grid;grid-template-columns:1fr 1fr
 header.top .auth-panel .settings-body .theme{height:2rem;font-size:.78rem!important;padding:0 .4rem}
 header.top .auth-panel .settings-body .ctl{gap:.1rem;font-size:.72rem}
 header.top .auth-panel .settings-body .ctl select{height:2rem;font-size:.78rem!important;padding:0 .35rem!important}
+
+/* Assignments: level cards on the "Programme pages" list link to their own page in the same tab. */
+#assignments #aprogbox a.lvl-card{display:block;position:relative;margin:0 0 .25rem;padding:14px 48px 10px 12px;border-left:4px solid var(--brass);border-radius:16px;font:700 1.15rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);text-decoration:none}
+#assignments #aprogbox a.lvl-card:hover{background:var(--m3-state-hover)}
+#assignments #aprogbox a.lvl-card small{display:block;margin-top:.2rem;font:400 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted)}
+#assignments #aprogbox a.lvl-card::after{content:"\203A";position:absolute;right:16px;top:50%;margin-top:-.75em;font-size:1.5rem;line-height:1;color:var(--muted)}
+
+/* Question papers: level cards open that level in this tab; a back link returns to the cards. */
+#pyq #pres a.lvl-card{display:block;position:relative;margin:0 0 .25rem;padding:14px 48px 10px 12px;border-left:4px solid var(--brass);border-radius:16px;font:700 1.15rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink);text-decoration:none}
+#pyq #pres a.lvl-card:hover{background:var(--m3-state-hover)}
+#pyq #pres a.lvl-card small{display:block;margin-top:.2rem;font:400 .875rem/1.4 Figtree,system-ui,sans-serif;color:var(--muted)}
+#pyq #pres a.lvl-card::after{content:"\203A";position:absolute;right:16px;top:50%;margin-top:-.75em;font-size:1.5rem;line-height:1;color:var(--muted)}
+#pyq .pyq-back{margin:.2rem 0 .8rem}

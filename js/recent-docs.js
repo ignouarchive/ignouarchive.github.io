@@ -8,7 +8,7 @@
     try {
       var v = JSON.parse(localStorage.getItem(KEY) || '[]');
       if (!Array.isArray(v)) return [];
-      return v.filter(function (x) { return x && typeof x.url === 'string' && /^https?:\/\//.test(x.url); })
+      return v.filter(function (x) { return x && typeof x.url === 'string' && /^https?:\/\//.test(x.url) && /ignou\.ac\.in\//.test(x.url); })
         .map(function (x) { return { url: x.url, code: String(x.code || '').slice(0, 40), title: String(x.title || '').slice(0, 160), kind: String(x.kind || '') }; });
     } catch (e) { return []; }
   }
@@ -94,7 +94,8 @@
 
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('#pres a[href], #ares a[href]') : null;
-    if (!a || !/^https?:\/\//.test(a.href)) return;
+    // Only links written as full addresses count: the level and programme cards are relative (?level=...) and are not papers.
+    if (!a || !/^https?:\/\//.test(a.getAttribute('href') || '')) return;
     var kind = a.closest('#pres') ? 'pyq' : 'assign';
     var code = a.querySelector('b') ? a.querySelector('b').textContent.trim() : '';
     var title = a.textContent.replace(/\s+/g, ' ').trim();

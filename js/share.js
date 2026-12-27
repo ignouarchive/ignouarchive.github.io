@@ -6,7 +6,7 @@
   if (!btn || !status) return;
 
   btn.addEventListener('click', function(){
-    var url = location.href;
+    var url = (window.UI && UI.withLang) ? UI.withLang(location.href) : location.href;
     if (navigator.share) {
       navigator.share({ title: document.title, url: url }).then(function(){ Copy.announce(status, ''); }, function(){ /* cancelled */ });
       return;
