@@ -114,8 +114,65 @@ fs.mkdirSync(outDir, { recursive: true });
 const keys = Object.keys(byProg);
 const wanted = new Set(keys.map((k) => slugOf(codeOf[k]) + '.html'));
 if (wanted.size !== keys.length) throw new Error('two programmes share a file name');
+LEVEL_SLUG.forEach((sl) => wanted.add('level-' + sl + '.html'));
 for (const f of fs.readdirSync(outDir)) if (f.endsWith('.html') && !wanted.has(f)) fs.unlinkSync(path.join(outDir, f));
 keys.forEach((k) => fs.writeFileSync(path.join(outDir, slugOf(codeOf[k]) + '.html'), page(k), 'utf8'));
+
+// One page per level: its programmes in the Question papers order, each opening its own page in a new tab.
+const levelBuckets = LEVEL_SLUG.map(() => []);
+keys.forEach((k) => levelBuckets[levelOf(k)].push(k));
+const sortProgs = (a, b) => (a.indexOf('C:') === 0) - (b.indexOf('C:') === 0) || collate.compare(ctx.groupTitle(a), ctx.groupTitle(b));
+function levelPage(li) {
+  const list = levelBuckets[li].slice().sort(sortProgs);
+  const title = LEVEL_EN[li];
+  const canon = `https://archive.letsprepare.in/papers/level-${LEVEL_SLUG[li]}.html`;
+  const desc = `IGNOU ${title}: ${list.length} programmes with their question paper pages.`;
+  const lis = list.map((k) => {
+    const papers = byProg[k].reduce((n, c) => n + byCourse[c].length, 0);
+    return `      <li><a href="${slugOf(codeOf[k])}.html" target="_blank" rel="noopener">${esc(ctx.groupTitle(k))} <small>${papers} ${papers === 1 ? 'paper' : 'papers'}</small> ${EXT}</a></li>`;
+  }).join('\n');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} question papers | IGNOU Archive</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="${canon}">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGNOU Archive">
+<meta property="og:title" content="${esc(title)} question papers | IGNOU Archive">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${canon}">
+<link rel="stylesheet" href="../styles.css?v=2">
+<script defer src="../js/ui-controls.js"></script>
+<style>.lvl-list{list-style:none;padding:0;margin:0 0 1rem}.lvl-list li{border-bottom:1px solid currentColor;padding:.6rem 0}.lvl-list a{overflow-wrap:anywhere}.lvl-list small{color:inherit;opacity:.7}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <h1 class="site-title"><a class="brand" href="../">IGNOU Archive</a></h1>
+    </div>
+  </div>
+</header>
+<main class="wrap prog">
+  <p><a href="../#pyq">&larr; Back to Question papers</a></p>
+  <h2>${esc(title)}</h2>
+  <ul class="lvl-list">
+${lis}
+  </ul>
+</main>
+</body>
+</html>
+`;
+}
+LEVEL_SLUG.forEach((sl, li) => {
+  if (!levelBuckets[li].length) return;
+  fs.writeFileSync(path.join(outDir, 'level-' + sl + '.html'), levelPage(li), 'utf8');
+});
 
 // Counts per level, for checking against the Question papers list.
 const per = LEVEL_EN.map(() => ({ progs: 0, papers: 0 }));

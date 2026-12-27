@@ -341,13 +341,13 @@
       buckets[li].push(grp);
     });
     if(levelView===null){
-      // No level chosen: one card per level, each opening that level in this tab.
+      // No level chosen: one card per level, each opening its own page (papers/level-<slug>.html) in this tab, as Assignments does.
       var cards='';
       buckets.forEach(function(list, li){
         if(!list.length) return;
         var lp=0;
         list.forEach(function(grp){ byProg[grp].forEach(function(c){ lp+=groups[c].length; }); });
-        cards+='<a class="lvl-card" href="?level='+LEVEL_SLUG[li]+'#pyq" data-level="'+LEVEL_SLUG[li]+'"><span>'+esc(LVL[li])+'</span><small>'+list.length+' programmes, '+lp+' papers</small></a>';
+        cards+='<a class="lvl-card" href="papers/level-'+LEVEL_SLUG[li]+'.html"><span>'+esc(LVL[li])+'</span><small>'+list.length+' programmes, '+lp+' papers</small></a>';
       });
       pres.innerHTML=cards;
       return;
@@ -360,7 +360,7 @@
       html+='<details class="pyq-lvl" open><summary class="pyq-level">'+esc(LVL[li])+' <span class="pyq-n">('+list.length+' programmes, '+lvlPapers+' papers)</span></summary>';
       list.forEach(function(grp){
         var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
-        // Programme card: its own page, opened in this tab.
+        // Programme card: its own page, opened in a new tab.
         html+='<a class="lvl-card" href="papers/'+paperSlug(codeOf[grp])+'.html" target="_blank" rel="noopener"><span>'+esc(groupTitle(grp))+'</span><small>'+papers+(papers===1?' paper':' papers')+'</small></a>';
       });
       html+='</details>';
