@@ -3,7 +3,7 @@
 // The app shell and the course, paper and assignment lists are stored on install,
 // so they work offline even before a page has been opened online.
 // Requests to other sites (sign-in Worker, Egyankosh, feedback) are not touched.
-const VERSION = '0.1.26';
+const VERSION = '0.1.27';
 const CACHE = 'ignou-archive-' + VERSION;
 const PRECACHE = [
   './',
@@ -19,7 +19,7 @@ const PRECACHE = [
   'js/recent-docs.js?v=cards',
   'js/shortcuts.js',
   'js/partials.js',
-  'js/pyq.js?v=staticpapers',
+  'js/pyq.js?v=newtab',
   'js/search-rank.js',
   'js/search-tabs.js',
   'js/service-worker.js',

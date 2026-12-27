@@ -361,7 +361,7 @@
       list.forEach(function(grp){
         var papers=0; byProg[grp].forEach(function(c){ papers+=groups[c].length; });
         // Programme card: its own page, opened in this tab.
-        html+='<a class="lvl-card" href="papers/'+paperSlug(codeOf[grp])+'.html"><span>'+esc(groupTitle(grp))+'</span><small>'+papers+(papers===1?' paper':' papers')+'</small></a>';
+        html+='<a class="lvl-card" href="papers/'+paperSlug(codeOf[grp])+'.html" target="_blank" rel="noopener"><span>'+esc(groupTitle(grp))+'</span><small>'+papers+(papers===1?' paper':' papers')+'</small></a>';
       });
       html+='</details>';
     });
