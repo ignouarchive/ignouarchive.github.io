@@ -39,7 +39,11 @@ function renderCentre(c) {
   const head = `<summary>Regional Centre ${esc(c.name)}</summary>`;
   const open = c.open ? ' open' : '';
   // Each centre links to the Notices tab, filtered to that centre (the Notices filter reads ?nrc=).
-  const notices = `<p class="rc-notices"><a href="?nrc=${encodeURIComponent(c.name)}#notices" data-i18n="secNotices">Notices</a></p>`;
+  // Only Bhubaneswar and Rairangpur have their notices link shown for now.
+  const noticesCentres = ['Bhubaneswar', 'Rairangpur'];
+  const notices = noticesCentres.includes(c.name)
+    ? `<p class="rc-notices"><a href="?nrc=${encodeURIComponent(c.name)}#notices" data-i18n="secNotices">Notices</a></p>`
+    : '';
   if (c.note) return `        <div class="rc-card"><details class="rc" data-rc="${attr(c.name)}"${open}>${head}<p>${c.note}</p>${notices}</details></div>`;
   let dl = '';
   if (c.email) dl += `<dt>Email</dt><dd><a href="mailto:${attr(c.email)}">${esc(c.email)}</a></dd>`;

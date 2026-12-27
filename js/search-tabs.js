@@ -259,6 +259,8 @@ q.addEventListener('keydown',e=>{
 const sel=$('#state');
 function showState(){
   document.querySelectorAll('.state').forEach(d=>d.hidden=d.dataset.state!==sel.value);
+  // Picking a state shows its centres' contact details straight away (each card can still be closed).
+  document.querySelectorAll('.state:not([hidden]) details.rc').forEach(d=>d.open=true);
   store.set('state',sel.value);
 }
 sel.value=store.get('state')||'';
