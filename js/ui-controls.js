@@ -13,6 +13,36 @@
   var THEMES=[["light", "Classic light", "#163B32", "#FFFFFF", "#7A5414", "#9A6E22"], ["dark", "Classic dark", "#1E1E1E", "#EDEDED", "#8AB4F8", "#B5D0FA"], ["ledger", "Ledger green", "#111916", "#E9EFEA", "#DFB358", "#ACBDB5"],["amoled", "AMOLED black", "#07080A", "#F2F2F4", "#E2B75B", "#A5A8B0"], ["latte", "Catppuccin Latte", "#2E344D", "#EFF1F5", "#0840AF", "#094CD0"], ["mocha", "Catppuccin Mocha", "#1E1E2E", "#E1E7F8", "#DDBEFF", "#C2C9E2"], ["tokyo", "Tokyo Night", "#1A1B26", "#DBE1F9", "#A8C5FC", "#BCC3DF"], ["nord", "Nord", "#2E3440", "#FFFFFF", "#D6EEF4", "#E6EAEF"], ["gruvbox", "Gruvbox", "#282828", "#F2E8CE", "#FAC341", "#D3CAB8"], ["rose", "Ros\u00e9 Pine", "#191724", "#E0DEF4", "#EBBCBA", "#B2AFC9"], ["solar", "Solarized Light", "#073642", "#FDF6E3", "#5F4800", "#705400"], ["sakura", "Sakura", "#5C243C", "#FFF7F9", "#8A264F", "#9D2C5B"], ["ocean", "Ocean", "#0B1B29", "#E0F2FE", "#61D6CB", "#A4C9DC"], ["lavender", "Lavender", "#171324", "#E3E5EF", "#D2C2FF", "#B9B6CD"], ["sandstone", "Sandstone", "#4F3824", "#F5EFE6", "#643E15", "#7C4D1A"], ["forest", "Forest", "#0F1E18", "#DCEEE6", "#8BCFAD", "#ABC8BC"], ["greenapple", "Green Apple", "#111A13", "#E3E5EF", "#A5E6B2", "#B3C2B6"], ["midnight", "Midnight Dusk", "#181216", "#E3E5EF", "#FFACC7", "#C1B2BA"], ["strawberry", "Strawberry Daiquiri", "#241718", "#E3E5EF", "#FFB5BD", "#CEBCBD"], ["tako", "Tako", "#1C1B24", "#E3E5EF", "#FFD18C", "#C4C2D2"], ["teal", "Teal & Turquoise", "#131C1C", "#E3E5EF", "#84F5E6", "#B3C6C6"], ["tidal", "Tidal Wave", "#0B1D33", "#E3E5EF", "#85D0F5", "#B7C9DD"], ["yinyang", "Yin & Yang", "#141414", "#F2F2F2", "#F5F5F5", "#B8B8B8"], ["yotsuba", "Yotsuba", "#1E1714", "#F2ECE9", "#FFC0A6", "#C8B8B1"], ["mono", "Monochrome", "#0A0A0A", "#F5F5F5", "#FFFFFF", "#B0B0B0"]];
   var LANGS=[['bn','বাংলা'],['en','English'],['gu','ગુજરાતી'],['hi','हिन्दी'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['mr','मराठी'],['or','ଓଡ଼ିଆ'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['ur','اردو']];
   var T={en: {
+      "menuInfo": "Information",
+      "menuFaqs": "FAQs",
+      "myProfile": "My profile",
+      "back": "Back",
+      "selectStudyCentre": "Select study centre",
+      "codeLabel": "Code",
+      "inactive": "Inactive",
+      "programmesLabel": "Programmes",
+      "noPhoneEmail": "No phone or email listed for this centre.",
+      "noContactYet": "No contact details listed on this site yet. See IGNOU’s Regional Centres page for this centre.",
+      "noCentreMatch": "No centre matches that city.",
+      "noResultsLabel": "No results",
+      "matchesLabel": "Matches",
+      "studyListed": "Study centres listed for this Regional Centre",
+      "narrowStudy": "More study centres match. Type more of the name to narrow it.",
+      "linkCopied": "Link copied.",
+      "linkCopyFail": "Could not copy. Copy the address from the address bar.",
+      "showAllNotices": "Show all notices",
+      "allStudyCentres": "All study centres",
+      "rcBoth": "Bhubaneswar and Rairangpur",
+      "curOrEarlier": "Current or earlier years",
+      "yrCurrent": "Current",
+      "yrEarlier": "Earlier years",
+      "assignAria": "Search by course code, programme or session",
+      "filterProg": "Filter by programme",
+      "filterSess": "Filter by session",
+      "filterMed": "Filter by medium",
+      "noNotices": "No notices for these choices.",
+      "joinLabel": "Join",
+      "joinOwnCentre": "Students are requested to join on the link of their study centre only.",
       "shareTitle": "Share this page",
       "shareItem": "Copy link to this item",
       "blocksUnits": "Blocks and units",
@@ -59,7 +89,6 @@
       "catStatus": "Status",
       "catExams": "Exams and results",
       "catFaq": "FAQs",
-      "catInstruction": "Instructions (FAQs)",
       "coursesFound": function(n){return n+(n===1?' item':' items')+' found';},
       "noCourse": "No course matches.",
       "empty": "Nothing matches. Try a shorter word or a course code.",
@@ -149,14 +178,14 @@
       "fbNeedMsg": "Write your feedback first.",
       "websiteLabel": "Website",
       "statusLabel": "Status",
-      "showDetails": "Show details",
+
       "dueJuneLabel": "Due for June Term-End",
       "dueDecLabel": "Due for Dec Term-End",
       "updatedLabel": "Updated",
       "secNotices": "Notices",
-      "pinLabel": "Find a study centre by pincode",
-      "pinNotLoaded": "The pincode list could not be loaded.",
-      "pinNotFound": "This pincode is not in the Odisha post office list.",
+
+
+
       "findCentreCity": "Find a centre by city",
       "fineprint": "An unofficial student guide, not run by IGNOU.",
       "privacyLink": "Privacy",
@@ -279,7 +308,7 @@
   }
   function fill(sel,list){ if(!sel) return; list.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];sel.appendChild(o);}); }
   // A share link carries the language as ?lang=<code>; English is the default, so it adds nothing.
-  function withLang(url){ var l=lang(); if(!isLang(l) || l==='en') return url; var u=new URL(url, location.href); u.searchParams.set('lang', l); return u.toString(); }
+  function withLang(url){ var l=lang(); var u=new URL(url, location.href); if(isLang(l) && l!=='en') u.searchParams.set('lang', l); else u.searchParams.delete('lang'); return u.toString(); }
   window.UI={t:t,lang:lang,withLang:withLang};
   // The quick links arrive after load (js/partials.js); translate them once they are in place.
   document.addEventListener('partials-ready',function(){ applyLang(lang()); });

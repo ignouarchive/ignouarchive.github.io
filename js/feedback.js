@@ -37,7 +37,7 @@
     '.fb-dlg .settings-contact li svg{width:1.1rem;height:1.1rem;flex:none;margin:0}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var dlg, form, head, lblType, typeBox, lblMsg, msg, hp, note, cancel, send;
+  var dlg, form, head, lblType, typeBox, lblMsg, msg, lblMail, mailBox, hp, note, cancel, send;
   var FB_TYPES = [['bug','Report a bug or error','fbTypeBug'], ['suggestion','Suggestion','fbTypeSuggestion'], ['query','Query','fbTypeQuery'], ['other','Others','fbTypeOther']];
   function txo(k, fb){ var v = tr(k); return (v && v !== k) ? v : fb; }
 

@@ -17,6 +17,7 @@
 
     var centreNames = {};
 
+    function tr(key, fallback){ return (window.UI && UI.t && UI.t(key)) || fallback; }
     function el(tag, cls, text){
       var n = document.createElement(tag);
       if (cls) n.className = cls;
@@ -56,10 +57,10 @@
       var li = el('li', 'notice-session');
       li.appendChild(el('span', 'notice-time', s.time || ''));
       // Name from the notice, else the study-centre list, else the code alone; the code sits beside it in muted text.
-      var what = el('span', 'notice-centre', s.name || centreNames[s.centre] || (s.centre ? 'Study centre' : ''));
+      var what = el('span', 'notice-centre', s.name || centreNames[s.centre] || (s.centre ? tr('fStudy', 'Study centre') : ''));
       if (s.centre) what.appendChild(el('span', 'notice-code', s.centre));
       li.appendChild(what);
-      if (safe(s.link)) li.appendChild(link(s.link, 'Join'));
+      if (safe(s.link)) li.appendChild(link(s.link, tr('joinLabel', 'Join')));
       return li;
     }
 
@@ -78,7 +79,7 @@
         if (n.sessions.some(hasCentre)) {
           var info = el('p', 'notice-info');
           info.appendChild(el('span', 'notice-info-icon', 'i'));
-          info.appendChild(document.createTextNode(' Students are requested to join on the link of their study centre only.'));
+          info.appendChild(document.createTextNode(' ' + tr('joinOwnCentre', 'Students are requested to join on the link of their study centre only.')));
           li.appendChild(info);
         }
       }
@@ -115,7 +116,7 @@
       if (days.length) list.appendChild(ol);
       list.classList.toggle('notice-only', !!focusId);
       if (focusId) {
-        var all_btn = el('button', 'notice-all', 'Show all notices');
+        var all_btn = el('button', 'notice-all', tr('showAllNotices', 'Show all notices'));
         all_btn.type = 'button';
         all_btn.addEventListener('click', function(){
           focusId = null;
@@ -172,6 +173,8 @@
       try { history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) { /* address bar unavailable */ }
     }
     function onChange(){ focusId = null; writeFilters(); render(); }
+    // Card text follows the interface language; the notices themselves stay as written.
+    document.addEventListener('uilang', function(){ if (all.length) render(); });
     selRc.addEventListener('change', onChange);
     selCentre.addEventListener('change', onChange);
     selProg.addEventListener('change', onChange);

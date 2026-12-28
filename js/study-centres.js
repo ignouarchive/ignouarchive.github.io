@@ -8,19 +8,9 @@
     if (text != null) n.textContent = text;
     return n;
   }
+  // KIA is IGNOU's own code and stays as it is.
+  function statusText(s){ return s === 'Inactive' ? tr('inactive', s) : s; }
   function telOf(display){ return String(display).replace(/[^0-9+]/g, ''); }
-
-  // Pincode lookup: data/pincodes-odisha.json (Odisha post offices), loaded on first use.
-  var pinData = null, pinLoading = null;
-  function loadPins(){
-    if (!pinLoading) pinLoading = fetch('data/pincodes-odisha.json')
-      .then(function(r){ if (!r.ok) throw new Error('pincodes'); return r.json(); })
-      .then(function(d){ pinData = d; return d; })
-      .catch(function(){ pinLoading = null; return null; });
-    return pinLoading;
-  }
-  // A centre's pincode is the 7xxxxx number in its address (55 of 66 have one).
-  function pinOf(c){ var m = /\b(7\d{5})\b/.exec(c.contact || ''); return m ? m[1] : null; }
 
   function build(data){
     var card = null;
@@ -33,38 +23,22 @@
     var wrap = el('div', 'sc');
     var id = 'sc-' + data.regional_centre.toLowerCase();
 
-    var pinBox = el('div', 'pin-lookup');
-    var pinLabel = el('label', '', tr('pinLabel', 'Find a study centre by pincode'));
-    pinLabel.htmlFor = 'pin-' + id;
-    var pin = el('input');
-    pin.id = 'pin-' + id;
-    pin.type = 'text';
-    pin.inputMode = 'numeric';
-    pin.maxLength = 6;
-    pin.autocomplete = 'postal-code';
-    pin.placeholder = 'e.g. 751013';
-    var pinOut = el('div', 'pin-out');
-    pinOut.setAttribute('aria-live', 'polite');
-    pinBox.appendChild(pinLabel);
-    pinBox.appendChild(pin);
-    pinBox.appendChild(pinOut);
-    wrap.appendChild(pinBox);
-
-    var label = el('label', '', 'Study Centre');
+    var label = el('label', '', tr('fStudy', 'Study Centre'));
     label.htmlFor = id;
     var sel = el('select');
     sel.id = id;
-    sel.appendChild(el('option', '', 'Select study centre'));
+    sel.appendChild(el('option', '', tr('selectStudyCentre', 'Select study centre')));
     sel.firstChild.value = '';
     var sorted = data.centres.slice().sort(function(a, b){ return a.name.localeCompare(b.name); });
     sorted.forEach(function(c){
-      var o = el('option', '', c.name + ' (' + c.code + ')');
+      var off = c.status === 'Inactive' || c.status === 'KIA';
+      var o = el('option', '', c.name + ' (' + c.code + ')' + (off ? ' - ' + statusText(c.status) : ''));
       o.value = c.code;
       sel.appendChild(o);
     });
     var out = el('div', 'sc-out');
     out.setAttribute('aria-live', 'polite');
-    var count = el('p', 'muted', data.centres.length + ' study centres listed for this Regional Centre.');
+    var count = el('p', 'muted', tr('studyListed', 'Study centres listed for this Regional Centre') + ': ' + data.centres.length);
 
     wrap.appendChild(label);
     wrap.appendChild(sel);
@@ -72,38 +46,16 @@
     wrap.appendChild(out);
     card.appendChild(wrap);
 
-    function showCentre(code){
-      sel.value = code;
-      sel.dispatchEvent(new Event('change'));
-      sel.scrollIntoView({ block: 'nearest' });
-    }
-    pin.addEventListener('input', function(){
-      var v = pin.value.replace(/\D/g, '');
-      if (v !== pin.value) pin.value = v;
-      pinOut.textContent = '';
-      if (v.length !== 6) return;
-      loadPins().then(function(pd){
-        pinOut.textContent = '';
-        if (!pd) { pinOut.appendChild(el('p', 'sc-line muted', tr('pinNotLoaded', 'The pincode list could not be loaded.'))); return; }
-        if (v !== pin.value) return;
-        var po = pd[v];
-        if (!po) { pinOut.appendChild(el('p', 'sc-line muted', tr('pinNotFound', 'This pincode is not in the Odisha post office list.'))); return; }
-        pinOut.appendChild(el('p', 'sc-line muted', po.o.join(', ') + ' (' + po.d + ' division, ' + po.r + ' region)'));
-        var hits = data.centres.filter(function(c){ return pinOf(c) === v; });
-        if (!hits.length) {
-          pinOut.appendChild(el('p', 'sc-line', 'No study centre is listed at this pincode. Choose a centre from the list below.'));
-          return;
-        }
-        hits.forEach(function(c){
-          var row = el('p', 'sc-line');
-          row.appendChild(el('b', '', c.name + ' (' + c.code + ') '));
-          var btn = el('button', 'linkish', tr('showDetails', 'Show details'));
-          btn.type = 'button';
-          btn.addEventListener('click', function(){ showCentre(c.code); });
-          row.appendChild(btn);
-          pinOut.appendChild(row);
-        });
+    // The language file can load after the picker is built, and the reader can switch it later.
+    document.addEventListener('uilang', function(){
+      label.textContent = tr('fStudy', 'Study Centre');
+      sel.firstChild.textContent = tr('selectStudyCentre', 'Select study centre');
+      sorted.forEach(function(c, i){
+        var off = c.status === 'Inactive' || c.status === 'KIA';
+        sel.options[i + 1].textContent = c.name + ' (' + c.code + ')' + (off ? ' - ' + statusText(c.status) : '');
       });
+      count.textContent = tr('studyListed', 'Study centres listed for this Regional Centre') + ': ' + data.centres.length;
+      sel.dispatchEvent(new Event('change'));
     });
 
     sel.addEventListener('change', function(){
@@ -111,8 +63,8 @@
       var c = data.centres.filter(function(x){ return x.code === sel.value; })[0];
       if (!c) return;
       out.appendChild(el('b', 'sc-name', c.name));
-      out.appendChild(el('p', 'centre-code', 'Code ' + c.code));
-      if (c.status && c.status !== 'Active') out.appendChild(el('p', 'sc-line sc-status', tr('statusLabel', 'Status') + ': ' + c.status));
+      out.appendChild(el('p', 'centre-code', tr('codeLabel', 'Code') + ' ' + c.code));
+      if (c.status === 'Inactive' || c.status === 'KIA') out.appendChild(el('p', 'sc-line sc-status', tr('statusLabel', 'Status') + ': ' + statusText(c.status)));
       if (c.contact) out.appendChild(el('p', 'sc-line', c.contact));
       (c.phones || []).forEach(function(ph){
         var p = el('p', 'sc-line');
@@ -128,8 +80,8 @@
         m.appendChild(ma);
         out.appendChild(m);
       }
-      if (c.programmes) out.appendChild(el('p', 'sc-line muted', 'Programmes: ' + c.programmes));
-      if (!c.phones.length && !c.email) out.appendChild(el('p', 'sc-line muted', 'No phone or email listed for this centre.'));
+      if (c.programmes) out.appendChild(el('p', 'sc-line muted', tr('programmesLabel', 'Programmes') + ': ' + c.programmes));
+      if (!c.phones.length && !c.email) out.appendChild(el('p', 'sc-line muted', tr('noPhoneEmail', 'No phone or email listed for this centre.')));
     });
   }
 

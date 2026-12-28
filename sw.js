@@ -3,13 +3,13 @@
 // The app shell and the course, paper and assignment lists are stored on install,
 // so they work offline even before a page has been opened online.
 // Requests to other sites (sign-in Worker, Egyankosh, feedback) are not touched.
-const VERSION = '0.1.33';
+const VERSION = '0.1.39';
 const CACHE = 'ignou-archive-' + VERSION;
 const PRECACHE = [
   './',
   'index.html',
-  'styles.css?v=16',
-  'auth.js?v=separate3',
+  'styles.css?v=17',
+  'auth.js?v=i18n1',
   'js/analytics.js',
   'js/assignments.js?v=levelcards',
   'js/chips.js',
@@ -21,10 +21,10 @@ const PRECACHE = [
   'js/partials.js',
   'js/pyq.js?v=levelpages',
   'js/search-rank.js',
-  'js/search-tabs.js',
+  'js/search-tabs.js?v=statecollapse',
   'js/service-worker.js',
   'js/settings-close.js',
-  'js/ui-controls.js?v=tgbot2',
+  'js/ui-controls.js?v=i18n2',
   'partials/centres.html',
   'data/course-books.html',
   'partials/helpdesk.html',
@@ -38,16 +38,15 @@ const PRECACHE = [
   'data/assignments-data.json',
   'data/rc-cities.json',
   'data/regional-centres.json',
-  'data/rc-places.json',
   'data/study-centres.json',
-  'js/study-centres.js',
+  'js/study-centres.js?v=i18n1',
   'data/notices.json',
   'js/notices.js',
   'js/copy.js',
-  'js/hash-share.js?v=langlinks',
+  'js/hash-share.js?v=lang2',
   'js/share.js?v=langlinks',
-  'js/item-share.js?v=langlinks',
-  'js/centre-finder.js',
+  'js/item-share.js?v=i18n1',
+  'js/centre-finder.js?v=i18n1',
   'icon.svg',
   'manifest.webmanifest',
 ];

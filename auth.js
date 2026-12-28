@@ -137,6 +137,9 @@
   function rerender(){
     // Keep the panel open across a language change, so the language control does not close under the user.
     var wasOpen = !panel.hidden;
+    profile.setAttribute('aria-label', tr('account'));
+    profile.title = tr('account');
+    panel.setAttribute('aria-label', tr('account'));
     if (view === 'out') showSignedOut();
     else if (view) showSignedIn(view.user);
     if (wasOpen) togglePanel(true);

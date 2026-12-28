@@ -33,6 +33,8 @@
     track.className = 'chips-track';
     track.appendChild(wrap);
     row.appendChild(track);
+    // The select's own label is translated after the chips are built.
+    document.addEventListener('uilang', function(){ wrap.setAttribute('aria-label', sel.getAttribute('aria-label') || ''); });
 
     var more = null;
     var moreKey = sel.getAttribute('data-chips-more');

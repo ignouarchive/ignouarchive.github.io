@@ -29,7 +29,9 @@
    "code": "2102",
    "name": "Ravenshaw University, Cuttack",
    "contact": "IGNOU Study Centre, Ravenshaw University,Cuttack-753003",
-   "phones": [],
+   "phones": [
+    "0671-2622181"
+   ],
    "email": "ignousc2102@gmail.com",
    "programmes": "MP, MAEDU, MEG, MHD, MEC, MCOM, MAPC, CCITSK, CIG, CBS, CFN, CHR, CTS, CNM, MPA, MSO, PGDOM, PGDHRM, PGDMM, PGDFMP, MAJMC, PGDFM, MPB",
    "status": "Inactive"
@@ -38,7 +40,9 @@
    "code": "2104",
    "name": "Khallikote Auto College, Berhampur",
    "contact": "Dr Susmita Patnaik (Asst. Coordinator), IGNOU Study Centre, Khallikote Autonomous College, Berhampur, Ganjam-760001",
-   "phones": [],
+   "phones": [
+    "0680-2224614"
+   ],
    "email": "ignousc2104@gmail.com",
    "programmes": "BA, BCOM, MP, MPB, PGDIBO, MCOM, BTS, DTS, CTS, BCA, CIT, MCA, DNHE, DECE, CIG, CNCC, CES, PGDRD, CFN, CDM, MEG, DCE, CPLT, MAH, MPS, BSW, MARD, MPA, MSO, MEC, PGDDM, CTPM, MSW, BLIS, BAECH, BAEGH, BAHDH, BAHIH, BAPAH, BCOMAF, BAG, BCOMG, BSCG, PGDCA, BAPSH, BASOH, BSWG, CMAD, BED",
    "status": "Active"
@@ -145,7 +149,9 @@
    "code": "2135",
    "name": "K.S.U.B. College, Bhanjanagar",
    "contact": "IGNOU Study Centre, K.S.U.B. College Bhanjanagar, Dist. Ganjam- 761126",
-   "phones": [],
+   "phones": [
+    "06821-242234"
+   ],
    "email": "ignousc2135@gmail.com",
    "programmes": "BA, BCOM, BSC, PGDRD, DECE, DNHE, CDM, CES, CFN, CHR, CIT, BCA, CIG, CNCC, CRD, CTE, CTS, CPLT, CAFE, MPS, MARD, MPA, MSO, MEC, PGDDM, DWED, MEG, BAECH, BAEGH, BAHDH, BAHIH, BAPAH, CTPM, BAG, BCOMG, BSCG, BAPSH, BASOH, BSCBCH",
    "status": "Active"
@@ -185,7 +191,11 @@
    "code": "21130P",
    "name": "Hi-tech Medical College and Hospital",
    "contact": "",
-   "phones": [],
+   "phones": [
+    "0674-2371406",
+    "0674-2371407",
+    "0674-2371408"
+   ],
    "email": null,
    "programmes": "",
    "status": "KIA"
@@ -360,7 +370,9 @@
    "code": "2180D",
    "name": "Sankarakhol College, Kandhamal",
    "contact": "IGNOU Special Study Centre,Anchalika Mahavidyalaya, AT/PO. Sankarakhol, Dist. Kandhamal-762019",
-   "phones": [],
+   "phones": [
+    "06847-263544"
+   ],
    "email": "ignoussc2180@gmail.com",
    "programmes": "BA, CLP, CPF, BAECH, BAEGH, BAHDH, BAHIH, BAPAH, CFN, BAG, BCOMG, BAPSH, BASOH",
    "status": "Inactive"
@@ -369,7 +381,9 @@
    "code": "2186D",
    "name": "CITRAP, Phulbani",
    "contact": "",
-   "phones": [],
+   "phones": [
+    "06842-254375"
+   ],
    "email": null,
    "programmes": "",
    "status": "KIA"
@@ -538,7 +552,9 @@
    "code": "21134D",
    "name": "District Jail, Balasore",
    "contact": "IGNOU Special Study Centre,District Jail (Zilla Karagar),Balasore –756001",
-   "phones": [],
+   "phones": [
+    "06782-262101"
+   ],
    "email": "balasorejail.od@nic.in",
    "programmes": "BA, BCOM, CRD, PGDRD, BAG, BCOMG",
    "status": "Inactive"
@@ -594,7 +610,9 @@
    "code": "2149P",
    "name": "DPIASE, Berhampur, Ganjam",
    "contact": "IGNOU Programme Study Centre, DPIASE, Berhampur, Ganjam -760003",
-   "phones": [],
+   "phones": [
+    "0680-2248598"
+   ],
    "email": "ignousc2149@gmail.com",
    "programmes": "BEd",
    "status": "Active"
@@ -658,10 +676,13 @@
    "code": "2198P",
    "name": "UMG CTE, Takatpur, Baripada",
    "contact": "IGNOU Programme Study Centre, Utkal Mani Gopabandhu CTE Takatpur, Baripada, Dist. Mayurbhanj-757001",
-   "phones": [],
+   "phones": [
+    "06792-253948"
+   ],
    "email": "ignoupsc2198@gmail.com",
    "programmes": "BED, MAEDU, CIG",
    "status": "Active"
   }
- ]
+ ],
+ "phones_note": "Landline numbers for 2102, 2104, 2135, 21130P, 2180D, 2186D, 21134D, 2149P and 2198P are from the older study centre page of RC Bhubaneswar (rcbhubaneshwar.ignou.ac.in/studycentre/locate, saved 27.12.2026)."
 }

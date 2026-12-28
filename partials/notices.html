@@ -1,21 +1,21 @@
   <section id="notices" class="panel" data-panel="notices" hidden>
     <h2 data-i18n="secNotices">Notices</h2>
     <div class="notice-filters">
-      <label>Regional Centre
+      <label><span data-i18n="fRc">Regional Centre</span>
         <select id="noticeRc">
-          <option value="both">Bhubaneswar and Rairangpur</option>
+          <option value="both" data-i18n="rcBoth">Bhubaneswar and Rairangpur</option>
         </select>
       </label>
     </div>
     <div class="notice-filters">
-      <label>Study Centre
-        <select id="noticeCentre"><option value="">All study centres</option></select>
+      <label><span data-i18n="fStudy">Study Centre</span>
+        <select id="noticeCentre"><option value="" data-i18n="allStudyCentres">All study centres</option></select>
       </label>
-      <label>Programme
-        <select id="noticeProgramme"><option value="">All programmes</option></select>
+      <label><span data-i18n="fProg">Programme</span>
+        <select id="noticeProgramme"><option value="" data-i18n="allProgs">All programmes</option></select>
       </label>
       <button type="button" id="noticeClear" class="clear-filters" data-i18n="clearFilters">Clear filters</button>
     </div>
-    <p class="found" id="noticesEmpty" hidden>No notices for these choices.</p>
+    <p class="found" id="noticesEmpty" data-i18n="noNotices" hidden>No notices for these choices.</p>
     <div id="noticesList"></div>
   </section>

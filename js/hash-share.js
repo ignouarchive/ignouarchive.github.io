@@ -26,7 +26,16 @@
     return out.join('').replace(/[ \t\r]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   }
 
-  function withLang(url){ return (window.UI && UI.withLang) ? UI.withLang(url) : url; }
+  // These pages do not load ui-controls.js, so the language comes from the address or the saved choice.
+  // English is the default and adds nothing.
+  function withLang(url){
+    var l = new URLSearchParams(location.search).get('lang');
+    if (!l) { try { l = localStorage.getItem('lang'); } catch { l = null; } }
+    if (!/^(bn|gu|hi|kn|ml|mr|or|pa|ta|te|ur)$/.test(l || '')) return url;
+    var u = new URL(url, location.href);
+    u.searchParams.set('lang', l);
+    return u.toString();
+  }
 
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.faq-share');

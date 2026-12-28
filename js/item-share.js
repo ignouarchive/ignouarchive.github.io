@@ -10,13 +10,18 @@
   // Needs js/copy.js to load first.
   function copy(url){
     Copy.text(url,
-      function(){ Copy.announce(status, 'Link copied.'); },
-      function(){ Copy.announce(status, 'Could not copy. Copy the address from the address bar.'); });
+      function(){ Copy.announce(status, tr('linkCopied', 'Link copied.')); },
+      function(){ Copy.announce(status, tr('linkCopyFail', 'Could not copy. Copy the address from the address bar.')); });
   }
 
-  function label(){
-    return (window.UI && UI.t) ? UI.t('shareItem') : 'Copy link to this item';
-  }
+  function tr(key, fallback){ return (window.UI && UI.t && UI.t(key)) || fallback; }
+
+  function label(){ return tr('shareItem', 'Copy link to this item'); }
+
+  // Buttons made before the language file loaded, or before a switch, get the new label.
+  document.addEventListener('uilang', function(){
+    document.querySelectorAll('.item-share').forEach(function(b){ b.title = label(); b.setAttribute('aria-label', label()); });
+  });
 
   function button(url){
     var b = document.createElement('button');

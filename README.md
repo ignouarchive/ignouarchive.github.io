@@ -13,7 +13,7 @@ Live site: **https://archive.letsprepare.in**
 
 - **Assignments and programmes:** search by programme and course code, with a generated page for each programme.
 - **Previous year question papers** and **course books**, with search and filters.
-- **Regional Centre contacts:** find a study centre by state, city or pincode.
+- **Regional Centre contacts:** find a study centre by state or city, and study centres by the PIN code in their address.
 - **Notices, helpdesk numbers and quick links** to official IGNOU and Samarth pages.
 - **Languages:** English plus Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia,
   Punjabi, Tamil, Telugu and Urdu.

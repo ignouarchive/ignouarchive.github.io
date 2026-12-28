@@ -106,7 +106,7 @@ for (const n of all) {
 </head>
 <body>
 <p><a href="${esc(home)}">${esc(title)}${esc(when)}: open this notice on IGNOU Archive</a></p>
-<script>location.replace(${JSON.stringify(home)});</script>
+<script>(function(u){var l=new URLSearchParams(location.search).get("lang");location.replace(l&&/^[a-z]{2}$/.test(l)?u.replace("?","?lang="+l+"&"):u);})(${JSON.stringify(home)});</script>
 </body>
 </html>
 `;
