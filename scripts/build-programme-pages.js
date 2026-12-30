@@ -47,17 +47,20 @@ function page(code) {
   const title = `${name} (${code}) assignments | IGNOU Archive`;
   const desc = `IGNOU ${name} (${code}) assignments: ${rows.length} courses with the official assignment PDF links, session, maximum marks and due dates.`;
   const courseIds = new Map(); rows.forEach((r) => { if (!courseIds.has(r.course)) courseIds.set(r.course, `c${courseIds.size + 1}`); });
-  const seenCourse = new Set();
-  const trs = rows.map((r) => `        <tr${seenCourse.has(r.course) ? '' : (seenCourse.add(r.course), ` id="${courseIds.get(r.course)}"`)}>
+  // One <tbody> per course: on phones each becomes a single card holding all of that course's rows.
+  const byCourse = new Map(); rows.forEach((r) => { if (!byCourse.has(r.course)) byCourse.set(r.course, []); byCourse.get(r.course).push(r); });
+  const bodies = [...byCourse].map(([course, list]) => `    <tbody>
+${list.map((r, i) => `        <tr${i ? ' class="more"' : ` id="${courseIds.get(course)}"`}>
           <td><b>${esc(r.course)}</b></td>
-          <td>${esc(r.title)}</td>
+          <td${i && r.title === list[0].title ? ' class="dup"' : ''}>${esc(r.title)}</td>
           <td>${esc(r.medium)}</td>
           <td>${esc(r.sessions)}</td>
           <td>${esc(r.maxMarks)}</td>
           <td>${esc(r.dueJune)}</td>
           <td>${dueText(r)}</td>
           <td>${r.url ? `<a href="${esc(r.url)}" rel="noopener">PDF ${EXT}</a>` : ''}</td>
-        </tr>`).join('\n');
+        </tr>`).join('\n')}
+    </tbody>`).join('\n');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -76,8 +79,9 @@ function page(code) {
 <meta property="og:url" content="${SITE}/programmes/${slug(code)}.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="${FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2">
+<link rel="stylesheet" href="../styles.css?v=18">
 <script defer src="../js/ui-controls.js"></script>
+<script defer src="../js/prog-cards.js?v=1"></script>
 <style>.prog table{border-collapse:collapse;font-size:.85rem;min-width:46rem;width:100%}.prog th,.prog td{padding:.45rem .55rem;text-align:left;vertical-align:top;border-bottom:1px solid currentColor;white-space:normal}.prog td:first-child{white-space:nowrap}.prog .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}</style>
 </head>
 <body>
@@ -86,18 +90,10 @@ function page(code) {
     <div class="bar">
       <h1 class="site-title"><a class="brand" href="../">IGNOU Archive</a></h1>
     </div>
-    <nav aria-label="Main" data-i18n-aria="navMain" class="tabs2">
-      <a class="tab" data-tab="links" href="../#links">Links</a>
-      <a class="tab" data-tab="courses" href="../#courses">Course books</a>
-      <a class="tab" data-tab="contacts" href="../#contacts">Contacts</a>
-      <a class="tab" data-tab="assignments" href="../#assignments" aria-current="page">Assignments</a>
-      <a class="tab" data-tab="pyq" href="../#pyq">Question papers</a>
-      <a class="tab" data-tab="notices" href="../#notices">Notices</a>
-    </nav>
   </div>
 </header>
 <main class="wrap prog">
-  <p><a href="../#assignments">Back to all assignments</a></p>
+  <p><a href="../#assignments">&larr; Back to all assignments</a></p>
   <h2>${esc(name)} <small>(${esc(code)})</small></h2>
   <p>${rows.length} ${rows.length === 1 ? 'course' : 'courses'} listed. Due dates are for the June and December term-end examinations.${lastmod ? ` Updated ${esc(data.updated)}.` : ''}</p>
   ${courseIds.size > 1 ? `<nav class="jump" aria-label="Courses on this page" data-i18n-aria="jumpAria"><ul>${[...courseIds].map(([c, id]) => `<li><a href="#${id}"><b>${esc(c)}</b></a></li>`).join('')}</ul></nav>` : ''}
@@ -106,9 +102,7 @@ function page(code) {
     <thead>
       <tr><th>Course</th><th>Title</th><th>Medium</th><th>Sessions</th><th>Max marks</th><th>Due June</th><th>Due Dec</th><th>Assignment</th></tr>
     </thead>
-    <tbody>
-${trs}
-    </tbody>
+${bodies}
   </table>
   </div>
   <p class="fine" data-i18n="fineProgramme">IGNOU Archive is an unofficial student guide. Check the official IGNOU website for the authoritative list.</p>
@@ -153,7 +147,7 @@ function levelPage(level) {
 <meta property="og:url" content="${canon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="${FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=2">
+<link rel="stylesheet" href="../styles.css?v=18">
 <script defer src="../js/ui-controls.js"></script>
 <style>.lvl-list{list-style:none;padding:0;margin:0 0 1rem}.lvl-list li{border-bottom:1px solid currentColor;padding:.6rem 0}.lvl-list a{overflow-wrap:anywhere}</style>
 </head>

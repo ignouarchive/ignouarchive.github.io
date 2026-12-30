@@ -59,7 +59,7 @@ const levelOf = (grp) => {
 };
 const collate = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
-const HEAD_STYLE = '.pp-course{margin:0 0 1.2rem}.pp-course h2{font-size:1rem;margin:.4rem 0}.pp-papers{list-style:none;padding:0;margin:0}.pp-papers li{border-bottom:1px solid currentColor;padding:.45rem 0}.pp-papers a{overflow-wrap:anywhere}';
+const HEAD_STYLE = '.pp-course{margin:0 0 1.2rem;padding:0}.pp-course h2{font-size:1rem;margin:.4rem 0}.pp-papers{list-style:none;padding:0;margin:0}.pp-papers li{border-bottom:1px solid currentColor;padding:.45rem 0}.pp-papers a{overflow-wrap:anywhere}';
 
 function page(grp) {
   const li = levelOf(grp);
@@ -88,7 +88,7 @@ function page(grp) {
 <meta property="og:title" content="${esc(title)} question papers | IGNOU Archive">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
-<link rel="stylesheet" href="../styles.css?v=2">
+<link rel="stylesheet" href="../styles.css?v=18">
 <script defer src="../js/ui-controls.js"></script>
 <style>${HEAD_STYLE}</style>
 </head>
@@ -146,7 +146,7 @@ function levelPage(li) {
 <meta property="og:title" content="${esc(title)} question papers | IGNOU Archive">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
-<link rel="stylesheet" href="../styles.css?v=2">
+<link rel="stylesheet" href="../styles.css?v=18">
 <script defer src="../js/ui-controls.js"></script>
 <style>.lvl-list{list-style:none;padding:0;margin:0 0 1rem}.lvl-list li{border-bottom:1px solid currentColor;padding:.6rem 0}.lvl-list a{overflow-wrap:anywhere}.lvl-list small{color:inherit;opacity:.7}</style>
 </head>

@@ -1539,6 +1539,8 @@ header.top .tab:focus-visible{outline:3px solid var(--on-green);outline-offset:2
 .prog .jump a:hover{background:var(--m3-state-hover,var(--card))}
 .prog .jump a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .prog tr[id]{scroll-margin-top:5rem}
+/* Static programme and level pages: breathing room below the header and above the page end */
+main.wrap.prog{padding-block:.5rem 1.5rem}
 
 /* Start cards: four large entry points under the search. */
 
@@ -2008,3 +2010,46 @@ header.top .auth-panel .settings-body .ctl select{height:2rem;font-size:.78rem!i
 
 /* Study centres that are not running (Inactive, KIA). */
 .centre-status{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:0 .5rem;font-size:.75rem;line-height:1.5;color:var(--brass)}
+
+/* Assignment programme pages on phones: each table row becomes a card, so nothing scrolls sideways */
+@media (max-width:640px){
+  main.prog table{display:block;min-width:0}
+  main.prog thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  main.prog tbody{display:block;margin-bottom:.6rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  main.prog tr{display:block}
+  main.prog tr.more{margin-top:.75rem;padding-top:.6rem;border-top:1px solid var(--line)}
+  /* The code and a repeated title show once per card; the code stays readable to screen readers */
+  main.prog tr.more td:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  main.prog tr td.dup{display:none}
+  main.prog td{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.5rem;padding:.15rem 0;border:0;white-space:normal}
+  main.prog td:empty{display:none}
+  main.prog td::before{color:var(--muted)}
+  main.prog td:first-child{display:block;font-size:1rem;white-space:normal}
+  main.prog td:nth-child(2){display:block;margin-bottom:.35rem}
+  main.prog td:nth-child(3)::before{content:"Medium"}
+  main.prog td:nth-child(4)::before{content:"Sessions"}
+  main.prog td:nth-child(5)::before{content:"Max marks"}
+  main.prog td:nth-child(6)::before{content:"Due June"}
+  main.prog td:nth-child(7)::before{content:"Due Dec"}
+  main.prog td:nth-child(8){display:block;padding-top:.45rem}
+  main.prog td:nth-child(8) a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 1.1rem;border:1px solid var(--line);border-radius:999px;font-weight:600;text-decoration:none}
+}
+
+/* Collapsible course cards, built by js/prog-cards.js on phones */
+main.prog .pc{margin:0 0 .6rem;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);scroll-margin-top:.5rem}
+main.prog .pc summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding:.65rem .9rem;cursor:pointer;list-style:none}
+main.prog .pc summary::-webkit-details-marker{display:none}
+main.prog .pc summary::after{content:"";flex:none;width:.5rem;height:.5rem;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+main.prog .pc[open] summary::after{transform:rotate(-135deg)}
+main.prog .pc summary b,main.prog .pc summary span span{display:block}
+main.prog .pc summary span span{font-weight:400}
+main.prog .pc summary span span:empty{display:none}
+main.prog .pc dl{margin:0;padding:0 .9rem}
+main.prog .pc dl div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.5rem;padding:.15rem 0}
+main.prog .pc dt{color:var(--muted)}
+main.prog .pc dd{margin:0}
+main.prog .pc-set{margin:.6rem 0 0;padding:.6rem 0 0;border-top:1px solid var(--line)}
+main.prog .pc-set p{margin:0 0 .3rem;padding:0 .9rem}
+main.prog .pc-links{display:flex;flex-wrap:wrap;gap:.5rem;padding:.45rem .9rem 0}
+main.prog .pc-links a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 1.1rem;border:1px solid var(--line);border-radius:999px;font-weight:600;text-decoration:none}
+main.prog .pc>:last-child{padding-bottom:.75rem}
