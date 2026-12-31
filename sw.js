@@ -4,7 +4,8 @@
 // so they work offline even before a page has been opened online.
 // Requests to other sites (sign-in Worker, Egyankosh, feedback) are not touched.
 const VERSION = '0.1.40';
-const CACHE = 'ignou-archive-' + VERSION;
+const CACHE_PREFIX = 'ignou-archive-';
+const CACHE = CACHE_PREFIX + VERSION;
 const PRECACHE = [
   './',
   'index.html',
@@ -68,7 +69,13 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) =>
+            key.startsWith(CACHE_PREFIX) && key !== CACHE
+          )
+          .map((key) => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
