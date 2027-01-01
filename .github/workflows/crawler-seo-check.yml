@@ -43,6 +43,8 @@ jobs:
           }
 
           while IFS= read -r file; do
+            # Event notices are generated with noindex on purpose (scripts/build-notice-pages.js).
+            case "$file" in ./notice/*) continue ;; esac
             if allowed "$file"; then
               continue
             fi
