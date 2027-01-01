@@ -76,14 +76,7 @@ npm install playwright
 node tests/smoke.js
 ```
 
-The script runs 19 checks and exits with status 1 if any fail.
-
-## Contributing
-
-Suggestions are welcome, including corrections with a link to an official source. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the two ways to send a change and the standards every change must meet.
-
-Please do not add personal contact details, paid copies of study material or unofficial sources.
+The script runs 18 checks and exits with status 1 if any fail.
 
 ## Deployment
 

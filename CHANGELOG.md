@@ -4,6 +4,16 @@ All notable changes to IGNOU Archive are listed here, newest first. Versions fol
 `1.0.<number of commits on main>`, starting with 1.0.181. This follows the spirit of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+- Programme pages on phones show one collapsible card per course, with shared values once and matching mediums merged.
+- Study centres can be found by the PIN code in their address, and inactive or closed (KIA) centres are labelled.
+
+### Changed
+- Assignment tables on programme pages stack into cards on phones instead of scrolling sideways.
+- The service worker now removes only its own old caches (`ignou-archive-*`) when it updates.
+
 ## 1.0.181 (2026-12-18)
 
 ### Added
