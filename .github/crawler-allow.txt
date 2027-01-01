@@ -1,2 +1,10 @@
 # Pages that are hidden from search engines on purpose (noindex, nofollow).
 ./tools/check-data.html
+./notice/n-2026-12-13-online-grievance-redressal-meeting.html
+./notice/n-2026-12-13-online-session-for-blis-students-blii-230-internship-alternate-report.html
+./notice/n-2026-12-13-online-session-for-ma-edu-students-mesp-001-project-synopsis-preparation.html
+./notice/n-2026-12-20-online-grievance-redressal-meeting.html
+./notice/n-2026-12-20-orientation-session-for-blis-students-blii-230.html
+./notice/n-2026-12-20-orientation-session-for-ma-edu-students-mesp-001.html
+./notice/n-2026-12-27-online-grievance-redressal-meeting.html
+./notice/n-2027-01-04-blie-227-counselling-4-to-10-january-2027.html
