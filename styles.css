@@ -1143,6 +1143,8 @@ footer.fineprint .info-i{display:inline-block;width:.95rem;height:.95rem;vertica
 .notice-session .notice-code{color:var(--muted);margin-inline-start:.4rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .notice-session .notice-centre{min-width:0}
 .notice-session a{white-space:nowrap}
+.notice-session .notice-contact{grid-column:1 / -1;display:flex;flex-wrap:wrap;column-gap:1.2rem}
+.notice-session .notice-contact a{display:inline-flex;align-items:center;min-height:32px;white-space:normal}
 @media (max-width:400px){.notice-session{grid-template-columns:minmax(0,1fr) auto}.notice-session .notice-time{grid-column:1 / -1}}
 .notice-time{font-weight:600;min-width:5.5rem}
 .notice-session a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);text-underline-offset:3px}

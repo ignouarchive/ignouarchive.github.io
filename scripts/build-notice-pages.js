@@ -42,7 +42,7 @@ function card(n) {
   } else if (rows.length) {
     const times = rows.map((s) => s.time).filter((t) => minutes(t) !== null).sort((a, b) => minutes(a) - minutes(b));
     const range = times.length ? `, ${times[0]} to ${times[times.length - 1]}` : '';
-    list = `<p>${rows.length} sessions for study centres${esc(range)}. Open for your centre's time and link.</p>`;
+    list = `<p>${rows.length} sessions for study centres${esc(range)}. Open for your centre's ${rows.some((s) => s.link) ? 'time and link' : 'dates'}.</p>`;
   }
   return `<!doctype html><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}

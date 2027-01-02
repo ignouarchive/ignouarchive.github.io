@@ -291,6 +291,128 @@
         "BLIS",
         "BLISOL"
       ]
+    },
+    {
+      "category": "Workshop",
+      "rc": "Bhubaneswar",
+      "date": "2027-01-03",
+      "title": "B.Ed Workshop II schedule, RC Bhubaneswar",
+      "text": "For the 2025 admission cycle, and earlier-session students who have not completed Workshop II. Students whose enrolment validity has expired will not be allowed. At least one week before your workshop starts, submit at your study centre: BESL 234 (internship activities), BESL 123 and BESL 124 (ECP courses) records, and Practice Teaching records of two subjects (one for each subject). Students who have not met these requirements will not be allowed.",
+      "sessions": [
+        {
+          "time": "3–14 Jan",
+          "centre": "2195P",
+          "name": "KSUB CTE, Bhanjanagar, Ganjam",
+          "phone": "7537973275",
+          "email": "ignoupsc2195@gmail.com"
+        },
+        {
+          "time": "6–17 Jan",
+          "centre": "2119",
+          "name": "S.C.S. Autonomous College, Puri",
+          "phone": "9861664687",
+          "email": "ignousc2119@gmail.com"
+        },
+        {
+          "time": "8–19 Jan",
+          "centre": "2111",
+          "name": "B.J.B. Autonomous College, Bhubaneswar",
+          "phone": "9438403644",
+          "email": "ignousc2111@gmail.com"
+        },
+        {
+          "time": "10–21 Jan",
+          "centre": "2104",
+          "name": "Khallikote Auto College, Berhampur",
+          "phone": "8658025547",
+          "email": "ignousc2104@gmail.com"
+        },
+        {
+          "time": "10–21 Jan",
+          "centre": "2160P",
+          "name": "Nalini Devi Women's College of Teacher Education, Bhubaneswar",
+          "phone": "9437120205",
+          "email": "ignoupsc2160@gmail.com"
+        },
+        {
+          "time": "11–22 Jan",
+          "centre": "2149P",
+          "name": "DPIASE, Berhampur, Ganjam",
+          "phone": "7978955344",
+          "email": "ignousc2149@gmail.com"
+        },
+        {
+          "time": "11–22 Jan",
+          "centre": "2150P",
+          "name": "RNIASE, Cuttack",
+          "phone": "9437060137",
+          "email": "ignoupsc2150@gmail.com"
+        },
+        {
+          "time": "12–23 Jan",
+          "centre": "21238",
+          "name": "Rajdhani College, Baramunda, Bhubaneswar",
+          "phone": "6372474544",
+          "email": "ignousc21238@gmail.com"
+        }
+      ],
+      "programmes": [
+        "BED"
+      ]
+    },
+    {
+      "category": "Workshop",
+      "rc": "Rairangpur",
+      "date": "2027-01-05",
+      "title": "B.Ed Workshop II schedule, RC Rairangpur",
+      "text": "For the 2025 admission cycle, and earlier-session students who have not completed Workshop II. Students whose enrolment validity has expired will not be allowed. At least one week before your workshop starts, submit at your study centre: BESL 234 (internship activities), BESL 123 and BESL 124 (ECP courses) records, and Practice Teaching records of two subjects (one for each subject). Students who have not met these requirements will not be allowed.",
+      "sessions": [
+        {
+          "time": "5–16 Jan",
+          "centre": "2197P",
+          "name": "Anandapur Anchalik Training College, Fakirpur",
+          "phone": "8249300076",
+          "email": "ignoupsc2197@gmail.com"
+        },
+        {
+          "time": "7–18 Jan",
+          "centre": "2162P",
+          "name": "College of Teacher Education, Baleshwar",
+          "phone": "8895480526",
+          "email": "ignoupsc2162@gmail.com"
+        },
+        {
+          "time": "7–18 Jan",
+          "centre": "2198P",
+          "name": "UGCTE, Baripada",
+          "phone": "9249201288",
+          "email": "ignoupsc2198@gmail.com"
+        },
+        {
+          "time": "10–21 Jan",
+          "centre": "2112",
+          "name": "D.D. College, Keonjhar",
+          "phone": "9437713339",
+          "email": "ignousc2112@gmail.com"
+        },
+        {
+          "time": "11–22 Jan",
+          "centre": "2106",
+          "name": "F.M. Auto College, Balasore",
+          "phone": "9337313451",
+          "email": "ignou2106bls@gmail.com"
+        },
+        {
+          "time": "11–22 Jan",
+          "centre": "2118",
+          "name": "Bhadrak Autonomous College, Bhadrak",
+          "phone": "9861414165",
+          "email": "ignousc2118@gmail.com"
+        }
+      ],
+      "programmes": [
+        "BED"
+      ]
     }
   ]
 }

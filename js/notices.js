@@ -1,5 +1,6 @@
 // Notices tab: notices from data/notices.json, laid out as a date timeline, newest first.
 // Filters: Regional Centre select, Study Centre select and Programme select.
+// Session rows may also carry phone (10 digits) and email for the centre coordinator.
 // Fields: category, rc (optional), date (YYYY-MM-DD), title, text, sessions (optional: time, centre code, name, link),
 // programmes (optional: programme codes such as BLIS), link and linkLabel (optional, https only).
 // A notice with no sessions or programmes applies to every choice.
@@ -61,6 +62,15 @@
       if (s.centre) what.appendChild(el('span', 'notice-code', s.centre));
       li.appendChild(what);
       if (safe(s.link)) li.appendChild(link(s.link, tr('joinLabel', 'Join')));
+      // Study-centre coordinator's phone and email, where the notice gives them.
+      var phone = /^\d{10}$/.test(s.phone || '') ? s.phone : '', email = /^[^\s@<>?]+@[^\s@<>?]+$/.test(s.email || '') ? s.email : '';
+      if (phone || email) {
+        var who = el('span', 'notice-contact');
+        [phone && ['tel:', phone], email && ['mailto:', email]].filter(Boolean).forEach(function(c){
+          var a = el('a', '', c[1]); a.href = c[0] + c[1]; who.appendChild(a);
+        });
+        li.appendChild(who);
+      }
       return li;
     }
 
@@ -76,7 +86,8 @@
         var ul = el('ul', 'notice-sessions');
         n.sessions.filter(function(s){ return !cv || !s.centre || s.centre === cv; }).forEach(function(s){ ul.appendChild(sessionRow(s)); });
         li.appendChild(ul);
-        if (n.sessions.some(hasCentre)) {
+        // The "join on your own link" note only makes sense when centres have online links.
+        if (n.sessions.some(function(s){ return s.centre && safe(s.link); })) {
           var info = el('p', 'notice-info');
           info.appendChild(el('span', 'notice-info-icon', 'i'));
           info.appendChild(document.createTextNode(' ' + tr('joinOwnCentre', 'Students are requested to join on the link of their study centre only.')));
